@@ -1,0 +1,6 @@
+[
+ "Pause severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week",
+ "Switch Balagh off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks",
+ "Switch Balagh off at once if 1 wrong duplicate link leaves a severe leak without a crew, until the case passes in the evaluation set",
+ "Retire Balagh if the monthly net value is negative for 3 months running"
+]

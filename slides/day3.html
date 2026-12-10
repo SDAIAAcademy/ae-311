@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Decide, communicate and hand over · Shaping the Build: Product Sense and Delivery Practice</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day3.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Shaping the Build: Product Sense and Delivery Practice" data-track="ai-engineering" data-day="Day 3">
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Shaping the Build: Product Sense and Delivery Practice</div>
+  <h1>Decide, communicate and hand over</h1>
+  <p class="lead mt">Day 3: Decide with numbers and ranges, tell leaders plainly, and leave a system others can run</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>3 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-311</span></div>
+  <aside class="notes"><p>Open with yesterday's finding: two of three cases passed, and the failure was the dialect voice note. Ask the room: is that good news or bad news? It is neither until somebody decides something with it. Today is about deciding, saying it plainly, and leaving a system others can run. The last lab ends with the choice of capstone engagement, so approve own cases during the breaks.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Decide, communicate and hand over</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Minimum viable decisions</b><small>Decide late what is cheap to change, decide carefully what is not, and write down why</small></div></div><div class="item"><div><b>Session 2 · The value case</b><small>Cost per successful task, benefit per task, ranges for what is uncertain and the volume at which it pays</small></div></div><div class="item"><div><b>Session 3 · Talking to leaders</b><small>One page a director can act on: the answer first, what works, what does not, and the ask</small></div></div><div class="item"><div><b>Session 4 · Hand-over</b><small>A system is handed over when its new owners can run it, check it and switch it off</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day-2" data-lo="LO3" data-n="3">
+  <div class="kicker">Review of Day 2</div>
+  <h2>What can she report?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="review-day-2-q1">
+    <p class="lead">The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes a tuned result for a test: cases you adjusted against can no longer refute anything" data-k="A">Go: the riskiest assumption held</div>
+      <div class="opt" data-why="Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports" data-k="B">Balagh now reads dialect with full accuracy</div>
+      <div class="opt" data-ok data-k="C">It passes three cases it was tuned on; a finding needs cases it has not seen</div>
+      <div class="opt" data-why="Over-corrects: changing instructions is normal work; what is missing is a fresh set, not a restart" data-k="D">Stop: a prototype that needed tuning has failed</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The refuting result must be able to happen. On cases you tuned against, it cannot, so run the change on reports the prototype has never met.</div>
+  </div>
+  <aside class="notes"><p>Answer: the third. This is why the reference finding asks for thirty new dialect and voice-note cases labelled by the field supervisor before any pilot. Depth on held-out sets and leakage is in AE-303.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Minimum viable decisions</h1>
+  <ul class="bullets outcomes"><li>Tell a reversible decision from an irreversible one</li><li>Name who decides each kind</li><li>Write a decision record with options and a trigger to revisit</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="not-all-decisions-equal" data-lo="LO3" data-n="5" data-session="1">
+  <div class="kicker">Deciding under uncertainty</div>
+  <h2>Decisions differ in what it costs to be wrong, and deserve different care</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Cheap to change</h4><p class="small mb0">Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.</p></div>
+    <div class="card c-coral"><h4>Costly or impossible to change</h4><p class="small mb0">Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong, both ways.</b> A week of meetings about a setting; a shrug about a choice nobody can undo.</div>
+  <aside class="notes"><p>Ask for an example of each failure from the room's own projects. Engineers usually over-deliberate the technical choices they enjoy (which model, which library) and under-deliberate the ones that involve other people (data leaving, a vendor change, what is promised to the public).</p></aside>
+</section>
+
+<section class="slide" id="three-tests-of-reversibility" data-lo="LO3" data-n="6" data-session="1">
+  <div class="kicker">Reversible or irreversible</div>
+  <h2>Three questions tell you which kind of decision you are facing</h2>
+  <table class="t small">
+    <tr><th>Question</th><th>Reversible</th><th>Irreversible</th></tr>
+    <tr><td>What does undoing it cost?</td><td>Hours or days of the team's work</td><td>Months, a contract, or it cannot be undone</td></tr>
+    <tr><td>Who is affected before you undo it?</td><td>Nobody outside the team</td><td>Customers, staff, another organisation</td></tr>
+    <tr><td>Would you find out that it was wrong?</td><td>Yes: a test fails</td><td>Late, or only when harm appears</td></tr>
+  </table>
+  <div class="callout tip mt"><b>One "irreversible" answer is enough.</b> Technical ease does not make a decision reversible: a schema change is one line of code and four months of vendor work.</div>
+  <aside class="notes"><p>The third question is the one people skip. Closing duplicate tickets automatically can be switched off in a minute, so it looks reversible; the ticket that was wrongly closed last Tuesday is a leak nobody is sent to, and nobody knows.</p></aside>
+</section>
+
+<section class="slide" id="five-decisions-sorted" data-lo="LO3" data-n="7" data-session="1">
+  <div class="kicker">Balagh's five decisions</div>
+  <h2>Two are yours to take today; three are not yours to take alone</h2>
+  <table class="t small">
+    <tr><th>Decision</th><th>Kind</th><th>Cost of reversing</th><th>Who decides</th></tr>
+    <tr><td>Which hosted model the assistant calls</td><td>reversible</td><td>hours: one setting, rerun the cases</td><td>the engineer</td></tr>
+    <tr><td>The words that make a report escalate</td><td>reversible</td><td>hours: edit a list, rerun the cases</td><td>the field supervisor</td></tr>
+    <tr class="hl"><td>Unmasked text to a model outside the Kingdom</td><td>irreversible</td><td>cannot be undone</td><td>the data owner</td></tr>
+    <tr class="hl"><td>Closing duplicate tickets with no person</td><td>irreversible</td><td>a leak nobody is sent to</td><td>the director</td></tr>
+    <tr class="hl"><td>Three new fields in the ticket record</td><td>irreversible</td><td>months and a vendor contract</td><td>the applications team lead</td></tr>
+  </table>
+  <aside class="notes"><p>The table of lab 3.1 with its reference answers; show it after the lab's task 2 if you prefer the room to sort first. Discuss the last row: it is the least dramatic and the most often missed. Once every screen and report reads the new fields, nobody will ever remove them.</p></aside>
+</section>
+
+<section class="slide" id="buy-reversibility" data-lo="LO3" data-n="8" data-session="1">
+  <div class="kicker">Design for changing your mind</div>
+  <h2>Good early design turns irreversible choices into reversible ones</h2>
+  <ul class="bullets">
+    <li><b>One function for the model:</b> the provider becomes a setting, not an architecture</li>
+    <li><b>Lists and rules in files:</b> the escalation words are edited by the person who knows them</li>
+    <li><b>A proposal beside the form, not inside the ticket:</b> no vendor change until the pilot has earned it</li>
+    <li><b>A switch:</b> severity proposals can be turned off for one kind of report without turning Balagh off</li>
+  </ul>
+  <div class="callout tip mt"><b>The minimum viable decision</b> is the smallest commitment that lets you learn the next thing.</div>
+  <aside class="notes"><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep Balagh out of the ticket record. The third line postpones the DD5 decision, which is exactly its purpose.</p></aside>
+</section>
+
+<section class="slide" id="decide-at-the-right-time" data-lo="LO3" data-n="9" data-session="1">
+  <div class="kicker">When to decide</div>
+  <h2>Decide the irreversible late enough to know, and early enough to still have the choice</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Now</b>What must we learn first, and how?</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>The pilot</b>Eight weeks of measured results</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>The decision</b>Taken by its owner, on the record</div>
+  </div>
+  <ul class="bullets small mt">
+    <li>Name the <b>decider</b> and the <b>evidence they will want</b> today, even when the decision is months away</li>
+    <li>A decision postponed without an owner is taken by default, by whoever acts first</li>
+  </ul>
+  <aside class="notes"><p>The data-residency question is the example: the data owner must decide before the pilot touches real reports, and she will want the mask test and the list of what leaves. That is why Day 2 produced both. Postponing is a decision too; write down who holds it.</p></aside>
+</section>
+
+<section class="slide" id="decision-record-anatomy" data-lo="LO3" data-n="10" data-session="1">
+  <div class="kicker">Decision records</div>
+  <h2>A decision record is half a page: why the system is the way it is</h2>
+  <div class="cols cols-2">
+    <ol class="bullets small">
+      <li><b>Context:</b> the facts that force the decision</li>
+      <li><b>Options:</b> at least two, each with its cost and its risk</li>
+      <li><b>Decision:</b> what we do, and who decided</li>
+      <li><b>Consequences:</b> what gets harder, what reversing would cost</li>
+      <li><b>Revisit when:</b> the measured event that reopens it</li>
+    </ol>
+    <div class="card c-teal"><h4>Revisit when</h4><p class="small mb0">"The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases."</p></div>
+  </div>
+  <div class="callout note mt"><b>Kept as Markdown files in the repository,</b> numbered, never deleted: a replaced record points to its successor.</div>
+  <aside class="notes"><p>The quote is from the reference record of lab 3.1. The format is Michael Nygard's, with one section added: the trigger to revisit, so that reopening a decision needs a measurement and not an argument. AE-402 uses records for architecture; here one record at product scale is enough. Sources: Michael Nygard, Documenting Architecture Decisions; adr.github.io.</p></aside>
+</section>
+
+<section class="slide" id="record-only-what-matters" data-lo="LO3" data-n="11" data-session="1">
+  <div class="kicker">How many records</div>
+  <h2>Write a record for what a newcomer would otherwise undo by accident</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Deserves a record</h4><p class="small mb0">"An agent confirms every proposal." In a year somebody will propose removing the click to save time. The record tells them what the click is for.</p></div>
+    <div class="card c-coral"><h4>Does not</h4><p class="small mb0">The name of a function, the model used this week, the wording of an instruction. The repository's history already says it.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Forty records nobody reads. Three that matter are read.</div>
+  <aside class="notes"><p>A useful test: would a well-meaning newcomer reverse this without knowing why it was made? The supervisor's story of the road that sank is the reason behind one non-goal; without a record, that reason leaves with the engineer.</p></aside>
+</section>
+
+<section class="slide" id="check-which-record" data-lo="LO3" data-n="12" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which decision gets a record today?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-which-record-q1">
+    <p class="lead">Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Whether masked report text may go to a model hosted outside the Kingdom</div>
+      <div class="opt" data-why="Mistakes a visible technical choice for an important one: it is a setting, changed in hours and checked by the cases" data-k="B">Which free hosted model the prototype calls this week</div>
+      <div class="opt" data-why="Mistakes frequent for weighty: wording changes daily and every change is checked by rerunning the cases" data-k="C">How the instruction that asks for a severity is worded</div>
+      <div class="opt" data-why="Records for the sake of recording: a rename costs minutes and affects nobody outside the team" data-k="D">What the function in the prototype file is called</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It cannot be undone for data already sent, it affects customers, and it is the data owner's to take: all three tests say irreversible.</div>
+  </div>
+  <aside class="notes"><p>Answer: the first. If someone argues for the model choice, apply the three questions: hours to undo, nobody affected, a failing case would show it.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-1" data-auto="lab" data-lab="3.1" data-label="Lab 3.1" data-n="13" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.1 · 25 min</div><h2>Five decisions, one record</h2><p class="lead small">Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.</p><a class="nb" href="../labs/D3_1_decisions.ipynb">D3_1_decisions.ipynb</a></div><ul class="checklist"><li>Read the five decisions <span class="min">3 min</span></li><li>Sort them and name who decides <span class="min">7 min</span></li><li>Write the decision record <span class="min">10 min</span></li><li>Check the record <span class="min">3 min</span></li><li>Save the record <span class="min">2 min</span></li><li class="stretch">✱ Stretch: Write the record of the decision you would refuse to take alone</li></ul></div>
+  <aside class="notes"><p>An assistant may review the record. Typical problems: sorting by how hard the decision feels and not by the cost of reversing; a record with one option; "revisit later". The check refuses a record whose decider is the engineer. The lab loads data/decisions.json and needs nothing from Day 2. Participants keep the saved record for the capstone repository.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="14">
+  <div class="kicker">Session 2</div>
+  <h1>The value case</h1>
+  <ul class="bullets outcomes"><li>Compute the cost per successful task</li><li>Give ranges and a break-even point instead of one number</li><li>Decide whether to proceed, with the assumptions stated</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="what-finance-asks" data-lo="LO4" data-n="15" data-session="2">
+  <div class="kicker">The question from finance</div>
+  <h2>"Is it worth it?" has an answer in four numbers, not in one</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Cost per successful task</h4><p class="small mb0">What one useful result costs</p></div>
+    <div class="card c-cyan"><h4>Net value, with a range</h4><p class="small mb0">What a month returns, low to high</p></div>
+    <div class="card c-purple"><h4>Break-even</h4><p class="small mb0">The volume at which it pays</p></div>
+    <div class="card c-coral"><h4>What it depends on</h4><p class="small mb0">The two inputs that move the answer</p></div>
+  </div>
+  <div class="callout note mt"><b>A spreadsheet is enough.</b> One row per input, three columns: low, base, high. The lab does the same in a notebook.</div>
+  <aside class="notes"><p>The audience for these numbers is the finance lead on the capstone panel. He does not need a model of the model; he needs to know what he is being asked to risk and what would have to be true for it to pay. Cost optimisation (routing, caching, cheaper tiers) is the subject of AE-312; here cost is one input to a decision.</p></aside>
+</section>
+
+<section class="slide" id="cost-per-successful-task" data-lo="LO4" data-n="16" data-session="2">
+  <div class="kicker">The unit that matters</div>
+  <h2>Divide the month's cost by the tasks that succeeded, not by the reports processed</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">SAR 20.67</div><div class="lbl">per successful task, base case</div></div>
+    <ul class="bullets small">
+      <li>Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed</li>
+      <li>Successes: 72% of reports, 938 a month</li>
+      <li>A proposal the agent has to correct costs the same and produces nothing</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Cost per request" flatters a system that is often wrong. Per report, Balagh costs SAR 14.88; per useful result, SAR 20.67.</div>
+  <aside class="notes"><p>From lab 3.2: monthly cost 19,395; successes 938; 19,395 / 938 = 20.67; per report 19,395 / 1,303 = 14.88. A success is defined in the inputs file: the agent accepted the proposal unchanged and it was right. Insist on the definition: without it, "success rate" means whatever the presenter needs.</p></aside>
+</section>
+
+<section class="slide" id="where-the-cost-is" data-lo="LO4" data-n="17" data-session="2">
+  <div class="kicker">Reading the cost</div>
+  <h2>The model's price is the smallest cost on the page</h2>
+  <div class="bars">
+    <div class="row"><span>Running the system (fixed)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">SAR 14.58</span></div>
+    <div class="row"><span>The agent's review</span><div class="bar c-amber" style="--w:3%"></div><span class="val">SAR 0.30</span></div>
+    <div class="row"><span>The model's tokens</span><div class="bar c-teal" style="--w:1%"></div><span class="val">SAR 0.003</span></div>
+  </div>
+  <p class="caption">Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.</p>
+  <div class="callout tip mt"><b>Ask what the fixed cost holds:</b> hosting, somebody on call, the weekly review, keeping the evaluation set alive. That is the system; the model is a part.</div>
+  <aside class="notes"><p>The price sheet in data/value_inputs.json is invented for the case (SAR 2 and SAR 8 per million tokens in and out); for a real case use the provider's official prices of the month. The lesson survives any realistic price: at 1,050 tokens a report, tokens are a rounding error next to people and operations. Teams argue about the model's price list because it is the number they can look up.</p></aside>
+</section>
+
+<section class="slide" id="benefit-per-task" data-lo="LO4" data-n="18" data-session="2">
+  <div class="kicker">The other side</div>
+  <h2>The benefit is wasted trips avoided and minutes saved, and only successes earn it</h2>
+  <table class="t small">
+    <tr><th>Part</th><th>Per report, base case</th><th>From</th></tr>
+    <tr><td>Wasted trips avoided</td><td>0.227 wasted trips per report × 72% success × 45% addressable × SAR 280</td><td>measured · uncertain · uncertain · uncertain</td></tr>
+    <tr><td>Agent minutes saved</td><td>72% success × 1.0 minute × SAR 0.90</td><td>uncertain · uncertain · measured</td></tr>
+    <tr class="hl"><td><b>Benefit per report</b></td><td><b>SAR 21.24</b></td><td></td></tr>
+  </table>
+  <div class="callout note mt"><b>Label every input</b> as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.</div>
+  <aside class="notes"><p>0.227 is wasted trips per report, counted in the four weeks (272 over 1,200). "Addressable" is the share of wasted trips whose cause Balagh can see: a duplicate, an owner's-side leak, not a leak, no location. Nobody has measured it; 45% is an estimate between 25% and 60%. Say that plainly: half of this table is belief.</p></aside>
+</section>
+
+<section class="slide" id="ranges-not-points" data-lo="LO4" data-n="19" data-session="2">
+  <div class="kicker">Ranges instead of point estimates</div>
+  <h2>One number hides what you do not know; three show it</h2>
+  <table class="t">
+    <tr><th>Case</th><th class="num">Reports a month</th><th class="num">Success rate</th><th class="num">Monthly net</th></tr>
+    <tr><td>Low</td><td class="num">1,108</td><td class="num">55%</td><td class="num">SAR -23,587</td></tr>
+    <tr class="hl"><td>Base</td><td class="num">1,303</td><td class="num">72%</td><td class="num">SAR 8,283</td></tr>
+    <tr><td>High</td><td class="num">1,694</td><td class="num">85%</td><td class="num">SAR 60,934</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> "It saves SAR 8,283 a month" becomes a promise. "Between a loss of 23,587 and a gain of 60,934, most likely near 8,000" is a forecast.</div>
+  <aside class="notes"><p>From lab 3.2. The low and high cases move every uncertain input at once, so they are the edges, not likely outcomes: the next slide says how likely. Note that the range crosses zero. A value case whose range does not cross zero rarely needed an analysis.</p></aside>
+</section>
+
+<section class="slide" id="break-even-and-simulation" data-lo="LO4" data-n="20" data-session="2">
+  <div class="kicker">Two more readings of the same model</div>
+  <h2>It breaks even at 907 reports a month, and is positive in 82% of simulated cases</h2>
+  <div class="cols cols-2 mid">
+    <ul class="bullets small">
+      <li><b>Break-even volume:</b> 907 reports a month; Salsabil has 1,303</li>
+      <li><b>Payback</b> of the SAR 160,000 one-off cost: 19.3 months at the base case</li>
+      <li><b>Break-even success rate:</b> 50%; the base case assumes 72%</li>
+    </ul>
+    <div class="card c-cyan"><h4>5,000 draws</h4><p class="small mb0">Each uncertain input drawn between its low and high. Monthly net positive in <b>82%</b> of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Break-even turns an argument into a check:</b> nobody can verify "it will be worth it"; anybody can count whether reports exceed 907 a month.</div>
+  <aside class="notes"><p>All from the solution run of lab 3.2 (seed 311, triangular draws). The 82% is a statement about what we do not know, not a prediction that 82 months in 100 will be good: say so. Payback of 19.3 months is the number that argues against a full build now.</p></aside>
+</section>
+
+<section class="slide" id="what-it-depends-on" data-lo="LO4" data-n="21" data-session="2">
+  <div class="kicker">Sensitivity</div>
+  <h2>Two inputs move the answer most, and the reviewers' time hardly moves it</h2>
+  <div class="bars">
+    <div class="row"><span>Addressable share</span><div class="bar c-coral" style="--w:100%"></div><span class="val">20,870</span></div>
+    <div class="row"><span>Fixed monthly cost</span><div class="bar c-coral" style="--w:86%"></div><span class="val">18,000</span></div>
+    <div class="row"><span>Cost of a crew trip</span><div class="bar c-amber" style="--w:73%"></div><span class="val">15,333</span></div>
+    <div class="row"><span>Reports a month</span><div class="bar c-amber" style="--w:59%"></div><span class="val">12,270</span></div>
+    <div class="row"><span>Success rate</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">11,532</span></div>
+    <div class="row"><span>Minutes saved</span><div class="bar c-teal" style="--w:7%"></div><span class="val">1,435</span></div>
+    <div class="row"><span>Review seconds</span><div class="bar c-teal" style="--w:3%"></div><span class="val">586</span></div>
+  </div>
+  <p class="caption">Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.</p>
+  <aside class="notes"><p>From lab 3.2. Be precise: the cost of a crew trip, the volume and the success rate also swing the result by SAR 11,000 to 15,000; only minutes saved and review seconds are negligible. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running Balagh, which is why the pilot targets them.This chart tells the pilot what to measure: how many wasted trips had a cause Balagh flagged (addressable share), and what running it really costs. It also tells the presenter what not to defend: nobody should spend the panel's time on review seconds.</p></aside>
+</section>
+
+<section class="slide" id="proceed-pilot-stop" data-lo="LO4" data-n="22" data-session="2">
+  <div class="kicker">The decision</div>
+  <h2>The value case ends in a decision with its assumptions and a stop line</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>Proceed</h4><p class="small mb0">Build and roll out. Not here: the low case loses money and payback is over a year.</p></div>
+    <div class="card c-teal"><h4>Pilot</h4><p class="small mb0">Eight weeks that measure the two inputs the answer depends on. The reference decision.</p></div>
+    <div class="card c-coral"><h4>Stop</h4><p class="small mb0">Not here: the base case is positive and most draws are too.</p></div>
+  </div>
+  <div class="callout note mt"><b>Stop if:</b> after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged.</div>
+  <aside class="notes"><p>The outcome LO4 asks for is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns as an exit criterion in the last session.</p></aside>
+</section>
+
+<section class="slide" id="check-cost-per-task" data-lo="LO4" data-n="23" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does one successful task cost?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-cost-per-task-q1">
+    <p class="lead">An assistant handles 1,000 requests a month. 70% succeed. Each request costs SAR 0.30 in model and review time, and running the system costs SAR 13,700 a month. What is the cost per successful task?</p>
+    <div class="opts">
+      <div class="opt" data-why="Counts only the variable cost of one request: leaves out the fixed cost and the requests that failed" data-k="A">SAR 0.30</div>
+      <div class="opt" data-why="Divides the month's cost by all requests: the 300 failures are paid for and produce nothing" data-k="B">SAR 14.00</div>
+      <div class="opt" data-why="Divides only the fixed cost by the successes: forgets the SAR 300 of variable cost" data-k="C">SAR 19.57</div>
+      <div class="opt" data-ok data-k="D">SAR 20.00</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The month costs 1,000 × 0.30 + 13,700 = SAR 14,000, and 700 tasks succeed: 14,000 / 700 = 20.</div>
+  </div>
+  <aside class="notes"><p>Answer: SAR 20.00. The supervised check has a calculation of this kind, done without an assistant. If many choose 14.00, they divided by requests: return to the slide on the unit that matters.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-2" data-auto="lab" data-lab="3.2" data-label="Lab 3.2" data-n="24" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.2 · 25 min</div><h2>The value case with ranges</h2><p class="lead small">Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed.</p><a class="nb" href="../labs/D3_2_value_case.ipynb">D3_2_value_case.ipynb</a></div><ul class="checklist"><li>Read the inputs: measured and uncertain <span class="min">3 min</span></li><li>Cost per successful task <span class="min">6 min</span></li><li>Monthly net and break-even <span class="min">6 min</span></li><li>Low, base, high and the simulation <span class="min">5 min</span></li><li>Decide, state assumptions, save <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Find the success rate at which the base case breaks even</li></ul></div>
+  <aside class="notes"><p>An assistant may check arithmetic; each participant must be able to derive every number by hand. Tasks 2 and 3 are four short functions; task 4 is supplied code to run and read. Typical problems: dividing by reports; adding the fixed cost per report twice; a decision with no stop line. The lab loads data/value_inputs.json and needs no earlier lab. Those who prefer a spreadsheet may build the same model there and paste their numbers into the checks.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="25">
+  <div class="kicker">Session 3</div>
+  <h1>Talking to leaders</h1>
+  <ul class="bullets outcomes"><li>Lead with the recommendation and the ask</li><li>Say plainly what the system cannot do</li><li>Use only numbers a reader can trace</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="answer-first" data-lo="LO5" data-n="26" data-session="3">
+  <div class="kicker">The order of the page</div>
+  <h2>You found it in one order; a leader needs it in the opposite one</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>The order you lived it</h4><p class="small mb0">The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.</p></div>
+    <div class="card c-teal"><h4>The order she reads it</h4><p class="small mb0">The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.</p></div>
+  </div>
+  <div class="callout tip mt"><b>She may read two lines.</b> Those two lines must be enough to decide, or to know what to ask.</div>
+  <aside class="notes"><p>This session is one page and one lab; the craft of briefings, charts and spoken delivery is DS-308's subject. The engineer's version of the skill is narrower: a status update that leads with the decision needed and does not hide the failure.</p></aside>
+</section>
+
+<section class="slide" id="works-does-not-ask" data-lo="LO5" data-n="27" data-session="3">
+  <div class="kicker">The three parts</div>
+  <h2>An update says what works, what does not, and what you need</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>What works</h4><p class="small mb0">Three points at most. Each one claim, one or two numbers, a source.</p></div>
+    <div class="card c-coral"><h4>What does not</h4><p class="small mb0">The failed test and the uncertainty, in the same size of type as the successes.</p></div>
+    <div class="card c-purple"><h4>The ask</h4><p class="small mb0">One decision: an amount, a duration, an owner, and the result at which you stop.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> An update with no ask is a report. The reader thanks you and nothing happens.</div>
+  <aside class="notes"><p>The entry's lab line gives the three parts: what works, what does not, and the ask. The middle part is the one engineers shorten. It is also why the first part is believed: a page that states its own failure has earned its successes.</p></aside>
+</section>
+
+<section class="slide" id="the-ask" data-lo="LO5" data-n="28" data-session="3">
+  <div class="kicker">The ask</div>
+  <h2>A good ask is a decision the reader can take today and knows how to end</h2>
+  <div class="prompt" data-tool="From the reference update">
+    <span class="seg c-teal">Approve SAR 60,000 and 8 weeks</span>
+    <span class="seg c-cyan">for a pilot on one shift, owned by the applications team,</span>
+    <span class="seg c-coral">and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right.</span>
+  </div>
+  <div class="legend"><span class="c-teal">Amount and duration</span><span class="c-cyan">Scope and owner</span><span class="c-coral">Stop line</span></div>
+  <div class="callout note mt"><b>The stop line is what makes yes easy.</b> The most she can lose and the day she will know are both on the page.</div>
+  <aside class="notes"><p>The amounts are in the evidence pack as the proposal's numbers. Compare with a weak ask: "We would like your support to continue exploring this promising direction." Ask the room what the director would do with that sentence.</p></aside>
+</section>
+
+<section class="slide" id="say-what-it-cannot-do" data-lo="LO5" data-n="29" data-session="3">
+  <div class="kicker">Saying what the system cannot do</div>
+  <h2>State the limits yourself, before somebody promises them away</h2>
+  <ul class="bullets">
+    <li>"It read a burst described in dialect in a voice note as medium."</li>
+    <li>"Balagh cannot decide alone. It does not reply to customers, close tickets or send crews."</li>
+    <li>"It cannot run on real reports yet: where the model may run is the data owner's decision."</li>
+    <li>"The value is uncertain: in the low case it loses SAR 23,587 a month."</li>
+  </ul>
+  <div class="callout tip mt"><b>A limit stated is a design.</b> A limit discovered by a customer is an incident.</div>
+  <aside class="notes"><p>All four are sentences of the reference update. The second matters most here: the original request was a chatbot that decides alone, and a director who has not been told plainly may announce one. The Generative AI Guideline for Government asks entities to be clear with beneficiaries about generated content and to keep a channel with a person; saying what the system does not do is the internal half of that. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+</section>
+
+<section class="slide" id="plain-words" data-lo="LO5" data-n="30" data-session="3">
+  <div class="kicker">The reader's words</div>
+  <h2>Write in the words of the reader's job, not of yours</h2>
+  <table class="t small">
+    <tr><th>You would say</th><th>She needs to read</th></tr>
+    <tr><td>The model misclassified an out-of-distribution dialect sample</td><td>It read a burst described in dialect as a medium leak</td></tr>
+    <tr><td>67% pass rate on the evaluation set</td><td>2 of 3 test cases passed; the one that failed matters most</td></tr>
+    <tr><td>Human-in-the-loop with a confidence threshold</td><td>An agent confirms every proposal before a ticket is saved</td></tr>
+    <tr><td>P(net &gt; 0) = 0.82 under triangular priors</td><td>Across the range of what we do not yet know, it pays in about four cases out of five</td></tr>
+  </table>
+  <div class="callout note mt"><b>The test:</b> could she repeat your sentence to the chief executive?</div>
+  <aside class="notes"><p>The fourth row is the hardest: uncertainty in plain words without overclaiming. "Four cases out of five" is about the range of the inputs, not about months. If asked, say so. The lab's jargon list is short on purpose; it catches the worst words, not unclear writing.</p></aside>
+</section>
+
+<section class="slide" id="numbers-they-can-trace" data-lo="LO5" data-n="31" data-session="3">
+  <div class="kicker">Numbers</div>
+  <h2>Every number on the page is one the reader could trace</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Take numbers from the <b>evidence pack</b>, never from memory</li>
+      <li>Give a count with its whole: "272 of 861", not "about a third"</li>
+      <li>One or two numbers per point; the rest stay in the appendix</li>
+      <li>A range where there is one: low, base, high</li>
+    </ul>
+    <div class="card c-teal"><h4>What the lab does</h4><p class="small mb0">It lists every number in your page and looks each one up in <code>data/evidence.json</code>. A number it cannot find is a typing error, a rounding nobody approved, or an invention.</p></div>
+  </div>
+  <aside class="notes"><p>The evidence pack holds nineteen approved numbers with their sources. A leader who finds one wrong number stops trusting the other eighteen, and the finance lead on the panel will check at least one. Numbers up to twelve are let through by the checker as small counts.</p></aside>
+</section>
+
+<section class="slide" id="three-readers" data-lo="LO5" data-n="32" data-session="3">
+  <div class="kicker">The panel on capstone day</div>
+  <h2>Three leaders read the same page with three different questions</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-purple"><h4>The director</h4><p class="small mb0">What exactly am I deciding, and what do I tell people who expected a chatbot?</p></div>
+    <div class="card c-amber"><h4>The finance lead</h4><p class="small mb0">What is the most we can lose, and what has to be true for it to pay?</p></div>
+    <div class="card c-cyan"><h4>The data owner</h4><p class="small mb0">What leaves the utility, what survives the mask, and who signed for it?</p></div>
+  </div>
+  <div class="callout tip mt"><b>Write the answers before the questions are asked.</b> The stretch of the lab does it for finance.</div>
+  <aside class="notes"><p>These are the three roles of the capstone panel, named in the course's assessment: the director, the finance lead and the data owner. Trainers and peers play them from these cards. A fourth voice is missing on purpose: nobody on the panel asks about the model.</p></aside>
+</section>
+
+<section class="slide" id="check-opening-line" data-lo="LO5" data-n="33" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which opening line?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-opening-line-q1">
+    <p class="lead">The engineer's one-page update to the director starts with one sentence. Which should it be?</p>
+    <div class="opts">
+      <div class="opt" data-why="Tells the story in the order it was lived: the reader must wait for the point, and may not reach it" data-k="A">Over three days we interviewed staff, mapped the workflow and built a prototype.</div>
+      <div class="opt" data-ok data-k="B">Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.</div>
+      <div class="opt" data-why="Leads with a metric in the engineer's words, and turns three cases into a rate" data-k="C">Balagh reached 67% accuracy on the evaluation set with an open-weight model.</div>
+      <div class="opt" data-why="Opens with a refusal and no recommendation, and the chatbot was rejected on evidence, not because it is impossible" data-k="D">Unfortunately the chatbot you asked for is not feasible.</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.</div>
+  </div>
+  <aside class="notes"><p>Answer: the second. The fourth option is worth a minute: it is also untrue. The chatbot is feasible; it was rejected because it reaches a third of reports and decides alone. Saying "not feasible" would be the comfortable lie.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-3" data-auto="lab" data-lab="3.3" data-label="Lab 3.3" data-n="34" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.3 · 25 min</div><h2>One page for the director</h2><p class="lead small">Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack.</p><a class="nb" href="../labs/D3_3_leader_update.ipynb">D3_3_leader_update.ipynb</a></div><ul class="checklist"><li>Read the evidence pack <span class="min">3 min</span></li><li>Headline and ask <span class="min">6 min</span></li><li>What works, with numbers <span class="min">6 min</span></li><li>What does not, and what it cannot do <span class="min">6 min</span></li><li>Trace the numbers and save <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Write the three questions the finance lead will ask, with your answers</li></ul></div>
+  <aside class="notes"><p>An assistant may review the page for clarity; the participant writes it. The check traces every number to the evidence pack, counts words (350 at most) and looks for jargon. Typical problems: a headline that describes the work instead of recommending; the failure softened to "some challenges remain"; an ask without a stop line. The lab loads data/evidence.json and needs no earlier lab. Have two participants swap pages and mark the first sentence they did not believe.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="35">
+  <div class="kicker">Session 4</div>
+  <h1>Hand-over</h1>
+  <ul class="bullets outcomes"><li>Write runbook entries with a trigger, a first action and an owner</li><li>Assign owners inside the receiving team</li><li>Write exit criteria and state when a person must review</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="handed-over-means" data-lo="LO5" data-n="36" data-session="4">
+  <div class="kicker">What hand-over means</div>
+  <h2>A system is handed over when its new owners can run it, check it and switch it off without you</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Run it</h4><p class="small mb0">A runbook: what to do when something goes wrong, and who does it.</p></div>
+    <div class="card c-cyan"><h4>Check it</h4><p class="small mb0">The evaluation set and a weekly review: is it still good enough?</p></div>
+    <div class="card c-coral"><h4>Switch it off</h4><p class="small mb0">Exit criteria agreed in advance, and a form that works without it.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A demonstration, a repository link and a phone number. Six months later nobody dares to touch it and nobody dares to stop it.</div>
+  <aside class="notes"><p>Sentence S10 of the memo: "Our IT department will run the assistant after you deliver it." This session is what that sentence requires. The receiving team is the applications team; the engineer leaves after the pilot.</p></aside>
+</section>
+
+<section class="slide" id="planned-from-the-start" data-lo="LO5" data-n="37" data-session="4">
+  <div class="kicker">Hand-over starts on the first day</div>
+  <h2>Most of the hand-over pack was written on Day 1 and Day 2</h2>
+  <table class="t small">
+    <tr><th>In the pack</th><th>Where it came from</th></tr>
+    <tr><td>Who operates it</td><td>The "operates" row of the users section (lab 2.1)</td></tr>
+    <tr><td>The evaluation set</td><td>The acceptance criteria as cases (lab 2.2)</td></tr>
+    <tr><td>What may leave, and the mask test</td><td>The data record (lab 2.3)</td></tr>
+    <tr><td>What it never does</td><td>The non-goals (lab 2.1) and the harm marks (lab 1.3)</td></tr>
+    <tr><td>Why it is built this way</td><td>The decision records (lab 3.1)</td></tr>
+    <tr class="hl"><td>Runbook, owners, exit criteria</td><td>Today</td></tr>
+  </table>
+  <aside class="notes"><p>The point for the capstone: the hand-over criterion carries 20 of 100 points, and it cannot be written the night before. A team that was not in the users section on Day 2 does not become an owner on Day 4.</p></aside>
+</section>
+
+<section class="slide" id="runbook-entry" data-lo="LO5" data-n="38" data-session="4">
+  <div class="kicker">Runbooks</div>
+  <h2>A runbook entry is read during a shift, by somebody who did not build the system</h2>
+  <table class="t small">
+    <tr><th>When this happens</th><th>First action</th><th>Owner</th><th>Escalate to</th><th>A person reviews</th></tr>
+    <tr><td>Agents correct the severity on more than a third of dialect reports in a week</td><td>Switch severity proposals off for dialect and voice-note reports; keep location and duplicate proposals on</td><td>Call-centre agent</td><td>Field supervisor</td><td>yes</td></tr>
+    <tr><td>The model key appears in a screenshot in a chat group</td><td>Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile</td><td>Applications team lead</td><td>Data owner</td><td>no</td></tr>
+  </table>
+  <div class="callout tip mt"><b>The first action is something to do,</b> not something to study. "Investigate the cause" comes after the system is safe.</div>
+  <aside class="notes"><p>Two of the six entries in the lab's reference. The lab's check refuses a first action that says investigate, look into or analyse. The pattern is the one of on-call practice: stop the harm first, find the cause afterwards. Sources: Google SRE Workbook, On-Call; Google SRE Book, Emergency Response.</p></aside>
+</section>
+
+<section class="slide" id="evaluation-set-is-an-asset" data-lo="LO5" data-n="39" data-session="4">
+  <div class="kicker">The evaluation set after hand-over</div>
+  <h2>The evaluation set is run on every change and grows with every surprise</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>A change</b>A new model version, a new instruction, a new escalation word</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Run the set</b>Every escalation passes; 80% overall; no language below 70%</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>A surprise</b>A wrong proposal in the pilot becomes a new case, with its reason</div>
+  </div>
+  <div class="callout note mt"><b>The provider will change the model.</b> When it does, the team that owns the set knows within an hour whether Balagh still works. The team without one finds out from customers.</div>
+  <aside class="notes"><p>The release rule is section 6 of the reference specification. Incident I4 in the lab is exactly this: the provider retires a model version. The runbook's answer is one line because the set exists. Regression gates in continuous integration and online monitoring are AE-303's subject.</p></aside>
+</section>
+
+<section class="slide" id="owners-in-the-receiving-team" data-lo="LO5" data-n="40" data-session="4">
+  <div class="kicker">Ownership</div>
+  <h2>Every asset has one named owner who stays</h2>
+  <table class="t small">
+    <tr><th>Asset</th><th>Owner</th></tr>
+    <tr><td>Evaluation set</td><td>Field supervisor: he decides the expected records</td></tr>
+    <tr><td>Instructions, escalation list, runbook, model key, link to the work-order system</td><td>Applications team lead</td></tr>
+    <tr><td>Weekly quality review</td><td>Call-centre agent</td></tr>
+    <tr><td>Classification register entry</td><td>Data owner</td></tr>
+  </table>
+  <div class="callout warn mt"><b>Not owners:</b> "the vendor", "the project", "IT", and the engineer who built it. An owner is a person who has said yes, in person.</div>
+  <aside class="notes"><p>The lab's reference. Seven assets; the check refuses any owner outside the receiving organisation and any mention of the engineer. In the capstone, the panel may ask a named owner whether they agreed: a name written without a conversation is a liability.</p></aside>
+</section>
+
+<section class="slide" id="exit-criteria" data-lo="LO5" data-n="41" data-session="4">
+  <div class="kicker">Exit criteria</div>
+  <h2>Agree on the results that pause or end the system before anybody has something to defend</h2>
+  <ul class="bullets">
+    <li><b>Pause</b> severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week</li>
+    <li><b>Switch off</b> if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks</li>
+    <li><b>Switch off at once</b> if 1 wrong duplicate link leaves a severe leak without a crew</li>
+    <li><b>Retire</b> if the monthly net value is negative for 3 months running</li>
+  </ul>
+  <div class="callout tip mt"><b>Each has a number, a period and an owner.</b> Switching off is then a result of the plan, not a defeat.</div>
+  <aside class="notes"><p>The lab's reference criteria. The first watches the reports the system reads worst, which is the harm named on Day 1. The second is the stop line of the value case and of the director's update: the same number in three documents, on purpose. Systems without exit criteria are rarely switched off; they are abandoned, still running.</p></aside>
+</section>
+
+<section class="slide" id="when-a-person-reviews" data-lo="LO5" data-n="42" data-session="4">
+  <div class="kicker">Human review</div>
+  <h2>Say when a person must look, in words an agent on shift can apply</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Every proposal, before the ticket is saved</li>
+      <li>Every report that mentions danger: the supervisor, day and night</li>
+      <li>Every proposed duplicate link for a report marked high</li>
+      <li>A weekly sample of 20 accepted proposals</li>
+    </ul>
+    <div class="card c-coral"><h4>A confirmation is not a review</h4><p class="small mb0">In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.</p></div>
+  </div>
+  <aside class="notes"><p>The entry's responsible-use line: the hand-over states when a person must review the system's output. "Human in the loop" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+</section>
+
+<section class="slide" id="train-the-receiving-team" data-lo="LO5" data-n="43" data-session="4">
+  <div class="kicker">Training the receiving team</div>
+  <h2>Train on the failures, with the real form, before the first shift</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>10 minutes</h4><p class="small mb0">What Balagh does and the three things it never does.</p></div>
+    <div class="card c-cyan"><h4>25 minutes</h4><p class="small mb0">Twelve reports on the real form; four carry a wrong proposal to catch.</p></div>
+    <div class="card c-purple"><h4>15 minutes</h4><p class="small mb0">The two runbook entries an agent owns, played once each.</p></div>
+    <div class="card c-coral"><h4>10 minutes</h4><p class="small mb0">How to report a wrong proposal so that it becomes a case.</p></div>
+  </div>
+  <div class="callout note mt"><b>The applications team gets a different hour:</b> run the evaluation set, rotate the key, switch one kind of proposal off.</div>
+  <aside class="notes"><p>The stretch of lab 3.4. Training that only shows the system working teaches people to trust it. Planting wrong proposals in the practice set teaches the one habit the design depends on: looking before confirming.</p></aside>
+</section>
+
+<section class="slide" id="check-who-owns-the-set" data-lo="LO5" data-n="44" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Who owns the evaluation set?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-who-owns-the-set-q1">
+    <p class="lead">The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?</p>
+    <div class="opts">
+      <div class="opt" data-why="Puts knowledge above presence: she wrote the cases, and she will not be there when one fails" data-k="A">The engineer, who wrote the cases and knows them best</div>
+      <div class="opt" data-why="Hands the test to the party being tested: the provider knows its model, not Salsabil's leaks or dialects" data-k="B">The model provider, who knows when the model changes</div>
+      <div class="opt" data-ok data-k="C">The field supervisor, who decides what the expected record of a case is</div>
+      <div class="opt" data-why="Treats the cases as scaffolding for the prototype: every later change is then released untested" data-k="D">Nobody: the cases served the prototype and are finished</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The set is only as good as its expected records, and he is the one who knows whether a leak is severe or already reported. The applications team runs it; he owns what it says.</div>
+  </div>
+  <aside class="notes"><p>Answer: the third. A defensible alternative in a real organisation is the applications team lead, with the supervisor as the authority on labels; the lab accepts either. What is not acceptable is an owner who is leaving or an owner outside the utility.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-4" data-auto="lab" data-lab="3.4" data-label="Lab 3.4" data-n="45" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.4 · 25 min</div><h2>Runbook, owners, exit criteria</h2><p class="lead small">Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement.</p><a class="nb" href="../labs/D3_4_handover.ipynb">D3_4_handover.ipynb</a></div><ul class="checklist"><li>Read the incidents and the team <span class="min">3 min</span></li><li>Runbook entries <span class="min">8 min</span></li><li>Owners <span class="min">4 min</span></li><li>Exit criteria and human review <span class="min">6 min</span></li><li>Choose the capstone engagement and save <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Plan a one-hour training session for the agents</li></ul></div>
+  <aside class="notes"><p>The lab loads data/incidents.json and the supplied prototype; it needs no earlier lab. Typical problems: first actions that begin with "investigate"; the engineer as an owner; exit criteria without a period. Task 5 is the choice of capstone engagement: walk the room and approve option D cases one by one. A case of the participant's own needs a request in the requester's words and synthetic data only; refuse anything with real personal data or a real organisation's documents.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="day-3-recap" data-label="Recap" data-lo="LO3 LO4 LO5" data-n="46" data-session="4">
+  <div class="kicker">Day 3 recap</div>
+  <h2>A decision, a number with its range, a page and a pack</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Decisions</h4><p class="small mb0">Take the reversible ones; record the irreversible ones with their decider.</p></div>
+    <div class="card c-cyan"><h4>Value</h4><p class="small mb0">Cost per successful task, a range, a break-even point, the two inputs that matter.</p></div>
+    <div class="card c-purple"><h4>Leaders</h4><p class="small mb0">The recommendation first; the failure and the limits stated; one ask.</p></div>
+    <div class="card c-coral"><h4>Hand-over</h4><p class="small mb0">A runbook, owners who stay, exit criteria, when a person reviews.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each participant for the stop line of their capstone in one sentence. Those who cannot say it yet know what to work on tonight.</p></aside>
+</section>
+
+<section class="slide" id="capstone-kickoff" data-label="Capstone kickoff" data-lo="LO5" data-n="47" data-session="4">
+  <div class="kicker">Capstone kickoff</div>
+  <h2>Tomorrow: ten minutes to recommend, five to answer</h2>
+  <div class="cols cols-2">
+    <ol class="bullets small">
+      <li>The recommendation and the ask (1 minute)</li>
+      <li>The problem, from evidence (2 minutes)</li>
+      <li>What you specified and tested, as it went (3 minutes)</li>
+      <li>The value case and what it depends on (2 minutes)</li>
+      <li>Limits, owners and the stop line (2 minutes)</li>
+    </ol>
+    <div class="card c-teal"><h4>The repository</h4><p class="small mb0">The specification with ten cases or more, the prototype with its finding, the value model, the hand-over pack. Public, with no real personal data and no secret. The structure is in <code>labs/capstone/README.md</code>.</p></div>
+  </div>
+  <div class="callout note mt"><b>Starting points.</b> Your own documents from the twelve labs, or the reference versions in <code>labs/data/reference/</code> and <code>labs/prototype/</code>.</div>
+  <aside class="notes"><p>The panel plays the director, the finance lead and the data owner. Rubric: problem framing 20, specification and evaluation cases 25, prototype evidence 15, value case 20, hand-over 20. Passing needs 70% overall and 60% on this rubric. Remind participants that interview notes and prototype commits carry the course days' time stamps, and that for options B and C a partner plays the staff from the brief's fact sheet tonight or first thing tomorrow.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-capstone" data-label="Tomorrow" data-n="48" data-session="4">
+  <div class="kicker">Tomorrow · Capstone</div>
+  <h2>Bring a recommendation you would sign</h2>
+  <p class="lead">Prepare the repository and the ten minutes. Rehearse once aloud with a timer. Write down the three questions you least want to be asked, and answer them.</p>
+  <aside class="notes"><p>Collect the repository links before the first presentation. After the course, the follow-up task (labs/follow_up.md) is tracked for three weeks: one real interview about past behaviour, a problem statement, and exit criteria reviewed with the people who would own them.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T18:22:05Z","version":"2027.1.0","commit":"64d1928"},"course":{"id":"ae-311","code":"AE-311","title":"Shaping the Build: Product Sense and Delivery Practice","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-311/","repo":"SDAIAAcademy/ae-311","home":"../index.html"},"deck":{"id":"day3","kind":"day","day":3,"label":"Day 3","title":"Decide, communicate and hand over","prev":"day2.html","next":"capstone.html","md":"day3.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Minimum viable decisions","slide":"s1","outcomes":["Tell a reversible decision from an irreversible one","Name who decides each kind","Write a decision record with options and a trigger to revisit"],"minutes":50,"lab":{"id":"3.1","title":"Five decisions, one record","minutes":25,"href":"../labs/D3_1_decisions.ipynb"}},{"n":2,"label":"Session 2","title":"The value case","slide":"s2","outcomes":["Compute the cost per successful task","Give ranges and a break-even point instead of one number","Decide whether to proceed, with the assumptions stated"],"minutes":50,"lab":{"id":"3.2","title":"The value case with ranges","minutes":25,"href":"../labs/D3_2_value_case.ipynb"}},{"n":3,"label":"Session 3","title":"Talking to leaders","slide":"s3","outcomes":["Lead with the recommendation and the ask","Say plainly what the system cannot do","Use only numbers a reader can trace"],"minutes":50,"lab":{"id":"3.3","title":"One page for the director","minutes":25,"href":"../labs/D3_3_leader_update.ipynb"}},{"n":4,"label":"Session 4","title":"Hand-over","slide":"s4","outcomes":["Write runbook entries with a trigger, a first action and an owner","Assign owners inside the receiving team","Write exit criteria and state when a person must review"],"minutes":50,"lab":{"id":"3.4","title":"Runbook, owners, exit criteria","minutes":25,"href":"../labs/D3_4_handover.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Decide, communicate and hand over","kind":"title","session":0,"hash":"6fad8c98","md":"#### [day3#title] Decide, communicate and hand over\n\n*SDAIA Academy · Shaping the Build: Product Sense and Delivery Practice*\n\nDay 3: Decide with numbers and ranges, tell leaders plainly, and leave a system others can run\n\nAI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs · AE-311","notes":"Open with yesterday's finding: two of three cases passed, and the failure was the dialect voice note. Ask the room: is that good news or bad news? It is neither until somebody decides something with it. Today is about deciding, saying it plainly, and leaving a system others can run. The last lab ends with the choice of capstone engagement, so approve own cases during the breaks.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Decide, communicate and hand over","kind":"content","session":0,"hash":"f306d42f","md":"#### [day3#agenda] Decide, communicate and hand over\n\n*Today*\n\n- **Session 1 · Minimum viable decisions**: Decide late what is cheap to change, decide carefully what is not, and write down why\n- **Session 2 · The value case**: Cost per successful task, benefit per task, ranges for what is uncertain and the volume at which it pays\n- **Session 3 · Talking to leaders**: One page a director can act on: the answer first, what works, what does not, and the ask\n- **Session 4 · Hand-over**: A system is handed over when its new owners can run it, check it and switch it off","notes":"","minutes":null,"lo":[]},{"id":"review-day-2","n":3,"title":"What can she report?","kind":"quiz","session":0,"hash":"c285436b","md":"#### [day3#review-day-2] What can she report?\n\n*Review of Day 2*\n\n**Question:** The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?\n\n- A. Go: the riskiest assumption held\n- B. Balagh now reads dialect with full accuracy\n- C. It passes three cases it was tuned on; a finding needs cases it has not seen\n- D. Stop: a prototype that needed tuning has failed","notes":"Answer: the third. This is why the reference finding asks for thirty new dialect and voice-note cases labelled by the field supervisor before any pilot. Depth on held-out sets and leakage is in AE-303.","minutes":null,"lo":["LO3"]},{"id":"s1","n":4,"title":"Minimum viable decisions","kind":"section","session":1,"hash":"4c5edcde","md":"#### [day3#s1] Minimum viable decisions\n\n*Session 1*\n\n- Tell a reversible decision from an irreversible one\n- Name who decides each kind\n- Write a decision record with options and a trigger to revisit","notes":"","minutes":null,"lo":["LO3"]},{"id":"not-all-decisions-equal","n":5,"title":"Decisions differ in what it costs to be wrong, and deserve different care","kind":"content","session":1,"hash":"672229c9","md":"#### [day3#not-all-decisions-equal] Decisions differ in what it costs to be wrong, and deserve different care\n\n*Deciding under uncertainty*\n\n- **Cheap to change.** Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.\n- **Costly or impossible to change.** Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.\n\n> **What goes wrong, both ways.** A week of meetings about a setting; a shrug about a choice nobody can undo.","notes":"Ask for an example of each failure from the room's own projects. Engineers usually over-deliberate the technical choices they enjoy (which model, which library) and under-deliberate the ones that involve other people (data leaving, a vendor change, what is promised to the public).","minutes":null,"lo":["LO3"]},{"id":"three-tests-of-reversibility","n":6,"title":"Three questions tell you which kind of decision you are facing","kind":"content","session":1,"hash":"eb32942b","md":"#### [day3#three-tests-of-reversibility] Three questions tell you which kind of decision you are facing\n\n*Reversible or irreversible*\n\n| Question | Reversible | Irreversible |\n| --- | --- | --- |\n| What does undoing it cost? | Hours or days of the team's work | Months, a contract, or it cannot be undone |\n| Who is affected before you undo it? | Nobody outside the team | Customers, staff, another organisation |\n| Would you find out that it was wrong? | Yes: a test fails | Late, or only when harm appears |\n\n> **One \"irreversible\" answer is enough.** Technical ease does not make a decision reversible: a schema change is one line of code and four months of vendor work.","notes":"The third question is the one people skip. Closing duplicate tickets automatically can be switched off in a minute, so it looks reversible; the ticket that was wrongly closed last Tuesday is a leak nobody is sent to, and nobody knows.","minutes":null,"lo":["LO3"]},{"id":"five-decisions-sorted","n":7,"title":"Two are yours to take today; three are not yours to take alone","kind":"content","session":1,"hash":"1dc9fd88","md":"#### [day3#five-decisions-sorted] Two are yours to take today; three are not yours to take alone\n\n*Balagh's five decisions*\n\n| Decision | Kind | Cost of reversing | Who decides |\n| --- | --- | --- | --- |\n| Which hosted model the assistant calls | reversible | hours: one setting, rerun the cases | the engineer |\n| The words that make a report escalate | reversible | hours: edit a list, rerun the cases | the field supervisor |\n| Unmasked text to a model outside the Kingdom | irreversible | cannot be undone | the data owner |\n| Closing duplicate tickets with no person | irreversible | a leak nobody is sent to | the director |\n| Three new fields in the ticket record | irreversible | months and a vendor contract | the applications team lead |","notes":"The table of lab 3.1 with its reference answers; show it after the lab's task 2 if you prefer the room to sort first. Discuss the last row: it is the least dramatic and the most often missed. Once every screen and report reads the new fields, nobody will ever remove them.","minutes":null,"lo":["LO3"]},{"id":"buy-reversibility","n":8,"title":"Good early design turns irreversible choices into reversible ones","kind":"content","session":1,"hash":"0dc2c1f2","md":"#### [day3#buy-reversibility] Good early design turns irreversible choices into reversible ones\n\n*Design for changing your mind*\n\n- **One function for the model:** the provider becomes a setting, not an architecture\n- **Lists and rules in files:** the escalation words are edited by the person who knows them\n- **A proposal beside the form, not inside the ticket:** no vendor change until the pilot has earned it\n- **A switch:** severity proposals can be turned off for one kind of report without turning Balagh off\n\n> **The minimum viable decision** is the smallest commitment that lets you learn the next thing.","notes":"Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep Balagh out of the ticket record. The third line postpones the DD5 decision, which is exactly its purpose.","minutes":null,"lo":["LO3"]},{"id":"decide-at-the-right-time","n":9,"title":"Decide the irreversible late enough to know, and early enough to still have the choice","kind":"content","session":1,"hash":"01590c28","md":"#### [day3#decide-at-the-right-time] Decide the irreversible late enough to know, and early enough to still have the choice\n\n*When to decide*\n\n1. **Now** What must we learn first, and how?\n2. **The pilot** Eight weeks of measured results\n3. **The decision** Taken by its owner, on the record\n\n- Name the **decider** and the **evidence they will want** today, even when the decision is months away\n- A decision postponed without an owner is taken by default, by whoever acts first","notes":"The data-residency question is the example: the data owner must decide before the pilot touches real reports, and she will want the mask test and the list of what leaves. That is why Day 2 produced both. Postponing is a decision too; write down who holds it.","minutes":null,"lo":["LO3"]},{"id":"decision-record-anatomy","n":10,"title":"A decision record is half a page: why the system is the way it is","kind":"content","session":1,"hash":"140a6b29","md":"#### [day3#decision-record-anatomy] A decision record is half a page: why the system is the way it is\n\n*Decision records*\n\n1. **Context:** the facts that force the decision\n2. **Options:** at least two, each with its cost and its risk\n3. **Decision:** what we do, and who decided\n4. **Consequences:** what gets harder, what reversing would cost\n5. **Revisit when:** the measured event that reopens it\n\n- **Revisit when.** \"The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases.\"\n\n> **Kept as Markdown files in the repository,** numbered, never deleted: a replaced record points to its successor.","notes":"The quote is from the reference record of lab 3.1. The format is Michael Nygard's, with one section added: the trigger to revisit, so that reopening a decision needs a measurement and not an argument. AE-402 uses records for architecture; here one record at product scale is enough. Sources: Michael Nygard, Documenting Architecture Decisions; adr.github.io.","minutes":null,"lo":["LO3"]},{"id":"record-only-what-matters","n":11,"title":"Write a record for what a newcomer would otherwise undo by accident","kind":"content","session":1,"hash":"5d631330","md":"#### [day3#record-only-what-matters] Write a record for what a newcomer would otherwise undo by accident\n\n*How many records*\n\n- **Deserves a record.** \"An agent confirms every proposal.\" In a year somebody will propose removing the click to save time. The record tells them what the click is for.\n- **Does not.** The name of a function, the model used this week, the wording of an instruction. The repository's history already says it.\n\n> **What goes wrong.** Forty records nobody reads. Three that matter are read.","notes":"A useful test: would a well-meaning newcomer reverse this without knowing why it was made? The supervisor's story of the road that sank is the reason behind one non-goal; without a record, that reason leaves with the engineer.","minutes":null,"lo":["LO3"]},{"id":"check-which-record","n":12,"title":"Which decision gets a record today?","kind":"quiz","session":1,"hash":"fd31c51a","md":"#### [day3#check-which-record] Which decision gets a record today?\n\n*Checkpoint*\n\n**Question:** Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?\n\n- A. Whether masked report text may go to a model hosted outside the Kingdom\n- B. Which free hosted model the prototype calls this week\n- C. How the instruction that asks for a severity is worded\n- D. What the function in the prototype file is called","notes":"Answer: the first. If someone argues for the model choice, apply the three questions: hours to undo, nobody affected, a failing case would show it.","minutes":null,"lo":["LO3"]},{"id":"lab-3-1","n":13,"title":"Five decisions, one record","kind":"lab","session":1,"hash":"2f3affdd","md":"#### [day3#lab-3-1] Five decisions, one record\n\nLab 3.1 · 25 min\n\nSort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.\n\n[D3_1_decisions.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_1_decisions.ipynb)\n\n- [ ] Read the five decisions (3 min)\n- [ ] Sort them and name who decides (7 min)\n- [ ] Write the decision record (10 min)\n- [ ] Check the record (3 min)\n- [ ] Save the record (2 min)\n- [ ] ✱ Stretch: Write the record of the decision you would refuse to take alone","notes":"An assistant may review the record. Typical problems: sorting by how hard the decision feels and not by the cost of reversing; a record with one option; \"revisit later\". The check refuses a record whose decider is the engineer. The lab loads data/decisions.json and needs nothing from Day 2. Participants keep the saved record for the capstone repository.","minutes":null,"lo":[]},{"id":"s2","n":14,"title":"The value case","kind":"section","session":2,"hash":"d14df795","md":"#### [day3#s2] The value case\n\n*Session 2*\n\n- Compute the cost per successful task\n- Give ranges and a break-even point instead of one number\n- Decide whether to proceed, with the assumptions stated","notes":"","minutes":null,"lo":["LO4"]},{"id":"what-finance-asks","n":15,"title":"\"Is it worth it?\" has an answer in four numbers, not in one","kind":"content","session":2,"hash":"82481aba","md":"#### [day3#what-finance-asks] \"Is it worth it?\" has an answer in four numbers, not in one\n\n*The question from finance*\n\n- **Cost per successful task.** What one useful result costs\n- **Net value, with a range.** What a month returns, low to high\n- **Break-even.** The volume at which it pays\n- **What it depends on.** The two inputs that move the answer\n\n> **A spreadsheet is enough.** One row per input, three columns: low, base, high. The lab does the same in a notebook.","notes":"The audience for these numbers is the finance lead on the capstone panel. He does not need a model of the model; he needs to know what he is being asked to risk and what would have to be true for it to pay. Cost optimisation (routing, caching, cheaper tiers) is the subject of AE-312; here cost is one input to a decision.","minutes":null,"lo":["LO4"]},{"id":"cost-per-successful-task","n":16,"title":"Divide the month's cost by the tasks that succeeded, not by the reports processed","kind":"content","session":2,"hash":"a7f3f25b","md":"#### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports processed\n\n*The unit that matters*\n\n**SAR 20.67** per successful task, base case\n\n- Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed\n- Successes: 72% of reports, 938 a month\n- A proposal the agent has to correct costs the same and produces nothing\n\n> **What goes wrong.** \"Cost per request\" flatters a system that is often wrong. Per report, Balagh costs SAR 14.88; per useful result, SAR 20.67.","notes":"From lab 3.2: monthly cost 19,395; successes 938; 19,395 / 938 = 20.67; per report 19,395 / 1,303 = 14.88. A success is defined in the inputs file: the agent accepted the proposal unchanged and it was right. Insist on the definition: without it, \"success rate\" means whatever the presenter needs.","minutes":null,"lo":["LO4"]},{"id":"where-the-cost-is","n":17,"title":"The model's price is the smallest cost on the page","kind":"content","session":2,"hash":"9ed3d170","md":"#### [day3#where-the-cost-is] The model's price is the smallest cost on the page\n\n*Reading the cost*\n\n| Item | Value |\n| --- | --- |\n| Running the system (fixed) | SAR 14.58 |\n| The agent's review | SAR 0.30 |\n| The model's tokens | SAR 0.003 |\n\nCost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.\n\n> **Ask what the fixed cost holds:** hosting, somebody on call, the weekly review, keeping the evaluation set alive. That is the system; the model is a part.","notes":"The price sheet in data/value_inputs.json is invented for the case (SAR 2 and SAR 8 per million tokens in and out); for a real case use the provider's official prices of the month. The lesson survives any realistic price: at 1,050 tokens a report, tokens are a rounding error next to people and operations. Teams argue about the model's price list because it is the number they can look up.","minutes":null,"lo":["LO4"]},{"id":"benefit-per-task","n":18,"title":"The benefit is wasted trips avoided and minutes saved, and only successes earn it","kind":"content","session":2,"hash":"0e83573c","md":"#### [day3#benefit-per-task] The benefit is wasted trips avoided and minutes saved, and only successes earn it\n\n*The other side*\n\n| Part | Per report, base case | From |\n| --- | --- | --- |\n| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | measured · uncertain · uncertain · uncertain |\n| Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | uncertain · uncertain · measured |\n| **Benefit per report** | **SAR 21.24** |  |\n\n> **Label every input** as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.","notes":"0.227 is wasted trips per report, counted in the four weeks (272 over 1,200). \"Addressable\" is the share of wasted trips whose cause Balagh can see: a duplicate, an owner's-side leak, not a leak, no location. Nobody has measured it; 45% is an estimate between 25% and 60%. Say that plainly: half of this table is belief.","minutes":null,"lo":["LO4"]},{"id":"ranges-not-points","n":19,"title":"One number hides what you do not know; three show it","kind":"content","session":2,"hash":"e9d21e06","md":"#### [day3#ranges-not-points] One number hides what you do not know; three show it\n\n*Ranges instead of point estimates*\n\n| Case | Reports a month | Success rate | Monthly net |\n| --- | --- | --- | --- |\n| Low | 1,108 | 55% | SAR -23,587 |\n| Base | 1,303 | 72% | SAR 8,283 |\n| High | 1,694 | 85% | SAR 60,934 |\n\n> **What goes wrong.** \"It saves SAR 8,283 a month\" becomes a promise. \"Between a loss of 23,587 and a gain of 60,934, most likely near 8,000\" is a forecast.","notes":"From lab 3.2. The low and high cases move every uncertain input at once, so they are the edges, not likely outcomes: the next slide says how likely. Note that the range crosses zero. A value case whose range does not cross zero rarely needed an analysis.","minutes":null,"lo":["LO4"]},{"id":"break-even-and-simulation","n":20,"title":"It breaks even at 907 reports a month, and is positive in 82% of simulated cases","kind":"content","session":2,"hash":"622848bd","md":"#### [day3#break-even-and-simulation] It breaks even at 907 reports a month, and is positive in 82% of simulated cases\n\n*Two more readings of the same model*\n\n- **Break-even volume:** 907 reports a month; Salsabil has 1,303\n- **Payback** of the SAR 160,000 one-off cost: 19.3 months at the base case\n- **Break-even success rate:** 50%; the base case assumes 72%\n\n- **5,000 draws.** Each uncertain input drawn between its low and high. Monthly net positive in **82%** of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.\n\n> **Break-even turns an argument into a check:** nobody can verify \"it will be worth it\"; anybody can count whether reports exceed 907 a month.","notes":"All from the solution run of lab 3.2 (seed 311, triangular draws). The 82% is a statement about what we do not know, not a prediction that 82 months in 100 will be good: say so. Payback of 19.3 months is the number that argues against a full build now.","minutes":null,"lo":["LO4"]},{"id":"what-it-depends-on","n":21,"title":"Two inputs move the answer most, and the reviewers' time hardly moves it","kind":"content","session":2,"hash":"cd009152","md":"#### [day3#what-it-depends-on] Two inputs move the answer most, and the reviewers' time hardly moves it\n\n*Sensitivity*\n\n| Item | Value |\n| --- | --- |\n| Addressable share | 20,870 |\n| Fixed monthly cost | 18,000 |\n| Cost of a crew trip | 15,333 |\n| Reports a month | 12,270 |\n| Success rate | 11,532 |\n| Minutes saved | 1,435 |\n| Review seconds | 586 |\n\nChange in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.","notes":"From lab 3.2. Be precise: the cost of a crew trip, the volume and the success rate also swing the result by SAR 11,000 to 15,000; only minutes saved and review seconds are negligible. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running Balagh, which is why the pilot targets them.This chart tells the pilot what to measure: how many wasted trips had a cause Balagh flagged (addressable share), and what running it really costs. It also tells the presenter what not to defend: nobody should spend the panel's time on review seconds.","minutes":null,"lo":["LO4"]},{"id":"proceed-pilot-stop","n":22,"title":"The value case ends in a decision with its assumptions and a stop line","kind":"content","session":2,"hash":"3e98f4d9","md":"#### [day3#proceed-pilot-stop] The value case ends in a decision with its assumptions and a stop line\n\n*The decision*\n\n- **Proceed.** Build and roll out. Not here: the low case loses money and payback is over a year.\n- **Pilot.** Eight weeks that measure the two inputs the answer depends on. The reference decision.\n- **Stop.** Not here: the base case is positive and most draws are too.\n\n> **Stop if:** after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged.","notes":"The outcome LO4 asks for is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns as an exit criterion in the last session.","minutes":null,"lo":["LO4"]},{"id":"check-cost-per-task","n":23,"title":"What does one successful task cost?","kind":"quiz","session":2,"hash":"a0cde37d","md":"#### [day3#check-cost-per-task] What does one successful task cost?\n\n*Checkpoint*\n\n**Question:** An assistant handles 1,000 requests a month. 70% succeed. Each request costs SAR 0.30 in model and review time, and running the system costs SAR 13,700 a month. What is the cost per successful task?\n\n- A. SAR 0.30\n- B. SAR 14.00\n- C. SAR 19.57\n- D. SAR 20.00","notes":"Answer: SAR 20.00. The supervised check has a calculation of this kind, done without an assistant. If many choose 14.00, they divided by requests: return to the slide on the unit that matters.","minutes":null,"lo":["LO4"]},{"id":"lab-3-2","n":24,"title":"The value case with ranges","kind":"lab","session":2,"hash":"4aad5a3c","md":"#### [day3#lab-3-2] The value case with ranges\n\nLab 3.2 · 25 min\n\nCost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed.\n\n[D3_2_value_case.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_2_value_case.ipynb)\n\n- [ ] Read the inputs: measured and uncertain (3 min)\n- [ ] Cost per successful task (6 min)\n- [ ] Monthly net and break-even (6 min)\n- [ ] Low, base, high and the simulation (5 min)\n- [ ] Decide, state assumptions, save (5 min)\n- [ ] ✱ Stretch: Find the success rate at which the base case breaks even","notes":"An assistant may check arithmetic; each participant must be able to derive every number by hand. Tasks 2 and 3 are four short functions; task 4 is supplied code to run and read. Typical problems: dividing by reports; adding the fixed cost per report twice; a decision with no stop line. The lab loads data/value_inputs.json and needs no earlier lab. Those who prefer a spreadsheet may build the same model there and paste their numbers into the checks.","minutes":null,"lo":[]},{"id":"s3","n":25,"title":"Talking to leaders","kind":"section","session":3,"hash":"beae703f","md":"#### [day3#s3] Talking to leaders\n\n*Session 3*\n\n- Lead with the recommendation and the ask\n- Say plainly what the system cannot do\n- Use only numbers a reader can trace","notes":"","minutes":null,"lo":["LO5"]},{"id":"answer-first","n":26,"title":"You found it in one order; a leader needs it in the opposite one","kind":"content","session":3,"hash":"d3b526d4","md":"#### [day3#answer-first] You found it in one order; a leader needs it in the opposite one\n\n*The order of the page*\n\n- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.\n- **The order she reads it.** The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.\n\n> **She may read two lines.** Those two lines must be enough to decide, or to know what to ask.","notes":"This session is one page and one lab; the craft of briefings, charts and spoken delivery is DS-308's subject. The engineer's version of the skill is narrower: a status update that leads with the decision needed and does not hide the failure.","minutes":null,"lo":["LO5"]},{"id":"works-does-not-ask","n":27,"title":"An update says what works, what does not, and what you need","kind":"content","session":3,"hash":"e6c073fc","md":"#### [day3#works-does-not-ask] An update says what works, what does not, and what you need\n\n*The three parts*\n\n- **What works.** Three points at most. Each one claim, one or two numbers, a source.\n- **What does not.** The failed test and the uncertainty, in the same size of type as the successes.\n- **The ask.** One decision: an amount, a duration, an owner, and the result at which you stop.\n\n> **What goes wrong.** An update with no ask is a report. The reader thanks you and nothing happens.","notes":"The entry's lab line gives the three parts: what works, what does not, and the ask. The middle part is the one engineers shorten. It is also why the first part is believed: a page that states its own failure has earned its successes.","minutes":null,"lo":["LO5"]},{"id":"the-ask","n":28,"title":"A good ask is a decision the reader can take today and knows how to end","kind":"content","session":3,"hash":"d1ff2079","md":"#### [day3#the-ask] A good ask is a decision the reader can take today and knows how to end\n\n*The ask*\n\nPrompt for From the reference update:\n\n```text\nApprove SAR 60,000 and 8 weeks\nfor a pilot on one shift, owned by the applications team,\nand agree now that we stop if agents accept fewer than 60% of proposals unchanged and right.\n```\n\nAmount and duration · Scope and owner · Stop line\n\n> **The stop line is what makes yes easy.** The most she can lose and the day she will know are both on the page.","notes":"The amounts are in the evidence pack as the proposal's numbers. Compare with a weak ask: \"We would like your support to continue exploring this promising direction.\" Ask the room what the director would do with that sentence.","minutes":null,"lo":["LO5"]},{"id":"say-what-it-cannot-do","n":29,"title":"State the limits yourself, before somebody promises them away","kind":"content","session":3,"hash":"f7962924","md":"#### [day3#say-what-it-cannot-do] State the limits yourself, before somebody promises them away\n\n*Saying what the system cannot do*\n\n- \"It read a burst described in dialect in a voice note as medium.\"\n- \"Balagh cannot decide alone. It does not reply to customers, close tickets or send crews.\"\n- \"It cannot run on real reports yet: where the model may run is the data owner's decision.\"\n- \"The value is uncertain: in the low case it loses SAR 23,587 a month.\"\n\n> **A limit stated is a design.** A limit discovered by a customer is an incident.","notes":"All four are sentences of the reference update. The second matters most here: the original request was a chatbot that decides alone, and a director who has not been told plainly may announce one. The Generative AI Guideline for Government asks entities to be clear with beneficiaries about generated content and to keep a channel with a person; saying what the system does not do is the internal half of that. Source: SDAIA, Generative AI Guideline for Government.","minutes":null,"lo":["LO5"]},{"id":"plain-words","n":30,"title":"Write in the words of the reader's job, not of yours","kind":"content","session":3,"hash":"330f7093","md":"#### [day3#plain-words] Write in the words of the reader's job, not of yours\n\n*The reader's words*\n\n| You would say | She needs to read |\n| --- | --- |\n| The model misclassified an out-of-distribution dialect sample | It read a burst described in dialect as a medium leak |\n| 67% pass rate on the evaluation set | 2 of 3 test cases passed; the one that failed matters most |\n| Human-in-the-loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |\n| P(net > 0) = 0.82 under triangular priors | Across the range of what we do not yet know, it pays in about four cases out of five |\n\n> **The test:** could she repeat your sentence to the chief executive?","notes":"The fourth row is the hardest: uncertainty in plain words without overclaiming. \"Four cases out of five\" is about the range of the inputs, not about months. If asked, say so. The lab's jargon list is short on purpose; it catches the worst words, not unclear writing.","minutes":null,"lo":["LO5"]},{"id":"numbers-they-can-trace","n":31,"title":"Every number on the page is one the reader could trace","kind":"content","session":3,"hash":"66566bde","md":"#### [day3#numbers-they-can-trace] Every number on the page is one the reader could trace\n\n*Numbers*\n\n- Take numbers from the **evidence pack**, never from memory\n- Give a count with its whole: \"272 of 861\", not \"about a third\"\n- One or two numbers per point; the rest stay in the appendix\n- A range where there is one: low, base, high\n\n- **What the lab does.** It lists every number in your page and looks each one up in `data/evidence.json`. A number it cannot find is a typing error, a rounding nobody approved, or an invention.","notes":"The evidence pack holds nineteen approved numbers with their sources. A leader who finds one wrong number stops trusting the other eighteen, and the finance lead on the panel will check at least one. Numbers up to twelve are let through by the checker as small counts.","minutes":null,"lo":["LO5"]},{"id":"three-readers","n":32,"title":"Three leaders read the same page with three different questions","kind":"content","session":3,"hash":"5c773ba9","md":"#### [day3#three-readers] Three leaders read the same page with three different questions\n\n*The panel on capstone day*\n\n- **The director.** What exactly am I deciding, and what do I tell people who expected a chatbot?\n- **The finance lead.** What is the most we can lose, and what has to be true for it to pay?\n- **The data owner.** What leaves the utility, what survives the mask, and who signed for it?\n\n> **Write the answers before the questions are asked.** The stretch of the lab does it for finance.","notes":"These are the three roles of the capstone panel, named in the course's assessment: the director, the finance lead and the data owner. Trainers and peers play them from these cards. A fourth voice is missing on purpose: nobody on the panel asks about the model.","minutes":null,"lo":["LO5"]},{"id":"check-opening-line","n":33,"title":"Which opening line?","kind":"quiz","session":3,"hash":"2ae95ce7","md":"#### [day3#check-opening-line] Which opening line?\n\n*Checkpoint*\n\n**Question:** The engineer's one-page update to the director starts with one sentence. Which should it be?\n\n- A. Over three days we interviewed staff, mapped the workflow and built a prototype.\n- B. Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.\n- C. Balagh reached 67% accuracy on the evaluation set with an open-weight model.\n- D. Unfortunately the chatbot you asked for is not feasible.","notes":"Answer: the second. The fourth option is worth a minute: it is also untrue. The chatbot is feasible; it was rejected because it reaches a third of reports and decides alone. Saying \"not feasible\" would be the comfortable lie.","minutes":null,"lo":["LO5"]},{"id":"lab-3-3","n":34,"title":"One page for the director","kind":"lab","session":3,"hash":"7747c8dc","md":"#### [day3#lab-3-3] One page for the director\n\nLab 3.3 · 25 min\n\nWrite a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack.\n\n[D3_3_leader_update.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_3_leader_update.ipynb)\n\n- [ ] Read the evidence pack (3 min)\n- [ ] Headline and ask (6 min)\n- [ ] What works, with numbers (6 min)\n- [ ] What does not, and what it cannot do (6 min)\n- [ ] Trace the numbers and save (4 min)\n- [ ] ✱ Stretch: Write the three questions the finance lead will ask, with your answers","notes":"An assistant may review the page for clarity; the participant writes it. The check traces every number to the evidence pack, counts words (350 at most) and looks for jargon. Typical problems: a headline that describes the work instead of recommending; the failure softened to \"some challenges remain\"; an ask without a stop line. The lab loads data/evidence.json and needs no earlier lab. Have two participants swap pages and mark the first sentence they did not believe.","minutes":null,"lo":[]},{"id":"s4","n":35,"title":"Hand-over","kind":"section","session":4,"hash":"6dd8492d","md":"#### [day3#s4] Hand-over\n\n*Session 4*\n\n- Write runbook entries with a trigger, a first action and an owner\n- Assign owners inside the receiving team\n- Write exit criteria and state when a person must review","notes":"","minutes":null,"lo":["LO5"]},{"id":"handed-over-means","n":36,"title":"A system is handed over when its new owners can run it, check it and switch it off without you","kind":"content","session":4,"hash":"f6c245e1","md":"#### [day3#handed-over-means] A system is handed over when its new owners can run it, check it and switch it off without you\n\n*What hand-over means*\n\n- **Run it.** A runbook: what to do when something goes wrong, and who does it.\n- **Check it.** The evaluation set and a weekly review: is it still good enough?\n- **Switch it off.** Exit criteria agreed in advance, and a form that works without it.\n\n> **What goes wrong.** A demonstration, a repository link and a phone number. Six months later nobody dares to touch it and nobody dares to stop it.","notes":"Sentence S10 of the memo: \"Our IT department will run the assistant after you deliver it.\" This session is what that sentence requires. The receiving team is the applications team; the engineer leaves after the pilot.","minutes":null,"lo":["LO5"]},{"id":"planned-from-the-start","n":37,"title":"Most of the hand-over pack was written on Day 1 and Day 2","kind":"content","session":4,"hash":"eaee4de5","md":"#### [day3#planned-from-the-start] Most of the hand-over pack was written on Day 1 and Day 2\n\n*Hand-over starts on the first day*\n\n| In the pack | Where it came from |\n| --- | --- |\n| Who operates it | The \"operates\" row of the users section (lab 2.1) |\n| The evaluation set | The acceptance criteria as cases (lab 2.2) |\n| What may leave, and the mask test | The data record (lab 2.3) |\n| What it never does | The non-goals (lab 2.1) and the harm marks (lab 1.3) |\n| Why it is built this way | The decision records (lab 3.1) |\n| Runbook, owners, exit criteria | Today |","notes":"The point for the capstone: the hand-over criterion carries 20 of 100 points, and it cannot be written the night before. A team that was not in the users section on Day 2 does not become an owner on Day 4.","minutes":null,"lo":["LO5"]},{"id":"runbook-entry","n":38,"title":"A runbook entry is read during a shift, by somebody who did not build the system","kind":"content","session":4,"hash":"12961dd6","md":"#### [day3#runbook-entry] A runbook entry is read during a shift, by somebody who did not build the system\n\n*Runbooks*\n\n| When this happens | First action | Owner | Escalate to | A person reviews |\n| --- | --- | --- | --- | --- |\n| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice-note reports; keep location and duplicate proposals on | Call-centre agent | Field supervisor | yes |\n| The model key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile | Applications team lead | Data owner | no |\n\n> **The first action is something to do,** not something to study. \"Investigate the cause\" comes after the system is safe.","notes":"Two of the six entries in the lab's reference. The lab's check refuses a first action that says investigate, look into or analyse. The pattern is the one of on-call practice: stop the harm first, find the cause afterwards. Sources: Google SRE Workbook, On-Call; Google SRE Book, Emergency Response.","minutes":null,"lo":["LO5"]},{"id":"evaluation-set-is-an-asset","n":39,"title":"The evaluation set is run on every change and grows with every surprise","kind":"content","session":4,"hash":"e970f8b3","md":"#### [day3#evaluation-set-is-an-asset] The evaluation set is run on every change and grows with every surprise\n\n*The evaluation set after hand-over*\n\n1. **A change** A new model version, a new instruction, a new escalation word\n2. **Run the set** Every escalation passes; 80% overall; no language below 70%\n3. **A surprise** A wrong proposal in the pilot becomes a new case, with its reason\n\n> **The provider will change the model.** When it does, the team that owns the set knows within an hour whether Balagh still works. The team without one finds out from customers.","notes":"The release rule is section 6 of the reference specification. Incident I4 in the lab is exactly this: the provider retires a model version. The runbook's answer is one line because the set exists. Regression gates in continuous integration and online monitoring are AE-303's subject.","minutes":null,"lo":["LO5"]},{"id":"owners-in-the-receiving-team","n":40,"title":"Every asset has one named owner who stays","kind":"content","session":4,"hash":"092c6816","md":"#### [day3#owners-in-the-receiving-team] Every asset has one named owner who stays\n\n*Ownership*\n\n| Asset | Owner |\n| --- | --- |\n| Evaluation set | Field supervisor: he decides the expected records |\n| Instructions, escalation list, runbook, model key, link to the work-order system | Applications team lead |\n| Weekly quality review | Call-centre agent |\n| Classification register entry | Data owner |\n\n> **Not owners:** \"the vendor\", \"the project\", \"IT\", and the engineer who built it. An owner is a person who has said yes, in person.","notes":"The lab's reference. Seven assets; the check refuses any owner outside the receiving organisation and any mention of the engineer. In the capstone, the panel may ask a named owner whether they agreed: a name written without a conversation is a liability.","minutes":null,"lo":["LO5"]},{"id":"exit-criteria","n":41,"title":"Agree on the results that pause or end the system before anybody has something to defend","kind":"content","session":4,"hash":"be2b7cbf","md":"#### [day3#exit-criteria] Agree on the results that pause or end the system before anybody has something to defend\n\n*Exit criteria*\n\n- **Pause** severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week\n- **Switch off** if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks\n- **Switch off at once** if 1 wrong duplicate link leaves a severe leak without a crew\n- **Retire** if the monthly net value is negative for 3 months running\n\n> **Each has a number, a period and an owner.** Switching off is then a result of the plan, not a defeat.","notes":"The lab's reference criteria. The first watches the reports the system reads worst, which is the harm named on Day 1. The second is the stop line of the value case and of the director's update: the same number in three documents, on purpose. Systems without exit criteria are rarely switched off; they are abandoned, still running.","minutes":null,"lo":["LO5"]},{"id":"when-a-person-reviews","n":42,"title":"Say when a person must look, in words an agent on shift can apply","kind":"content","session":4,"hash":"731b4c0c","md":"#### [day3#when-a-person-reviews] Say when a person must look, in words an agent on shift can apply\n\n*Human review*\n\n- Every proposal, before the ticket is saved\n- Every report that mentions danger: the supervisor, day and night\n- Every proposed duplicate link for a report marked high\n- A weekly sample of 20 accepted proposals\n\n- **A confirmation is not a review.** In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.","notes":"The entry's responsible-use line: the hand-over states when a person must review the system's output. \"Human in the loop\" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.","minutes":null,"lo":["LO5"]},{"id":"train-the-receiving-team","n":43,"title":"Train on the failures, with the real form, before the first shift","kind":"content","session":4,"hash":"903f8e5d","md":"#### [day3#train-the-receiving-team] Train on the failures, with the real form, before the first shift\n\n*Training the receiving team*\n\n- **10 minutes.** What Balagh does and the three things it never does.\n- **25 minutes.** Twelve reports on the real form; four carry a wrong proposal to catch.\n- **15 minutes.** The two runbook entries an agent owns, played once each.\n- **10 minutes.** How to report a wrong proposal so that it becomes a case.\n\n> **The applications team gets a different hour:** run the evaluation set, rotate the key, switch one kind of proposal off.","notes":"The stretch of lab 3.4. Training that only shows the system working teaches people to trust it. Planting wrong proposals in the practice set teaches the one habit the design depends on: looking before confirming.","minutes":null,"lo":["LO5"]},{"id":"check-who-owns-the-set","n":44,"title":"Who owns the evaluation set?","kind":"quiz","session":4,"hash":"4a499874","md":"#### [day3#check-who-owns-the-set] Who owns the evaluation set?\n\n*Checkpoint*\n\n**Question:** The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?\n\n- A. The engineer, who wrote the cases and knows them best\n- B. The model provider, who knows when the model changes\n- C. The field supervisor, who decides what the expected record of a case is\n- D. Nobody: the cases served the prototype and are finished","notes":"Answer: the third. A defensible alternative in a real organisation is the applications team lead, with the supervisor as the authority on labels; the lab accepts either. What is not acceptable is an owner who is leaving or an owner outside the utility.","minutes":null,"lo":["LO5"]},{"id":"lab-3-4","n":45,"title":"Runbook, owners, exit criteria","kind":"lab","session":4,"hash":"eccb9138","md":"#### [day3#lab-3-4] Runbook, owners, exit criteria\n\nLab 3.4 · 25 min\n\nDraft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement.\n\n[D3_4_handover.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_4_handover.ipynb)\n\n- [ ] Read the incidents and the team (3 min)\n- [ ] Runbook entries (8 min)\n- [ ] Owners (4 min)\n- [ ] Exit criteria and human review (6 min)\n- [ ] Choose the capstone engagement and save (4 min)\n- [ ] ✱ Stretch: Plan a one-hour training session for the agents","notes":"The lab loads data/incidents.json and the supplied prototype; it needs no earlier lab. Typical problems: first actions that begin with \"investigate\"; the engineer as an owner; exit criteria without a period. Task 5 is the choice of capstone engagement: walk the room and approve option D cases one by one. A case of the participant's own needs a request in the requester's words and synthetic data only; refuse anything with real personal data or a real organisation's documents.","minutes":null,"lo":[]},{"id":"day-3-recap","n":46,"title":"A decision, a number with its range, a page and a pack","kind":"content","session":4,"hash":"f80c754b","md":"#### [day3#day-3-recap] A decision, a number with its range, a page and a pack\n\n*Day 3 recap*\n\n- **Decisions.** Take the reversible ones; record the irreversible ones with their decider.\n- **Value.** Cost per successful task, a range, a break-even point, the two inputs that matter.\n- **Leaders.** The recommendation first; the failure and the limits stated; one ask.\n- **Hand-over.** A runbook, owners who stay, exit criteria, when a person reviews.","notes":"Ask each participant for the stop line of their capstone in one sentence. Those who cannot say it yet know what to work on tonight.","minutes":null,"lo":["LO3","LO4","LO5"]},{"id":"capstone-kickoff","n":47,"title":"Tomorrow: ten minutes to recommend, five to answer","kind":"content","session":4,"hash":"4533eee6","md":"#### [day3#capstone-kickoff] Tomorrow: ten minutes to recommend, five to answer\n\n*Capstone kickoff*\n\n1. The recommendation and the ask (1 minute)\n2. The problem, from evidence (2 minutes)\n3. What you specified and tested, as it went (3 minutes)\n4. The value case and what it depends on (2 minutes)\n5. Limits, owners and the stop line (2 minutes)\n\n- **The repository.** The specification with ten cases or more, the prototype with its finding, the value model, the hand-over pack. Public, with no real personal data and no secret. The structure is in `labs/capstone/README.md`.\n\n> **Starting points.** Your own documents from the twelve labs, or the reference versions in `labs/data/reference/` and `labs/prototype/`.","notes":"The panel plays the director, the finance lead and the data owner. Rubric: problem framing 20, specification and evaluation cases 25, prototype evidence 15, value case 20, hand-over 20. Passing needs 70% overall and 60% on this rubric. Remind participants that interview notes and prototype commits carry the course days' time stamps, and that for options B and C a partner plays the staff from the brief's fact sheet tonight or first thing tomorrow.","minutes":null,"lo":["LO5"]},{"id":"tomorrow-capstone","n":48,"title":"Bring a recommendation you would sign","kind":"content","session":4,"hash":"e666a540","md":"#### [day3#tomorrow-capstone] Bring a recommendation you would sign\n\n*Tomorrow · Capstone*\n\nPrepare the repository and the ten minutes. Rehearse once aloud with a timer. Write down the three questions you least want to be asked, and answer them.","notes":"Collect the repository links before the first presentation. After the course, the follow-up task (labs/follow_up.md) is tracked for three weeks: one real interview about past behaviour, a problem statement, and exit criteria reviewed with the people who would own them.","minutes":null,"lo":[]}],"activities":[{"id":"review-day-2-q1","slide":"review-day-2","type":"single","prompt":"The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?","options":[{"key":"A","text":"Go: the riskiest assumption held"},{"key":"B","text":"Balagh now reads dialect with full accuracy"},{"key":"C","text":"It passes three cases it was tuned on; a finding needs cases it has not seen"},{"key":"D","text":"Stop: a prototype that needed tuning has failed"}],"correct":[2],"explanation":"The refuting result must be able to happen. On cases you tuned against, it cannot, so run the change on reports the prototype has never met.","misconceptions":["Takes a tuned result for a test: cases you adjusted against can no longer refute anything","Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports","","Over-corrects: changing instructions is normal work; what is missing is a fresh set, not a restart"],"lo":["LO3"]},{"id":"check-which-record-q1","slide":"check-which-record","type":"single","prompt":"Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?","options":[{"key":"A","text":"Whether masked report text may go to a model hosted outside the Kingdom"},{"key":"B","text":"Which free hosted model the prototype calls this week"},{"key":"C","text":"How the instruction that asks for a severity is worded"},{"key":"D","text":"What the function in the prototype file is called"}],"correct":[0],"explanation":"It cannot be undone for data already sent, it affects customers, and it is the data owner's to take: all three tests say irreversible.","misconceptions":["","Mistakes a visible technical choice for an important one: it is a setting, changed in hours and checked by the cases","Mistakes frequent for weighty: wording changes daily and every change is checked by rerunning the cases","Records for the sake of recording: a rename costs minutes and affects nobody outside the team"],"lo":["LO3"]},{"id":"check-cost-per-task-q1","slide":"check-cost-per-task","type":"single","prompt":"An assistant handles 1,000 requests a month. 70% succeed. Each request costs SAR 0.30 in model and review time, and running the system costs SAR 13,700 a month. What is the cost per successful task?","options":[{"key":"A","text":"SAR 0.30"},{"key":"B","text":"SAR 14.00"},{"key":"C","text":"SAR 19.57"},{"key":"D","text":"SAR 20.00"}],"correct":[3],"explanation":"The month costs 1,000 × 0.30 + 13,700 = SAR 14,000, and 700 tasks succeed: 14,000 / 700 = 20.","misconceptions":["Counts only the variable cost of one request: leaves out the fixed cost and the requests that failed","Divides the month's cost by all requests: the 300 failures are paid for and produce nothing","Divides only the fixed cost by the successes: forgets the SAR 300 of variable cost",""],"lo":["LO4"]},{"id":"check-opening-line-q1","slide":"check-opening-line","type":"single","prompt":"The engineer's one-page update to the director starts with one sentence. Which should it be?","options":[{"key":"A","text":"Over three days we interviewed staff, mapped the workflow and built a prototype."},{"key":"B","text":"Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers."},{"key":"C","text":"Balagh reached 67% accuracy on the evaluation set with an open-weight model."},{"key":"D","text":"Unfortunately the chatbot you asked for is not feasible."}],"correct":[1],"explanation":"It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.","misconceptions":["Tells the story in the order it was lived: the reader must wait for the point, and may not reach it","","Leads with a metric in the engineer's words, and turns three cases into a rate","Opens with a refusal and no recommendation, and the chatbot was rejected on evidence, not because it is impossible"],"lo":["LO5"]},{"id":"check-who-owns-the-set-q1","slide":"check-who-owns-the-set","type":"single","prompt":"The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?","options":[{"key":"A","text":"The engineer, who wrote the cases and knows them best"},{"key":"B","text":"The model provider, who knows when the model changes"},{"key":"C","text":"The field supervisor, who decides what the expected record of a case is"},{"key":"D","text":"Nobody: the cases served the prototype and are finished"}],"correct":[2],"explanation":"The set is only as good as its expected records, and he is the one who knows whether a leak is severe or already reported. The applications team runs it; he owns what it says.","misconceptions":["Puts knowledge above presence: she wrote the cases, and she will not be there when one fails","Hands the test to the party being tested: the provider knows its model, not Salsabil's leaks or dialects","","Treats the cases as scaffolding for the prototype: every later change is then released untested"],"lo":["LO5"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day3.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

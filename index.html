@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaping the Build: Product Sense and Delivery Practice · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">AI Engineering Track · SDAIA Academy · AE-311</div>
+<h1>Shaping the Build: Product Sense and Delivery Practice<span class="sub ar" lang="ar" dir="rtl">تحديد ما يُبنى: حسّ المنتج وممارسات التسليم</span></h1>
+<p>Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over</p>
+<div class="meta"><span class="track">AI Engineering Track</span><span>3 teaching days + capstone day</span><span>21 hours</span><span>Level 300</span><span>AI Engineering · Associate badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.</p>
+<p><b>Who it is for:</b> Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.</p>
+<p><b>Format:</b> Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Salsabil Water Utility.</b> Salsabil Water Utility is a fictional regional water utility whose director asks for Balagh, an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>Discover</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>The engineer's job before code</b><br>A request is a solution in disguise: separate what is asked, what is claimed and what is assumed<ul><li>Separate the request, the claims and the assumptions in a memo</li><li>Name the four risks of a product idea</li><li>Choose which assumption to test first and who can test it</li></ul></td><td><a href="labs/D1_1_request_memo.ipynb">Lab 1.1 · Hidden assumptions in the request memo</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Interviews about past behaviour</b><br>People describe wishes politely and the past accurately: ask about last week<ul><li>Ask about a specific past event instead of a wish</li><li>Recognise a leading question and a pitch</li><li>Record facts, numbers and quotes that contradict the request</li></ul></td><td><a href="labs/D1_2_interviews.ipynb">Lab 1.2 · Two interviews about last week</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Workflows and their exceptions</b><br>The happy path hides the cost: map the steps, the hand-offs and the exceptions, with counts<ul><li>Map a workflow as steps, actors, systems and hand-offs</li><li>Measure how often each exception happens</li><li>Mark where AI could help or harm, and who is harmed</li></ul></td><td><a href="labs/D1_3_workflow_map.ipynb">Lab 1.3 · The leak-report workflow and its exceptions</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Choosing the problem</b><br>Score candidates on evidence, reject one in writing and state the problem in a paragraph<ul><li>Score use cases on value, feasibility, data and risk</li><li>Reject a use case in writing, with evidence</li><li>State the problem in one paragraph that differs from the request where the evidence does</li></ul></td><td><a href="labs/D1_4_use_cases.ipynb">Lab 1.4 · Three candidates, one rejected</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Specify and test</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Specification as the deliverable</b><br>The specification is what you deliver: problem, users, non-goals and constraints a builder can test<ul><li>State the problem and the users of a use case</li><li>Write non-goals that remove work and risk</li><li>Write constraints that can be measured</li></ul></td><td><a href="labs/D2_1_specification.ipynb">Lab 2.1 · Problem, users, non-goals, constraints</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Acceptance criteria as evaluation cases</b><br>A criterion you cannot run is a wish: write each one as cases with an expected result<ul><li>Turn an acceptance criterion into cases with expected results</li><li>Cover Arabic, English, mixed text and escalations</li><li>Show that the case set fails a trivial baseline</li></ul></td><td><a href="labs/D2_2_evaluation_cases.ipynb">Lab 2.2 · Ten cases in Arabic and English</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Data, permissions and classification</b><br>Classify every data item, decide what may leave the utility, and mask before anything does<ul><li>Classify data items with the four national levels</li><li>Record what may leave the utility for each flow</li><li>Test a mask and state what it does not catch</li></ul></td><td><a href="labs/D2_3_data_classification.ipynb">Lab 2.3 · Classify the data and record what leaves</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Prototype the riskiest assumption</b><br>Build only what answers the question that could stop the project, and say what you found<ul><li>Name the riskiest assumption and the result that would refute it</li><li>Brief a coding agent to build one thin path</li><li>Report a go, change or stop finding from cases and a user session</li></ul></td><td><a href="labs/D2_4_thin_prototype.ipynb">Lab 2.4 · A thin prototype on three cases</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Decide, communicate and hand over</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Minimum viable decisions</b><br>Decide late what is cheap to change, decide carefully what is not, and write down why<ul><li>Tell a reversible decision from an irreversible one</li><li>Name who decides each kind</li><li>Write a decision record with options and a trigger to revisit</li></ul></td><td><a href="labs/D3_1_decisions.ipynb">Lab 3.1 · Five decisions, one record</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>The value case</b><br>Cost per successful task, benefit per task, ranges for what is uncertain and the volume at which it pays<ul><li>Compute the cost per successful task</li><li>Give ranges and a break-even point instead of one number</li><li>Decide whether to proceed, with the assumptions stated</li></ul></td><td><a href="labs/D3_2_value_case.ipynb">Lab 3.2 · The value case with ranges</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Talking to leaders</b><br>One page a director can act on: the answer first, what works, what does not, and the ask<ul><li>Lead with the recommendation and the ask</li><li>Say plainly what the system cannot do</li><li>Use only numbers a reader can trace</li></ul></td><td><a href="labs/D3_3_leader_update.ipynb">Lab 3.3 · One page for the director</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Hand-over</b><br>A system is handed over when its new owners can run it, check it and switch it off<ul><li>Write runbook entries with a trigger, a first action and an owner</li><li>Assign owners inside the receiving team</li><li>Write exit criteria and state when a person must review</li></ul></td><td><a href="labs/D3_4_handover.ipynb">Lab 3.4 · Runbook, owners, exit criteria</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone project presentations</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>A ten-minute recommendation to the leadership panel, then five minutes of questions</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>A specification, prototype repository, value model and hand-over package for the utility case or a similar case the participant brings, presented as a ten-minute recommendation to a role-played leadership panel with questions</p><p><b>What you submit:</b> A link to a public GitHub repository holding the specification with its evaluation cases, the prototype, the value model and the hand-over pack; no real personal data and no secret in it</p><p><b>Format:</b> 10 min talk and demo · 5 min Q&amp;A</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Problem framing<i style="--w:80%"></i></span><b>20%</b></div><div class="bar c-cyan"><span>Specification and evaluation cases<i style="--w:100%"></i></span><b>25%</b></div><div class="bar c-coral"><span>Prototype evidence<i style="--w:60%"></i></span><b>15%</b></div><div class="bar c-purple"><span>Value case<i style="--w:80%"></i></span><b>20%</b></div><div class="bar c-amber"><span>Hand-over<i style="--w:80%"></i></span><b>20%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Analyse a requested AI use case through interviews about past behaviour and a workflow map, and restate the problem where the evidence differs from the request, given the utility's request memo and two role-played staff interviews</td><td>Applied</td><td>interview notes, a workflow map with exceptions and a one-paragraph problem statement</td></tr>
+<tr><td><b>LO2</b></td><td>Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case</td><td>Applied</td><td>a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations</td></tr>
+<tr><td><b>LO3</b></td><td>Test the riskiest assumption with a thin prototype and role-played user sessions, given a coding agent, a free model and the evaluation cases</td><td>Applied</td><td>a prototype repository, session notes and a go, change or stop finding</td></tr>
+<tr><td><b>LO4</b></td><td>Build a value case with cost per successful task, ranges for uncertain inputs and a break-even point, and decide whether to proceed, given the utility's report volumes, staff costs and model prices</td><td>Performance</td><td>a value model and a decision with its stated assumptions</td></tr>
+<tr><td><b>LO5</b></td><td>Deliver a recommendation and a hand-over package to non-technical leadership and the receiving team, given a ten-minute slot before a role-played leadership panel</td><td>Performance</td><td>a hand-over pack with runbook, evaluation set, owners and exit criteria, and answers to the panel's questions</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Coding agent</h3><p>OpenCode · goose · any commercial coding agent the data rules allow</p></div>
+<div class="card c-cyan"><h3>Language model access</h3><p>a locally served open-weight model · any commercial API</p></div>
+<div class="card c-coral"><h3>Workflow mapping</h3><p>Excalidraw · bpmn.io</p></div>
+<div class="card c-purple"><h3>Value modelling</h3><p>a spreadsheet · a Python notebook</p></div>
+<div class="card c-green"><h3>Specifications and decision records</h3><p>Markdown files in the repository · any team wiki</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>AE-203 Building Applications on Language Models</li><li>AE-204 Software Engineering with Coding Agents</li><li>Has built and demonstrated a working language model application</li><li>Writes a short technical document for a non-technical reader</li></ul>
+<div class="note tip">The labs are notebooks. Open each one in Google Colab from the table above, or clone the repository and run them locally.</div>
+<h2>Sources</h2>
+<h3>Discovery and interviews</h3>
+<ul><li><a href="https://www.momtestbook.com/">Rob Fitzpatrick: The Mom Test</a></li><li><a href="https://www.nngroup.com/articles/interviewing-users/">Nielsen Norman Group: Interviewing Users</a></li><li><a href="https://www.producttalk.org/2021/08/customer-interview-questions/">Teresa Torres: Why You Are Asking the Wrong Customer Interview Questions</a></li></ul>
+<h3>Decisions and hand-over</h3>
+<ul><li><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael Nygard: Documenting Architecture Decisions</a></li><li><a href="https://adr.github.io/">Architectural Decision Records (adr.github.io)</a></li><li><a href="https://sre.google/workbook/on-call/">Google SRE Workbook: On-Call</a></li><li><a href="https://sre.google/sre-book/emergency-response/">Google SRE Book: Emergency Response</a></li></ul>
+<h3>Tools</h3>
+<ul><li><a href="https://opencode.ai/docs/">OpenCode: documentation</a></li><li><a href="https://goose-docs.ai/">goose: documentation</a></li><li><a href="https://excalidraw.com/">Excalidraw</a></li><li><a href="https://bpmn.io/">bpmn.io</a></li><li><a href="https://openrouter.ai/models?max_price=0">OpenRouter: free models</a></li><li><a href="https://openrouter.ai/docs/api-reference/limits">OpenRouter: rate limits</a></li><li><a href="https://docs.astral.sh/uv/">uv</a></li></ul>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf">SDAIA: AI Adoption Framework</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf">NDMO: Data Classification Policy</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf">Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf">Implementing Regulation of the Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf">SDAIA: Generative AI Guideline for Government</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf">SDAIA: Principles of AI Ethics</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/ae-311"><b>SDAIAAcademy/ae-311</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 64d1928</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T18:22:05Z","version":"2027.1.0","commit":"64d1928"},"course":{"id":"ae-311","code":"AE-311","title":"Shaping the Build: Product Sense and Delivery Practice","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-311/","repo":"SDAIAAcademy/ae-311","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>

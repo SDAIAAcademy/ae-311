@@ -1,0 +1,59 @@
+{
+ "note": "Synthetic. The model prices are Salsabil's quoted price sheet in this case, not a vendor's: use this month's official prices for a real case.",
+ "measured": {
+  "reports_per_month": 1303,
+  "wasted_per_report": 0.227,
+  "agent_cost_sar_per_minute": 0.9,
+  "tokens_in_per_report": 900,
+  "tokens_out_per_report": 150,
+  "price_in_sar_per_million": 2.0,
+  "price_out_sar_per_million": 8.0
+ },
+ "uncertain": {
+  "reports_per_month": [
+   1108,
+   1303,
+   1694
+  ],
+  "success_rate": [
+   0.55,
+   0.72,
+   0.85
+  ],
+  "addressable_share": [
+   0.25,
+   0.45,
+   0.6
+  ],
+  "dispatch_cost_sar": [
+   200,
+   280,
+   360
+  ],
+  "minutes_saved_per_success": [
+   0.3,
+   1.0,
+   2.0
+  ],
+  "review_seconds_per_report": [
+   40,
+   20,
+   10
+  ],
+  "fixed_monthly_sar": [
+   30000,
+   19000,
+   12000
+  ]
+ },
+ "one_off_sar": [
+  260000,
+  160000,
+  120000
+ ],
+ "definitions": {
+  "success": "a report for which the agent accepted the proposal unchanged and it was right",
+  "addressable_share": "the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, or no location",
+  "low_base_high": "each list is ordered from the case that is worst for the value to the case that is best"
+ }
+}

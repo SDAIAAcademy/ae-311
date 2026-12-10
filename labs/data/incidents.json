@@ -1,0 +1,46 @@
+{
+ "incidents": [
+  {
+   "id": "I1",
+   "what": "The hosted model does not answer or answers slowly for ten minutes"
+  },
+  {
+   "id": "I2",
+   "what": "Agents correct the proposed severity on more than a third of dialect reports in a week"
+  },
+  {
+   "id": "I3",
+   "what": "A report is linked to the wrong open ticket and a real leak gets no crew"
+  },
+  {
+   "id": "I4",
+   "what": "The model provider announces a new version and retires the current one"
+  },
+  {
+   "id": "I5",
+   "what": "The model key appears in a screenshot shared in a chat group"
+  },
+  {
+   "id": "I6",
+   "what": "A masked report is found in the log with a mobile number still in it"
+  }
+ ],
+ "assets": [
+  "evaluation set",
+  "instructions and escalation list",
+  "model key and provider account",
+  "link to the work-order system",
+  "runbook",
+  "weekly quality review",
+  "classification register entry"
+ ],
+ "team": {
+  "Director of customer operations": "the sponsor",
+  "Field supervisor": "dispatches the repair crews",
+  "Call-centre agent": "leads the agents' weekly review",
+  "Finance lead": "reads the business case",
+  "Data owner": "also the data protection officer",
+  "Applications team lead": "leads the team that receives the system",
+  "AI engineer": "built the prototype and leaves after hand-over"
+ }
+}

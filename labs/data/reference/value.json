@@ -1,0 +1,55 @@
+{
+ "low": {
+  "reports": 1108,
+  "successes": 609,
+  "model_cost_per_report": 0.003,
+  "variable_cost_per_report": 0.603,
+  "monthly_cost": 30668,
+  "cost_per_successful_task": 50.33,
+  "benefit_per_report": 6.39,
+  "monthly_benefit": 7081,
+  "monthly_net": -23587,
+  "break_even_reports": 5183,
+  "payback_months": null
+ },
+ "base": {
+  "reports": 1303,
+  "successes": 938,
+  "model_cost_per_report": 0.003,
+  "variable_cost_per_report": 0.303,
+  "monthly_cost": 19395,
+  "cost_per_successful_task": 20.67,
+  "benefit_per_report": 21.24,
+  "monthly_benefit": 27678,
+  "monthly_net": 8283,
+  "break_even_reports": 907,
+  "payback_months": 19.3
+ },
+ "high": {
+  "reports": 1694,
+  "successes": 1440,
+  "model_cost_per_report": 0.003,
+  "variable_cost_per_report": 0.153,
+  "monthly_cost": 12259,
+  "cost_per_successful_task": 8.51,
+  "benefit_per_report": 43.21,
+  "monthly_benefit": 73193,
+  "monthly_net": 60934,
+  "break_even_reports": 279,
+  "payback_months": 2.0
+ },
+ "simulation": {
+  "draws": 5000,
+  "p_positive_pct": 82,
+  "p05": -5072,
+  "p50": 6589,
+  "p95": 19674
+ },
+ "simulation_quick": {
+  "draws": 500,
+  "p_positive_pct": 82,
+  "p05": -5066,
+  "p50": 6220,
+  "p95": 19404
+ }
+}

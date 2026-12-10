@@ -1,0 +1,1311 @@
+{
+  "format": "classpulse-bank",
+  "version": 1,
+  "course": {
+    "name": "Shaping the Build: Product Sense and Delivery Practice",
+    "los": [
+      {
+        "code": "LO1",
+        "description": "Analyse a requested AI use case through interviews about past behaviour and a workflow map, and restate the problem where the evidence differs from the request, given the utility's request memo and two role-played staff interviews"
+      },
+      {
+        "code": "LO2",
+        "description": "Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case"
+      },
+      {
+        "code": "LO3",
+        "description": "Test the riskiest assumption with a thin prototype and role-played user sessions, given a coding agent, a free model and the evaluation cases"
+      },
+      {
+        "code": "LO4",
+        "description": "Build a value case with cost per successful task, ranges for uncertain inputs and a break-even point, and decide whether to proceed, given the utility's report volumes, staff costs and model prices"
+      },
+      {
+        "code": "LO5",
+        "description": "Deliver a recommendation and a hand-over package to non-technical leadership and the receiving team, given a ten-minute slot before a role-played leadership panel"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "check-first-assumption-q1",
+      "type": "single",
+      "prompt": "The engineer has one day at Salsabil before she must answer the memo. Which sentence holds the assumption to test first?",
+      "options": [
+        "S3: customers prefer chat to phone calls",
+        "S11: launch before the summer peak",
+        "S1: customers wait because the call centre is overwhelmed",
+        "S12: please send a plan and a price"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "If the wait is caused somewhere else, every other sentence aims at the wrong place, and nobody has measured where tickets lose their time.",
+      "misconceptions": [
+        "Treats the shakiest claim as the riskiest: a count of reports by channel settles this one in minutes",
+        "Takes a deadline for an assumption: it is a constraint to plan around, not a belief about the world to test",
+        "",
+        "Takes the ask for the problem: answering it first means pricing a solution nobody has checked"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 15
+    },
+    {
+      "id": "check-which-question-q1",
+      "type": "single",
+      "prompt": "The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best?",
+      "options": [
+        "Walk me through the last trip where the crew found nothing to repair.",
+        "Would it help if tickets said which side of the meter the leak is on?",
+        "Don't your crews waste a lot of trips on leaks inside houses?",
+        "How do your crews usually deal with leaks on the owner's side?"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It asks about one real event in the past, without naming a solution or suggesting an answer. Follow it with \"how many times last week?\".",
+      "misconceptions": [
+        "",
+        "Asks for a wish: he will agree politely, and agreement about the future is not evidence",
+        "Carries its own answer: he can only confirm what the engineer already believes",
+        "Asks for the general rule: 'usually' gets the tidy procedure, not the day it failed"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 25
+    },
+    {
+      "id": "check-where-harm-q1",
+      "type": "single",
+      "prompt": "Suppose Balagh proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?",
+      "options": [
+        "App-form reports in standard Arabic with a short address",
+        "Phone reports, while the agent is still talking to the caller",
+        "Reports that turn out not to be leaks at all",
+        "Typed-up voice notes in dialect that arrive during the night"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The text is hardest for a model, no supervisor is on shift, and these reports already wait longest, so a late crew raises no alarm.",
+      "misconceptions": [
+        "Picks the easiest reports: clean text with a short address is where errors are rare and quickly seen",
+        "Overlooks the person in the loop: the agent hears the caller and can correct the proposal on the spot",
+        "Confuses cost with harm: a wrong severity on a non-leak wastes a trip but leaves nobody in danger",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 35
+    },
+    {
+      "id": "check-which-rejected-q1",
+      "type": "single",
+      "prompt": "On today's evidence, which candidate does the engineer reject in writing?",
+      "options": [
+        "Triage assist, because nobody at Salsabil asked for it",
+        "The customer chatbot, which reaches a third of reports and decides severity alone",
+        "Voice-note transcription, because it touches a tenth of reports",
+        "None of them: build all three and compare the results"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It leaves the 272 wasted trips untouched, misses the 58.8% of reports that come by phone, and puts a severity decision where no person can catch an error.",
+      "misconceptions": [
+        "Assumes only what was requested is legitimate: this candidate came from what staff did last week, which is stronger than a request",
+        "",
+        "Treats small as worthless: it is safe and cheap, so it waits as a second step and is not rejected",
+        "Avoids the choice: three builds triple the cost and carry the riskiest design along with the others"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 44
+    },
+    {
+      "id": "review-day-1-q1",
+      "type": "single",
+      "prompt": "The engineer asks a dispatcher: \"Would a dashboard of open tickets by street help you?\" He answers: \"Yes, that would be great.\" What has she learnt?",
+      "options": [
+        "That the dashboard is the first thing to build",
+        "Nothing she can build on: she should ask about the last time he needed to see tickets by street",
+        "That dispatchers need tickets grouped by street every day",
+        "That he does not really want it and is being polite"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A question about a wish earns politeness. A question about a specific past event earns a date, a count and a workaround.",
+      "misconceptions": [
+        "Takes agreement for evidence: people agree politely with a visitor's idea about the future",
+        "",
+        "Reads a polite answer as a requirement: nothing in it says what he does today or how often",
+        "Treats the reply as a refusal in disguise: it is neither a yes nor a no, it is no information"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 3
+    },
+    {
+      "id": "check-non-goal-q1",
+      "type": "single",
+      "prompt": "Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?",
+      "options": [
+        "Balagh returns a proposal within 5 seconds for 95% of reports",
+        "An agent confirms every proposal before the ticket is saved",
+        "The field supervisor has not yet agreed to label the cases",
+        "Balagh does not reply to customers, in any channel"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It names something a reader could expect, since the request asked for it, and rules it out.",
+      "misconceptions": [
+        "A limit on something the system does: it is a constraint, with a number and a measurement",
+        "A rule about how the system is used: it constrains the workflow, it does not exclude a function",
+        "Something not yet known: it is an open question and needs an owner, not a place among the non-goals",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 12
+    },
+    {
+      "id": "check-which-case-q1",
+      "type": "single",
+      "prompt": "The set already has EC03, where the right open ticket must be linked. Which new case tests the duplicate criterion best?",
+      "options": [
+        "A report from a district with an open ticket for a different leak; expected link: none",
+        "A report from a district with no open tickets; expected link: none",
+        "EC03 again with the caller's name added to the text",
+        "A report that repeats an open ticket's summary word for word"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A system that always finds a match would pass EC03 and hide a real leak. Only a case where the right answer is \"none, despite a candidate\" catches it.",
+      "misconceptions": [
+        "",
+        "Cannot fail on linking: with nothing to link, every system returns the expected null",
+        "Tests masking, not linking: the name changes nothing about which ticket matches",
+        "Makes the match trivial: word-for-word copies are not how duplicates arrive, so a pass says little"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 22
+    },
+    {
+      "id": "check-what-leaves-q1",
+      "type": "single",
+      "prompt": "Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?",
+      "options": [
+        "The full ticket, because the provider's terms say it will not train on it",
+        "Nothing from the utility: only invented examples",
+        "The masked report text, the district and three summary fields per open ticket",
+        "The voice recording, since a transcript loses information"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It is the least that does the task, and every item in it is either Public or masked Restricted data that the owner has approved.",
+      "misconceptions": [
+        "Lets a contract change a classification: the provider's promise does not make Restricted data Public",
+        "Over-corrects: masked text and Public data may go once the owner has decided, and the task needs them",
+        "",
+        "Puts usefulness above the level: a voice identifies a person and this prototype cannot mask it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 32
+    },
+    {
+      "id": "check-first-prototype-q1",
+      "type": "single",
+      "prompt": "The engineer has one session to build something. Which assumption of the specification should the thin prototype test?",
+      "options": [
+        "The work-order system can show a proposal beside the form",
+        "A model reads the severity of a burst from dialect and typed-up voice notes",
+        "Agents will like working with Balagh",
+        "The model returns its answer in a valid format"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "If it is false the system harms the reports that already wait longest, nobody knows yet whether it is true, and only running reports through a model can tell.",
+      "misconceptions": [
+        "Picks the costliest risk, not the one a build can test: a question to the applications team settles it faster",
+        "",
+        "Asks for an opinion: liking is a wish, and a session with real proposals shows behaviour instead",
+        "Picks what is easy and already covered: an unreadable answer becomes an escalation by design"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 43
+    },
+    {
+      "id": "review-day-2-q1",
+      "type": "single",
+      "prompt": "The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?",
+      "options": [
+        "Go: the riskiest assumption held",
+        "Balagh now reads dialect with full accuracy",
+        "It passes three cases it was tuned on; a finding needs cases it has not seen",
+        "Stop: a prototype that needed tuning has failed"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The refuting result must be able to happen. On cases you tuned against, it cannot, so run the change on reports the prototype has never met.",
+      "misconceptions": [
+        "Takes a tuned result for a test: cases you adjusted against can no longer refute anything",
+        "Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports",
+        "",
+        "Over-corrects: changing instructions is normal work; what is missing is a fresh set, not a restart"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 3
+    },
+    {
+      "id": "check-which-record-q1",
+      "type": "single",
+      "prompt": "Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?",
+      "options": [
+        "Whether masked report text may go to a model hosted outside the Kingdom",
+        "Which free hosted model the prototype calls this week",
+        "How the instruction that asks for a severity is worded",
+        "What the function in the prototype file is called"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It cannot be undone for data already sent, it affects customers, and it is the data owner's to take: all three tests say irreversible.",
+      "misconceptions": [
+        "",
+        "Mistakes a visible technical choice for an important one: it is a setting, changed in hours and checked by the cases",
+        "Mistakes frequent for weighty: wording changes daily and every change is checked by rerunning the cases",
+        "Records for the sake of recording: a rename costs minutes and affects nobody outside the team"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 12
+    },
+    {
+      "id": "check-cost-per-task-q1",
+      "type": "single",
+      "prompt": "An assistant handles 1,000 requests a month. 70% succeed. Each request costs SAR 0.30 in model and review time, and running the system costs SAR 13,700 a month. What is the cost per successful task?",
+      "options": [
+        "SAR 0.30",
+        "SAR 14.00",
+        "SAR 19.57",
+        "SAR 20.00"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The month costs 1,000 × 0.30 + 13,700 = SAR 14,000, and 700 tasks succeed: 14,000 / 700 = 20.",
+      "misconceptions": [
+        "Counts only the variable cost of one request: leaves out the fixed cost and the requests that failed",
+        "Divides the month's cost by all requests: the 300 failures are paid for and produce nothing",
+        "Divides only the fixed cost by the successes: forgets the SAR 300 of variable cost",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 23
+    },
+    {
+      "id": "check-opening-line-q1",
+      "type": "single",
+      "prompt": "The engineer's one-page update to the director starts with one sentence. Which should it be?",
+      "options": [
+        "Over three days we interviewed staff, mapped the workflow and built a prototype.",
+        "Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.",
+        "Balagh reached 67% accuracy on the evaluation set with an open-weight model.",
+        "Unfortunately the chatbot you asked for is not feasible."
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.",
+      "misconceptions": [
+        "Tells the story in the order it was lived: the reader must wait for the point, and may not reach it",
+        "",
+        "Leads with a metric in the engineer's words, and turns three cases into a rate",
+        "Opens with a refusal and no recommendation, and the chatbot was rejected on evidence, not because it is impossible"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 33
+    },
+    {
+      "id": "check-who-owns-the-set-q1",
+      "type": "single",
+      "prompt": "The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?",
+      "options": [
+        "The engineer, who wrote the cases and knows them best",
+        "The model provider, who knows when the model changes",
+        "The field supervisor, who decides what the expected record of a case is",
+        "Nobody: the cases served the prototype and are finished"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The set is only as good as its expected records, and he is the one who knows whether a leak is severe or already reported. The applications team runs it; he owns what it says.",
+      "misconceptions": [
+        "Puts knowledge above presence: she wrote the cases, and she will not be there when one fails",
+        "Hands the test to the party being tested: the provider knows its model, not Salsabil's leaks or dialects",
+        "",
+        "Treats the cases as scaffolding for the prototype: every later change is then released untested"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 44
+    },
+    {
+      "id": "q-request-01",
+      "type": "single",
+      "prompt": "A facilities manager writes to the AI team: \"We need an assistant that answers tenants' maintenance questions day and night, so that complaints fall by half.\" What is \"an assistant that answers tenants' questions\" in this sentence?",
+      "options": [
+        "A solution the requester proposes",
+        "The problem the team must solve",
+        "A fact measured in the building",
+        "A criterion for accepting the work"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The sentence names a product. The problem (complaints) and the claim (they will fall by half) are separate, and both still need evidence.",
+      "misconceptions": [
+        "",
+        "Takes the requested product for the problem, so the real problem is never examined",
+        "Reads a wish as evidence: nothing in the sentence was counted",
+        "Confuses what is to be built with how its result will be judged"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 11
+    },
+    {
+      "id": "q-interview-01",
+      "type": "single",
+      "prompt": "An engineer wants to learn how often building inspectors retype a report that the system lost. She has ten minutes with one inspector. Which question should she ask?",
+      "options": [
+        "Would you use a tool that saves your report while you are typing it?",
+        "Tell me about the last report you had to retype. What happened?",
+        "How often do you usually have to retype a report?",
+        "Is retyping lost reports a waste of your time?"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A question about one recent event gets facts: when, what was lost, what the inspector did next. Counts come from several such events or from records.",
+      "misconceptions": [
+        "Asks about the future: the answer is a polite opinion, not a fact",
+        "",
+        "Asks for a generalisation: people estimate their own habits badly",
+        "Leads the witness: the question holds its own answer"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 19
+    },
+    {
+      "id": "q-workflow-01",
+      "type": "single",
+      "prompt": "A workflow map of permit requests shows one month: 300 requests follow the normal path and take 2 days; 80 lack a document and wait 9 days; 20 go to the wrong department and wait 12 days. The target is 3 days. Where should the engineer look first for a use case?",
+      "options": [
+        "The normal path, which most requests follow",
+        "The wrong-department exception, which waits longest",
+        "The missing-document exception",
+        "The request form, which is the first step"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "80 requests waiting 9 days is 720 request-days, three times the 240 of the wrong-department exception; the normal path is within the target.",
+      "misconceptions": [
+        "Follows volume alone: the normal path already meets the target",
+        "Follows the longest single wait and ignores how few requests it holds",
+        "",
+        "Starts at the beginning of the map instead of where the counts point"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 31
+    },
+    {
+      "id": "q-select-01",
+      "type": "single",
+      "prompt": "A team compares two use cases for permit requests. A chatbot would serve the 15% of requests that arrive by app and would answer applicants with no officer involved. A drafting aid would serve every request, and an officer would send each reply. The team rejects the chatbot. Which reason belongs in the rejection record?",
+      "options": [
+        "The head of the department prefers the drafting aid to the chatbot",
+        "A chatbot would take longer to build",
+        "A language model can make mistakes",
+        "It reaches 15 of 100 requests and acts with no officer"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A rejection record states the evidence that separates the candidates: here reach and the absence of a person who confirms.",
+      "misconceptions": [
+        "Records authority instead of evidence: the next reader cannot check it",
+        "Compares effort and leaves out reach and risk, which decided the matter",
+        "True of both candidates, so it cannot explain the choice",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 42
+    },
+    {
+      "id": "q-spec-01",
+      "type": "single",
+      "prompt": "An assistant will draft replies to permit applicants for officers. Four lines are in the draft specification. Which one belongs in the non-goals section?",
+      "options": [
+        "A draft appears within 5 seconds for 95 of 100 requests",
+        "Officers spend 6 minutes on a reply today",
+        "The assistant does not send a reply; an officer sends it",
+        "Which languages must a reply support? Owner: the service lead"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A non-goal says what the system will not do, so that nobody builds or promises it.",
+      "misconceptions": [
+        "This is a constraint with a limit: something the system must do",
+        "This is evidence for the problem section",
+        "",
+        "This is an open question with an owner"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 8
+    },
+    {
+      "id": "q-spec-02",
+      "type": "single",
+      "prompt": "Four engineers each write the speed constraint of the same assistant. Which version could a tester check?",
+      "options": [
+        "A draft appears within 5 seconds for 95 of 100 requests",
+        "The assistant responds fast enough for the officers' daily work",
+        "The assistant responds as fast as the model allows",
+        "Speed is a priority for every user of the assistant"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A constraint is testable when it has a number, a unit and the share of cases that must meet it.",
+      "misconceptions": [
+        "",
+        "Leaves the limit to the reader's judgement: two testers would disagree",
+        "Sets no limit: any speed would satisfy it",
+        "States a value, not a limit that a run can pass or fail"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 9
+    },
+    {
+      "id": "q-cases-01",
+      "type": "single",
+      "prompt": "A team writes 10 evaluation cases for an assistant that proposes a priority for each request. A rule that answers \"medium\" for every request passes 8 of the 10. What does this result show?",
+      "options": [
+        "The rule is good enough to put into service",
+        "The cases cannot tell a good system from a trivial one",
+        "A language model is unnecessary for a task of this kind",
+        "The set needs cases in a second language"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "If a trivial baseline passes, passing proves little. The set needs more of the cases that matter: high priority, escalations, hard wording.",
+      "misconceptions": [
+        "Takes the pass rate at face value without asking what the cases can detect",
+        "",
+        "Draws a conclusion about the task from a set that does not test it",
+        "Changes something the result says nothing about"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 20
+    },
+    {
+      "id": "q-data-01",
+      "type": "single",
+      "prompt": "An engineer finds a table of maintenance requests with names and mobile numbers. The entity's register holds no classification for it. Under the national Data Classification Policy, how is the table treated until its owner classifies it?",
+      "options": [
+        "As Public, since nothing marks it otherwise",
+        "At the level the engineer judges suitable",
+        "As Top Secret, to be on the safe side",
+        "As Restricted"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The policy treats data that has not been classified as Restricted until it is classified. The data owner then sets the level.",
+      "misconceptions": [
+        "Assumes that missing classification means no restriction",
+        "Takes a decision that belongs to the data owner",
+        "Over-classifies: the policy sets a default, and it is not the highest level",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 26
+    },
+    {
+      "id": "q-data-02",
+      "type": "single",
+      "prompt": "A mask is run on 50 sample requests before text goes to a hosted model. The test finds no readable phone or account number, and a person's name still present in 6 requests. What may the team state in the specification?",
+      "options": [
+        "Numbers are masked; names remain in 6 of 50",
+        "The text that leaves is anonymous",
+        "The mask works: the test found no leak at all",
+        "The mask has failed and should be removed"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "State what was measured, with its counts. The data owner decides whether names in 6 of 50 texts are acceptable.",
+      "misconceptions": [
+        "",
+        "Claims more than the test shows: names are personal data and some remain",
+        "Counts only the pattern the mask was built for",
+        "Discards a control that works for numbers because it is incomplete"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 30
+    },
+    {
+      "id": "q-proto-01",
+      "type": "single",
+      "prompt": "An engineer will build a thin prototype this afternoon. She has written the riskiest assumption: \"The model finds the street name in a free-text request.\" What does she write next, before the first run?",
+      "options": [
+        "The architecture of the full system",
+        "The list of models she will compare",
+        "The result that would show it is false",
+        "The demonstration she will give the sponsor"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "Written before the run, the refuting result cannot be moved afterwards. Without it, any outcome can be read as a success.",
+      "misconceptions": [
+        "Plans the build before knowing whether the idea survives",
+        "Turns a test of one assumption into a comparison nobody asked for",
+        "",
+        "Prepares to persuade before there is a result to report"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 36
+    },
+    {
+      "id": "q-proto-02",
+      "type": "single",
+      "prompt": "The riskiest assumption of a prototype is: \"It recognises a report of danger.\" The prototype passes 4 of 5 cases. The case it fails is the only danger case: a smell of gas, routed as a normal request. Which finding does the engineer report?",
+      "options": [
+        "Go: four of the five cases passed, which is 80%",
+        "Change: it failed the case that tests the assumption",
+        "Stop: one failed case is enough to end the idea",
+        "No finding: five cases are too few to say anything at all"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The finding follows the assumption, not the pass rate. The danger case failed, so the design changes and is tested on new danger cases.",
+      "misconceptions": [
+        "Averages over cases of unequal weight: the one that tests the assumption failed",
+        "",
+        "Treats a first failure as final before any change has been tried on new cases",
+        "Withholds the evidence there is; a small result is still reported as it went"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 42
+    },
+    {
+      "id": "q-decide-01",
+      "type": "single",
+      "prompt": "Four decisions are open on an assistant for a clinic's appointment desk. Which one is irreversible?",
+      "options": [
+        "The wording of the instruction given to the model",
+        "The free hosted model the prototype calls",
+        "The number of evaluation cases in the first set",
+        "A three-year contract with one model provider"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "Undoing the contract costs years or a penalty and involves another organisation. The other three change in hours and affect nobody outside the team.",
+      "misconceptions": [
+        "Mistakes a frequent decision for a weighty one: it changes in minutes",
+        "Mistakes a visible technical choice for a costly one: it is a setting",
+        "Cases can be added at any time at the cost of an hour",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 6
+    },
+    {
+      "id": "q-decide-02",
+      "type": "single",
+      "prompt": "A decision record on where a model is hosted ends with: \"Revisit when circumstances change.\" Which rewrite names a measured event that reopens the decision?",
+      "options": [
+        "When the monthly cost exceeds SAR 25,000 for 2 months",
+        "When the team feels the decision has aged",
+        "When a better option becomes available",
+        "When the sponsor asks for the decision to be reviewed again"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A trigger with a number and a period can be checked by anybody, so reopening the decision does not depend on winning a discussion.",
+      "misconceptions": [
+        "",
+        "Replaces a measurement with a feeling: reopening needs an argument",
+        "Names no measurement: nobody can say when it has happened",
+        "Ties the decision to a person's wish, not to its reasons"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 10
+    },
+    {
+      "id": "q-value-01",
+      "type": "numeric",
+      "prompt": "An assistant handles 2,000 requests a month, and 60% of them succeed. Each request costs SAR 0.50 in model and review time. Running the system costs SAR 11,000 a month. What is the cost per successful task, in SAR?",
+      "options": [],
+      "key": {
+        "value": 10,
+        "tolerance": 0.01
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "The month costs 2,000 × 0.50 + 11,000 = SAR 12,000. 1,200 tasks succeed. 12,000 / 1,200 = 10.",
+      "misconceptions": [],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "unit": "SAR",
+      "slide": 16
+    },
+    {
+      "id": "q-value-02",
+      "type": "single",
+      "prompt": "Each request an assistant handles brings a benefit of SAR 12 and costs SAR 2 in model and review time. Running the system costs SAR 15,000 a month. At how many requests a month does it break even?",
+      "options": [
+        "1,071 requests",
+        "1,250 requests",
+        "1,500 requests",
+        "7,500 requests"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "Each request leaves 12 - 2 = SAR 10 to cover the fixed cost. 15,000 / 10 = 1,500 requests a month.",
+      "misconceptions": [
+        "Divides the fixed cost by benefit plus variable cost",
+        "Divides the fixed cost by the benefit and forgets the variable cost",
+        "",
+        "Divides the fixed cost by the variable cost"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 20
+    },
+    {
+      "id": "q-value-03",
+      "type": "single",
+      "prompt": "A value case gives a monthly net of SAR -4,000 in the low case, 6,000 in the base case and 20,000 in the high case. The one-off cost pays back in 22 months at the base case. The result depends most on one input that nobody has measured. What should the engineer recommend?",
+      "options": [
+        "Proceed with the full build, since the base case is positive",
+        "Stop the work: the low case loses money",
+        "Wait until the range no longer crosses zero",
+        "Run a pilot that measures that input, with a stop line"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "The range crosses zero and the payback is long, so a full build is early. A bounded pilot measures the input the answer depends on.",
+      "misconceptions": [
+        "Reads the base case as a promise and ignores the range and the payback",
+        "Reads the edge of the range as the expected result",
+        "Expects certainty without a way of getting it",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 22
+    },
+    {
+      "id": "q-value-04",
+      "type": "single",
+      "prompt": "A sensitivity table shows how much the monthly net moves when one input goes from its low to its high value: the share of requests the assistant can handle, SAR 18,000; the price of the model, SAR 2,000; the seconds an officer needs to review a draft, SAR 900. The team can measure one input before the decision. Which one?",
+      "options": [
+        "The price of the model",
+        "The share of requests the assistant can handle",
+        "The seconds an officer needs to review a draft"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "The decision depends most on the input with the largest swing. Measuring the others would leave the range almost as wide as before.",
+      "misconceptions": [
+        "Chooses the number that is easy to look up, not the one that moves the answer",
+        "",
+        "Chooses the input that is easy to time, although it moves the result least"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 21
+    },
+    {
+      "id": "q-update-01",
+      "type": "single",
+      "prompt": "Four engineers end a one-page update to a director with an ask. Which ask can the director decide today?",
+      "options": [
+        "Approve SAR 40,000 and 6 weeks for a pilot at one branch; we stop if fewer than half of drafts are accepted",
+        "Support the team as it continues to explore this promising direction over the coming quarter, with regular updates",
+        "Approve the full build now, since the prototype passed its first three test cases in the session last week",
+        "Note that the results so far are encouraging and that further testing will follow during the next month"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A decidable ask has an amount, a duration, a scope and the result at which the work stops.",
+      "misconceptions": [
+        "",
+        "Asks for goodwill, not for a decision: there is nothing to approve or refuse",
+        "Asks for an unbounded commitment on thin evidence, with no result that ends it",
+        "Reports and asks for nothing: the reader thanks the team and nothing happens"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 28
+    },
+    {
+      "id": "q-update-02",
+      "type": "single",
+      "prompt": "A prototype passed 7 of 9 test cases. Both failures were voice messages. Which sentence should the engineer write in the update to a director who is not technical?",
+      "options": [
+        "It achieved 78% accuracy on the evaluation set of nine held-out cases",
+        "It works well, and some challenges remain",
+        "It passed 7 of 9 test cases; both failures were voice messages",
+        "It passed most test cases, about four in five"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "A count with its whole, and the failure named in the reader's words: she can repeat it and act on it.",
+      "misconceptions": [
+        "Uses the engineer's terms and hides which cases failed",
+        "Softens the failure until it can no longer be acted on",
+        "",
+        "Rounds a small count into a rate and leaves out what failed"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 30
+    },
+    {
+      "id": "q-handover-01",
+      "type": "single",
+      "prompt": "After hand-over, officers notice that the assistant's draft replies quote a fee that changed last month. Which first action belongs in the runbook entry for this incident?",
+      "options": [
+        "Investigate why the drafts quote the old fee",
+        "Call the engineer who built the assistant",
+        "Wait for the weekly review to confirm that it is a pattern",
+        "Switch fee drafts off; officers write those replies"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The first action makes the system safe and can be done by the person on shift. The cause is found afterwards.",
+      "misconceptions": [
+        "Studies the cause while wrong drafts keep reaching officers",
+        "Depends on a person who has left: the receiving team cannot act alone",
+        "Delays although the harm is already known",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 38
+    },
+    {
+      "id": "q-handover-02",
+      "type": "single",
+      "prompt": "A receiving team reviews four exit criteria proposed for an assistant that drafts replies. Which one is complete?",
+      "options": [
+        "Switch off if the quality of drafts becomes unacceptable",
+        "Switch off if fewer than 55% of drafts are accepted unchanged over 4 weeks running",
+        "Switch off if fewer than 55% of drafts are accepted unchanged",
+        "Review the assistant if several officers complain about it"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "An exit criterion needs a number, a period and the action it triggers, agreed before anybody has results to defend.",
+      "misconceptions": [
+        "Has no number: the criterion is argued about when it is needed",
+        "",
+        "Has no period: one bad day would trigger it, or none ever would",
+        "Has no number, no period and no action that ends anything"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 41
+    },
+    {
+      "id": "q-handover-03",
+      "type": "tf",
+      "prompt": "A pilot ends and the engineer who built the assistant moves to another project next week. She knows the runbook best, so she should stay its named owner after hand-over.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An owner is a person inside the receiving team who stays and has agreed. Knowledge is passed on through the runbook and training, not through a name that will be absent.",
+      "misconceptions": [
+        "Puts knowledge above presence: she will not be there when the runbook is needed",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796840525000,
+      "updatedAt": 1796840525000,
+      "slide": 40
+    }
+  ]
+}

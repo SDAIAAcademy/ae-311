@@ -1,0 +1,27 @@
+{
+ "id": "DD3",
+ "title": "Report text leaves the utility only after masking, and only to a service the data owner has approved",
+ "status": "proposed",
+ "decider": "Data owner",
+ "context": "Leak reports are classified Restricted and hold names, mobile numbers, accounts and short addresses. The prototype masks numbers and addresses: in the test of 20 reports none stayed readable, and 4 reports still held a name. A hosted model outside the Kingdom reads unmasked text better, and data sent to it cannot be recalled.",
+ "options": [
+  {
+   "option": "Send unmasked text to a hosted model outside the Kingdom",
+   "cost": "none to build",
+   "risk": "Restricted personal data leaves and cannot be recalled"
+  },
+  {
+   "option": "Send masked text to an approved hosted model",
+   "cost": "the mask and its test on every release",
+   "risk": "names survive the mask in about 1 report in 5"
+  },
+  {
+   "option": "Serve an open-weight model inside the utility",
+   "cost": "a server, an operator, weeks of setup",
+   "risk": "lower quality on dialect until measured"
+  }
+ ],
+ "decision": "For the pilot, masked text only, to a service the data owner approves in writing; unmasked text never leaves. The model is called through one function, so that moving it inside the utility stays a reversible change.",
+ "consequences": "Location extraction is done in code before masking. The mask test becomes a release gate. If the owner does not approve any hosted service, the pilot waits for an internal model. Undoing a wrong choice here is impossible for data already sent.",
+ "revisit_when": "The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases"
+}

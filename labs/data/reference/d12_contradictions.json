@@ -1,0 +1,27 @@
+[
+ {
+  "assumption": "A1",
+  "fact": "M3",
+  "so_what": "The burst waited because of the severity field and the dispatch order, not because of a slow call"
+ },
+ {
+  "assumption": "A4",
+  "fact": "N2",
+  "so_what": "One leak made 31 tickets: faster intake would have made 31 tickets faster"
+ },
+ {
+  "assumption": "A3",
+  "fact": "M6",
+  "so_what": "The supervisor has seen an automatic close hide a leak: nothing may close or dispatch alone"
+ },
+ {
+  "assumption": "A6",
+  "fact": "N5",
+  "so_what": "Voice notes are typed up hours later: reports are not short clean text"
+ },
+ {
+  "assumption": "A5",
+  "fact": "M1",
+  "so_what": "The cost is crew trips that fix nothing, which call-centre workload does not measure"
+ }
+]

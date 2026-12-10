@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C1",
+  "name": "Customer chatbot (the request)",
+  "what": "Balagh answers customers on WhatsApp and in the app, collects the report, decides the severity and opens the work order by itself.",
+  "touches": "Reports that arrive as text in a chat channel",
+  "decides_alone": true
+ },
+ {
+  "id": "C2",
+  "name": "Triage assist for agents and the supervisor",
+  "what": "For every report, whatever the channel, Balagh proposes a structured location, a category, a severity and a possible open ticket for the same leak. The agent confirms or corrects; uncertain or dangerous reports go to the supervisor.",
+  "touches": "Every report after the agent has typed or pasted it",
+  "decides_alone": false
+ },
+ {
+  "id": "C3",
+  "name": "Voice-note transcription",
+  "what": "Balagh transcribes WhatsApp voice notes as they arrive so that they stop waiting for the end of the shift.",
+  "touches": "Voice notes only",
+  "decides_alone": false
+ }
+]

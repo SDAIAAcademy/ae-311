@@ -1,0 +1,58 @@
+[
+ {
+  "id": "W1",
+  "actor": "customer",
+  "action": "reports a leak by phone, WhatsApp text, voice note or app form",
+  "system": "none",
+  "to": "agent"
+ },
+ {
+  "id": "W2",
+  "actor": "agent",
+  "action": "finds the customer's account",
+  "system": "customer system",
+  "to": "agent"
+ },
+ {
+  "id": "W3",
+  "actor": "agent",
+  "action": "opens a ticket: category, severity, free-text location",
+  "system": "work-order system",
+  "to": "supervisor"
+ },
+ {
+  "id": "W4",
+  "actor": "agent",
+  "action": "types up voice notes at the end of the shift",
+  "system": "work-order system",
+  "to": "supervisor"
+ },
+ {
+  "id": "W5",
+  "actor": "supervisor",
+  "action": "calls customers back, drops duplicates and non-leaks, changes priorities",
+  "system": "work-order system",
+  "to": "supervisor"
+ },
+ {
+  "id": "W6",
+  "actor": "supervisor",
+  "action": "sends crews by severity, then by age of ticket",
+  "system": "work-order system",
+  "to": "crew"
+ },
+ {
+  "id": "W7",
+  "actor": "crew",
+  "action": "drives to the location and repairs, or finds nothing to repair",
+  "system": "paper form",
+  "to": "clerk"
+ },
+ {
+  "id": "W8",
+  "actor": "clerk",
+  "action": "closes the ticket the next day; the customer gets a text message",
+  "system": "work-order system",
+  "to": "customer"
+ }
+]

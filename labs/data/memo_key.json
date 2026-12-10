@@ -1,0 +1,72 @@
+{
+ "S1": {
+  "id": "A1",
+  "assumption": "The wait for a repair is caused in the call centre",
+  "who": [
+   "supervisor",
+   "data"
+  ]
+ },
+ "S3": {
+  "id": "A2",
+  "assumption": "Customers prefer chat to the phone",
+  "who": [
+   "agent",
+   "data"
+  ]
+ },
+ "S4": {
+  "id": "A3",
+  "assumption": "A model may decide severity and open work orders with no person",
+  "who": [
+   "supervisor",
+   "data owner"
+  ]
+ },
+ "S5": {
+  "id": "A4",
+  "assumption": "Every report is a new leak that needs a crew",
+  "who": [
+   "agent",
+   "supervisor",
+   "data"
+  ]
+ },
+ "S6": {
+  "id": "A5",
+  "assumption": "Call-centre workload is the right measure and 40% has a baseline",
+  "who": [
+   "director",
+   "finance"
+  ]
+ },
+ "S7": {
+  "id": "A6",
+  "assumption": "Reports are short, clean text",
+  "who": [
+   "agent",
+   "data"
+  ]
+ },
+ "S8": {
+  "id": "A7",
+  "assumption": "Reports hold nothing sensitive, so any service may process them",
+  "who": [
+   "data owner"
+  ]
+ },
+ "S9": {
+  "id": "A8",
+  "assumption": "Integration with the work-order system is simple",
+  "who": [
+   "applications team"
+  ]
+ },
+ "S10": {
+  "id": "A9",
+  "assumption": "A team is ready and able to run the assistant",
+  "who": [
+   "applications team"
+  ]
+ }
+}

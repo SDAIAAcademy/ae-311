@@ -1,0 +1,27 @@
+{
+ "DD1": {
+  "type": "reversible",
+  "cost": "hours: change one setting and rerun the evaluation cases",
+  "decider": "the engineer"
+ },
+ "DD2": {
+  "type": "reversible",
+  "cost": "hours: edit the list, rerun the cases",
+  "decider": "the engineer with the field supervisor"
+ },
+ "DD3": {
+  "type": "irreversible",
+  "cost": "cannot be undone: data that left cannot be recalled",
+  "decider": "the data owner"
+ },
+ "DD4": {
+  "type": "irreversible",
+  "cost": "a wrongly closed ticket is a leak nobody is sent to; found only when harm appears",
+  "decider": "the director with the field supervisor"
+ },
+ "DD5": {
+  "type": "irreversible",
+  "cost": "months and a vendor contract to undo; every report and screen depends on it after",
+  "decider": "the applications team lead with the director"
+ }
+}

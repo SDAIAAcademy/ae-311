@@ -1,0 +1,11 @@
+[project]
+name = "ae-311-labs"
+version = "2027.1.0"
+description = "Lab notebooks for the SDAIA Academy course Shaping the Build: Product Sense and Delivery Practice"
+requires-python = ">=3.11"
+dependencies = [
+    "jupyterlab>=4.4",
+]
+
+[tool.uv]
+package = false

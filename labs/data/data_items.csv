@@ -1,0 +1,15 @@
+id,item,example,where_it_lives
+D01,Caller's name,a customer's full name,customer system
+D02,Mobile number,0551234567,"customer system, ticket"
+D03,Account number,ACC-204418,"customer system, ticket"
+D04,Short address of the property,RAWD4127,ticket
+D05,Report text as typed,free text in Arabic or English,ticket
+D06,Voice note (audio),a 20-second recording,WhatsApp business account
+D07,Voice note transcript,the agent's typed transcript,ticket
+D08,Photo of the leak,a picture of a street,WhatsApp business account
+D09,District name,Al-Rawdah,ticket
+D10,Open-ticket summaries,"category, district, hours open",work-order system
+D11,Pipe network map with valve positions,the network model,asset system
+D12,Crew roster with phone numbers,names and mobiles of crew members,field office
+D13,Category list and severity definitions,"five categories, three levels",published service guide
+D14,Monthly report counts by district,counts in the annual report,annual report

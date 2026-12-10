@@ -1,0 +1,8 @@
+[
+ "Does not reply to customers, in any channel",
+ "Does not close, merge or reprioritise a ticket by itself",
+ "Does not send or schedule a crew",
+ "Does not transcribe audio: it reads the agent's typed transcript of a voice note",
+ "Does not replace the supervisor's morning call-backs; it gives them a shorter list",
+ "Not in this version: photos, the pipe network map, billing questions"
+]

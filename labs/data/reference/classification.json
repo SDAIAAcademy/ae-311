@@ -1,0 +1,86 @@
+{
+ "D01": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "no",
+  "reason": "Personal data the task does not need: leave it out"
+ },
+ "D02": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "masked",
+  "reason": "Personal data; it appears inside report text, so it is masked before any call"
+ },
+ "D03": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "masked",
+  "reason": "An identifier of a household; masked"
+ },
+ "D04": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "masked",
+  "reason": "Identifies a household; extracted in code, replaced by a token before the call"
+ },
+ "D05": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "masked",
+  "reason": "May hold names, numbers and addresses; sent only after masking"
+ },
+ "D06": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "no",
+  "reason": "A voice identifies a person and cannot be masked in this prototype"
+ },
+ "D07": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "masked",
+  "reason": "Text like any report: masked first"
+ },
+ "D08": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "no",
+  "reason": "May show faces, plates and houses; not needed for the first test"
+ },
+ "D09": {
+  "level": "Public",
+  "personal": false,
+  "may_leave": "yes",
+  "reason": "Published; identifies nobody"
+ },
+ "D10": {
+  "level": "Restricted",
+  "personal": false,
+  "may_leave": "masked",
+  "reason": "Internal operations data; only the three summary fields leave, with no customer field"
+ },
+ "D11": {
+  "level": "Secret",
+  "personal": false,
+  "may_leave": "no",
+  "reason": "Infrastructure detail: never leaves, and the task does not need it"
+ },
+ "D12": {
+  "level": "Restricted",
+  "personal": true,
+  "may_leave": "no",
+  "reason": "Staff personal data the task does not need"
+ },
+ "D13": {
+  "level": "Public",
+  "personal": false,
+  "may_leave": "yes",
+  "reason": "Published"
+ },
+ "D14": {
+  "level": "Public",
+  "personal": false,
+  "may_leave": "yes",
+  "reason": "Published aggregates"
+ }
+}

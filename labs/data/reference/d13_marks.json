@@ -1,0 +1,38 @@
+[
+ {
+  "step": "W3",
+  "kind": "help",
+  "why": "Show the agent an open ticket for the same leak before a new one is opened",
+  "who_harmed": ""
+ },
+ {
+  "step": "W3",
+  "kind": "help",
+  "why": "Turn a landmark into a structured location, or ask for one while the caller is still on the line",
+  "who_harmed": ""
+ },
+ {
+  "step": "W4",
+  "kind": "help",
+  "why": "Transcribe voice notes as they arrive, so that they stop waiting for the end of the shift",
+  "who_harmed": ""
+ },
+ {
+  "step": "W3",
+  "kind": "harm",
+  "why": "A proposed severity that is wrong for dialect or voice reports sends the crew late",
+  "who_harmed": "Households that report in dialect or by voice note, mostly older people in the southern districts"
+ },
+ {
+  "step": "W5",
+  "kind": "harm",
+  "why": "A wrong duplicate link drops a real leak from the supervisor's list",
+  "who_harmed": "The household whose leak is linked to another ticket, and the neighbours when the road is damaged"
+ },
+ {
+  "step": "W6",
+  "kind": "harm",
+  "why": "An assistant that dispatches by itself removes the morning call-backs that stop wasted trips",
+  "who_harmed": "Customers with severe leaks who wait while crews drive to non-leaks"
+ }
+]

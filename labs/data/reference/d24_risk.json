@@ -1,0 +1,5 @@
+{
+ "assumption": "A language model reads the severity of a leak from a dialect report or a typed-up voice note well enough that agents accept the proposal",
+ "test": "Run three real-looking reports through one thin path (standard Arabic, dialect voice note, English duplicate) and show the proposals to an agent",
+ "refuted_if": "The dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals"
+}

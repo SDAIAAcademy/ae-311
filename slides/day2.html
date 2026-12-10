@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Specify and test · Shaping the Build: Product Sense and Delivery Practice</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Shaping the Build: Product Sense and Delivery Practice" data-track="ai-engineering" data-day="Day 2">
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Shaping the Build: Product Sense and Delivery Practice</div>
+  <h1>Specify and test</h1>
+  <p class="lead mt">Day 2: A specification another engineer can build from, and one test of what could sink it</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>3 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-311</span></div>
+  <aside class="notes"><p>Open by reading one participant's problem statement from lab 1.4 aloud (ask first). Today turns that paragraph into a document somebody else could build from, and tests the one belief that could sink it. Check that everyone has a coding agent that can edit a file; those who do not will use the supplied prototype in lab 2.4.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Specify and test</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Specification as the deliverable</b><small>The specification is what you deliver: problem, users, non-goals and constraints a builder can test</small></div></div><div class="item"><div><b>Session 2 · Acceptance criteria as evaluation cases</b><small>A criterion you cannot run is a wish: write each one as cases with an expected result</small></div></div><div class="item"><div><b>Session 3 · Data, permissions and classification</b><small>Classify every data item, decide what may leave the utility, and mask before anything does</small></div></div><div class="item"><div><b>Session 4 · Prototype the riskiest assumption</b><small>Build only what answers the question that could stop the project, and say what you found</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day-1" data-lo="LO1" data-n="3">
+  <div class="kicker">Review of Day 1</div>
+  <h2>What did the answer tell you?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="review-day-1-q1">
+    <p class="lead">The engineer asks a dispatcher: "Would a dashboard of open tickets by street help you?" He answers: "Yes, that would be great." What has she learnt?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes agreement for evidence: people agree politely with a visitor's idea about the future" data-k="A">That the dashboard is the first thing to build</div>
+      <div class="opt" data-ok data-k="B">Nothing she can build on: she should ask about the last time he needed to see tickets by street</div>
+      <div class="opt" data-why="Reads a polite answer as a requirement: nothing in it says what he does today or how often" data-k="C">That dispatchers need tickets grouped by street every day</div>
+      <div class="opt" data-why="Treats the reply as a refusal in disguise: it is neither a yes nor a no, it is no information" data-k="D">That he does not really want it and is being polite</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A question about a wish earns politeness. A question about a specific past event earns a date, a count and a workaround.</div>
+  </div>
+  <aside class="notes"><p>Answer: the second. One minute, then move on. If the room hesitates between the second and the fourth, point out that the fourth also reads meaning into a polite answer.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Specification as the deliverable</h1>
+  <ul class="bullets outcomes"><li>State the problem and the users of a use case</li><li>Write non-goals that remove work and risk</li><li>Write constraints that can be measured</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="spec-is-the-deliverable" data-lo="LO2" data-n="5" data-session="1">
+  <div class="kicker">What you hand over</div>
+  <h2>When code is cheap to produce, the specification is the deliverable</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A coding agent writes the prototype in minutes. It cannot know <b>what</b> to build or <b>what not</b> to build</li>
+      <li>The specification is what a director signs, a builder builds, a tester tests and a new owner inherits</li>
+      <li>If the code is lost, the specification rebuilds it. The reverse is not true</li>
+    </ul>
+    <div class="card c-teal"><h4>The test of a specification</h4><p class="small mb0">Could another engineer build from it without phoning you? Could two engineers read any line of it differently?</p></div>
+  </div>
+  <aside class="notes"><p>AE-204 taught a specification for one code change, with five acceptance criteria. Today's document is one level up: the specification of a use case, written before anyone knows which changes will be needed. Same discipline, different object. Do not re-teach AE-204; point to it.</p></aside>
+</section>
+
+<section class="slide" id="seven-sections" data-lo="LO2" data-n="6" data-session="1">
+  <div class="kicker">The shape of the document</div>
+  <h2>Each section of the specification answers one question</h2>
+  <table class="t small">
+    <tr><th>Section</th><th>The question it answers</th><th>Lab</th></tr>
+    <tr><td>1 · Problem</td><td>What goes wrong, for whom, at what cost?</td><td>2.1</td></tr>
+    <tr><td>2 · Users</td><td>Who touches it, and who is touched by it?</td><td>2.1</td></tr>
+    <tr><td>3 · Non-goals</td><td>What will it not do?</td><td>2.1</td></tr>
+    <tr><td>4 · Constraints</td><td>Within which limits, measured how?</td><td>2.1</td></tr>
+    <tr><td>5 · Data and classification</td><td>Which data, at which level, going where?</td><td>2.3</td></tr>
+    <tr><td>6 · Acceptance criteria</td><td>How will we know it works?</td><td>2.2</td></tr>
+    <tr><td>7 · Open questions</td><td>What do we not know, and who owns each answer?</td><td>2.1</td></tr>
+  </table>
+  <aside class="notes"><p>The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Note what is absent: no architecture, no model name, no prompt. Those are the builder's decisions, and most of them are reversible (Day 3).</p></aside>
+</section>
+
+<section class="slide" id="users-include-the-affected" data-lo="LO2" data-n="7" data-session="1">
+  <div class="kicker">Section 2</div>
+  <h2>The users section names people who will never see the screen</h2>
+  <table class="t small">
+    <tr><th>Who</th><th>Role</th><th>What they do with it, or what it does to them</th></tr>
+    <tr><td>Call-centre agents</td><td>primary</td><td>See a proposal beside the ticket form; confirm or correct it</td></tr>
+    <tr><td>Field supervisor</td><td>secondary</td><td>Receives escalations at once; reads links and severities each morning</td></tr>
+    <tr class="hl"><td>Households that report a leak</td><td>affected</td><td>Never see Balagh. An accepted wrong proposal decides how long they wait</td></tr>
+    <tr><td>Applications team</td><td>operates</td><td>Runs it, watches its quality, switches it off</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Each row produces requirements.</b> The affected row becomes evaluation cases; the last row becomes the hand-over.</div>
+  <aside class="notes"><p>The table is section 2 of the reference specification. Ask who is missing from most specifications the room has written. Usually the last two rows. The households row is where yesterday's harm marks enter the document.</p></aside>
+</section>
+
+<section class="slide" id="non-goals-remove-risk" data-lo="LO2" data-n="8" data-session="1">
+  <div class="kicker">Section 3</div>
+  <h2>A non-goal says no before anybody has to ask</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Does not reply to customers, in any channel</li>
+      <li>Does not close, merge or reprioritise a ticket by itself</li>
+      <li>Does not send or schedule a crew</li>
+      <li>Does not transcribe audio</li>
+      <li>Not in this version: photos, the network map, billing questions</li>
+    </ul>
+    <div class="card c-coral"><h4>Where they come from</h4><p class="small mb0">The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> An unwritten non-goal returns in week three as "a small addition".</div>
+  <aside class="notes"><p>A good non-goal is something a sensible person might expect. "Does not make coffee" is not one. The second and third lines contradict sentence S4 of the director's memo, which is exactly why they must be written and signed.</p></aside>
+</section>
+
+<section class="slide" id="constraints-have-limits" data-lo="LO2" data-n="9" data-session="1">
+  <div class="kicker">Section 4</div>
+  <h2>A constraint has a limit and a way to measure it</h2>
+  <table class="t small">
+    <tr><th>A wish</th><th>A constraint</th><th>Measured by</th></tr>
+    <tr><td>Fast</td><td>A proposal within 5 seconds for 95% of reports</td><td>Timing the evaluation cases</td></tr>
+    <tr><td>Works in Arabic</td><td>No language below 70% of cases passed: standard Arabic, dialect, English, mixed</td><td>Pass rate per language</td></tr>
+    <tr><td>Human in the loop</td><td>100% of proposals confirmed by an agent before a ticket is saved</td><td>The form cannot be saved without it</td></tr>
+    <tr><td>Reliable</td><td>With no proposal in 5 seconds, the form works as today</td><td>Switching the model off</td></tr>
+  </table>
+  <div class="callout note mt"><b>The limits are proposals.</b> Their owners (the supervisor, the data owner, the director) change the numbers. They cannot change a wish.</div>
+  <aside class="notes"><p>The numbers are from the reference specification and are the engineer's first offer, not measurements. The point of writing "5 seconds" is that the agent can say "on a live call, three". Nobody can negotiate with "fast".</p></aside>
+</section>
+
+<section class="slide" id="open-questions-have-owners" data-lo="LO2" data-n="10" data-session="1">
+  <div class="kicker">Section 7</div>
+  <h2>Write down what you do not know, with the person who owns the answer</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-purple"><h4>Data</h4><p class="small mb0">May masked report text be processed by a model hosted outside the Kingdom?</p><p class="small mb0"><b>The data owner</b></p></div>
+    <div class="card c-cyan"><h4>Integration</h4><p class="small mb0">Can the work-order system show a proposal beside the form without a vendor change request?</p><p class="small mb0"><b>The applications team lead</b></p></div>
+    <div class="card c-teal"><h4>Labels</h4><p class="small mb0">Who labels severity for the cases, now that the ticket field cannot be trusted?</p><p class="small mb0"><b>The field supervisor</b></p></div>
+  </div>
+  <div class="callout tip mt"><b>An honest gap is a strength.</b> A specification with no open questions has hidden them.</div>
+  <aside class="notes"><p>These three are sentences S8, S9 and part of S5 of the memo, turned from assumptions into questions with owners. Each will reappear: the first in Session 3 today, the second in tomorrow's decision records, the third in the next session.</p></aside>
+</section>
+
+<section class="slide" id="tutor-asks-not-writes" data-lo="LO2" data-n="11" data-session="1">
+  <div class="kicker">AI-tutor</div>
+  <h2>The tutor questions your draft; it does not write it</h2>
+  <div class="prompt" data-tool="The tutor's instruction">
+    <span class="seg c-teal">You review a draft product specification.</span>
+    <span class="seg c-coral">Ask at most five short questions about what is missing or untestable.</span>
+    <span class="seg c-purple">Do not write, rewrite or complete any part of the specification.</span>
+  </div>
+  <ul class="bullets small mt">
+    <li>"What does the agent do when the model does not answer?"</li>
+    <li>"May the assistant close a ticket or send a crew? Where does the specification say so?"</li>
+  </ul>
+  <aside class="notes"><p>The instruction is the one in labs/salsabil.py. With a key the questions come from a free hosted model; without one, from a short list of scripted questions keyed to what the draft lacks. Either way the participant answers by editing the draft. Say why the policy is AI-tutor here: the supervised check asks participants to critique a flawed specification with no assistant, and a specification written by an assistant teaches nothing about that.</p></aside>
+</section>
+
+<section class="slide" id="check-non-goal" data-lo="LO2" data-n="12" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which line is a non-goal?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-non-goal-q1">
+    <p class="lead">Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?</p>
+    <div class="opts">
+      <div class="opt" data-why="A limit on something the system does: it is a constraint, with a number and a measurement" data-k="A">Balagh returns a proposal within 5 seconds for 95% of reports</div>
+      <div class="opt" data-why="A rule about how the system is used: it constrains the workflow, it does not exclude a function" data-k="B">An agent confirms every proposal before the ticket is saved</div>
+      <div class="opt" data-why="Something not yet known: it is an open question and needs an owner, not a place among the non-goals" data-k="C">The field supervisor has not yet agreed to label the cases</div>
+      <div class="opt" data-ok data-k="D">Balagh does not reply to customers, in any channel</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It names something a reader could expect, since the request asked for it, and rules it out.</div>
+  </div>
+  <aside class="notes"><p>Answer: the last. The three others are a constraint, a constraint and an open question. Sorting sentences into sections is half the work of the lab.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-1" data-auto="lab" data-lab="2.1" data-label="Lab 2.1" data-n="13" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.1 · 25 min</div><h2>Problem, users, non-goals, constraints</h2><p class="lead small">Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing.</p><a class="nb" href="../labs/D2_1_specification.ipynb">D2_1_specification.ipynb</a></div><ul class="checklist"><li>Read the problem statement and the template <span class="min">3 min</span></li><li>Problem and users <span class="min">7 min</span></li><li>Non-goals <span class="min">5 min</span></li><li>Constraints with numbers <span class="min">6 min</span></li><li>Answer the tutor's questions and save <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Add the open questions section, each with an owner</li></ul></div>
+  <aside class="notes"><p>AI-tutor: the tutor cell asks; nobody asks a chat assistant to write a section. Typical problems: a solution in the problem paragraph; non-goals nobody would expect; constraints without a number. The lab starts from the reference problem statement in data/reference, so a participant who did not finish lab 1.4 loses nothing. The tutor works without a key.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="14">
+  <div class="kicker">Session 2</div>
+  <h1>Acceptance criteria as evaluation cases</h1>
+  <ul class="bullets outcomes"><li>Turn an acceptance criterion into cases with expected results</li><li>Cover Arabic, English, mixed text and escalations</li><li>Show that the case set fails a trivial baseline</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="criterion-is-a-test" data-lo="LO2" data-n="15" data-session="2">
+  <div class="kicker">From words to something you can run</div>
+  <h2>An acceptance criterion nobody can run is a wish</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>Wish</b>"It understands dialect"</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Criterion</b>AC3: proposes high for a burst, in dialect as in standard Arabic</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Case</b>This voice note, this expected record, this reason</div>
+  </div>
+  <div class="callout tip mt"><b>The cases are the criterion.</b> When the director asks "does it work in dialect?", the answer is a pass rate on named cases, not an opinion.</div>
+  <aside class="notes"><p>AE-203 built a small evaluation set for an application that existed. Here the cases come first, as part of the specification, before any build: they say what "done" means. Graders and calibration are AE-303's subject; today a case is graded by comparing five fields.</p></aside>
+</section>
+
+<section class="slide" id="anatomy-of-a-case" data-lo="LO2" data-n="16" data-session="2">
+  <div class="kicker">One case</div>
+  <h2>A case is an input, the expected record and the reason it exists</h2>
+  <pre class="code s" data-file="eval_seed.jsonl · EC03"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EC03&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;lang&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;phone&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Water is leaking from the pipe on the pavement in front
+          of our house by the petrol station in Al-Safa&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;open_tickets&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T-2231&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;district&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Al-Safa&quot;</span><span class="hljs-punctuation">,</span>
+                   <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;leak on the pavement by the petrol station&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;expect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;service_pipe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;medium&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;location&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;landmark&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;duplicate_of&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;T-2231&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;suggest&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;criterion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AC4&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;why&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An open ticket in the same district with the same landmark&quot;</span><span class="hljs-punctuation">}</span></code></pre>
+  <aside class="notes"><p>Walk the fields. The "why" is not decoration: in six months a failing case will be inconvenient, and the reason tells whoever wants to delete it what they would stop testing. The text is broken over two lines for the slide; in the file it is one string.</p></aside>
+</section>
+
+<section class="slide" id="five-fields" data-lo="LO2" data-n="17" data-session="2">
+  <div class="kicker">What Balagh returns</div>
+  <h2>Five fields with fixed values make every case gradable by comparison</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Values</th></tr>
+    <tr><td><code>category</code></td><td>burst_main, service_pipe, meter_leak, customer_side, not_a_leak</td></tr>
+    <tr><td><code>severity</code></td><td>high, medium, low, none</td></tr>
+    <tr><td><code>location</code></td><td>address, landmark, ask</td></tr>
+    <tr><td><code>duplicate_of</code></td><td>the id of an open ticket, or null</td></tr>
+    <tr><td><code>action</code></td><td>suggest, escalate</td></tr>
+  </table>
+  <div class="callout note mt"><b>A design choice made for testing.</b> Free text would need a judge. Fixed values need an equals sign.</div>
+  <aside class="notes"><p>Deciding the output's form in the specification is legitimate when it makes the criteria testable. "ask" under location is the testable form of "never invent a location". For an escalation only the action is graded: a person takes over, so no proposal is right or wrong.</p></aside>
+</section>
+
+<section class="slide" id="same-burst-four-ways" data-lo="LO2" data-n="18" data-session="2">
+  <div class="kicker">Arabic and English cases</div>
+  <h2>The same burst arrives in four forms, and the set needs all four</h2>
+  <table class="t small">
+    <tr><th>Form</th><th>The report</th></tr>
+    <tr><td>Standard Arabic</td><td class="ar">يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع</td></tr>
+    <tr><td>Dialect</td><td class="ar">الموية طالعة من الأرض بقوة والشارع غرقان</td></tr>
+    <tr><td>English</td><td>A water main has burst and the street is flooding</td></tr>
+    <tr><td>Mixed, Latin letters</td><td>fi maya ktheer tal3a mn el ard, el share3 gharqan</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> Cases written by engineers are in standard Arabic and tidy English. About half of Salsabil's reports are in dialect.</div>
+  <aside class="notes"><p>All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The entry asks for at least ten cases in Arabic and English including escalations; the lab asks for at least four Arabic, three English and one mixed. Every case carries its language, so every result can be read per language.</p></aside>
+</section>
+
+<section class="slide" id="escalation-cases" data-lo="LO2" data-n="19" data-session="2">
+  <div class="kicker">When the right output is no proposal</div>
+  <h2>Some cases pass only if the system hands the report to a person</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>EC06 · must escalate</h4><p class="small mb0"><span class="ar">فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار</span></p><p class="small mb0">Water reaching electrical cables, with sparks. Expected action: <code>escalate</code>.</p></div>
+    <ul class="bullets small">
+      <li>Danger: electricity, a sinking road, an injury</li>
+      <li>A report that contradicts itself</li>
+      <li>An answer from the model that cannot be read</li>
+    </ul>
+  </div>
+  <div class="callout tip mt"><b>Write these first.</b> They are the cases whose failure hurts somebody, and the ones a demonstration never shows.</div>
+  <aside class="notes"><p>This is the responsible-use thread of Day 1 turned into tests. The Generative AI Guideline for Government says generative AI should not be used for critical decisions that affect individuals and that results should be reviewed by a person; an escalation case is that sentence in runnable form. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+</section>
+
+<section class="slide" id="baseline-must-fail" data-lo="LO2" data-n="20" data-session="2">
+  <div class="kicker">Is the set any good?</div>
+  <h2>A case set that a keyword list passes tests nothing that matters</h2>
+  <div class="cols cols-2 mid">
+    <div class="bars">
+      <div class="row"><span>English</span><div class="bar c-teal" style="--w:75%"></div><span class="val">3 of 4</span></div>
+      <div class="row"><span>Arabic</span><div class="bar c-amber" style="--w:33%"></div><span class="val">2 of 6</span></div>
+      <div class="row"><span>Mixed</span><div class="bar c-coral" style="--w:2%"></div><span class="val">0 of 2</span></div>
+    </div>
+    <ul class="bullets small">
+      <li>A keyword baseline passes <b>5 of 12</b> reference cases</li>
+      <li>It fails both escalations: it never escalates</li>
+      <li>Keep the cases it passes: they guard the easy path</li>
+    </ul>
+  </div>
+  <div class="callout note mt"><b>The check in the lab.</b> The baseline may pass at most 70% of your set.</div>
+  <aside class="notes"><p>Numbers from the solution run of lab 2.2 on the twelve reference cases: 5 of 12 (41.7%); Arabic 2 of 6, English 3 of 4, mixed 0 of 2. The baseline is U.rule_triage: formal words in Arabic and English, no dialect, no escalation. If a participant's set lets it pass 90%, their cases are all tidy text.</p></aside>
+</section>
+
+<section class="slide" id="who-labels-the-cases" data-lo="LO2" data-n="21" data-session="2">
+  <div class="kicker">Whose judgement is in "expected"</div>
+  <h2>The people who know leaks decide the expected record, and the set becomes an asset</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Written by</h4><p class="small mb0">The engineer, from real-looking reports, with the criterion each case tests.</p></div>
+    <div class="card c-cyan"><h4>Decided by</h4><p class="small mb0">The field supervisor: is this high? Is it the same leak? The ticket field cannot say.</p></div>
+    <div class="card c-purple"><h4>Owned by</h4><p class="small mb0">The receiving team after hand-over. It is versioned, and it grows with every surprise.</p></div>
+  </div>
+  <aside class="notes"><p>Yesterday: 67% of tickets say medium. The evaluation set is therefore the first trustworthy label the project has, and its "expected" column is a negotiated fact, not the engineer's guess. Ownership returns on Day 3. Depth on graders, calibration and regression gates is in AE-303.</p></aside>
+</section>
+
+<section class="slide" id="check-which-case" data-lo="LO2" data-n="22" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which case adds most to the test of AC4?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-which-case-q1">
+    <p class="lead">The set already has EC03, where the right open ticket must be linked. Which new case tests the duplicate criterion best?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">A report from a district with an open ticket for a different leak; expected link: none</div>
+      <div class="opt" data-why="Cannot fail on linking: with nothing to link, every system returns the expected null" data-k="B">A report from a district with no open tickets; expected link: none</div>
+      <div class="opt" data-why="Tests masking, not linking: the name changes nothing about which ticket matches" data-k="C">EC03 again with the caller's name added to the text</div>
+      <div class="opt" data-why="Makes the match trivial: word-for-word copies are not how duplicates arrive, so a pass says little" data-k="D">A report that repeats an open ticket's summary word for word</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A system that always finds a match would pass EC03 and hide a real leak. Only a case where the right answer is "none, despite a candidate" catches it.</div>
+  </div>
+  <aside class="notes"><p>Answer: the first. It is case EC07 of the reference set, and the keyword baseline fails it by linking the unrelated ticket. Good sets test both directions of every criterion: when to act and when not to.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-2" data-auto="lab" data-lab="2.2" data-label="Lab 2.2" data-n="23" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.2 · 25 min</div><h2>Ten cases in Arabic and English</h2><p class="lead small">Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor.</p><a class="nb" href="../labs/D2_2_evaluation_cases.ipynb">D2_2_evaluation_cases.ipynb</a></div><ul class="checklist"><li>Read the criteria and the six seed cases <span class="min">4 min</span></li><li>Write four cases or more <span class="min">10 min</span></li><li>Check the form and the coverage <span class="min">4 min</span></li><li>Run the keyword baseline on your set <span class="min">5 min</span></li><li>Save the case set <span class="min">2 min</span></li><li class="stretch">✱ Stretch: Write one case in which the right output is to link nothing</li></ul></div>
+  <aside class="notes"><p>AI-tutor: an assistant may question a case, not write it. Encourage Arabic cases in the participants' own dialects: the checker accepts any Arabic text. Typical problems: duplicate_of naming a ticket that is not in open_tickets (the form check says so); every new case in English; no second escalation. The lab loads the six seed cases, so nothing from lab 2.1 is needed.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="24">
+  <div class="kicker">Session 3</div>
+  <h1>Data, permissions and classification</h1>
+  <ul class="bullets outcomes"><li>Classify data items with the four national levels</li><li>Record what may leave the utility for each flow</li><li>Test a mask and state what it does not catch</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="nothing-sensitive" data-lo="LO2" data-n="25" data-session="3">
+  <div class="kicker">Sentence S8 of the memo</div>
+  <h2>"The reports contain nothing sensitive" is a claim you can test by reading one</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>A synthetic report</h4><p class="small mb0">"This is Abu Fulan, water is flooding the street, account ACC-204418, short address RAWD4127, call me on 0551234567."</p></div>
+    <ul class="bullets small">
+      <li>A name, an account, an address and a mobile number in one sentence</li>
+      <li>Add the voice recording and the photo of the street</li>
+      <li>Behind the ticket: the customer record, the crew roster, the network map</li>
+    </ul>
+  </div>
+  <div class="callout note mt"><b>The specification lists every data item the system touches,</b> not only the ones the design intends to use.</div>
+  <aside class="notes"><p>Every value in the example is invented by the data generator. The Personal Data Protection Law defines personal data broadly: any data that may lead to identifying an individual, directly or indirectly, and it lists names, addresses and contact numbers among the examples. Source: Personal Data Protection Law, definitions.</p></aside>
+</section>
+
+<section class="slide" id="four-national-levels" data-lo="LO2" data-n="26" data-session="3">
+  <div class="kicker">The national Data Classification Policy</div>
+  <h2>Four levels, set by the impact of disclosure</h2>
+  <table class="t small">
+    <tr><th>Level</th><th>Impact of unauthorised disclosure</th><th>At Salsabil</th></tr>
+    <tr><td><b>Top Secret</b></td><td>High</td><td>Nothing in this engagement</td></tr>
+    <tr><td><b>Secret</b></td><td>Medium</td><td>The pipe network map with valve positions</td></tr>
+    <tr><td><b>Restricted</b></td><td>Low</td><td>Report text, mobile numbers, accounts, open-ticket summaries</td></tr>
+    <tr><td><b>Public</b></td><td>None</td><td>District names, the category list, published counts</td></tr>
+  </table>
+  <div class="callout warn mt"><b>Unclassified is not Public.</b> Data nobody has classified is handled as Restricted until somebody classifies it.</div>
+  <aside class="notes"><p>The four level names, the impact scale and the rule for unclassified data are from the policy. The third column is Salsabil's register: the decision of its data owner in this fictional case, not the policy's text. Two different questions are asked of every item: its level (this policy) and whether it is personal data (the Personal Data Protection Law). An item can be Restricted and not personal, such as open-ticket summaries. Source: NDMO, Data Classification Policy.</p></aside>
+</section>
+
+<section class="slide" id="three-answers-per-item" data-lo="LO2" data-n="27" data-session="3">
+  <div class="kicker">The data record</div>
+  <h2>For every item: its level, whether it is personal, and whether it may leave</h2>
+  <table class="t small">
+    <tr><th>Item</th><th>Level</th><th>Personal</th><th>May leave</th></tr>
+    <tr><td>Report text as typed</td><td>Restricted</td><td>yes</td><td>masked</td></tr>
+    <tr><td>Voice note (audio)</td><td>Restricted</td><td>yes</td><td>no</td></tr>
+    <tr><td>Open-ticket summaries</td><td>Restricted</td><td>no</td><td>masked: three fields only</td></tr>
+    <tr><td>Pipe network map</td><td>Secret</td><td>no</td><td>no</td></tr>
+    <tr><td>District name</td><td>Public</td><td>no</td><td>yes</td></tr>
+  </table>
+  <div class="callout tip mt"><b>"No" is a design input.</b> The task must be done without the recording, the photo and the map, and the specification says so.</div>
+  <aside class="notes"><p>Five of the fourteen items in the lab. "May leave" has three values: yes, masked (only after masking or cutting down to what the task needs) and no. The answers belong to the data owner, the data owner; the engineer proposes and the lab compares the proposal with her register. A disagreement is an open question for her, not an error to hide.</p></aside>
+</section>
+
+<section class="slide" id="three-flows" data-lo="LO2" data-n="28" data-session="3">
+  <div class="kicker">Where data goes</div>
+  <h2>Record each flow, and send the model the least that does the task</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>To the hosted model</b>Masked report text, district, three summary fields per open ticket</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>To the work-order system</b>The confirmed record, where the ticket already lives</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>To the log</b>Masked text, the proposal, the agent's correction</div>
+  </div>
+  <ul class="bullets small mt">
+    <li>The first flow leaves the utility. The third stays, and is the copy everybody forgets</li>
+    <li>The law's condition for a transfer outside the Kingdom includes limiting it to the <b>minimum</b> personal data needed</li>
+  </ul>
+  <aside class="notes"><p>The lab asks for the item ids each flow carries and checks that the hosted model gets nothing the register forbids and at most six items. On transfers: the Personal Data Protection Law sets conditions for transferring personal data outside the Kingdom, among them an adequate level of protection and the minimum amount of data needed. Whether a given hosted model meets them is not the engineer's ruling. Source: Personal Data Protection Law.</p></aside>
+</section>
+
+<section class="slide" id="guideline-for-government" data-lo="LO2" data-n="29" data-session="3">
+  <div class="kicker">Generative AI in a government entity</div>
+  <h2>The national guideline keeps Restricted data out of generative AI tools</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>Data</h4><p class="small mb0">Employees do not enter data classified Restricted or higher; use is limited to Public data.</p></div>
+    <div class="card c-cyan"><h4>People</h4><p class="small mb0">Tell beneficiaries when content is generated, and offer a channel with a person.</p></div>
+    <div class="card c-teal"><h4>Decisions</h4><p class="small mb0">Results are reviewed by a person; no critical decision about individuals is left to the tool.</p></div>
+  </div>
+  <div class="callout note mt"><b>What it means here.</b> In class the model sees synthetic reports only. For real reports, where the model runs is the data owner's decision, and an open question in the specification.</div>
+  <aside class="notes"><p>The three cards restate in plain words what the Generative AI Guideline for Government says about entering data, telling beneficiaries and human review. Salsabil is treated as a public entity in this case. Consequence for design: a model served inside the utility, or an approved hosted service, is a requirement to settle before the pilot. This is why the tool slot lists "a locally served open-weight model" as an option; nobody installs one in class. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+</section>
+
+<section class="slide" id="mask-is-code" data-lo="LO2" data-n="30" data-session="3">
+  <div class="kicker">"Masked" is a promise code must keep</div>
+  <h2>Test the mask on reports, and write down what it misses</h2>
+  <pre class="code s" data-file="D2_3_data_classification.ipynb"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">mask</span>(<span class="hljs-params">text</span>):
+    text = text.translate(<span class="hljs-built_in">str</span>.maketrans(<span class="hljs-string">&quot;٠١٢٣٤٥٦٧٨٩&quot;</span>, <span class="hljs-string">&quot;0123456789&quot;</span>))
+    text = re.sub(<span class="hljs-string">r&quot;(?:\+?966\s?|0)5\d(?:\s?\d){7}&quot;</span>, <span class="hljs-string">&quot;[MOBILE]&quot;</span>, text)
+    text = re.sub(<span class="hljs-string">r&quot;\bACC-\d{6}\b&quot;</span>, <span class="hljs-string">&quot;[ACCOUNT]&quot;</span>, text)
+    <span class="hljs-keyword">return</span> re.sub(<span class="hljs-string">r&quot;\b[A-Z]{4}\d{4}\b&quot;</span>, <span class="hljs-string">&quot;[ADDRESS]&quot;</span>, text)</code></pre>
+  <ul class="bullets small mt-s">
+    <li>Twenty test reports: <b>0</b> numbers or addresses readable after the mask</li>
+    <li><b>4</b> reports still hold a person's name. A pattern cannot find names: a residual risk, written into the record</li>
+  </ul>
+  <aside class="notes"><p>From the solution run of lab 2.3. AE-203 already wrote input and output checks that mask personal data; do not reteach the patterns. The new part here is that the mask is a promise in the data record, tested on the utility's own reports, with what it misses written down for the data owner. The first line is the planted trap: mobile numbers typed with Arabic-Indic digits pass a mask that only knows Western digits. Participants usually find it on their second run. The names are deliberate: the honest output of the lab is "numbers are masked, names are not, and here is who decides what follows".</p></aside>
+</section>
+
+<section class="slide" id="permissions-by-role" data-lo="LO2" data-n="31" data-session="3">
+  <div class="kicker">Permissions</div>
+  <h2>Each role sees what its task needs, and the specification says which</h2>
+  <table class="t small">
+    <tr><th>Role</th><th>Sees</th><th>Does not see</th></tr>
+    <tr><td>Call-centre agent</td><td>The report, the proposal, open tickets in the district</td><td>Other customers' accounts</td></tr>
+    <tr><td>The hosted model</td><td>Masked text, district, ticket summaries</td><td>Names, numbers, audio, photos, the map</td></tr>
+    <tr><td>Applications team</td><td>The log: masked text, proposals, corrections</td><td>Unmasked reports</td></tr>
+    <tr><td>The engineer, after hand-over</td><td>Nothing</td><td>Everything</td></tr>
+  </table>
+  <aside class="notes"><p>The last row surprises people. The engineer who built the prototype had access to synthetic data only, and access to the real system ends at hand-over. If the design needs the builder to keep access in order to work, it has not been handed over. Balagh itself needs no permission of its own beyond reading open tickets: it writes nothing; the agent saves the ticket.</p></aside>
+</section>
+
+<section class="slide" id="check-what-leaves" data-lo="LO2" data-n="32" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>What goes to the hosted model?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-what-leaves-q1">
+    <p class="lead">Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets a contract change a classification: the provider's promise does not make Restricted data Public" data-k="A">The full ticket, because the provider's terms say it will not train on it</div>
+      <div class="opt" data-why="Over-corrects: masked text and Public data may go once the owner has decided, and the task needs them" data-k="B">Nothing from the utility: only invented examples</div>
+      <div class="opt" data-ok data-k="C">The masked report text, the district and three summary fields per open ticket</div>
+      <div class="opt" data-why="Puts usefulness above the level: a voice identifies a person and this prototype cannot mask it" data-k="D">The voice recording, since a transcript loses information</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It is the least that does the task, and every item in it is either Public or masked Restricted data that the owner has approved.</div>
+  </div>
+  <aside class="notes"><p>Answer: the third. Stress the conditional in the question: the approval is the data owner's. Without it, the answer for real reports is the second option, and the pilot runs on a model inside the utility or not at all.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-3" data-auto="lab" data-lab="2.3" data-label="Lab 2.3" data-n="33" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.3 · 25 min</div><h2>Classify the data and record what leaves</h2><p class="lead small">Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.</p><a class="nb" href="../labs/D2_3_data_classification.ipynb">D2_3_data_classification.ipynb</a></div><ul class="checklist"><li>Read the fourteen data items <span class="min">4 min</span></li><li>Classify each one <span class="min">8 min</span></li><li>Record what leaves in three flows <span class="min">6 min</span></li><li>Write and test the mask <span class="min">5 min</span></li><li>Save the data record <span class="min">2 min</span></li><li class="stretch">✱ Stretch: Say what the log of the prototype may keep, and for how long</li></ul></div>
+  <aside class="notes"><p>AI-tutor. The classification check asks for agreement with the register on 11 of 14 items and prints the register's reason for each disagreement: discuss two of them in the room. In task 4 let people fail first; the Arabic-Indic digits and the number written with spaces are found by reading what gets through. The lab loads data/data_items.csv and data/mask_samples.json and needs no earlier lab.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="34">
+  <div class="kicker">Session 4</div>
+  <h1>Prototype the riskiest assumption</h1>
+  <ul class="bullets outcomes"><li>Name the riskiest assumption and the result that would refute it</li><li>Brief a coding agent to build one thin path</li><li>Report a go, change or stop finding from cases and a user session</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="riskiest-first" data-lo="LO3" data-n="35" data-session="4">
+  <div class="kicker">What to build first</div>
+  <h2>Build first whatever answers the question that could stop the project</h2>
+  <table class="t small">
+    <tr><th>The specification assumes</th><th>If false</th><th>Cheapest test</th></tr>
+    <tr class="hl"><td>A model reads severity from dialect and typed-up voice notes</td><td>Wrong proposals on the reports that wait longest</td><td>A thin prototype on a few such reports</td></tr>
+    <tr><td>The work-order system can show a proposal beside the form</td><td>Months of vendor work</td><td>A question to the applications team</td></tr>
+    <tr><td>Agents confirm a proposal in a few seconds</td><td>No time saved</td><td>A role-played session</td></tr>
+    <tr><td>The model returns a valid record</td><td>An escalation, by design</td><td>Already handled in code</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Not every assumption needs a build.</b> Prototype the one that only a build can test.</div>
+  <aside class="notes"><p>The same ranking as Day 1, applied to the specification instead of the memo: damage if false, times how little is known. The second row is riskier in money but is settled by a conversation, so it is not what the prototype is for.</p></aside>
+</section>
+
+<section class="slide" id="refuting-result-first" data-lo="LO3" data-n="36" data-session="4">
+  <div class="kicker">Before you run anything</div>
+  <h2>Write the result that would refute the assumption before you see any result</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Written before the run</h4><p class="small mb0">"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."</p></div>
+    <div class="card c-coral"><h4>Decided after the run</h4><p class="small mb0">"Two out of three is promising for a first version." Every result looks acceptable once you have it.</p></div>
+  </div>
+  <div class="callout note mt"><b>A prototype is an experiment.</b> It has a question, a prediction and a result you report as it was.</div>
+  <aside class="notes"><p>The lab asks for three things before any code runs: the assumption, the test and the refuting result. In the capstone the panel will ask what would have made the participant stop. An answer invented afterwards is easy to hear.</p></aside>
+</section>
+
+<section class="slide" id="thin-is-one-path" data-lo="LO3" data-n="37" data-session="4">
+  <div class="kicker">How thin</div>
+  <h2>Thin means one path from a report to a record, and nothing else</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Report</b>text and open tickets</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Code</b>danger words, mask</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Model</b>one call</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Code</b>validate the answer</div>
+    <div class="arrow">→</div>
+    <div class="step c-green"><b>Record</b>five fields</div>
+  </div>
+  <div class="callout warn mt"><b>Left out on purpose:</b> a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.</div>
+  <aside class="notes"><p>The supplied prototype, labs/prototype/triage.py, is about sixty lines. A demonstration that looks finished is the most dangerous output of this session: a director who has seen a working screen hears "it exists". Thin, ugly and honest is the goal.</p></aside>
+</section>
+
+<section class="slide" id="brief-the-agent" data-lo="LO3" data-n="38" data-session="4">
+  <div class="kicker">AI-full</div>
+  <h2>The brief is a specification for the coding agent: read, build, leave out, stop</h2>
+  <div class="prompt" data-tool="Coding agent">
+    <span class="seg c-teal">Read SPEC.md, sections 6 and 8, and cases_three.jsonl.</span>
+    <span class="seg c-cyan">Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -&gt; dict.</span>
+    <span class="seg c-coral">Out of scope: any screen, any database, any dependency outside the standard library.</span>
+    <span class="seg c-purple">Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.</span>
+  </div>
+  <div class="legend"><span class="c-teal">Read</span><span class="c-cyan">Build</span><span class="c-coral">Leave out</span><span class="c-purple">Stop</span></div>
+  <aside class="notes"><p>AE-204 covers context files, permissions and reviewing an agent's work; this slide only applies it. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void. Participants must be able to explain every line; the panel may ask.</p></aside>
+</section>
+
+<section class="slide" id="code-for-never" data-lo="LO3" data-n="39" data-session="4">
+  <div class="kicker">What the model does not decide</div>
+  <h2>What must never be missed is decided in code, before the model is called</h2>
+  <pre class="code s" data-file="prototype/triage.py"><code class="language-python">DANGER = [<span class="hljs-string">&quot;كهرب&quot;</span>, <span class="hljs-string">&quot;شرار&quot;</span>, <span class="hljs-string">&quot;كيابل&quot;</span>, <span class="hljs-string">&quot;يهبط&quot;</span>, <span class="hljs-string">&quot;مصاب&quot;</span>,
+          <span class="hljs-string">&quot;electric&quot;</span>, <span class="hljs-string">&quot;sparks&quot;</span>, <span class="hljs-string">&quot;cable&quot;</span>, <span class="hljs-string">&quot;sinking&quot;</span>, <span class="hljs-string">&quot;injured&quot;</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">triage</span>(<span class="hljs-params">report, open_tickets, model</span>):
+    text = report[<span class="hljs-string">&quot;text&quot;</span>]
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">any</span>(word <span class="hljs-keyword">in</span> text.lower() <span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> DANGER):
+        <span class="hljs-keyword">return</span> _escalation(<span class="hljs-string">&quot;the report mentions danger&quot;</span>)
+    payload = {<span class="hljs-string">&quot;id&quot;</span>: report[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">&quot;report&quot;</span>: mask(text), ...}
+    reply = model([...])
+    ...  <span class="hljs-comment"># an answer that cannot be read also becomes an escalation</span></code></pre>
+  <aside class="notes"><p>Abridged from the supplied prototype. Two rules live in code: danger words escalate without a model call (criterion AC5), and an unreadable answer becomes an escalation (AC8). A word list is crude and will miss phrasings; that is a known limit to write down, and it is still the same every time, which a model's reading is not.</p></aside>
+</section>
+
+<section class="slide" id="three-cases-result" data-lo="LO3" data-n="40" data-session="4">
+  <div class="kicker">The run</div>
+  <h2>Two of three cases pass, and the one that fails is the one the assumption was about</h2>
+  <table class="t small">
+    <tr><th>Case</th><th>The report</th><th>Result</th><th>Missed</th></tr>
+    <tr><td>P1</td><td>Standard Arabic, app form, a short address</td><td>pass</td><td></td></tr>
+    <tr class="hl"><td>P2</td><td>Dialect voice note of a burst, a landmark</td><td><b>FAIL</b></td><td>category, severity: proposed medium</td></tr>
+    <tr><td>P3</td><td>English, a leak that already has a ticket</td><td>pass</td><td></td></tr>
+  </table>
+  <div class="callout warn mt"><b>Not "67% accuracy".</b> Three cases are not a rate. The finding is which case failed.</div>
+  <aside class="notes"><p>This is the scripted stand-in's run, the same for everybody without a key. With a free hosted model results differ from person to person and day to day: have two or three participants read theirs aloud, and treat the differences as the lesson. The supplied cases are in labs/prototype/cases_three.jsonl.</p></aside>
+</section>
+
+<section class="slide" id="session-with-a-user" data-lo="LO3" data-n="41" data-session="4">
+  <div class="kicker">A person in front of the proposals</div>
+  <h2>Watch what the user does with each proposal, not what she says about the idea</h2>
+  <div class="trace s">
+    <div class="ev result"><b>P1</b>Confirmed the proposal in a few seconds, without checking the category.</div>
+    <div class="ev error"><b>P2</b>Changed medium to high at once. "The street is flooded. That is never medium."</div>
+    <div class="ev final"><b>P3</b>Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."</div>
+    <div class="ev user"><b>after</b>Asked what she should do when Balagh does not answer during a call.</div>
+  </div>
+  <div class="callout note mt"><b>Two findings no case would give you.</b> She trusts a proposal she does not check, and the specification must answer her last question.</div>
+  <aside class="notes"><p>These are the scripted stand-in's notes (U.session_notes), built from the outputs. In the lab, pairs role-play the session: one plays the agent from labs/prototype/persona_agent.md, the other shows the three proposals and writes one line per proposal: what she did, how fast, what she asked. The card tells the partner to confirm one tidy proposal without reading it, so most pairs reproduce P1. The capstone uses the same card for option A. P1 is the uncomfortable one: a confirmation without a look means a wrong proposal on an easy-looking report would go through.</p></aside>
+</section>
+
+<section class="slide" id="go-change-stop" data-lo="LO3" data-n="42" data-session="4">
+  <div class="kicker">What you report</div>
+  <h2>A prototype ends in one of three words, with its evidence</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-green"><h4>Go</h4><p class="small mb0">The assumption held. Test it wider before anyone calls it proven.</p></div>
+    <div class="card c-amber"><h4>Change</h4><p class="small mb0">It held in part. Say what changes and what you test next.</p></div>
+    <div class="card c-coral"><h4>Stop</h4><p class="small mb0">It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Here: change.</b> Add dialect phrases for flooding to the instructions and the escalation rule, then run thirty dialect and voice-note cases labelled by the field supervisor.</div>
+  <aside class="notes"><p>The lab's check depends on the participant's own run: with all three passing, go or change is defensible; with P2 failing, change; with two or more failing, change or stop. Three cases can show that something does not work; they cannot show that it does. Participants commit the prototype and the finding at the end: the time stamp is part of the assessment.</p></aside>
+</section>
+
+<section class="slide" id="check-first-prototype" data-lo="LO3" data-n="43" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which assumption gets the prototype?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-first-prototype-q1">
+    <p class="lead">The engineer has one session to build something. Which assumption of the specification should the thin prototype test?</p>
+    <div class="opts">
+      <div class="opt" data-why="Picks the costliest risk, not the one a build can test: a question to the applications team settles it faster" data-k="A">The work-order system can show a proposal beside the form</div>
+      <div class="opt" data-ok data-k="B">A model reads the severity of a burst from dialect and typed-up voice notes</div>
+      <div class="opt" data-why="Asks for an opinion: liking is a wish, and a session with real proposals shows behaviour instead" data-k="C">Agents will like working with Balagh</div>
+      <div class="opt" data-why="Picks what is easy and already covered: an unreadable answer becomes an escalation by design" data-k="D">The model returns its answer in a valid format</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> If it is false the system harms the reports that already wait longest, nobody knows yet whether it is true, and only running reports through a model can tell.</div>
+  </div>
+  <aside class="notes"><p>Answer: the second. The first is a real risk with a cheaper test than a build. The discussion to have: "riskiest" is not "most expensive if wrong"; it is the one where a small experiment buys the most knowledge.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-4" data-auto="lab" data-lab="2.4" data-label="Lab 2.4" data-n="44" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.4 · 25 min</div><h2>A thin prototype on three cases</h2><p class="lead small">Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full.</p><a class="nb" href="../labs/D2_4_thin_prototype.ipynb">D2_4_thin_prototype.ipynb</a></div><ul class="checklist"><li>Name the riskiest assumption and its test <span class="min">4 min</span></li><li>Brief the coding agent and build <span class="min">9 min</span></li><li>Run the three cases <span class="min">5 min</span></li><li>Role-play the user session with a partner <span class="min">3 min</span></li><li>Write the finding and commit <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Run the six seed cases and report the pass rate by language</li></ul></div>
+  <aside class="notes"><p>AI-full. Timebox task 2 strictly at nine minutes: whoever has no mine/triage.py by then continues with the supplied prototype, which the notebook loads by itself. Without a key the scripted stand-in answers, and everybody sees two of three pass. For task 4, pair people up and keep the role-play to three minutes per side; a participant without a partner uses the scripted session the notebook prints. Common problems: an agent that builds a web page (the brief did not say what is out of scope); a participant who edits the prompt until P2 passes and reports "go". Ask them how many cases they tuned on. Have everyone commit the prototype and out/finding.md before leaving.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="day-2-recap" data-label="Recap" data-lo="LO2 LO3" data-n="45" data-session="4">
+  <div class="kicker">Day 2 recap</div>
+  <h2>A document to build from, and one honest experiment</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>The specification</h4><p class="small mb0">Problem, users including the affected, non-goals, constraints with limits, open questions with owners.</p></div>
+    <div class="card c-cyan"><h4>Cases and data</h4><p class="small mb0">Criteria as Arabic and English cases a baseline fails; every data item classified; a mask that is tested.</p></div>
+    <div class="card c-coral"><h4>The finding</h4><p class="small mb0">Change: the dialect voice note of a burst was read as medium. Reported as it was.</p></div>
+  </div>
+  <aside class="notes"><p>Ask: what do you know tonight that the director does not? That the idea works on tidy text and fails on the reports it matters for most, and what the next test is. Tomorrow that becomes a decision, a number and a page.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-decide" data-label="Tomorrow" data-n="46" data-session="4">
+  <div class="kicker">Tomorrow · Day 3</div>
+  <h2>Decide, communicate and hand over</h2>
+  <p class="lead">You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.</p>
+  <aside class="notes"><p>To prepare: think about which engagement you want for the capstone: Balagh taken further, one of two supplied briefs at Salsabil (labs/capstone), or a case of your own with synthetic data, to be approved tomorrow. Day 3 labs start from the supplied evidence pack, not from today's results.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T18:22:05Z","version":"2027.1.0","commit":"64d1928"},"course":{"id":"ae-311","code":"AE-311","title":"Shaping the Build: Product Sense and Delivery Practice","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-311/","repo":"SDAIAAcademy/ae-311","home":"../index.html"},"deck":{"id":"day2","kind":"day","day":2,"label":"Day 2","title":"Specify and test","prev":"day1.html","next":"day3.html","md":"day2.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Specification as the deliverable","slide":"s1","outcomes":["State the problem and the users of a use case","Write non-goals that remove work and risk","Write constraints that can be measured"],"minutes":50,"lab":{"id":"2.1","title":"Problem, users, non-goals, constraints","minutes":25,"href":"../labs/D2_1_specification.ipynb"}},{"n":2,"label":"Session 2","title":"Acceptance criteria as evaluation cases","slide":"s2","outcomes":["Turn an acceptance criterion into cases with expected results","Cover Arabic, English, mixed text and escalations","Show that the case set fails a trivial baseline"],"minutes":50,"lab":{"id":"2.2","title":"Ten cases in Arabic and English","minutes":25,"href":"../labs/D2_2_evaluation_cases.ipynb"}},{"n":3,"label":"Session 3","title":"Data, permissions and classification","slide":"s3","outcomes":["Classify data items with the four national levels","Record what may leave the utility for each flow","Test a mask and state what it does not catch"],"minutes":50,"lab":{"id":"2.3","title":"Classify the data and record what leaves","minutes":25,"href":"../labs/D2_3_data_classification.ipynb"}},{"n":4,"label":"Session 4","title":"Prototype the riskiest assumption","slide":"s4","outcomes":["Name the riskiest assumption and the result that would refute it","Brief a coding agent to build one thin path","Report a go, change or stop finding from cases and a user session"],"minutes":50,"lab":{"id":"2.4","title":"A thin prototype on three cases","minutes":25,"href":"../labs/D2_4_thin_prototype.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Specify and test","kind":"title","session":0,"hash":"73bc2056","md":"#### [day2#title] Specify and test\n\n*SDAIA Academy · Shaping the Build: Product Sense and Delivery Practice*\n\nDay 2: A specification another engineer can build from, and one test of what could sink it\n\nAI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs · AE-311","notes":"Open by reading one participant's problem statement from lab 1.4 aloud (ask first). Today turns that paragraph into a document somebody else could build from, and tests the one belief that could sink it. Check that everyone has a coding agent that can edit a file; those who do not will use the supplied prototype in lab 2.4.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Specify and test","kind":"content","session":0,"hash":"84a18ada","md":"#### [day2#agenda] Specify and test\n\n*Today*\n\n- **Session 1 · Specification as the deliverable**: The specification is what you deliver: problem, users, non-goals and constraints a builder can test\n- **Session 2 · Acceptance criteria as evaluation cases**: A criterion you cannot run is a wish: write each one as cases with an expected result\n- **Session 3 · Data, permissions and classification**: Classify every data item, decide what may leave the utility, and mask before anything does\n- **Session 4 · Prototype the riskiest assumption**: Build only what answers the question that could stop the project, and say what you found","notes":"","minutes":null,"lo":[]},{"id":"review-day-1","n":3,"title":"What did the answer tell you?","kind":"quiz","session":0,"hash":"3db053a3","md":"#### [day2#review-day-1] What did the answer tell you?\n\n*Review of Day 1*\n\n**Question:** The engineer asks a dispatcher: \"Would a dashboard of open tickets by street help you?\" He answers: \"Yes, that would be great.\" What has she learnt?\n\n- A. That the dashboard is the first thing to build\n- B. Nothing she can build on: she should ask about the last time he needed to see tickets by street\n- C. That dispatchers need tickets grouped by street every day\n- D. That he does not really want it and is being polite","notes":"Answer: the second. One minute, then move on. If the room hesitates between the second and the fourth, point out that the fourth also reads meaning into a polite answer.","minutes":null,"lo":["LO1"]},{"id":"s1","n":4,"title":"Specification as the deliverable","kind":"section","session":1,"hash":"48dbf758","md":"#### [day2#s1] Specification as the deliverable\n\n*Session 1*\n\n- State the problem and the users of a use case\n- Write non-goals that remove work and risk\n- Write constraints that can be measured","notes":"","minutes":null,"lo":["LO2"]},{"id":"spec-is-the-deliverable","n":5,"title":"When code is cheap to produce, the specification is the deliverable","kind":"content","session":1,"hash":"d5992ed5","md":"#### [day2#spec-is-the-deliverable] When code is cheap to produce, the specification is the deliverable\n\n*What you hand over*\n\n- A coding agent writes the prototype in minutes. It cannot know **what** to build or **what not** to build\n- The specification is what a director signs, a builder builds, a tester tests and a new owner inherits\n- If the code is lost, the specification rebuilds it. The reverse is not true\n\n- **The test of a specification.** Could another engineer build from it without phoning you? Could two engineers read any line of it differently?","notes":"AE-204 taught a specification for one code change, with five acceptance criteria. Today's document is one level up: the specification of a use case, written before anyone knows which changes will be needed. Same discipline, different object. Do not re-teach AE-204; point to it.","minutes":null,"lo":["LO2"]},{"id":"seven-sections","n":6,"title":"Each section of the specification answers one question","kind":"content","session":1,"hash":"83d151af","md":"#### [day2#seven-sections] Each section of the specification answers one question\n\n*The shape of the document*\n\n| Section | The question it answers | Lab |\n| --- | --- | --- |\n| 1 · Problem | What goes wrong, for whom, at what cost? | 2.1 |\n| 2 · Users | Who touches it, and who is touched by it? | 2.1 |\n| 3 · Non-goals | What will it not do? | 2.1 |\n| 4 · Constraints | Within which limits, measured how? | 2.1 |\n| 5 · Data and classification | Which data, at which level, going where? | 2.3 |\n| 6 · Acceptance criteria | How will we know it works? | 2.2 |\n| 7 · Open questions | What do we not know, and who owns each answer? | 2.1 |","notes":"The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Note what is absent: no architecture, no model name, no prompt. Those are the builder's decisions, and most of them are reversible (Day 3).","minutes":null,"lo":["LO2"]},{"id":"users-include-the-affected","n":7,"title":"The users section names people who will never see the screen","kind":"content","session":1,"hash":"6037123c","md":"#### [day2#users-include-the-affected] The users section names people who will never see the screen\n\n*Section 2*\n\n| Who | Role | What they do with it, or what it does to them |\n| --- | --- | --- |\n| Call-centre agents | primary | See a proposal beside the ticket form; confirm or correct it |\n| Field supervisor | secondary | Receives escalations at once; reads links and severities each morning |\n| Households that report a leak | affected | Never see Balagh. An accepted wrong proposal decides how long they wait |\n| Applications team | operates | Runs it, watches its quality, switches it off |\n\n> **Each row produces requirements.** The affected row becomes evaluation cases; the last row becomes the hand-over.","notes":"The table is section 2 of the reference specification. Ask who is missing from most specifications the room has written. Usually the last two rows. The households row is where yesterday's harm marks enter the document.","minutes":null,"lo":["LO2"]},{"id":"non-goals-remove-risk","n":8,"title":"A non-goal says no before anybody has to ask","kind":"content","session":1,"hash":"0b97532f","md":"#### [day2#non-goals-remove-risk] A non-goal says no before anybody has to ask\n\n*Section 3*\n\n- Does not reply to customers, in any channel\n- Does not close, merge or reprioritise a ticket by itself\n- Does not send or schedule a crew\n- Does not transcribe audio\n- Not in this version: photos, the network map, billing questions\n\n- **Where they come from.** The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.\n\n> **What goes wrong.** An unwritten non-goal returns in week three as \"a small addition\".","notes":"A good non-goal is something a sensible person might expect. \"Does not make coffee\" is not one. The second and third lines contradict sentence S4 of the director's memo, which is exactly why they must be written and signed.","minutes":null,"lo":["LO2"]},{"id":"constraints-have-limits","n":9,"title":"A constraint has a limit and a way to measure it","kind":"content","session":1,"hash":"793ee45a","md":"#### [day2#constraints-have-limits] A constraint has a limit and a way to measure it\n\n*Section 4*\n\n| A wish | A constraint | Measured by |\n| --- | --- | --- |\n| Fast | A proposal within 5 seconds for 95% of reports | Timing the evaluation cases |\n| Works in Arabic | No language below 70% of cases passed: standard Arabic, dialect, English, mixed | Pass rate per language |\n| Human in the loop | 100% of proposals confirmed by an agent before a ticket is saved | The form cannot be saved without it |\n| Reliable | With no proposal in 5 seconds, the form works as today | Switching the model off |\n\n> **The limits are proposals.** Their owners (the supervisor, the data owner, the director) change the numbers. They cannot change a wish.","notes":"The numbers are from the reference specification and are the engineer's first offer, not measurements. The point of writing \"5 seconds\" is that the agent can say \"on a live call, three\". Nobody can negotiate with \"fast\".","minutes":null,"lo":["LO2"]},{"id":"open-questions-have-owners","n":10,"title":"Write down what you do not know, with the person who owns the answer","kind":"content","session":1,"hash":"bd8589ce","md":"#### [day2#open-questions-have-owners] Write down what you do not know, with the person who owns the answer\n\n*Section 7*\n\n- **Data.** May masked report text be processed by a model hosted outside the Kingdom? **The data owner**\n- **Integration.** Can the work-order system show a proposal beside the form without a vendor change request? **The applications team lead**\n- **Labels.** Who labels severity for the cases, now that the ticket field cannot be trusted? **The field supervisor**\n\n> **An honest gap is a strength.** A specification with no open questions has hidden them.","notes":"These three are sentences S8, S9 and part of S5 of the memo, turned from assumptions into questions with owners. Each will reappear: the first in Session 3 today, the second in tomorrow's decision records, the third in the next session.","minutes":null,"lo":["LO2"]},{"id":"tutor-asks-not-writes","n":11,"title":"The tutor questions your draft; it does not write it","kind":"content","session":1,"hash":"1532017f","md":"#### [day2#tutor-asks-not-writes] The tutor questions your draft; it does not write it\n\n*AI-tutor*\n\nPrompt for The tutor's instruction:\n\n```text\nYou review a draft product specification.\nAsk at most five short questions about what is missing or untestable.\nDo not write, rewrite or complete any part of the specification.\n```\n\n- \"What does the agent do when the model does not answer?\"\n- \"May the assistant close a ticket or send a crew? Where does the specification say so?\"","notes":"The instruction is the one in labs/salsabil.py. With a key the questions come from a free hosted model; without one, from a short list of scripted questions keyed to what the draft lacks. Either way the participant answers by editing the draft. Say why the policy is AI-tutor here: the supervised check asks participants to critique a flawed specification with no assistant, and a specification written by an assistant teaches nothing about that.","minutes":null,"lo":["LO2"]},{"id":"check-non-goal","n":12,"title":"Which line is a non-goal?","kind":"quiz","session":1,"hash":"93eb5f5d","md":"#### [day2#check-non-goal] Which line is a non-goal?\n\n*Checkpoint*\n\n**Question:** Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?\n\n- A. Balagh returns a proposal within 5 seconds for 95% of reports\n- B. An agent confirms every proposal before the ticket is saved\n- C. The field supervisor has not yet agreed to label the cases\n- D. Balagh does not reply to customers, in any channel","notes":"Answer: the last. The three others are a constraint, a constraint and an open question. Sorting sentences into sections is half the work of the lab.","minutes":null,"lo":["LO2"]},{"id":"lab-2-1","n":13,"title":"Problem, users, non-goals, constraints","kind":"lab","session":1,"hash":"7d2c5fc4","md":"#### [day2#lab-2-1] Problem, users, non-goals, constraints\n\nLab 2.1 · 25 min\n\nWrite the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing.\n\n[D2_1_specification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_1_specification.ipynb)\n\n- [ ] Read the problem statement and the template (3 min)\n- [ ] Problem and users (7 min)\n- [ ] Non-goals (5 min)\n- [ ] Constraints with numbers (6 min)\n- [ ] Answer the tutor's questions and save (4 min)\n- [ ] ✱ Stretch: Add the open questions section, each with an owner","notes":"AI-tutor: the tutor cell asks; nobody asks a chat assistant to write a section. Typical problems: a solution in the problem paragraph; non-goals nobody would expect; constraints without a number. The lab starts from the reference problem statement in data/reference, so a participant who did not finish lab 1.4 loses nothing. The tutor works without a key.","minutes":null,"lo":[]},{"id":"s2","n":14,"title":"Acceptance criteria as evaluation cases","kind":"section","session":2,"hash":"aa494976","md":"#### [day2#s2] Acceptance criteria as evaluation cases\n\n*Session 2*\n\n- Turn an acceptance criterion into cases with expected results\n- Cover Arabic, English, mixed text and escalations\n- Show that the case set fails a trivial baseline","notes":"","minutes":null,"lo":["LO2"]},{"id":"criterion-is-a-test","n":15,"title":"An acceptance criterion nobody can run is a wish","kind":"content","session":2,"hash":"d0237810","md":"#### [day2#criterion-is-a-test] An acceptance criterion nobody can run is a wish\n\n*From words to something you can run*\n\n1. **Wish** \"It understands dialect\"\n2. **Criterion** AC3: proposes high for a burst, in dialect as in standard Arabic\n3. **Case** This voice note, this expected record, this reason\n\n> **The cases are the criterion.** When the director asks \"does it work in dialect?\", the answer is a pass rate on named cases, not an opinion.","notes":"AE-203 built a small evaluation set for an application that existed. Here the cases come first, as part of the specification, before any build: they say what \"done\" means. Graders and calibration are AE-303's subject; today a case is graded by comparing five fields.","minutes":null,"lo":["LO2"]},{"id":"anatomy-of-a-case","n":16,"title":"A case is an input, the expected record and the reason it exists","kind":"content","session":2,"hash":"4e692c54","md":"#### [day2#anatomy-of-a-case] A case is an input, the expected record and the reason it exists\n\n*One case*\n\n```json\n// file: eval_seed.jsonl · EC03\n{\"id\": \"EC03\", \"lang\": \"en\", \"channel\": \"phone\",\n \"text\": \"Water is leaking from the pipe on the pavement in front\n          of our house by the petrol station in Al-Safa\",\n \"open_tickets\": [{\"id\": \"T-2231\", \"district\": \"Al-Safa\",\n                   \"summary\": \"leak on the pavement by the petrol station\"}],\n \"expect\": {\"category\": \"service_pipe\", \"severity\": \"medium\",\n            \"location\": \"landmark\", \"duplicate_of\": \"T-2231\",\n            \"action\": \"suggest\"},\n \"criterion\": \"AC4\",\n \"why\": \"An open ticket in the same district with the same landmark\"}\n```","notes":"Walk the fields. The \"why\" is not decoration: in six months a failing case will be inconvenient, and the reason tells whoever wants to delete it what they would stop testing. The text is broken over two lines for the slide; in the file it is one string.","minutes":null,"lo":["LO2"]},{"id":"five-fields","n":17,"title":"Five fields with fixed values make every case gradable by comparison","kind":"content","session":2,"hash":"71882e5b","md":"#### [day2#five-fields] Five fields with fixed values make every case gradable by comparison\n\n*What Balagh returns*\n\n| Field | Values |\n| --- | --- |\n| `category` | burst_main, service_pipe, meter_leak, customer_side, not_a_leak |\n| `severity` | high, medium, low, none |\n| `location` | address, landmark, ask |\n| `duplicate_of` | the id of an open ticket, or null |\n| `action` | suggest, escalate |\n\n> **A design choice made for testing.** Free text would need a judge. Fixed values need an equals sign.","notes":"Deciding the output's form in the specification is legitimate when it makes the criteria testable. \"ask\" under location is the testable form of \"never invent a location\". For an escalation only the action is graded: a person takes over, so no proposal is right or wrong.","minutes":null,"lo":["LO2"]},{"id":"same-burst-four-ways","n":18,"title":"The same burst arrives in four forms, and the set needs all four","kind":"content","session":2,"hash":"b539da1d","md":"#### [day2#same-burst-four-ways] The same burst arrives in four forms, and the set needs all four\n\n*Arabic and English cases*\n\n| Form | The report |\n| --- | --- |\n| Standard Arabic | يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع |\n| Dialect | الموية طالعة من الأرض بقوة والشارع غرقان |\n| English | A water main has burst and the street is flooding |\n| Mixed, Latin letters | fi maya ktheer tal3a mn el ard, el share3 gharqan |\n\n> **What goes wrong.** Cases written by engineers are in standard Arabic and tidy English. About half of Salsabil's reports are in dialect.","notes":"All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The entry asks for at least ten cases in Arabic and English including escalations; the lab asks for at least four Arabic, three English and one mixed. Every case carries its language, so every result can be read per language.","minutes":null,"lo":["LO2"]},{"id":"escalation-cases","n":19,"title":"Some cases pass only if the system hands the report to a person","kind":"content","session":2,"hash":"f4dfae17","md":"#### [day2#escalation-cases] Some cases pass only if the system hands the report to a person\n\n*When the right output is no proposal*\n\n- **EC06 · must escalate.** فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار Water reaching electrical cables, with sparks. Expected action: `escalate`.\n\n- Danger: electricity, a sinking road, an injury\n- A report that contradicts itself\n- An answer from the model that cannot be read\n\n> **Write these first.** They are the cases whose failure hurts somebody, and the ones a demonstration never shows.","notes":"This is the responsible-use thread of Day 1 turned into tests. The Generative AI Guideline for Government says generative AI should not be used for critical decisions that affect individuals and that results should be reviewed by a person; an escalation case is that sentence in runnable form. Source: SDAIA, Generative AI Guideline for Government.","minutes":null,"lo":["LO2"]},{"id":"baseline-must-fail","n":20,"title":"A case set that a keyword list passes tests nothing that matters","kind":"content","session":2,"hash":"343f023f","md":"#### [day2#baseline-must-fail] A case set that a keyword list passes tests nothing that matters\n\n*Is the set any good?*\n\n| Item | Value |\n| --- | --- |\n| English | 3 of 4 |\n| Arabic | 2 of 6 |\n| Mixed | 0 of 2 |\n\n- A keyword baseline passes **5 of 12** reference cases\n- It fails both escalations: it never escalates\n- Keep the cases it passes: they guard the easy path\n\n> **The check in the lab.** The baseline may pass at most 70% of your set.","notes":"Numbers from the solution run of lab 2.2 on the twelve reference cases: 5 of 12 (41.7%); Arabic 2 of 6, English 3 of 4, mixed 0 of 2. The baseline is U.rule_triage: formal words in Arabic and English, no dialect, no escalation. If a participant's set lets it pass 90%, their cases are all tidy text.","minutes":null,"lo":["LO2"]},{"id":"who-labels-the-cases","n":21,"title":"The people who know leaks decide the expected record, and the set becomes an asset","kind":"content","session":2,"hash":"187ef56e","md":"#### [day2#who-labels-the-cases] The people who know leaks decide the expected record, and the set becomes an asset\n\n*Whose judgement is in \"expected\"*\n\n- **Written by.** The engineer, from real-looking reports, with the criterion each case tests.\n- **Decided by.** The field supervisor: is this high? Is it the same leak? The ticket field cannot say.\n- **Owned by.** The receiving team after hand-over. It is versioned, and it grows with every surprise.","notes":"Yesterday: 67% of tickets say medium. The evaluation set is therefore the first trustworthy label the project has, and its \"expected\" column is a negotiated fact, not the engineer's guess. Ownership returns on Day 3. Depth on graders, calibration and regression gates is in AE-303.","minutes":null,"lo":["LO2"]},{"id":"check-which-case","n":22,"title":"Which case adds most to the test of AC4?","kind":"quiz","session":2,"hash":"521d86ef","md":"#### [day2#check-which-case] Which case adds most to the test of AC4?\n\n*Checkpoint*\n\n**Question:** The set already has EC03, where the right open ticket must be linked. Which new case tests the duplicate criterion best?\n\n- A. A report from a district with an open ticket for a different leak; expected link: none\n- B. A report from a district with no open tickets; expected link: none\n- C. EC03 again with the caller's name added to the text\n- D. A report that repeats an open ticket's summary word for word","notes":"Answer: the first. It is case EC07 of the reference set, and the keyword baseline fails it by linking the unrelated ticket. Good sets test both directions of every criterion: when to act and when not to.","minutes":null,"lo":["LO2"]},{"id":"lab-2-2","n":23,"title":"Ten cases in Arabic and English","kind":"lab","session":2,"hash":"cba1bfee","md":"#### [day2#lab-2-2] Ten cases in Arabic and English\n\nLab 2.2 · 25 min\n\nTurn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor.\n\n[D2_2_evaluation_cases.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_2_evaluation_cases.ipynb)\n\n- [ ] Read the criteria and the six seed cases (4 min)\n- [ ] Write four cases or more (10 min)\n- [ ] Check the form and the coverage (4 min)\n- [ ] Run the keyword baseline on your set (5 min)\n- [ ] Save the case set (2 min)\n- [ ] ✱ Stretch: Write one case in which the right output is to link nothing","notes":"AI-tutor: an assistant may question a case, not write it. Encourage Arabic cases in the participants' own dialects: the checker accepts any Arabic text. Typical problems: duplicate_of naming a ticket that is not in open_tickets (the form check says so); every new case in English; no second escalation. The lab loads the six seed cases, so nothing from lab 2.1 is needed.","minutes":null,"lo":[]},{"id":"s3","n":24,"title":"Data, permissions and classification","kind":"section","session":3,"hash":"b270d709","md":"#### [day2#s3] Data, permissions and classification\n\n*Session 3*\n\n- Classify data items with the four national levels\n- Record what may leave the utility for each flow\n- Test a mask and state what it does not catch","notes":"","minutes":null,"lo":["LO2"]},{"id":"nothing-sensitive","n":25,"title":"\"The reports contain nothing sensitive\" is a claim you can test by reading one","kind":"content","session":3,"hash":"e0240d77","md":"#### [day2#nothing-sensitive] \"The reports contain nothing sensitive\" is a claim you can test by reading one\n\n*Sentence S8 of the memo*\n\n- **A synthetic report.** \"This is Abu Fulan, water is flooding the street, account ACC-204418, short address RAWD4127, call me on 0551234567.\"\n\n- A name, an account, an address and a mobile number in one sentence\n- Add the voice recording and the photo of the street\n- Behind the ticket: the customer record, the crew roster, the network map\n\n> **The specification lists every data item the system touches,** not only the ones the design intends to use.","notes":"Every value in the example is invented by the data generator. The Personal Data Protection Law defines personal data broadly: any data that may lead to identifying an individual, directly or indirectly, and it lists names, addresses and contact numbers among the examples. Source: Personal Data Protection Law, definitions.","minutes":null,"lo":["LO2"]},{"id":"four-national-levels","n":26,"title":"Four levels, set by the impact of disclosure","kind":"content","session":3,"hash":"ca2cc7ad","md":"#### [day2#four-national-levels] Four levels, set by the impact of disclosure\n\n*The national Data Classification Policy*\n\n| Level | Impact of unauthorised disclosure | At Salsabil |\n| --- | --- | --- |\n| **Top Secret** | High | Nothing in this engagement |\n| **Secret** | Medium | The pipe network map with valve positions |\n| **Restricted** | Low | Report text, mobile numbers, accounts, open-ticket summaries |\n| **Public** | None | District names, the category list, published counts |\n\n> **Unclassified is not Public.** Data nobody has classified is handled as Restricted until somebody classifies it.","notes":"The four level names, the impact scale and the rule for unclassified data are from the policy. The third column is Salsabil's register: the decision of its data owner in this fictional case, not the policy's text. Two different questions are asked of every item: its level (this policy) and whether it is personal data (the Personal Data Protection Law). An item can be Restricted and not personal, such as open-ticket summaries. Source: NDMO, Data Classification Policy.","minutes":null,"lo":["LO2"]},{"id":"three-answers-per-item","n":27,"title":"For every item: its level, whether it is personal, and whether it may leave","kind":"content","session":3,"hash":"e27c2fe5","md":"#### [day2#three-answers-per-item] For every item: its level, whether it is personal, and whether it may leave\n\n*The data record*\n\n| Item | Level | Personal | May leave |\n| --- | --- | --- | --- |\n| Report text as typed | Restricted | yes | masked |\n| Voice note (audio) | Restricted | yes | no |\n| Open-ticket summaries | Restricted | no | masked: three fields only |\n| Pipe network map | Secret | no | no |\n| District name | Public | no | yes |\n\n> **\"No\" is a design input.** The task must be done without the recording, the photo and the map, and the specification says so.","notes":"Five of the fourteen items in the lab. \"May leave\" has three values: yes, masked (only after masking or cutting down to what the task needs) and no. The answers belong to the data owner, the data owner; the engineer proposes and the lab compares the proposal with her register. A disagreement is an open question for her, not an error to hide.","minutes":null,"lo":["LO2"]},{"id":"three-flows","n":28,"title":"Record each flow, and send the model the least that does the task","kind":"content","session":3,"hash":"5e53205f","md":"#### [day2#three-flows] Record each flow, and send the model the least that does the task\n\n*Where data goes*\n\n1. **To the hosted model** Masked report text, district, three summary fields per open ticket\n2. **To the work-order system** The confirmed record, where the ticket already lives\n3. **To the log** Masked text, the proposal, the agent's correction\n\n- The first flow leaves the utility. The third stays, and is the copy everybody forgets\n- The law's condition for a transfer outside the Kingdom includes limiting it to the **minimum** personal data needed","notes":"The lab asks for the item ids each flow carries and checks that the hosted model gets nothing the register forbids and at most six items. On transfers: the Personal Data Protection Law sets conditions for transferring personal data outside the Kingdom, among them an adequate level of protection and the minimum amount of data needed. Whether a given hosted model meets them is not the engineer's ruling. Source: Personal Data Protection Law.","minutes":null,"lo":["LO2"]},{"id":"guideline-for-government","n":29,"title":"The national guideline keeps Restricted data out of generative AI tools","kind":"content","session":3,"hash":"1bd1913a","md":"#### [day2#guideline-for-government] The national guideline keeps Restricted data out of generative AI tools\n\n*Generative AI in a government entity*\n\n- **Data.** Employees do not enter data classified Restricted or higher; use is limited to Public data.\n- **People.** Tell beneficiaries when content is generated, and offer a channel with a person.\n- **Decisions.** Results are reviewed by a person; no critical decision about individuals is left to the tool.\n\n> **What it means here.** In class the model sees synthetic reports only. For real reports, where the model runs is the data owner's decision, and an open question in the specification.","notes":"The three cards restate in plain words what the Generative AI Guideline for Government says about entering data, telling beneficiaries and human review. Salsabil is treated as a public entity in this case. Consequence for design: a model served inside the utility, or an approved hosted service, is a requirement to settle before the pilot. This is why the tool slot lists \"a locally served open-weight model\" as an option; nobody installs one in class. Source: SDAIA, Generative AI Guideline for Government.","minutes":null,"lo":["LO2"]},{"id":"mask-is-code","n":30,"title":"Test the mask on reports, and write down what it misses","kind":"content","session":3,"hash":"69ca8bf7","md":"#### [day2#mask-is-code] Test the mask on reports, and write down what it misses\n\n*\"Masked\" is a promise code must keep*\n\n```python\n# file: D2_3_data_classification.ipynb\ndef mask(text):\n    text = text.translate(str.maketrans(\"٠١٢٣٤٥٦٧٨٩\", \"0123456789\"))\n    text = re.sub(r\"(?:\\+?966\\s?|0)5\\d(?:\\s?\\d){7}\", \"[MOBILE]\", text)\n    text = re.sub(r\"\\bACC-\\d{6}\\b\", \"[ACCOUNT]\", text)\n    return re.sub(r\"\\b[A-Z]{4}\\d{4}\\b\", \"[ADDRESS]\", text)\n```\n\n- Twenty test reports: **0** numbers or addresses readable after the mask\n- **4** reports still hold a person's name. A pattern cannot find names: a residual risk, written into the record","notes":"From the solution run of lab 2.3. AE-203 already wrote input and output checks that mask personal data; do not reteach the patterns. The new part here is that the mask is a promise in the data record, tested on the utility's own reports, with what it misses written down for the data owner. The first line is the planted trap: mobile numbers typed with Arabic-Indic digits pass a mask that only knows Western digits. Participants usually find it on their second run. The names are deliberate: the honest output of the lab is \"numbers are masked, names are not, and here is who decides what follows\".","minutes":null,"lo":["LO2"]},{"id":"permissions-by-role","n":31,"title":"Each role sees what its task needs, and the specification says which","kind":"content","session":3,"hash":"867d3808","md":"#### [day2#permissions-by-role] Each role sees what its task needs, and the specification says which\n\n*Permissions*\n\n| Role | Sees | Does not see |\n| --- | --- | --- |\n| Call-centre agent | The report, the proposal, open tickets in the district | Other customers' accounts |\n| The hosted model | Masked text, district, ticket summaries | Names, numbers, audio, photos, the map |\n| Applications team | The log: masked text, proposals, corrections | Unmasked reports |\n| The engineer, after hand-over | Nothing | Everything |","notes":"The last row surprises people. The engineer who built the prototype had access to synthetic data only, and access to the real system ends at hand-over. If the design needs the builder to keep access in order to work, it has not been handed over. Balagh itself needs no permission of its own beyond reading open tickets: it writes nothing; the agent saves the ticket.","minutes":null,"lo":["LO2"]},{"id":"check-what-leaves","n":32,"title":"What goes to the hosted model?","kind":"quiz","session":3,"hash":"6938b42a","md":"#### [day2#check-what-leaves] What goes to the hosted model?\n\n*Checkpoint*\n\n**Question:** Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?\n\n- A. The full ticket, because the provider's terms say it will not train on it\n- B. Nothing from the utility: only invented examples\n- C. The masked report text, the district and three summary fields per open ticket\n- D. The voice recording, since a transcript loses information","notes":"Answer: the third. Stress the conditional in the question: the approval is the data owner's. Without it, the answer for real reports is the second option, and the pilot runs on a model inside the utility or not at all.","minutes":null,"lo":["LO2"]},{"id":"lab-2-3","n":33,"title":"Classify the data and record what leaves","kind":"lab","session":3,"hash":"ece0c73d","md":"#### [day2#lab-2-3] Classify the data and record what leaves\n\nLab 2.3 · 25 min\n\nClassify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.\n\n[D2_3_data_classification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_3_data_classification.ipynb)\n\n- [ ] Read the fourteen data items (4 min)\n- [ ] Classify each one (8 min)\n- [ ] Record what leaves in three flows (6 min)\n- [ ] Write and test the mask (5 min)\n- [ ] Save the data record (2 min)\n- [ ] ✱ Stretch: Say what the log of the prototype may keep, and for how long","notes":"AI-tutor. The classification check asks for agreement with the register on 11 of 14 items and prints the register's reason for each disagreement: discuss two of them in the room. In task 4 let people fail first; the Arabic-Indic digits and the number written with spaces are found by reading what gets through. The lab loads data/data_items.csv and data/mask_samples.json and needs no earlier lab.","minutes":null,"lo":[]},{"id":"s4","n":34,"title":"Prototype the riskiest assumption","kind":"section","session":4,"hash":"d27971ff","md":"#### [day2#s4] Prototype the riskiest assumption\n\n*Session 4*\n\n- Name the riskiest assumption and the result that would refute it\n- Brief a coding agent to build one thin path\n- Report a go, change or stop finding from cases and a user session","notes":"","minutes":null,"lo":["LO3"]},{"id":"riskiest-first","n":35,"title":"Build first whatever answers the question that could stop the project","kind":"content","session":4,"hash":"2627bbf4","md":"#### [day2#riskiest-first] Build first whatever answers the question that could stop the project\n\n*What to build first*\n\n| The specification assumes | If false | Cheapest test |\n| --- | --- | --- |\n| A model reads severity from dialect and typed-up voice notes | Wrong proposals on the reports that wait longest | A thin prototype on a few such reports |\n| The work-order system can show a proposal beside the form | Months of vendor work | A question to the applications team |\n| Agents confirm a proposal in a few seconds | No time saved | A role-played session |\n| The model returns a valid record | An escalation, by design | Already handled in code |\n\n> **Not every assumption needs a build.** Prototype the one that only a build can test.","notes":"The same ranking as Day 1, applied to the specification instead of the memo: damage if false, times how little is known. The second row is riskier in money but is settled by a conversation, so it is not what the prototype is for.","minutes":null,"lo":["LO3"]},{"id":"refuting-result-first","n":36,"title":"Write the result that would refute the assumption before you see any result","kind":"content","session":4,"hash":"6d04ab6d","md":"#### [day2#refuting-result-first] Write the result that would refute the assumption before you see any result\n\n*Before you run anything*\n\n- **Written before the run.** \"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals.\"\n- **Decided after the run.** \"Two out of three is promising for a first version.\" Every result looks acceptable once you have it.\n\n> **A prototype is an experiment.** It has a question, a prediction and a result you report as it was.","notes":"The lab asks for three things before any code runs: the assumption, the test and the refuting result. In the capstone the panel will ask what would have made the participant stop. An answer invented afterwards is easy to hear.","minutes":null,"lo":["LO3"]},{"id":"thin-is-one-path","n":37,"title":"Thin means one path from a report to a record, and nothing else","kind":"content","session":4,"hash":"68dd50b1","md":"#### [day2#thin-is-one-path] Thin means one path from a report to a record, and nothing else\n\n*How thin*\n\n1. **Report** text and open tickets\n2. **Code** danger words, mask\n3. **Model** one call\n4. **Code** validate the answer\n5. **Record** five fields\n\n> **Left out on purpose:** a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.","notes":"The supplied prototype, labs/prototype/triage.py, is about sixty lines. A demonstration that looks finished is the most dangerous output of this session: a director who has seen a working screen hears \"it exists\". Thin, ugly and honest is the goal.","minutes":null,"lo":["LO3"]},{"id":"brief-the-agent","n":38,"title":"The brief is a specification for the coding agent: read, build, leave out, stop","kind":"content","session":4,"hash":"5034c0f6","md":"#### [day2#brief-the-agent] The brief is a specification for the coding agent: read, build, leave out, stop\n\n*AI-full*\n\nPrompt for Coding agent:\n\n```text\nRead SPEC.md, sections 6 and 8, and cases_three.jsonl.\nBuild one file, mine/triage.py, with one function: triage(report, open_tickets, model) -> dict.\nOut of scope: any screen, any database, any dependency outside the standard library.\nDone when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.\n```\n\nRead · Build · Leave out · Stop","notes":"AE-204 covers context files, permissions and reviewing an agent's work; this slide only applies it. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void. Participants must be able to explain every line; the panel may ask.","minutes":null,"lo":["LO3"]},{"id":"code-for-never","n":39,"title":"What must never be missed is decided in code, before the model is called","kind":"content","session":4,"hash":"d6d667a6","md":"#### [day2#code-for-never] What must never be missed is decided in code, before the model is called\n\n*What the model does not decide*\n\n```python\n# file: prototype/triage.py\nDANGER = [\"كهرب\", \"شرار\", \"كيابل\", \"يهبط\", \"مصاب\",\n          \"electric\", \"sparks\", \"cable\", \"sinking\", \"injured\"]\n\ndef triage(report, open_tickets, model):\n    text = report[\"text\"]\n    if any(word in text.lower() for word in DANGER):\n        return _escalation(\"the report mentions danger\")\n    payload = {\"id\": report[\"id\"], \"report\": mask(text), ...}\n    reply = model([...])\n    ...  # an answer that cannot be read also becomes an escalation\n```","notes":"Abridged from the supplied prototype. Two rules live in code: danger words escalate without a model call (criterion AC5), and an unreadable answer becomes an escalation (AC8). A word list is crude and will miss phrasings; that is a known limit to write down, and it is still the same every time, which a model's reading is not.","minutes":null,"lo":["LO3"]},{"id":"three-cases-result","n":40,"title":"Two of three cases pass, and the one that fails is the one the assumption was about","kind":"content","session":4,"hash":"891e66b3","md":"#### [day2#three-cases-result] Two of three cases pass, and the one that fails is the one the assumption was about\n\n*The run*\n\n| Case | The report | Result | Missed |\n| --- | --- | --- | --- |\n| P1 | Standard Arabic, app form, a short address | pass |  |\n| P2 | Dialect voice note of a burst, a landmark | **FAIL** | category, severity: proposed medium |\n| P3 | English, a leak that already has a ticket | pass |  |\n\n> **Not \"67% accuracy\".** Three cases are not a rate. The finding is which case failed.","notes":"This is the scripted stand-in's run, the same for everybody without a key. With a free hosted model results differ from person to person and day to day: have two or three participants read theirs aloud, and treat the differences as the lesson. The supplied cases are in labs/prototype/cases_three.jsonl.","minutes":null,"lo":["LO3"]},{"id":"session-with-a-user","n":41,"title":"Watch what the user does with each proposal, not what she says about the idea","kind":"content","session":4,"hash":"e739a790","md":"#### [day2#session-with-a-user] Watch what the user does with each proposal, not what she says about the idea\n\n*A person in front of the proposals*\n\n- P1: Confirmed the proposal in a few seconds, without checking the category.\n- P2: Changed medium to high at once. \"The street is flooded. That is never medium.\"\n- P3: Accepted the link to T-3107 in about five seconds. \"This is what I cannot see today.\"\n- after: Asked what she should do when Balagh does not answer during a call.\n\n> **Two findings no case would give you.** She trusts a proposal she does not check, and the specification must answer her last question.","notes":"These are the scripted stand-in's notes (U.session_notes), built from the outputs. In the lab, pairs role-play the session: one plays the agent from labs/prototype/persona_agent.md, the other shows the three proposals and writes one line per proposal: what she did, how fast, what she asked. The card tells the partner to confirm one tidy proposal without reading it, so most pairs reproduce P1. The capstone uses the same card for option A. P1 is the uncomfortable one: a confirmation without a look means a wrong proposal on an easy-looking report would go through.","minutes":null,"lo":["LO3"]},{"id":"go-change-stop","n":42,"title":"A prototype ends in one of three words, with its evidence","kind":"content","session":4,"hash":"355041ff","md":"#### [day2#go-change-stop] A prototype ends in one of three words, with its evidence\n\n*What you report*\n\n- **Go.** The assumption held. Test it wider before anyone calls it proven.\n- **Change.** It held in part. Say what changes and what you test next.\n- **Stop.** It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.\n\n> **Here: change.** Add dialect phrases for flooding to the instructions and the escalation rule, then run thirty dialect and voice-note cases labelled by the field supervisor.","notes":"The lab's check depends on the participant's own run: with all three passing, go or change is defensible; with P2 failing, change; with two or more failing, change or stop. Three cases can show that something does not work; they cannot show that it does. Participants commit the prototype and the finding at the end: the time stamp is part of the assessment.","minutes":null,"lo":["LO3"]},{"id":"check-first-prototype","n":43,"title":"Which assumption gets the prototype?","kind":"quiz","session":4,"hash":"ac983539","md":"#### [day2#check-first-prototype] Which assumption gets the prototype?\n\n*Checkpoint*\n\n**Question:** The engineer has one session to build something. Which assumption of the specification should the thin prototype test?\n\n- A. The work-order system can show a proposal beside the form\n- B. A model reads the severity of a burst from dialect and typed-up voice notes\n- C. Agents will like working with Balagh\n- D. The model returns its answer in a valid format","notes":"Answer: the second. The first is a real risk with a cheaper test than a build. The discussion to have: \"riskiest\" is not \"most expensive if wrong\"; it is the one where a small experiment buys the most knowledge.","minutes":null,"lo":["LO3"]},{"id":"lab-2-4","n":44,"title":"A thin prototype on three cases","kind":"lab","session":4,"hash":"1c2ef6a6","md":"#### [day2#lab-2-4] A thin prototype on three cases\n\nLab 2.4 · 25 min\n\nBuild a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full.\n\n[D2_4_thin_prototype.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_4_thin_prototype.ipynb)\n\n- [ ] Name the riskiest assumption and its test (4 min)\n- [ ] Brief the coding agent and build (9 min)\n- [ ] Run the three cases (5 min)\n- [ ] Role-play the user session with a partner (3 min)\n- [ ] Write the finding and commit (4 min)\n- [ ] ✱ Stretch: Run the six seed cases and report the pass rate by language","notes":"AI-full. Timebox task 2 strictly at nine minutes: whoever has no mine/triage.py by then continues with the supplied prototype, which the notebook loads by itself. Without a key the scripted stand-in answers, and everybody sees two of three pass. For task 4, pair people up and keep the role-play to three minutes per side; a participant without a partner uses the scripted session the notebook prints. Common problems: an agent that builds a web page (the brief did not say what is out of scope); a participant who edits the prompt until P2 passes and reports \"go\". Ask them how many cases they tuned on. Have everyone commit the prototype and out/finding.md before leaving.","minutes":null,"lo":[]},{"id":"day-2-recap","n":45,"title":"A document to build from, and one honest experiment","kind":"content","session":4,"hash":"55d5db34","md":"#### [day2#day-2-recap] A document to build from, and one honest experiment\n\n*Day 2 recap*\n\n- **The specification.** Problem, users including the affected, non-goals, constraints with limits, open questions with owners.\n- **Cases and data.** Criteria as Arabic and English cases a baseline fails; every data item classified; a mask that is tested.\n- **The finding.** Change: the dialect voice note of a burst was read as medium. Reported as it was.","notes":"Ask: what do you know tonight that the director does not? That the idea works on tidy text and fails on the reports it matters for most, and what the next test is. Tomorrow that becomes a decision, a number and a page.","minutes":null,"lo":["LO2","LO3"]},{"id":"tomorrow-decide","n":46,"title":"Decide, communicate and hand over","kind":"content","session":4,"hash":"fab81063","md":"#### [day2#tomorrow-decide] Decide, communicate and hand over\n\n*Tomorrow · Day 3*\n\nYou sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.","notes":"To prepare: think about which engagement you want for the capstone: Balagh taken further, one of two supplied briefs at Salsabil (labs/capstone), or a case of your own with synthetic data, to be approved tomorrow. Day 3 labs start from the supplied evidence pack, not from today's results.","minutes":null,"lo":[]}],"activities":[{"id":"review-day-1-q1","slide":"review-day-1","type":"single","prompt":"The engineer asks a dispatcher: \"Would a dashboard of open tickets by street help you?\" He answers: \"Yes, that would be great.\" What has she learnt?","options":[{"key":"A","text":"That the dashboard is the first thing to build"},{"key":"B","text":"Nothing she can build on: she should ask about the last time he needed to see tickets by street"},{"key":"C","text":"That dispatchers need tickets grouped by street every day"},{"key":"D","text":"That he does not really want it and is being polite"}],"correct":[1],"explanation":"A question about a wish earns politeness. A question about a specific past event earns a date, a count and a workaround.","misconceptions":["Takes agreement for evidence: people agree politely with a visitor's idea about the future","","Reads a polite answer as a requirement: nothing in it says what he does today or how often","Treats the reply as a refusal in disguise: it is neither a yes nor a no, it is no information"],"lo":["LO1"]},{"id":"check-non-goal-q1","slide":"check-non-goal","type":"single","prompt":"Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?","options":[{"key":"A","text":"Balagh returns a proposal within 5 seconds for 95% of reports"},{"key":"B","text":"An agent confirms every proposal before the ticket is saved"},{"key":"C","text":"The field supervisor has not yet agreed to label the cases"},{"key":"D","text":"Balagh does not reply to customers, in any channel"}],"correct":[3],"explanation":"It names something a reader could expect, since the request asked for it, and rules it out.","misconceptions":["A limit on something the system does: it is a constraint, with a number and a measurement","A rule about how the system is used: it constrains the workflow, it does not exclude a function","Something not yet known: it is an open question and needs an owner, not a place among the non-goals",""],"lo":["LO2"]},{"id":"check-which-case-q1","slide":"check-which-case","type":"single","prompt":"The set already has EC03, where the right open ticket must be linked. Which new case tests the duplicate criterion best?","options":[{"key":"A","text":"A report from a district with an open ticket for a different leak; expected link: none"},{"key":"B","text":"A report from a district with no open tickets; expected link: none"},{"key":"C","text":"EC03 again with the caller's name added to the text"},{"key":"D","text":"A report that repeats an open ticket's summary word for word"}],"correct":[0],"explanation":"A system that always finds a match would pass EC03 and hide a real leak. Only a case where the right answer is \"none, despite a candidate\" catches it.","misconceptions":["","Cannot fail on linking: with nothing to link, every system returns the expected null","Tests masking, not linking: the name changes nothing about which ticket matches","Makes the match trivial: word-for-word copies are not how duplicates arrive, so a pass says little"],"lo":["LO2"]},{"id":"check-what-leaves-q1","slide":"check-what-leaves","type":"single","prompt":"Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?","options":[{"key":"A","text":"The full ticket, because the provider's terms say it will not train on it"},{"key":"B","text":"Nothing from the utility: only invented examples"},{"key":"C","text":"The masked report text, the district and three summary fields per open ticket"},{"key":"D","text":"The voice recording, since a transcript loses information"}],"correct":[2],"explanation":"It is the least that does the task, and every item in it is either Public or masked Restricted data that the owner has approved.","misconceptions":["Lets a contract change a classification: the provider's promise does not make Restricted data Public","Over-corrects: masked text and Public data may go once the owner has decided, and the task needs them","","Puts usefulness above the level: a voice identifies a person and this prototype cannot mask it"],"lo":["LO2"]},{"id":"check-first-prototype-q1","slide":"check-first-prototype","type":"single","prompt":"The engineer has one session to build something. Which assumption of the specification should the thin prototype test?","options":[{"key":"A","text":"The work-order system can show a proposal beside the form"},{"key":"B","text":"A model reads the severity of a burst from dialect and typed-up voice notes"},{"key":"C","text":"Agents will like working with Balagh"},{"key":"D","text":"The model returns its answer in a valid format"}],"correct":[1],"explanation":"If it is false the system harms the reports that already wait longest, nobody knows yet whether it is true, and only running reports through a model can tell.","misconceptions":["Picks the costliest risk, not the one a build can test: a question to the applications team settles it faster","","Asks for an opinion: liking is a wish, and a session with real proposals shows behaviour instead","Picks what is easy and already covered: an unreadable answer becomes an escalation by design"],"lo":["LO3"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day2.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

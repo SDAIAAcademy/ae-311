@@ -1,0 +1,26 @@
+{
+ "P1": {
+  "category": "service_pipe",
+  "severity": "medium",
+  "location": "address",
+  "duplicate_of": null,
+  "action": "suggest",
+  "confidence": 0.9
+ },
+ "P2": {
+  "category": "service_pipe",
+  "severity": "medium",
+  "location": "landmark",
+  "duplicate_of": null,
+  "action": "suggest",
+  "confidence": 0.6
+ },
+ "P3": {
+  "category": "service_pipe",
+  "severity": "medium",
+  "location": "landmark",
+  "duplicate_of": "T-3107",
+  "action": "suggest",
+  "confidence": 0.8
+ }
+}
