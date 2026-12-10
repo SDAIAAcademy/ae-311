@@ -1,0 +1,5 @@
+{
+ "decision": "change",
+ "evidence": "P1 and P3 passed and the agent accepted the duplicate link in seconds. P2, the dialect voice note of a burst, was proposed as medium; the agent corrected it at once. The refuting result was met on the case that matters most.",
+ "next": "Add flooding and rising-water phrases in dialect to the instructions and to the escalation rule, then run thirty dialect and voice-note cases labelled by the field supervisor before any pilot"
+}

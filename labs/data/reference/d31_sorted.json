@@ -1,0 +1,22 @@
+{
+ "DD1": {
+  "type": "reversible",
+  "decider": "engineer"
+ },
+ "DD2": {
+  "type": "reversible",
+  "decider": "field supervisor"
+ },
+ "DD3": {
+  "type": "irreversible",
+  "decider": "data owner"
+ },
+ "DD4": {
+  "type": "irreversible",
+  "decider": "director"
+ },
+ "DD5": {
+  "type": "irreversible",
+  "decider": "applications team lead"
+ }
+}

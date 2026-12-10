@@ -1,0 +1,44 @@
+[
+ {
+  "incident": "I1",
+  "first_action": "Agents carry on with the form as today; the proposal panel shows that Balagh is unavailable",
+  "owner": "Applications team lead",
+  "escalate_to": "Director of customer operations",
+  "person_reviews": false
+ },
+ {
+  "incident": "I2",
+  "first_action": "Switch severity proposals off for dialect and voice-note reports; keep location and duplicate proposals on",
+  "owner": "Call-centre agent",
+  "escalate_to": "Field supervisor",
+  "person_reviews": true
+ },
+ {
+  "incident": "I3",
+  "first_action": "Send a crew to the unlinked leak at once, then switch duplicate proposals off until the case is added to the evaluation set",
+  "owner": "Field supervisor",
+  "escalate_to": "Director of customer operations",
+  "person_reviews": true
+ },
+ {
+  "incident": "I4",
+  "first_action": "Run the evaluation set on the new version before any switch; stay on the current version until it passes the release rule",
+  "owner": "Applications team lead",
+  "escalate_to": "Field supervisor",
+  "person_reviews": false
+ },
+ {
+  "incident": "I5",
+  "first_action": "Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile",
+  "owner": "Applications team lead",
+  "escalate_to": "Data owner",
+  "person_reviews": false
+ },
+ {
+  "incident": "I6",
+  "first_action": "Stop sending reports to the model, delete the log entry, and add the missed pattern to the mask test",
+  "owner": "Applications team lead",
+  "escalate_to": "Data owner",
+  "person_reviews": true
+ }
+]

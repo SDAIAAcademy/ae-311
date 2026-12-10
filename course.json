@@ -1,0 +1,789 @@
+{
+ "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+ "engine": "1",
+ "id": "ae-311",
+ "code": "AE-311",
+ "version": "2027.1.0",
+ "lang": "en",
+ "title": {
+  "en": "Shaping the Build: Product Sense and Delivery Practice",
+  "ar": "تحديد ما يُبنى: حسّ المنتج وممارسات التسليم"
+ },
+ "tagline": "Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over",
+ "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",
+ "track": "ai-engineering",
+ "level": 300,
+ "badge": {
+  "name": "AI Engineering",
+  "level": "Associate"
+ },
+ "audience": "Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.",
+ "prerequisites": [
+  "AE-203 Building Applications on Language Models",
+  "AE-204 Software Engineering with Coding Agents",
+  "Has built and demonstrated a working language model application",
+  "Writes a short technical document for a non-technical reader"
+ ],
+ "site": {
+  "url": "https://sdaiaacademy.github.io/ae-311/",
+  "repo": "SDAIAAcademy/ae-311"
+ },
+ "outcomes": [
+  {
+   "id": "LO1",
+   "text": "Analyse a requested AI use case through interviews about past behaviour and a workflow map, and restate the problem where the evidence differs from the request, given the utility's request memo and two role-played staff interviews",
+   "level": "Applied",
+   "evidence": "interview notes, a workflow map with exceptions and a one-paragraph problem statement"
+  },
+  {
+   "id": "LO2",
+   "text": "Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case",
+   "level": "Applied",
+   "evidence": "a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations"
+  },
+  {
+   "id": "LO3",
+   "text": "Test the riskiest assumption with a thin prototype and role-played user sessions, given a coding agent, a free model and the evaluation cases",
+   "level": "Applied",
+   "evidence": "a prototype repository, session notes and a go, change or stop finding"
+  },
+  {
+   "id": "LO4",
+   "text": "Build a value case with cost per successful task, ranges for uncertain inputs and a break-even point, and decide whether to proceed, given the utility's report volumes, staff costs and model prices",
+   "level": "Performance",
+   "evidence": "a value model and a decision with its stated assumptions"
+  },
+  {
+   "id": "LO5",
+   "text": "Deliver a recommendation and a hand-over package to non-technical leadership and the receiving team, given a ten-minute slot before a role-played leadership panel",
+   "level": "Performance",
+   "evidence": "a hand-over pack with runbook, evaluation set, owners and exit criteria, and answers to the panel's questions"
+  }
+ ],
+ "case_study": {
+  "name": "Salsabil Water Utility",
+  "summary": "Salsabil Water Utility is a fictional regional water utility whose director asks for Balagh, an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed."
+ },
+ "format": "intensive",
+ "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+ "hours": {
+  "instruction": 5,
+  "lab": 5,
+  "guided_self_study": 5,
+  "assessment": 1,
+  "capstone": 5
+ },
+ "unit": "day",
+ "days": [
+  {
+   "id": "day1",
+   "kind": "day",
+   "title": "Discover",
+   "deck": "slides/day1.html",
+   "sessions": [
+    {
+     "title": "The engineer's job before code",
+     "outcomes": [
+      "Separate the request, the claims and the assumptions in a memo",
+      "Name the four risks of a product idea",
+      "Choose which assumption to test first and who can test it"
+     ],
+     "lo": [
+      "LO1"
+     ],
+     "lab": {
+      "id": "1.1",
+      "title": "Hidden assumptions in the request memo",
+      "summary": "Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off.",
+      "minutes": 25,
+      "href": "D1_1_request_memo.ipynb",
+      "steps": [
+       {
+        "text": "Read the memo: request, claims, assumptions",
+        "minutes": 5
+       },
+       {
+        "text": "List at least six hidden assumptions",
+        "minutes": 8
+       },
+       {
+        "text": "A test and a source for each",
+        "minutes": 6
+       },
+       {
+        "text": "Rank the three riskiest",
+        "minutes": 4
+       },
+       {
+        "text": "Save the assumption list",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Write the two questions you would send back to the director today"
+     },
+     "summary": "A request is a solution in disguise: separate what is asked, what is claimed and what is assumed"
+    },
+    {
+     "title": "Interviews about past behaviour",
+     "outcomes": [
+      "Ask about a specific past event instead of a wish",
+      "Recognise a leading question and a pitch",
+      "Record facts, numbers and quotes that contradict the request"
+     ],
+     "lo": [
+      "LO1"
+     ],
+     "lab": {
+      "id": "1.2",
+      "title": "Two interviews about last week",
+      "summary": "Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off.",
+      "minutes": 25,
+      "href": "D1_2_interviews.ipynb",
+      "steps": [
+       {
+        "text": "Plan the questions for both people",
+        "minutes": 4
+       },
+       {
+        "text": "Interview the call-centre agent",
+        "minutes": 7
+       },
+       {
+        "text": "Interview the field supervisor",
+        "minutes": 7
+       },
+       {
+        "text": "Notes: facts, and three contradictions with the memo",
+        "minutes": 5
+       },
+       {
+        "text": "Save the interview notes",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Ask each of them one question about a wish and compare what you learn"
+     },
+     "summary": "People describe wishes politely and the past accurately: ask about last week"
+    },
+    {
+     "title": "Workflows and their exceptions",
+     "outcomes": [
+      "Map a workflow as steps, actors, systems and hand-offs",
+      "Measure how often each exception happens",
+      "Mark where AI could help or harm, and who is harmed"
+     ],
+     "lo": [
+      "LO1"
+     ],
+     "lab": {
+      "id": "1.3",
+      "title": "The leak-report workflow and its exceptions",
+      "summary": "Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off.",
+      "minutes": 25,
+      "href": "D1_3_workflow_map.ipynb",
+      "steps": [
+       {
+        "text": "Read the observation notes",
+        "minutes": 4
+       },
+       {
+        "text": "List the steps, actors and hand-offs",
+        "minutes": 7
+       },
+       {
+        "text": "Measure five exceptions in the reports",
+        "minutes": 6
+       },
+       {
+        "text": "Mark help and harm, and who is harmed",
+        "minutes": 6
+       },
+       {
+        "text": "Save the map",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Draw the map in a diagram tool and add the night shift"
+     },
+     "summary": "The happy path hides the cost: map the steps, the hand-offs and the exceptions, with counts"
+    },
+    {
+     "title": "Choosing the problem",
+     "outcomes": [
+      "Score use cases on value, feasibility, data and risk",
+      "Reject a use case in writing, with evidence",
+      "State the problem in one paragraph that differs from the request where the evidence does"
+     ],
+     "lo": [
+      "LO1"
+     ],
+     "lab": {
+      "id": "1.4",
+      "title": "Three candidates, one rejected",
+      "summary": "Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off.",
+      "minutes": 25,
+      "href": "D1_4_use_cases.ipynb",
+      "steps": [
+       {
+        "text": "Read the three candidates and the evidence",
+        "minutes": 4
+       },
+       {
+        "text": "Score each on four criteria",
+        "minutes": 8
+       },
+       {
+        "text": "Reject one in writing",
+        "minutes": 5
+       },
+       {
+        "text": "Write the problem statement",
+        "minutes": 6
+       },
+       {
+        "text": "Save the selection record",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Write the sentence that would make you reopen the rejected candidate"
+     },
+     "summary": "Score candidates on evidence, reject one in writing and state the problem in a paragraph"
+    }
+   ],
+   "subtitle": "From a request to a problem worth solving, on evidence"
+  },
+  {
+   "id": "day2",
+   "kind": "day",
+   "title": "Specify and test",
+   "deck": "slides/day2.html",
+   "sessions": [
+    {
+     "title": "Specification as the deliverable",
+     "outcomes": [
+      "State the problem and the users of a use case",
+      "Write non-goals that remove work and risk",
+      "Write constraints that can be measured"
+     ],
+     "lo": [
+      "LO2"
+     ],
+     "lab": {
+      "id": "2.1",
+      "title": "Problem, users, non-goals, constraints",
+      "summary": "Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing.",
+      "minutes": 25,
+      "href": "D2_1_specification.ipynb",
+      "steps": [
+       {
+        "text": "Read the problem statement and the template",
+        "minutes": 3
+       },
+       {
+        "text": "Problem and users",
+        "minutes": 7
+       },
+       {
+        "text": "Non-goals",
+        "minutes": 5
+       },
+       {
+        "text": "Constraints with numbers",
+        "minutes": 6
+       },
+       {
+        "text": "Answer the tutor's questions and save",
+        "minutes": 4
+       }
+      ],
+      "stretch": "Add the open questions section, each with an owner"
+     },
+     "summary": "The specification is what you deliver: problem, users, non-goals and constraints a builder can test"
+    },
+    {
+     "title": "Acceptance criteria as evaluation cases",
+     "outcomes": [
+      "Turn an acceptance criterion into cases with expected results",
+      "Cover Arabic, English, mixed text and escalations",
+      "Show that the case set fails a trivial baseline"
+     ],
+     "lo": [
+      "LO2"
+     ],
+     "lab": {
+      "id": "2.2",
+      "title": "Ten cases in Arabic and English",
+      "summary": "Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor.",
+      "minutes": 25,
+      "href": "D2_2_evaluation_cases.ipynb",
+      "steps": [
+       {
+        "text": "Read the criteria and the six seed cases",
+        "minutes": 4
+       },
+       {
+        "text": "Write four cases or more",
+        "minutes": 10
+       },
+       {
+        "text": "Check the form and the coverage",
+        "minutes": 4
+       },
+       {
+        "text": "Run the keyword baseline on your set",
+        "minutes": 5
+       },
+       {
+        "text": "Save the case set",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Write one case in which the right output is to link nothing"
+     },
+     "summary": "A criterion you cannot run is a wish: write each one as cases with an expected result"
+    },
+    {
+     "title": "Data, permissions and classification",
+     "outcomes": [
+      "Classify data items with the four national levels",
+      "Record what may leave the utility for each flow",
+      "Test a mask and state what it does not catch"
+     ],
+     "lo": [
+      "LO2"
+     ],
+     "lab": {
+      "id": "2.3",
+      "title": "Classify the data and record what leaves",
+      "summary": "Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.",
+      "minutes": 25,
+      "href": "D2_3_data_classification.ipynb",
+      "steps": [
+       {
+        "text": "Read the fourteen data items",
+        "minutes": 4
+       },
+       {
+        "text": "Classify each one",
+        "minutes": 8
+       },
+       {
+        "text": "Record what leaves in three flows",
+        "minutes": 6
+       },
+       {
+        "text": "Write and test the mask",
+        "minutes": 5
+       },
+       {
+        "text": "Save the data record",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Say what the log of the prototype may keep, and for how long"
+     },
+     "summary": "Classify every data item, decide what may leave the utility, and mask before anything does"
+    },
+    {
+     "title": "Prototype the riskiest assumption",
+     "outcomes": [
+      "Name the riskiest assumption and the result that would refute it",
+      "Brief a coding agent to build one thin path",
+      "Report a go, change or stop finding from cases and a user session"
+     ],
+     "lo": [
+      "LO3"
+     ],
+     "lab": {
+      "id": "2.4",
+      "title": "A thin prototype on three cases",
+      "summary": "Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full.",
+      "minutes": 25,
+      "href": "D2_4_thin_prototype.ipynb",
+      "steps": [
+       {
+        "text": "Name the riskiest assumption and its test",
+        "minutes": 4
+       },
+       {
+        "text": "Brief the coding agent and build",
+        "minutes": 9
+       },
+       {
+        "text": "Run the three cases",
+        "minutes": 5
+       },
+       {
+        "text": "Role-play the user session with a partner",
+        "minutes": 3
+       },
+       {
+        "text": "Write the finding and commit",
+        "minutes": 4
+       }
+      ],
+      "stretch": "Run the six seed cases and report the pass rate by language"
+     },
+     "summary": "Build only what answers the question that could stop the project, and say what you found"
+    }
+   ],
+   "subtitle": "A specification another engineer can build from, and one test of what could sink it"
+  },
+  {
+   "id": "day3",
+   "kind": "day",
+   "title": "Decide, communicate and hand over",
+   "deck": "slides/day3.html",
+   "sessions": [
+    {
+     "title": "Minimum viable decisions",
+     "outcomes": [
+      "Tell a reversible decision from an irreversible one",
+      "Name who decides each kind",
+      "Write a decision record with options and a trigger to revisit"
+     ],
+     "lo": [
+      "LO3"
+     ],
+     "lab": {
+      "id": "3.1",
+      "title": "Five decisions, one record",
+      "summary": "Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.",
+      "minutes": 25,
+      "href": "D3_1_decisions.ipynb",
+      "steps": [
+       {
+        "text": "Read the five decisions",
+        "minutes": 3
+       },
+       {
+        "text": "Sort them and name who decides",
+        "minutes": 7
+       },
+       {
+        "text": "Write the decision record",
+        "minutes": 10
+       },
+       {
+        "text": "Check the record",
+        "minutes": 3
+       },
+       {
+        "text": "Save the record",
+        "minutes": 2
+       }
+      ],
+      "stretch": "Write the record of the decision you would refuse to take alone"
+     },
+     "summary": "Decide late what is cheap to change, decide carefully what is not, and write down why"
+    },
+    {
+     "title": "The value case",
+     "outcomes": [
+      "Compute the cost per successful task",
+      "Give ranges and a break-even point instead of one number",
+      "Decide whether to proceed, with the assumptions stated"
+     ],
+     "lo": [
+      "LO4"
+     ],
+     "lab": {
+      "id": "3.2",
+      "title": "The value case with ranges",
+      "summary": "Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed.",
+      "minutes": 25,
+      "href": "D3_2_value_case.ipynb",
+      "steps": [
+       {
+        "text": "Read the inputs: measured and uncertain",
+        "minutes": 3
+       },
+       {
+        "text": "Cost per successful task",
+        "minutes": 6
+       },
+       {
+        "text": "Monthly net and break-even",
+        "minutes": 6
+       },
+       {
+        "text": "Low, base, high and the simulation",
+        "minutes": 5
+       },
+       {
+        "text": "Decide, state assumptions, save",
+        "minutes": 5
+       }
+      ],
+      "stretch": "Find the success rate at which the base case breaks even"
+     },
+     "summary": "Cost per successful task, benefit per task, ranges for what is uncertain and the volume at which it pays"
+    },
+    {
+     "title": "Talking to leaders",
+     "outcomes": [
+      "Lead with the recommendation and the ask",
+      "Say plainly what the system cannot do",
+      "Use only numbers a reader can trace"
+     ],
+     "lo": [
+      "LO5"
+     ],
+     "lab": {
+      "id": "3.3",
+      "title": "One page for the director",
+      "summary": "Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack.",
+      "minutes": 25,
+      "href": "D3_3_leader_update.ipynb",
+      "steps": [
+       {
+        "text": "Read the evidence pack",
+        "minutes": 3
+       },
+       {
+        "text": "Headline and ask",
+        "minutes": 6
+       },
+       {
+        "text": "What works, with numbers",
+        "minutes": 6
+       },
+       {
+        "text": "What does not, and what it cannot do",
+        "minutes": 6
+       },
+       {
+        "text": "Trace the numbers and save",
+        "minutes": 4
+       }
+      ],
+      "stretch": "Write the three questions the finance lead will ask, with your answers"
+     },
+     "summary": "One page a director can act on: the answer first, what works, what does not, and the ask"
+    },
+    {
+     "title": "Hand-over",
+     "outcomes": [
+      "Write runbook entries with a trigger, a first action and an owner",
+      "Assign owners inside the receiving team",
+      "Write exit criteria and state when a person must review"
+     ],
+     "lo": [
+      "LO5"
+     ],
+     "lab": {
+      "id": "3.4",
+      "title": "Runbook, owners, exit criteria",
+      "summary": "Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement.",
+      "minutes": 25,
+      "href": "D3_4_handover.ipynb",
+      "steps": [
+       {
+        "text": "Read the incidents and the team",
+        "minutes": 3
+       },
+       {
+        "text": "Runbook entries",
+        "minutes": 8
+       },
+       {
+        "text": "Owners",
+        "minutes": 4
+       },
+       {
+        "text": "Exit criteria and human review",
+        "minutes": 6
+       },
+       {
+        "text": "Choose the capstone engagement and save",
+        "minutes": 4
+       }
+      ],
+      "stretch": "Plan a one-hour training session for the agents"
+     },
+     "summary": "A system is handed over when its new owners can run it, check it and switch it off"
+    }
+   ],
+   "subtitle": "Decide with numbers and ranges, tell leaders plainly, and leave a system others can run"
+  },
+  {
+   "id": "capstone",
+   "kind": "capstone",
+   "title": "Capstone project presentations",
+   "deck": "slides/capstone.html",
+   "subtitle": "A ten-minute recommendation to the leadership panel, then five minutes of questions"
+  }
+ ],
+ "capstone": {
+  "summary": "A specification, prototype repository, value model and hand-over package for the utility case or a similar case the participant brings, presented as a ten-minute recommendation to a role-played leadership panel with questions",
+  "submission": "A link to a public GitHub repository holding the specification with its evaluation cases, the prototype, the value model and the hand-over pack; no real personal data and no secret in it",
+  "talk_minutes": 10,
+  "rubric": [
+   {
+    "criterion": "Problem framing",
+    "weight": 20
+   },
+   {
+    "criterion": "Specification and evaluation cases",
+    "weight": 25
+   },
+   {
+    "criterion": "Prototype evidence",
+    "weight": 15
+   },
+   {
+    "criterion": "Value case",
+    "weight": 20
+   },
+   {
+    "criterion": "Hand-over",
+    "weight": 20
+   }
+  ],
+  "qa_minutes": 5
+ },
+ "labs": {
+  "kind": "notebooks",
+  "base": "labs/"
+ },
+ "tools": [
+  {
+   "slot": "Coding agent",
+   "examples": [
+    "OpenCode",
+    "goose",
+    "any commercial coding agent the data rules allow"
+   ]
+  },
+  {
+   "slot": "Language model access",
+   "examples": [
+    "a locally served open-weight model",
+    "any commercial API"
+   ]
+  },
+  {
+   "slot": "Workflow mapping",
+   "examples": [
+    "Excalidraw",
+    "bpmn.io"
+   ]
+  },
+  {
+   "slot": "Value modelling",
+   "examples": [
+    "a spreadsheet",
+    "a Python notebook"
+   ]
+  },
+  {
+   "slot": "Specifications and decision records",
+   "examples": [
+    "Markdown files in the repository",
+    "any team wiki"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "group": "Discovery and interviews",
+   "items": [
+    {
+     "title": "Rob Fitzpatrick: The Mom Test",
+     "url": "https://www.momtestbook.com/"
+    },
+    {
+     "title": "Nielsen Norman Group: Interviewing Users",
+     "url": "https://www.nngroup.com/articles/interviewing-users/"
+    },
+    {
+     "title": "Teresa Torres: Why You Are Asking the Wrong Customer Interview Questions",
+     "url": "https://www.producttalk.org/2021/08/customer-interview-questions/"
+    }
+   ]
+  },
+  {
+   "group": "Decisions and hand-over",
+   "items": [
+    {
+     "title": "Michael Nygard: Documenting Architecture Decisions",
+     "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+    },
+    {
+     "title": "Architectural Decision Records (adr.github.io)",
+     "url": "https://adr.github.io/"
+    },
+    {
+     "title": "Google SRE Workbook: On-Call",
+     "url": "https://sre.google/workbook/on-call/"
+    },
+    {
+     "title": "Google SRE Book: Emergency Response",
+     "url": "https://sre.google/sre-book/emergency-response/"
+    }
+   ]
+  },
+  {
+   "group": "Tools",
+   "items": [
+    {
+     "title": "OpenCode: documentation",
+     "url": "https://opencode.ai/docs/"
+    },
+    {
+     "title": "goose: documentation",
+     "url": "https://goose-docs.ai/"
+    },
+    {
+     "title": "Excalidraw",
+     "url": "https://excalidraw.com/"
+    },
+    {
+     "title": "bpmn.io",
+     "url": "https://bpmn.io/"
+    },
+    {
+     "title": "OpenRouter: free models",
+     "url": "https://openrouter.ai/models?max_price=0"
+    },
+    {
+     "title": "OpenRouter: rate limits",
+     "url": "https://openrouter.ai/docs/api-reference/limits"
+    },
+    {
+     "title": "uv",
+     "url": "https://docs.astral.sh/uv/"
+    }
+   ]
+  },
+  {
+   "group": "National references",
+   "items": [
+    {
+     "title": "SDAIA: AI Adoption Framework",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf"
+    },
+    {
+     "title": "NDMO: Data Classification Policy",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+    },
+    {
+     "title": "Personal Data Protection Law",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+    },
+    {
+     "title": "Implementing Regulation of the Personal Data Protection Law",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+    },
+    {
+     "title": "SDAIA: Generative AI Guideline for Government",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf"
+    },
+    {
+     "title": "SDAIA: Principles of AI Ethics",
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+    }
+   ]
+  }
+ ]
+}

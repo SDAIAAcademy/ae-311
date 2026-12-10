@@ -1,0 +1,22 @@
+[
+ {
+  "who": "Call-centre agents",
+  "role": "primary",
+  "does": "See a proposal beside the ticket form and confirm or correct it before saving"
+ },
+ {
+  "who": "Field supervisor",
+  "role": "secondary",
+  "does": "Receives escalations at once and reads proposed links and severities in the morning list"
+ },
+ {
+  "who": "Households that report a leak",
+  "role": "affected",
+  "does": "Never see Balagh; an accepted wrong proposal decides how long they wait"
+ },
+ {
+  "who": "Applications team",
+  "role": "operates",
+  "does": "Runs it, watches its quality and can switch it off"
+ }
+]

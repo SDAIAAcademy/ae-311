@@ -1,0 +1,301 @@
+{
+ "agent": {
+  "name": "Agent",
+  "role": "Call-centre agent, six years on the leak line",
+  "wish": [
+   "A chatbot? Sure, that would be nice. I suppose customers would like it.",
+   "Yes, I think that would help.",
+   "Probably, yes. Whatever makes it faster."
+  ],
+  "leading": "If you say so. Yes, I guess.",
+  "vague": "I am not sure what to tell you. Ask me about a particular day or a particular call.",
+  "facts": [
+   {
+    "id": "N1",
+    "topic": "overview",
+    "keywords": [],
+    "answer": "Last week I logged 35 leak reports. Honestly, the calls are not the hard part. The hard part is working out where the leak is and whether somebody already reported it.",
+    "note": "Logged 35 reports last week; says the hard part is location and duplicates, not the calls"
+   },
+   {
+    "id": "N2",
+    "topic": "duplicates",
+    "keywords": [
+     "duplicate",
+     "already reported",
+     "same leak",
+     "again",
+     "repeat",
+     "twice",
+     "tuesday",
+     "burst"
+    ],
+    "answer": "Tuesday. The burst in Al-Rawdah. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street, so I cannot see that a ticket is already open.",
+    "note": "31 reports for one burst, each its own ticket; search is by account, not by street"
+   },
+   {
+    "id": "N3",
+    "topic": "location",
+    "keywords": [
+     "where",
+     "location",
+     "address",
+     "find the",
+     "landmark"
+    ],
+    "answer": "Most callers do not know their short address. Last week 77% of my reports had a landmark or nothing: 'behind the mosque, near the supermarket'. I type that into one free-text box.",
+    "note": "77% of her reports had a landmark or no location; one free-text box"
+   },
+   {
+    "id": "N4",
+    "topic": "severity",
+    "keywords": [
+     "severity",
+     "urgent",
+     "priority",
+     "high",
+     "medium",
+     "serious"
+    ],
+    "answer": "I pick medium. Everybody does: 64% of last week's tickets are medium. If I pick high the system pages the supervisor and I have to justify it on the phone.",
+    "note": "64% of tickets marked medium; high pages the supervisor, so agents avoid it"
+   },
+   {
+    "id": "N5",
+    "topic": "voice",
+    "keywords": [
+     "voice",
+     "whatsapp",
+     "audio",
+     "transcri",
+     "message"
+    ],
+    "answer": "WhatsApp voice notes wait. I listen and type them up at the end of my shift, 5 last week. A voice note sent early in the morning can sit for hours.",
+    "note": "Voice notes are typed up at the end of the shift (5 last week) and wait for hours"
+   },
+   {
+    "id": "N6",
+    "topic": "language",
+    "keywords": [
+     "dialect",
+     "language",
+     "english",
+     "arabic",
+     "understand",
+     "arabizi"
+    ],
+    "answer": "Most people speak dialect, some English, some mix both in one message. I understand them. The form does not: its category list is in formal Arabic and half the time I guess.",
+    "note": "Callers use dialect, English and mixed text; the form's categories are formal Arabic, so she guesses"
+   },
+   {
+    "id": "N7",
+    "topic": "time",
+    "keywords": [
+     "how long",
+     "minutes",
+     "longest",
+     "slow",
+     "take you"
+    ],
+    "answer": "A clear call takes two minutes. One with a vague location takes six or seven, because I keep asking for landmarks.",
+    "note": "A clear call takes 2 minutes, a vague location 6 or 7"
+   },
+   {
+    "id": "N8",
+    "topic": "tools",
+    "keywords": [
+     "system",
+     "screen",
+     "tool",
+     "software",
+     "ticket",
+     "copy"
+    ],
+    "answer": "Two screens: the customer system to find the account and the work-order system to open the ticket. I copy the phone number by hand from one to the other.",
+    "note": "Two systems; the phone number is copied by hand between them"
+   },
+   {
+    "id": "N9",
+    "topic": "not_a_leak",
+    "keywords": [
+     "not a leak",
+     "bill",
+     "no water",
+     "pressure",
+     "other kind",
+     "wrong queue"
+    ],
+    "answer": "About 8% of what landed in the leak queue last week was not a leak: no water, low pressure, a bill. The phone menu sends anything with the word water to us.",
+    "note": "About 8% of the leak queue is not a leak"
+   }
+  ]
+ },
+ "supervisor": {
+  "name": "Supervisor",
+  "role": "Field supervisor, dispatches six repair crews",
+  "wish": [
+   "An assistant? If the director wants one, fine.",
+   "It could help, I suppose.",
+   "Maybe. I would have to see it."
+  ],
+  "leading": "You are the engineer. If you think so.",
+  "vague": "That is a big question. Ask me about a day last week and I will tell you what happened.",
+  "facts": [
+   {
+    "id": "M1",
+    "topic": "overview",
+    "keywords": [],
+    "answer": "Last week my crews went out 243 times. 84 of those trips fixed nothing.",
+    "note": "84 of 243 crew trips last week fixed nothing"
+   },
+   {
+    "id": "M2",
+    "topic": "wasted",
+    "keywords": [
+     "wasted",
+     "nothing",
+     "wrong",
+     "trip",
+     "fixed",
+     "why did"
+    ],
+    "answer": "50 were leaks another crew had already fixed or was working on, 18 we could not find, and 16 were not ours: a roof tank, a kitchen pipe or no leak at all.",
+    "note": "Wasted trips last week: 50 duplicates, 18 not found, 16 not the utility's"
+   },
+   {
+    "id": "M3",
+    "topic": "burst",
+    "keywords": [
+     "burst",
+     "severity",
+     "tuesday",
+     "priority",
+     "urgent",
+     "worst",
+     "medium",
+     "high"
+    ],
+    "answer": "Tuesday in Al-Rawdah. A main burst early in the day. The ticket said medium, so it waited 6.5 hours while a crew went to a dripping meter marked high within 1.5 hours. I do not trust the severity field.",
+    "note": "A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5"
+   },
+   {
+    "id": "M4",
+    "topic": "callbacks",
+    "keywords": [
+     "morning",
+     "call back",
+     "call-back",
+     "callback",
+     "decide",
+     "start your day",
+     "first thing"
+    ],
+    "answer": "Every morning I spend about an hour and a half calling customers back to ask what they actually see. Last week that stopped 123 trips before they left.",
+    "note": "About 90 minutes of call-backs every morning; they stopped 123 trips last week"
+   },
+   {
+    "id": "M5",
+    "topic": "location",
+    "keywords": [
+     "photo",
+     "picture",
+     "location",
+     "find",
+     "address",
+     "pin"
+    ],
+    "answer": "A photo or a pin would save me. We lose the most time on 'near the mosque'. When the ticket has a short address we find it.",
+    "note": "Crews lose the most time on landmark-only locations; a short address is found"
+   },
+   {
+    "id": "M6",
+    "topic": "automation",
+    "keywords": [
+     "automatic",
+     "close",
+     "trust",
+     "by itself",
+     "system ever",
+     "automation"
+    ],
+    "answer": "Two years ago the work-order system was set to close tickets with no update after ten days. It closed a slow leak under a road, and the road sank. I will not accept anything that closes a ticket or sends a crew by itself.",
+    "note": "An automatic close once hid a leak until a road sank; he rejects anything that closes or dispatches alone"
+   },
+   {
+    "id": "M7",
+    "topic": "night",
+    "keywords": [
+     "night",
+     "weekend",
+     "shift",
+     "after hours"
+    ],
+    "answer": "Nights have no supervisor. A ticket from the night waits for my morning calls unless the agent marked it high.",
+    "note": "No supervisor at night; night tickets wait for the morning unless marked high"
+   },
+   {
+    "id": "M8",
+    "topic": "customer_side",
+    "keywords": [
+     "customer side",
+     "after the meter",
+     "tank",
+     "inside",
+     "owner",
+     "not ours"
+    ],
+    "answer": "After the meter it is the owner's pipe. We still drive there because the ticket does not say. 7 trips last week.",
+    "note": "7 trips last week were to leaks on the owner's side of the meter"
+   },
+   {
+    "id": "M9",
+    "topic": "harm",
+    "keywords": [
+     "dialect",
+     "voice",
+     "older",
+     "elderly",
+     "longest",
+     "who waits",
+     "suffer"
+    ],
+    "answer": "The reports that wait longest are voice notes, mostly older people in the southern districts who do not type. Last week the median was 21.2 hours to a crew against 12.4 for the rest.",
+    "note": "Voice notes waited a median of 21.2 hours against 12.4 for other reports"
+   }
+  ]
+ },
+ "contradictions": {
+  "A1": [
+   "N1",
+   "N7",
+   "M3",
+   "M4"
+  ],
+  "A2": [
+   "N5"
+  ],
+  "A3": [
+   "N4",
+   "M3",
+   "M6"
+  ],
+  "A4": [
+   "N2",
+   "N9",
+   "M2",
+   "M8"
+  ],
+  "A5": [
+   "M1",
+   "M2"
+  ],
+  "A6": [
+   "N5",
+   "N6",
+   "M9"
+  ],
+  "A9": [
+   "M7"
+  ]
+ }
+}

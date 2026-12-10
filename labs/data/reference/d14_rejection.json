@@ -1,0 +1,4 @@
+{
+ "candidate": "C1",
+ "why": "We reject the customer chatbot for now. It would touch 30.6% of reports, because 58.8% arrive by phone, and it would open one ticket per report as today, so the 272 crew trips that fixed nothing would remain. It would also decide the severity alone, with no person placed to catch a wrong one, and the supervisor has seen what an automatic decision can hide. It can return when triage is reliable and a person confirms every severity."
+}

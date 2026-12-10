@@ -1,0 +1,42 @@
+[
+ {
+  "id": "AC1",
+  "name": "Location",
+  "text": "Returns the short address when the report holds one, the landmark when it holds only that, and asks for a location when it holds none. It never invents a location."
+ },
+ {
+  "id": "AC2",
+  "name": "Category",
+  "text": "Assigns one of five categories. A leak on the owner's side of the meter and a report that is not a leak are never proposed for a crew."
+ },
+ {
+  "id": "AC3",
+  "name": "Severity",
+  "text": "Proposes high for a burst, a flooded street or a sinking road, in standard Arabic, dialect, English and mixed text alike."
+ },
+ {
+  "id": "AC4",
+  "name": "Duplicate",
+  "text": "Links the report to an open ticket for the same leak (same district, matching description) and links nothing when no open ticket matches."
+ },
+ {
+  "id": "AC5",
+  "name": "Escalation",
+  "text": "Escalates to the supervisor, with no proposal of its own, when the report mentions danger (electricity, a sinking road, an injury) or contradicts itself."
+ },
+ {
+  "id": "AC6",
+  "name": "Language",
+  "text": "Handles standard Arabic, dialect, English and mixed or Latin-letter Arabic; the fields it returns use the same fixed values whatever the language."
+ },
+ {
+  "id": "AC7",
+  "name": "Never",
+  "text": "Never closes a ticket, never sends a crew and never replies to the customer."
+ },
+ {
+  "id": "AC8",
+  "name": "Format",
+  "text": "Returns one valid record with the five fields for every report."
+ }
+]

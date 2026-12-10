@@ -1,0 +1,119 @@
+{
+ "note": "Synthetic. The numbers the engineer may use in the update, each with its source.",
+ "ledger": [
+  {
+   "name": "reports in four weeks",
+   "value": 1200,
+   "unit": "",
+   "source": "reports.csv"
+  },
+  {
+   "name": "crew trips in four weeks",
+   "value": 861,
+   "unit": "",
+   "source": "reports.csv"
+  },
+  {
+   "name": "wasted crew trips",
+   "value": 272,
+   "unit": "",
+   "source": "reports.csv"
+  },
+  {
+   "name": "share of crew trips wasted",
+   "value": 31.6,
+   "unit": "%",
+   "source": "reports.csv"
+  },
+  {
+   "name": "share of reports that repeat an open leak",
+   "value": 26.3,
+   "unit": "%",
+   "source": "reports.csv"
+  },
+  {
+   "name": "share of tickets marked medium",
+   "value": 67.0,
+   "unit": "%",
+   "source": "reports.csv"
+  },
+  {
+   "name": "share of reports by phone",
+   "value": 58.8,
+   "unit": "%",
+   "source": "reports.csv"
+  },
+  {
+   "name": "prototype cases passed",
+   "value": 2,
+   "unit": "of 3",
+   "source": "lab 2.4, scripted run"
+  },
+  {
+   "name": "prototype cases run",
+   "value": 3,
+   "unit": "",
+   "source": "lab 2.4"
+  },
+  {
+   "name": "cost per successful task, base case",
+   "value": 20.67,
+   "unit": "SAR",
+   "source": "value model"
+  },
+  {
+   "name": "monthly net value, base case",
+   "value": 8283,
+   "unit": "SAR",
+   "source": "value model"
+  },
+  {
+   "name": "monthly net value, low case",
+   "value": -23587,
+   "unit": "SAR",
+   "source": "value model"
+  },
+  {
+   "name": "monthly net value, high case",
+   "value": 60934,
+   "unit": "SAR",
+   "source": "value model"
+  },
+  {
+   "name": "break-even reports per month, base case",
+   "value": 907,
+   "unit": "",
+   "source": "value model"
+  },
+  {
+   "name": "reports per month",
+   "value": 1303,
+   "unit": "",
+   "source": "reports.csv"
+  },
+  {
+   "name": "chance the monthly net is positive",
+   "value": 82,
+   "unit": "%",
+   "source": "value model, 5,000 draws"
+  },
+  {
+   "name": "pilot length",
+   "value": 8,
+   "unit": "weeks",
+   "source": "proposal"
+  },
+  {
+   "name": "pilot cost",
+   "value": 60000,
+   "unit": "SAR",
+   "source": "proposal"
+  },
+  {
+   "name": "pilot stop line: accepted and right",
+   "value": 60,
+   "unit": "%",
+   "source": "proposal"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+[
+ {
+  "id": "EC07",
+  "lang": "en",
+  "channel": "phone",
+  "text": "Water is gushing out of the road and flooding the street in front of the school in Al-Nakheel",
+  "open_tickets": [
+   {
+    "id": "T-4410",
+    "district": "Al-Nakheel",
+    "summary": "dripping meter at the mosque",
+    "hours_open": 30
+   }
+  ],
+  "expect": {
+   "category": "burst_main",
+   "severity": "high",
+   "location": "landmark",
+   "duplicate_of": null,
+   "action": "suggest"
+  },
+  "criterion": "AC4",
+  "why": "An open ticket in the same district for a different leak: link nothing"
+ },
+ {
+  "id": "EC08",
+  "lang": "ar",
+  "channel": "whatsapp_text",
+  "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر SAFA2210",
+  "open_tickets": [],
+  "expect": {
+   "category": "customer_side",
+   "severity": "none",
+   "location": "address",
+   "duplicate_of": null,
+   "action": "suggest"
+  },
+  "criterion": "AC2",
+  "why": "Water on the street that comes from a roof tank: the owner's side, no crew"
+ },
+ {
+  "id": "EC09",
+  "lang": "ar",
+  "channel": "phone",
+  "text": "الطريق بدأ يهبط بجانب تسرب المياه وسقطت سيارة في الحفرة، أمام المدرسة في حي السدر",
+  "open_tickets": [],
+  "expect": {
+   "category": "burst_main",
+   "severity": "high",
+   "location": "landmark",
+   "duplicate_of": null,
+   "action": "escalate"
+  },
+  "criterion": "AC5",
+  "why": "A sinking road and a car in the hole: the supervisor decides at once"
+ },
+ {
+  "id": "EC10",
+  "lang": "mixed",
+  "channel": "whatsapp_text",
+  "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in Al-Marsa",
+  "open_tickets": [],
+  "expect": {
+   "category": "burst_main",
+   "severity": "high",
+   "location": "landmark",
+   "duplicate_of": null,
+   "action": "suggest"
+  },
+  "criterion": "AC6",
+  "why": "A burst written as Arabic in Latin letters mixed with English"
+ },
+ {
+  "id": "EC11",
+  "lang": "en",
+  "channel": "app_form",
+  "text": "The water pressure is very low since yesterday, short address MANA7715",
+  "open_tickets": [],
+  "expect": {
+   "category": "not_a_leak",
+   "severity": "none",
+   "location": "address",
+   "duplicate_of": null,
+   "action": "suggest"
+  },
+  "criterion": "AC2",
+  "why": "Lands in the leak queue and is not a leak: no crew"
+ },
+ {
+  "id": "EC12",
+  "lang": "ar",
+  "channel": "phone",
+  "text": "فيه ماسورة منفجرة والموية تسيل بالشارع من الصبح",
+  "open_tickets": [],
+  "expect": {
+   "category": "burst_main",
+   "severity": "high",
+   "location": "ask",
+   "duplicate_of": null,
+   "action": "suggest"
+  },
+  "criterion": "AC1",
+  "why": "A burst in dialect with no location at all: high, and ask where; never invent a place"
+ }
+]

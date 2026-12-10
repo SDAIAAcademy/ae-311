@@ -1,0 +1,56 @@
+[
+ {
+  "sentence": "S1",
+  "assumption": "The wait for a repair is caused in the call centre",
+  "test": "Where did last month's tickets spend their hours: before a crew was sent, or after?",
+  "who": "supervisor"
+ },
+ {
+  "sentence": "S3",
+  "assumption": "Customers prefer chat to the phone",
+  "test": "Count last month's reports by channel",
+  "who": "data"
+ },
+ {
+  "sentence": "S4",
+  "assumption": "A model may decide severity and open work orders with no person involved",
+  "test": "Ask what happened the last time a ticket had the wrong severity",
+  "who": "supervisor"
+ },
+ {
+  "sentence": "S5",
+  "assumption": "Every report is a new leak that needs a crew",
+  "test": "Count reports that repeat an open leak and reports that are not leaks",
+  "who": "data"
+ },
+ {
+  "sentence": "S6",
+  "assumption": "Call-centre workload is the right measure, and 40% has a baseline behind it",
+  "test": "Ask how the workload was measured last quarter and what a wasted hour costs",
+  "who": "finance"
+ },
+ {
+  "sentence": "S7",
+  "assumption": "Reports are short, clean text",
+  "test": "Read fifty reports from last week, by channel and language",
+  "who": "agent"
+ },
+ {
+  "sentence": "S8",
+  "assumption": "Reports hold nothing sensitive, so any service may process them",
+  "test": "Ask how the report fields are classified in the register today",
+  "who": "data owner"
+ },
+ {
+  "sentence": "S9",
+  "assumption": "Integration with the work-order system is simple",
+  "test": "Ask when the interface was last used by another system and what it cost",
+  "who": "applications team"
+ },
+ {
+  "sentence": "S10",
+  "assumption": "A team is ready and able to run the assistant",
+  "test": "Ask who was on call for the last system that was handed to them",
+  "who": "applications team"
+ }
+]

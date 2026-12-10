@@ -1,0 +1,546 @@
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome the room. Quick poll: who has built something that worked and was never used? Keep two of the stories; you will return to them in Session 1. This is a 300-level course: everyone here has built a language model application (AE-203) and worked with a coding agent (AE-204). This course is about the days before the code and the days after it.</p></aside>
+</section>
+
+<section class="slide" id="three-days-one-engagement" data-label="The course">
+  <div class="kicker">The course at a glance</div>
+  <h2>Three days, one engagement, and a recommendation to a panel</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Day 1 · Discover</h4><p class="small mb0">A request memo, two interviews about last week, a workflow with its exceptions, one use case chosen and one rejected.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Specify and test</h4><p class="small mb0">The specification, acceptance criteria as evaluation cases, data classification, a thin prototype of the riskiest assumption.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Decide and hand over</h4><p class="small mb0">Decision records, a value case with ranges, one page for the director, a runbook with owners and exit criteria.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Day 4 · Capstone.</b> A specification, a prototype, a value model and a hand-over pack, recommended in ten minutes to a panel playing the director, the finance lead and the data owner.</div>
+  <aside class="notes"><p>One sentence per day. Say what is assessed: a supervised check without AI (critique a flawed specification, compute a small value case), the capstone package on five criteria, and the live recommendation with questions. Each lab today produces a piece of the capstone's first criterion, problem framing.</p></aside>
+</section>
+
+<section class="slide" id="how-we-work" data-label="How we work">
+  <div class="kicker">How this course works</div>
+  <h2>Evidence before opinion, documents before code</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>You play the engineer</h4><p class="small mb0">The AI engineer, sent to a utility that already knows what it wants.</p></div>
+    <div class="card c-teal"><h4>Every lab leaves a document</h4><p class="small mb0">An assumption list, notes, a map, a specification, cases, a value model, a runbook. They are the deliverables.</p></div>
+    <div class="card c-coral"><h4>Each lab starts fresh</h4><p class="small mb0">Every lab loads a supplied file. Nobody is stuck because an earlier lab was not finished.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>AI policy.</b> Day 1 is AI-off. Day 2: an assistant may question your specification, not write it; a coding agent builds the prototype and you defend it. Day 3: an assistant may review; you own every number.</div>
+  <aside class="notes"><p>Say the AI policy aloud and why: the supervised check asks for exactly today's skills with no assistant. The policy comes from the course definition, not from the trainer. On Day 2 the tutor in the notebook only asks questions; if a participant asks a chat assistant to write the specification, they lose the practice the capstone needs.</p></aside>
+</section>
+
+<section class="slide" id="salsabil-water-utility" data-label="Case study">
+  <div class="kicker">One case study for the whole course</div>
+  <h2>Salsabil Water Utility wants Balagh, an AI assistant for leak reports</h2>
+  <p class="lead">A fictional regional utility in three cities. Its director asks for <b>Balagh</b> (<span class="ar">بلاغ</span>), a chatbot. You are sent to build it.</p>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal flat"><h4>A request memo</h4><p class="small mb0">Twelve sentences from the director. It reads like a requirement.</p></div>
+    <div class="card c-cyan flat"><h4>People with a last week</h4><p class="small mb0">A call-centre agent and a field supervisor, each with a scripted history you can ask about.</p></div>
+    <div class="card c-coral flat"><h4>1,200 leak reports</h4><p class="small mb0">Four weeks, four channels, Arabic in dialect and standard form, English and mixed text.</p></div>
+  </div>
+  <aside class="notes"><p>Name the roles once: the director of customer operations wrote the memo. A call-centre agent answers the leak line. The field supervisor sends the crews. The finance lead reads the business case, the data owner owns the data, the applications team lead leads the team that would run the system. Everything is synthetic, generated with a fixed seed by labs/prepare_data.py. Problems are planted in the data and in the memo: do not reveal them.</p></aside>
+</section>
+
+<section class="slide" id="setup-check" data-label="Setup">
+  <div class="kicker">Lab environment</div>
+  <h2>Open the labs and run the setup check</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li>Open <code>00_setup_check.ipynb</code> from the course page in Colab, or locally with the commands beside this list.</li>
+      <li>The labs use the <b>Python standard library</b> only: nothing to install beyond the notebook.</li>
+      <li>A model key is <b>optional</b>. Two labs on Day 2 call a free hosted model and fall back to a scripted stand-in without one.</li>
+    </ol>
+    <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ae-311
+cd ae-311/labs
+uv sync
+uv run jupyter lab</code></pre>
+  </div>
+  <aside class="notes"><p>Make everyone run the setup check now. It loads the 1,200 reports, asks the scripted interviewee one question and calls the model once. Without a key the last cell says "scripted stand-in": that is fine today. Anyone who wants a key creates a free one at openrouter.ai/keys this evening and puts it in labs/.env or in Colab's Secrets as OPENROUTER_API_KEY. For Day 2 they also need one coding agent installed (the pre-work covers it).</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="request-is-a-solution" data-lo="LO1">
+  <div class="kicker">What arrives on your desk</div>
+  <h2>A request arrives as a solution; your job starts at the problem behind it</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>What the memo says</h4><p class="small mb0">"We want an AI chatbot that answers customers who report a leak, decides how severe the leak is and opens the work order by itself."</p></div>
+    <div class="card c-teal"><h4>What you do not know yet</h4><p class="small mb0">What goes wrong today, for whom, how often, what it costs, and whether a chatbot touches any of it.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> You build exactly what was asked, on time, and it changes nothing, because the problem was somewhere else.</div>
+  <aside class="notes"><p>Return to the stories from the opening poll. Ask: in your story, who chose the solution, and when did anyone look at the problem? The point is not that the director is wrong. She may be right. The point is that nobody knows yet, and the engineer is the last person in a position to find out cheaply.</p></aside>
+</section>
+
+<section class="slide" id="four-ways-to-fail" data-lo="LO1">
+  <div class="kicker">Four questions before any code</div>
+  <h2>A build can fail in four ways, and only one of them is technical</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Value</h4><p class="small mb0">Does it remove a cost somebody really pays?</p></div>
+    <div class="card c-cyan"><h4>Use</h4><p class="small mb0">Will the people in the workflow use it, in the minute they have?</p></div>
+    <div class="card c-coral"><h4>Feasibility</h4><p class="small mb0">Can it be built with the data, the model and the systems that exist?</p></div>
+    <div class="card c-purple"><h4>Viability</h4><p class="small mb0">May the organisation run it: the law, the budget, the team that owns it?</p></div>
+  </div>
+  <div class="callout tip mt"><b>The engineer's part.</b> You are the one who can answer the third honestly, and who notices when nobody has asked the other three.</div>
+  <aside class="notes"><p>Map the course onto the four: value and use are today (interviews, workflow) and Day 3 (the value case); feasibility is Day 2's prototype; viability is classification on Day 2 and hand-over on Day 3. Ask which of the four the memo answers. It asserts value (S1, S6), assumes use (S3), assumes feasibility (S7, S9) and assumes viability (S8, S10). It tests none.</p></aside>
+</section>
+
+<section class="slide" id="late-discovery-costs" data-lo="LO1">
+  <div class="kicker">Why before code</div>
+  <h2>The same fact costs an afternoon now and a quarter later</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Today</b>An interview and a count of reports: hours</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>After the specification</b>A paragraph to rewrite: a day</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>After the build</b>A system to rework: weeks</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>After launch</b>A promise to customers to take back: months, and trust</div>
+  </div>
+  <div class="callout tip mt"><b>Takeaway.</b> Discovery is the cheapest engineering you will do on this project. It is still engineering: it ends in a tested claim.</div>
+  <aside class="notes"><p>Keep this short. The durations are orders of magnitude, not measurements; say so. The fact in question today: where a leak report loses its time. Finding that out this afternoon costs two interviews and one table.</p></aside>
+</section>
+
+<section class="slide" id="ask-claim-solution" data-lo="LO1">
+  <div class="kicker">Reading a request</div>
+  <h2>Every sentence of a request is an ask, a claim or a solution</h2>
+  <table class="t small">
+    <tr><th>Kind</th><th>What it is</th><th>In the memo</th><th>What you do with it</th></tr>
+    <tr><td><b>Ask</b></td><td>What the sender wants from you</td><td>S12 "Please send a plan and a price"</td><td>Answer it, later</td></tr>
+    <tr><td><b>Claim</b></td><td>A belief about the world</td><td>S5 "Every report is a leak that needs a crew"</td><td>Find the assumption and test it</td></tr>
+    <tr class="hl"><td><b>Solution</b></td><td>A design already chosen</td><td>S4 "decide how severe the leak is and open the work order by itself"</td><td>Ask which problem it solves</td></tr>
+  </table>
+  <div class="callout note mt"><b>A sign.</b> "So", "because" and "will" join a claim to a conclusion. The claim before the comma is where the assumption hides.</div>
+  <aside class="notes"><p>Read S3 aloud: "Customers today prefer chat to phone calls, so the chatbot will take most of the load." Ask which half can be checked today. The first half: it is a count of reports by channel. Participants do this sorting for all twelve sentences in the lab.</p></aside>
+</section>
+
+<section class="slide" id="assumption-test-source" data-lo="LO1">
+  <div class="kicker">From a claim to something you can do this week</div>
+  <h2>An assumption is useful once it has a test and somebody who can settle it</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>Assumption</b>The wait for a repair is caused in the call centre</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Test, about the past</b>Where did last month's tickets spend their hours?</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Who can tell us</b>The field supervisor, and the reports</div>
+  </div>
+  <ul class="bullets small mt">
+    <li>The test asks about something that <b>already happened</b>, not about what people expect</li>
+    <li>The source is <b>one</b> named person or dataset, and rarely the author of the request</li>
+  </ul>
+  <aside class="notes"><p>The lab asks for at least six such records. The memo hides nine. Common failure: tests written as opinions ("ask whether agents think a chatbot would help"). The notebook flags a test phrased about the future. Second failure: every row names the director as the source.</p></aside>
+</section>
+
+<section class="slide" id="rank-by-risk" data-lo="LO1">
+  <div class="kicker">Which one first</div>
+  <h2>Test first the assumption that would sink the most and is known the least</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>High damage, little evidence</h4><p class="small mb0">"The wait is caused in the call centre." If false, the project aims at the wrong place. Nobody has measured it.</p></div>
+    <div class="card c-teal"><h4>Shaky, but one count away</h4><p class="small mb0">"Customers prefer chat." Uncertain, and settled this afternoon by counting reports by channel. Do it; it is not the riskiest.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Teams test what is easy to test. The riskiest assumption is usually the one that needs a conversation with somebody who was not invited.</div>
+  <aside class="notes"><p>Risk here is damage if false multiplied by how little you know. A third kind exists: assumptions where being wrong hurts a person, such as S4 (a model decides severity alone). Those rank high whatever the probability. The lab accepts any ranking with at least two of S1, S4 and S5 in the top three.</p></aside>
+</section>
+
+<section class="slide" id="engineer-not-order-taker" data-lo="LO1">
+  <div class="kicker">Your role in the room</div>
+  <h2>The engineer is neither an order-taker nor the one who decides</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>You bring</h4><p class="small mb0">What a model can and cannot do, what the data really holds, what a system costs to run.</p></div>
+    <div class="card c-teal"><h4>You find out</h4><p class="small mb0">What happened last week, where the work waits, who pays for an error.</p></div>
+    <div class="card c-coral"><h4>They decide</h4><p class="small mb0">What to build and whether to proceed. Your recommendation makes that decision an informed one.</p></div>
+  </div>
+  <aside class="notes"><p>This sets the tone for the three days. Participants sometimes hear discovery as "the engineer overrules the business". It is the opposite: the director decides on Day 4, with evidence she did not have when she wrote the memo. Ask: what does a director lose when the engineer only takes orders? The one person who knew it would not work.</p></aside>
+</section>
+
+<section class="slide" id="check-first-assumption" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which sentence does the engineer test first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The engineer has one day at Salsabil before she must answer the memo. Which sentence holds the assumption to test first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats the shakiest claim as the riskiest: a count of reports by channel settles this one in minutes">S3: customers prefer chat to phone calls</div>
+      <div class="opt" data-why="Takes a deadline for an assumption: it is a constraint to plan around, not a belief about the world to test">S11: launch before the summer peak</div>
+      <div class="opt" data-ok>S1: customers wait because the call centre is overwhelmed</div>
+      <div class="opt" data-why="Takes the ask for the problem: answering it first means pricing a solution nobody has checked">S12: please send a plan and a price</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> If the wait is caused somewhere else, every other sentence aims at the wrong place, and nobody has measured where tickets lose their time.</div>
+  </div>
+  <aside class="notes"><p>Answer: S1. If the room splits between S1 and S3, ask what each costs to test and what falls if it is false. S3 costs a query; S1 decides the direction of the project.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
+  <aside class="notes"><p>AI-off: assistants closed. Walk the room during task 2. Typical problems: listing the sentences instead of the assumptions under them; tests about the future, which the notebook flags; the same source for every row. The lab needs nothing from before: it loads data/request_memo.md. Those who finish early write the two questions back to the director.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="wishes-and-last-week" data-lo="LO1">
+  <div class="kicker">Two questions, one person</div>
+  <h2>Ask about a wish and you get politeness; ask about last week and you get facts</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">You</span>Would you like a chatbot for leak reports?</div>
+    <div class="msg ai bad"><span class="who">The agent</span>A chatbot? Sure, that would be nice. I suppose customers would like it.</div>
+    <div class="msg user"><span class="who">You</span>What happened on Tuesday with the burst?</div>
+    <div class="msg ai good"><span class="who">The agent</span>The burst in Al-Rawdah. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.</div>
+  </div>
+  <aside class="notes"><p>Both answers come from the scripted interviewee of lab 1.2, word for word. Ask the room what they could build from the first answer (nothing) and from the second (a search of open tickets by street). The first answer is not a lie. It is what a kind person says to a visitor with an idea.</p></aside>
+</section>
+
+<section class="slide" id="three-interview-rules" data-lo="LO1">
+  <div class="kicker">The rules</div>
+  <h2>Three rules make an interview produce evidence</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Their work, not your idea</h4><p class="small mb0">Do not describe Balagh. The moment you pitch, they start being helpful to you.</p></div>
+    <div class="card c-cyan"><h4>A specific time in the past</h4><p class="small mb0">"Last Tuesday", "the last report where". Not "usually", not "would".</p></div>
+    <div class="card c-coral"><h4>Talk less</h4><p class="small mb0">Ask, then wait. The useful sentence often comes after a silence.</p></div>
+  </div>
+  <div class="callout note mt"><b>Compliments, ideas and "I would" are not data.</b> A date, a count, a screen you were shown and a workaround they built are.</div>
+  <aside class="notes"><p>These are the rules of Rob Fitzpatrick's The Mom Test, restated for an internal engagement: nobody here is buying anything, but everybody is being polite to the engineer the director sent. Sources: Rob Fitzpatrick, The Mom Test; Nielsen Norman Group, Interviewing Users; Teresa Torres, Why You Are Asking the Wrong Customer Interview Questions.</p></aside>
+</section>
+
+<section class="slide" id="rewrite-the-question" data-lo="LO1">
+  <div class="kicker">The same curiosity, asked properly</div>
+  <h2>Every question about a wish has a twin about the past</h2>
+  <table class="t small">
+    <tr><th>Asks for a wish or an opinion</th><th>Asks what happened</th></tr>
+    <tr><td>Would a duplicate detector help you?</td><td>Tell me about the last time two tickets were the same leak.</td></tr>
+    <tr><td>Do you think severity is set correctly?</td><td>Last week, how did you choose the severity?</td></tr>
+    <tr><td>How do you usually handle voice notes?</td><td>What did you do with the voice notes last week?</td></tr>
+    <tr><td>Don't you lose time on bad addresses?</td><td>When did a crew last fail to find the address?</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Usually" invites a tidy summary of how the work is supposed to go. The exceptions you came for are in one real day.</div>
+  <aside class="notes"><p>The fourth left-hand question is a leading question: it carries its answer. The scripted interviewee answers a leading question with "If you say so". Have the room rewrite one more aloud: "Would you trust an AI to decide severity?" A good twin: "Has a system ever closed a ticket by itself?", which opens the supervisor's story of the road that sank.</p></aside>
+</section>
+
+<section class="slide" id="follow-the-number" data-lo="LO1">
+  <div class="kicker">Going one step further</div>
+  <h2>Ask how many, ask to see it, and ask what they do instead</h2>
+  <ul class="bullets">
+    <li><b>How many, how long:</b> "we get duplicates" becomes "31 reports for one leak"</li>
+    <li><b>Show me:</b> the two screens, the free-text box, the paper form. A workaround on a screen is a requirement nobody wrote</li>
+    <li><b>What did you do about it:</b> the supervisor's 90 minutes of call-backs every morning is the current solution, and your competition</li>
+    <li><b>Who else:</b> each answer names the next person to interview</li>
+  </ul>
+  <div class="callout tip mt"><b>A number from an interview is a lead, not a result.</b> You check it against the reports in the next lab.</div>
+  <aside class="notes"><p>The current workaround matters most. If people have built nothing to cope with a problem, it may not hurt enough to change. The supervisor calls customers back for an hour and a half every day: that tells you the problem is real and what any assistant must be better than.</p></aside>
+</section>
+
+<section class="slide" id="notes-are-facts" data-lo="LO1">
+  <div class="kicker">What you write down</div>
+  <h2>Notes hold what was said and done, kept apart from what you think it means</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>In the notes</h4><p class="small mb0">"M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5." Who said it, the number, the day.</p></div>
+    <div class="card c-coral"><h4>Not in the notes</h4><p class="small mb0">"Severity is broken, they need AI triage." That is a conclusion. It goes in a separate line, tied to the fact.</p></div>
+  </div>
+  <div class="callout note mt"><b>Then set each fact against the request.</b> Where what people did contradicts what the memo assumes, you have a finding.</div>
+  <aside class="notes"><p>The lab prints one line per fact uncovered, with an id (N for the agent, M for the supervisor), and asks for three contradictions with the memo's assumptions A1 to A9. The entry's authenticity rule: interview notes are time-stamped during the course, so participants commit the saved file. Lab 1.2 saves it to out/interview_notes.md.</p></aside>
+</section>
+
+<section class="slide" id="two-sides-of-a-handoff" data-lo="LO1">
+  <div class="kicker">Whom to interview</div>
+  <h2>Interview both sides of a hand-off: each sees what the other cannot</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Call-centre agent</h4><p class="small mb0">Sees the caller, the form and the end of her shift. "The calls are not the hard part."</p></div>
+    <div class="card c-purple"><h4>Field supervisor</h4><p class="small mb0">Sees the tickets the next morning and the crews' day. "84 of 243 trips last week fixed nothing."</p></div>
+  </div>
+  <div class="callout warn mt"><b>The person who wrote the request sees neither.</b> The director reads monthly totals. Interview her too, about what made her write the memo now.</div>
+  <aside class="notes"><p>The two quotes are from the scripted histories; the numbers are computed from week four of the reports, so they agree with the data participants analyse in lab 1.3. In a real engagement add the customer: here the entry's lab line names the call-centre agent and the field supervisor, so the lab keeps to those two.</p></aside>
+</section>
+
+<section class="slide" id="scripted-interviewee" data-lo="LO1">
+  <div class="kicker">How lab 1.2 works</div>
+  <h2>The interviewee is a script: the same question always earns the same answer</h2>
+  <pre class="code" data-file="D1_2_interviews.ipynb"><code class="language-python">U.ask("supervisor", "Would you trust an assistant to set the severity?")
+# [future]  "It could help, I suppose."
+
+U.ask("supervisor", "Has a system ever closed a ticket by itself?")
+# [past · M6]  "Two years ago the work-order system was set to close
+#  tickets with no update after ten days. It closed a slow leak under
+#  a road, and the road sank. ..."</code></pre>
+  <ul class="bullets small mt-s">
+    <li>At most <b>ten questions</b> per person; nine facts each are there to find</li>
+    <li>Name the thing you ask about: a day, a call, a trip, a field, a voice note</li>
+  </ul>
+  <aside class="notes"><p>Demonstrate two questions live, one of each kind. The interviewee is a script and not a model on purpose: this lab is AI-off, and a model playing a person invents facts that the data then contradicts. It reads English only. After the lab, pairs repeat one interview aloud in Arabic, one playing the person from the answers received: the spoken rhythm, with its silences, is what the notebook cannot teach.</p></aside>
+</section>
+
+<section class="slide" id="check-which-question" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which question earns a fact?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Walk me through the last trip where the crew found nothing to repair.</div>
+      <div class="opt" data-why="Asks for a wish: he will agree politely, and agreement about the future is not evidence">Would it help if tickets said which side of the meter the leak is on?</div>
+      <div class="opt" data-why="Carries its own answer: he can only confirm what the engineer already believes">Don't your crews waste a lot of trips on leaks inside houses?</div>
+      <div class="opt" data-why="Asks for the general rule: 'usually' gets the tidy procedure, not the day it failed">How do your crews usually deal with leaks on the owner's side?</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It asks about one real event in the past, without naming a solution or suggesting an answer. Follow it with "how many times last week?".</div>
+  </div>
+  <aside class="notes"><p>Answer: the first. Each wrong option is one of the three failures of the session: a wish, a leading question, a generalisation. If many choose the last, return to the rewrite table.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
+  <aside class="notes"><p>AI-off. Watch for people who paste the same question to both interviewees: the supervisor's facts need questions about trips, mornings and nights. If someone gets the overview again and again, they are not naming a topic. The check asks for five facts each, 70% of questions about the past and no leading question. The lab starts from the memo and the scripted histories; it needs nothing from lab 1.1. Ask participants to commit out/interview_notes.md: the time stamp is part of the assessment's authenticity rule.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="happy-path" data-lo="LO1">
+  <div class="kicker">The story everybody tells</div>
+  <h2>The happy path has five steps and describes two crew trips in three</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Report</b>A customer reports a leak</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Ticket</b>An agent opens a ticket</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Dispatch</b>The supervisor sends a crew</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Repair</b>The crew repairs the leak</div>
+    <div class="arrow">→</div>
+    <div class="step c-green"><b>Close</b>The ticket is closed</div>
+  </div>
+  <div class="callout warn mt"><b>In four weeks:</b> 861 crew trips, of which 272 (31.6%) fixed nothing. None of those trips is on this picture.</div>
+  <aside class="notes"><p>Numbers from data/reference/numbers.json, which lab 1.3 recomputes. "Two in three" is the rounded share of trips that end in a repair. Ask where on this flow a trip that fixes nothing would appear. It cannot: the happy path has no place for it, which is why the memo does not mention it.</p></aside>
+</section>
+
+<section class="slide" id="map-elements" data-lo="LO1">
+  <div class="kicker">What goes on a workflow map</div>
+  <h2>A map is steps, actors, systems and the places where work changes hands</h2>
+  <table class="t small">
+    <tr><th>Step</th><th>Actor</th><th>Action</th><th>System</th><th>Hands over to</th></tr>
+    <tr><td>W3</td><td>agent</td><td>opens a ticket: category, severity, free-text location</td><td>work-order system</td><td>supervisor</td></tr>
+    <tr><td>W4</td><td>agent</td><td>types up voice notes at the end of the shift</td><td>work-order system</td><td>supervisor</td></tr>
+    <tr class="hl"><td>W5</td><td>supervisor</td><td>calls customers back, drops duplicates and non-leaks</td><td>work-order system</td><td></td></tr>
+    <tr><td>W6</td><td>supervisor</td><td>sends crews by severity, then by age</td><td>work-order system</td><td>crew</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Write what people do, not what the procedure says.</b> W5 is in no procedure. It is where bad tickets are caught before a crew leaves.</div>
+  <aside class="notes"><p>Four rows of the eight in the lab's reference map. A table is enough; participants who like a drawing use Excalidraw or bpmn.io in the stretch, one lane per actor. The notation does not matter. What matters is that every hand-off and every system is on it, because each is a place where information is lost.</p></aside>
+</section>
+
+<section class="slide" id="handoffs-are-waits" data-lo="LO1">
+  <div class="kicker">Where the time goes</div>
+  <h2>Work waits at hand-offs, and some reports wait much longer than others</h2>
+  <div class="cols cols-2 mid">
+    <div class="bars">
+      <div class="row"><span>Voice notes</span><div class="bar c-coral" style="--w:100%"></div><span class="val">21.4 h</span></div>
+      <div class="row"><span>All other reports</span><div class="bar c-teal" style="--w:58%"></div><span class="val">12.4 h</span></div>
+    </div>
+    <ul class="bullets small">
+      <li>Median hours from report to a crew being sent</li>
+      <li>Voice notes are typed up at the end of the shift, then wait for the morning</li>
+      <li><b>78%</b> of voice notes are in dialect</li>
+    </ul>
+  </div>
+  <div class="callout note mt"><b>The call itself takes two to seven minutes.</b> The hours are between the steps, not inside them.</div>
+  <aside class="notes"><p>Numbers from the four weeks of reports: voice_wait_median 21.4, other_wait_median 12.4, voice_dialect_pct 78.0. The lab asks participants to compute the gap, 9.0 hours. Connect to the memo: S1 says the call centre is overwhelmed; the waiting is after the call centre. The two-to-seven minutes is the agent's answer N7.</p></aside>
+</section>
+
+<section class="slide" id="exceptions-with-counts" data-lo="LO1">
+  <div class="kicker">Off the happy path</div>
+  <h2>An exception without a count is an anecdote; with a count it is a design input</h2>
+  <div class="bars">
+    <div class="row"><span>Landmark or no location</span><div class="bar c-coral" style="--w:100%"></div><span class="val">63.2%</span></div>
+    <div class="row"><span>Repeats an open leak</span><div class="bar c-amber" style="--w:42%"></div><span class="val">26.3%</span></div>
+    <div class="row"><span>No location at all</span><div class="bar c-purple" style="--w:19%"></div><span class="val">12.2%</span></div>
+    <div class="row"><span>Not a leak</span><div class="bar c-cyan" style="--w:15%"></div><span class="val">9.2%</span></div>
+    <div class="row"><span>Owner's side of the meter</span><div class="bar c-teal" style="--w:14%"></div><span class="val">8.8%</span></div>
+  </div>
+  <p class="caption">Share of 1,200 reports in four weeks. A report can be in more than one row.</p>
+  <aside class="notes"><p>From lab 1.3. Each row is an exception the notes mention in passing and the reports quantify. Ask which row the memo's chatbot would reduce. Then ask which it would increase: a faster intake that still opens one ticket per report makes more duplicates, faster.</p></aside>
+</section>
+
+<section class="slide" id="invisible-control" data-lo="LO1">
+  <div class="kicker">What no system records</div>
+  <h2>Find the unofficial step that keeps the workflow from failing</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">90 min</div><div class="lbl">of call-backs by the field supervisor, every morning</div></div>
+    <ul class="bullets small">
+      <li>He calls customers to ask what they see</li>
+      <li>Last week it stopped <b>123</b> trips before they left</li>
+      <li>It is in no procedure and no system</li>
+      <li>At night nobody does it</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A new system routes around a step nobody documented, and removes the only control that worked.</div>
+  <aside class="notes"><p>From the interview (M4) and the reports: 123 reports of week four were not dispatched. A chatbot that opens work orders by itself (S4 of the memo) would skip this step. Ask: before you automate or bypass a manual step, what do you need to know? What it catches, and what will catch it afterwards.</p></aside>
+</section>
+
+<section class="slide" id="help-or-harm" data-lo="LO1">
+  <div class="kicker">Marking the map</div>
+  <h2>At every step ask what a right output saves and what a wrong one costs</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Could help</h4><p class="small mb0">W3: show the agent an open ticket for the same leak. A wrong suggestion costs a glance; the agent is there and decides.</p></div>
+    <div class="card c-coral"><h4>Could harm</h4><p class="small mb0">W6: send crews with no person involved. A wrong decision is a severe leak that waits, and nobody is placed to notice.</p></div>
+  </div>
+  <ul class="bullets small mt">
+    <li>If it is <b>right</b>: what is saved, and for whom?</li>
+    <li>If it is <b>wrong</b>: who pays, would anybody notice, and can it be undone?</li>
+  </ul>
+  <aside class="notes"><p>The same model output can be a help at one step and a harm at another: a proposed severity confirmed by an agent on a live call, against a severity that dispatches a crew alone. The step decides, not the model. The lab asks for at least two marks of each kind, with the people harmed named.</p></aside>
+</section>
+
+<section class="slide" id="who-is-harmed" data-lo="LO1">
+  <div class="kicker">Responsible use starts in discovery</div>
+  <h2>A wrong triage does not fall evenly: name who it falls on</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">63.4%</div><div class="lbl">of truly severe leaks are not marked high today</div></div>
+    <ul class="bullets small">
+      <li>They wait a median of <b>15.2 hours</b> for a crew, against <b>4.8</b> when marked high</li>
+      <li>An assistant will read dialect and typed-up voice notes worst</li>
+      <li>Those households already wait longest, so one more late crew looks normal</li>
+    </ul>
+  </div>
+  <div class="callout note mt"><b>Write it on the map.</b> "Harmed: households that report in dialect or by voice note, mostly older people in the southern districts."</div>
+  <aside class="notes"><p>Numbers: under_triaged_pct 63.4, wait_high_marked_other 15.2, wait_high_marked_high 4.8. This is the course's responsible-use thread and it returns in the evaluation cases (Day 2) and the hand-over's human review (Day 3). SDAIA's Principles of AI Ethics name fairness among the principles; here it is concrete: whose reports does the system read worst, and who notices?</p></aside>
+</section>
+
+<section class="slide" id="check-where-harm" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Where does a wrong proposal harm most?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">Suppose Balagh proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?</p>
+    <div class="opts">
+      <div class="opt" data-why="Picks the easiest reports: clean text with a short address is where errors are rare and quickly seen">App-form reports in standard Arabic with a short address</div>
+      <div class="opt" data-why="Overlooks the person in the loop: the agent hears the caller and can correct the proposal on the spot">Phone reports, while the agent is still talking to the caller</div>
+      <div class="opt" data-why="Confuses cost with harm: a wrong severity on a non-leak wastes a trip but leaves nobody in danger">Reports that turn out not to be leaks at all</div>
+      <div class="opt" data-ok>Typed-up voice notes in dialect that arrive during the night</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The text is hardest for a model, no supervisor is on shift, and these reports already wait longest, so a late crew raises no alarm.</div>
+  </div>
+  <aside class="notes"><p>Answer: the last. Use the discussion to connect three facts from the day: voice notes are mostly dialect, nights have no supervisor (M7), and these reports already wait a median of 21.4 hours.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
+  <aside class="notes"><p>AI-off. Task 3 is the only code of the day: five shares from the reports, with U.pct and U.median supplied. Typical problems: computing the voice-note wait over all reports instead of dispatched ones; a map with no hand-offs because "to" repeats the actor. The lab starts from data/observation_notes.md and reports.csv, not from the participants' own interviews.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="three-candidates" data-lo="LO1">
+  <div class="kicker">What could be built</div>
+  <h2>The evidence suggests three candidates, and the request is only one of them</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>C1 · Customer chatbot</h4><p class="small mb0">Answers customers in chat, decides the severity, opens the work order by itself. The request.</p></div>
+    <div class="card c-teal"><h4>C2 · Triage assist</h4><p class="small mb0">Proposes location, category, severity and a matching open ticket. The agent confirms; doubtful reports go to the supervisor.</p></div>
+    <div class="card c-cyan"><h4>C3 · Voice-note transcription</h4><p class="small mb0">Transcribes voice notes as they arrive, so that they stop waiting for the end of the shift.</p></div>
+  </div>
+  <div class="callout note mt"><b>Keep the request on the list.</b> It is scored like the others, on the same evidence.</div>
+  <aside class="notes"><p>C2 and C3 come from the interviews and the map: W3 (duplicates, location, severity) and W4 (voice notes). Ask the room for a fourth candidate; good ones appear (a search of open tickets by street, with no AI at all). Say that a candidate without AI is a legitimate outcome of discovery.</p></aside>
+</section>
+
+<section class="slide" id="four-criteria" data-lo="LO1">
+  <div class="kicker">How to compare</div>
+  <h2>Score each candidate on value, feasibility, data and risk</h2>
+  <table class="t small">
+    <tr><th>Criterion</th><th>The question</th><th>Evidence to use</th></tr>
+    <tr><td><b>Value</b></td><td>How much of the measured cost does it remove?</td><td>Reports it touches; wasted trips it can see</td></tr>
+    <tr><td><b>Feasibility</b></td><td>Can it be built and run with what exists?</td><td>Systems, interfaces, the team that would own it</td></tr>
+    <tr><td><b>Data</b></td><td>Is there data to build and test it, and may it be used?</td><td>Labels you can trust; classification</td></tr>
+    <tr><td><b>Risk</b></td><td>If it is wrong, who pays, and does a person catch it?</td><td>The harm marks on the map</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> Scores written before the evidence, then defended. Write the evidence in the row first, the number last.</div>
+  <aside class="notes"><p>One to five, five is best; for risk, five is safest. The scale matters less than the habit of writing the evidence beside the score. The lab accepts scores within one point of a reference built from the evidence table and requires C2 to come out on top.</p></aside>
+</section>
+
+<section class="slide" id="reach-by-candidate" data-lo="LO1">
+  <div class="kicker">Value starts with reach</div>
+  <h2>The chatbot would touch under a third of the reports</h2>
+  <div class="bars">
+    <div class="row"><span>C2 · Triage assist</span><div class="bar c-teal" style="--w:100%"></div><span class="val">100%</span></div>
+    <div class="row"><span>C1 · Customer chatbot</span><div class="bar c-coral" style="--w:31%"></div><span class="val">30.6%</span></div>
+    <div class="row"><span>C3 · Voice notes</span><div class="bar c-cyan" style="--w:11%"></div><span class="val">10.6%</span></div>
+  </div>
+  <ul class="bullets small mt">
+    <li><b>58.8%</b> of reports arrive by phone; a chat assistant never sees them</li>
+    <li>C2 works after the agent has typed or pasted the report, whatever the channel</li>
+  </ul>
+  <aside class="notes"><p>From numbers.json: chat_reach_pct 30.6 (WhatsApp text plus app form), phone_pct 58.8, voice_pct 10.6. This is the count that settles S3 of the memo. It does not say customers would not move to chat; it says that today they have not.</p></aside>
+</section>
+
+<section class="slide" id="labels-you-can-trust" data-lo="LO1">
+  <div class="kicker">The data criterion</div>
+  <h2>Two tickets in three say "medium": the severity field is not a label</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat center"><div class="big">67%</div><div class="lbl">of tickets are marked medium, whatever the leak</div></div>
+    <ul class="bullets small">
+      <li>"If I pick high the system pages the supervisor and I have to justify it."</li>
+      <li>A system built or tested on this field learns to say medium</li>
+      <li>Any candidate that proposes a severity needs <b>new labels</b>, made by people who know</li>
+    </ul>
+  </div>
+  <div class="callout tip mt"><b>Ask of every dataset:</b> who filled this field, and what happened to them when they chose each value?</div>
+  <aside class="notes"><p>The quote is the agent's answer N4. The field measures the cost of choosing "high" for the agent, not the leak. This lowers the data score of C1 and C2 alike and sets up Day 2: the evaluation cases are the first trustworthy labels the project has.</p></aside>
+</section>
+
+<section class="slide" id="reject-in-writing" data-lo="LO1">
+  <div class="kicker">Saying no</div>
+  <h2>A rejection is a paragraph the sponsor can check</h2>
+  <ol class="bullets">
+    <li><b>The candidate,</b> named as the sponsor named it</li>
+    <li><b>The evidence,</b> with its numbers: reach, the cost it leaves untouched, the risk</li>
+    <li><b>What would bring it back:</b> a measurable condition, not "later"</li>
+  </ol>
+  <div class="callout note mt"><b>For example.</b> "It can return when triage is reliable and a person confirms every severity."</div>
+  <aside class="notes"><p>The chatbot has the director's name on it. A rejection without reasons returns in a month; a rejection with her own data and a condition for return is a plan. Voice-note transcription is not rejected: small, safe, a second step. The national AI Adoption Framework asks entities to give priority to projects that address practical use cases; this paragraph is how an engineer shows which one is practical. Source: SDAIA, AI Adoption Framework.</p></aside>
+</section>
+
+<section class="slide" id="problem-statement" data-lo="LO1">
+  <div class="kicker">The output of Day 1</div>
+  <h2>The problem statement names who, what it costs, why, and how it differs from the request</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Who</b> has the problem</li>
+      <li><b>The cost,</b> as a number from the data</li>
+      <li><b>The cause,</b> at a step of the map</li>
+      <li><b>The difference</b> from what was asked</li>
+      <li><b>No solution</b> in it</li>
+    </ul>
+    <div class="card c-teal"><h4>Opening of the reference</h4><p class="small mb0">"In four weeks Salsabil's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing. The cause is at triage, not in the length of calls ..."</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Agents need an AI assistant" is a solution wearing the title of a problem.</div>
+  <aside class="notes"><p>At most 110 words in the lab, with every number traced to the evidence. This paragraph is assessed work and AI-off: it is the first problem statement the entry's policy names. It opens the specification tomorrow. Read the full reference aloud after the lab, not before.</p></aside>
+</section>
+
+<section class="slide" id="check-which-rejected" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which candidate is rejected today?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">On today's evidence, which candidate does the engineer reject in writing?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes only what was requested is legitimate: this candidate came from what staff did last week, which is stronger than a request">Triage assist, because nobody at Salsabil asked for it</div>
+      <div class="opt" data-ok>The customer chatbot, which reaches a third of reports and decides severity alone</div>
+      <div class="opt" data-why="Treats small as worthless: it is safe and cheap, so it waits as a second step and is not rejected">Voice-note transcription, because it touches a tenth of reports</div>
+      <div class="opt" data-why="Avoids the choice: three builds triple the cost and carry the riskiest design along with the others">None of them: build all three and compare the results</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It leaves the 272 wasted trips untouched, misses the 58.8% of reports that come by phone, and puts a severity decision where no person can catch an error.</div>
+  </div>
+  <aside class="notes"><p>Answer: the chatbot. If someone argues for rejecting voice notes, ask what rejecting costs compared with postponing. The words matter tomorrow: a rejected idea is a non-goal in the specification; a postponed one is an open question.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
+  <aside class="notes"><p>AI-off, and say again that the problem statement is assessed. Watch task 4: the usual failure is a solution in the paragraph ("Balagh will ..."), which the check refuses, and numbers typed from memory, which the check cannot trace. The lab loads data/candidates.json and the reference numbers; it needs nothing from the earlier labs. Ask participants to commit out/selection.md.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="day-1-recap" data-label="Recap" data-lo="LO1">
+  <div class="kicker">Day 1 recap</div>
+  <h2>From a request to a problem, on evidence</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Ask about the past</h4><p class="small mb0">Wishes are polite. Last week has dates, counts and workarounds.</p></div>
+    <div class="card c-cyan"><h4>Count the exceptions</h4><p class="small mb0">The cost was off the happy path: 272 trips that fixed nothing.</p></div>
+    <div class="card c-coral"><h4>Say what the problem is</h4><p class="small mb0">One paragraph, with numbers, that differs from the request where the evidence does.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for the one fact from today that the director does not have. Collect them on a board: they are the opening of the recommendation on Day 4. Then name what is still unknown: whether a model can read these reports well enough. That is tomorrow's prototype.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-specify" data-label="Tomorrow">
+  <div class="kicker">Tomorrow · Day 2</div>
+  <h2>Specify and test: the document another engineer can build from</h2>
+  <p class="lead">You write the specification for triage assist, turn its acceptance criteria into Arabic and English cases, classify the data it touches, and test the riskiest assumption with a thin prototype built by a coding agent.</p>
+  <aside class="notes"><p>To prepare: have one coding agent installed and signed in (an open one such as OpenCode or goose, or any agent your employer's data rules allow), and optionally a free model key in labs/.env. Without either, lab 2.4 still runs on the supplied prototype and the scripted stand-in. Each Day 2 lab starts from its own supplied files.</p></aside>
+</section>
