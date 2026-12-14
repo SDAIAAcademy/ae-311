@@ -12,11 +12,12 @@
 ## 4 · Constraints
 <A table: the constraint, its limit as a number, how it is measured.>
 
-## 5 · Data and classification
-<Which data the system touches, the level of each item, what may leave the organisation.>
+## 5 · Data
+<Which data the system touches, the level its owner set for each item, what may leave the organisation.>
 
-## 6 · Acceptance criteria
-<Each criterion, and the evaluation cases that test it.>
+## 6 · Acceptance criteria and results
+<Each criterion with its instrument, threshold and data, and the evaluation cases that test it.
+The results: the overall figure and every segment that misses its target, with the number of reports behind each figure.>
 
 ## 7 · Open questions
-<Each question with the person who owns the answer.>
+<Each question with the person who owns the answer. Requirements that cannot all be met go here as one decision, with the options and their numbers.>

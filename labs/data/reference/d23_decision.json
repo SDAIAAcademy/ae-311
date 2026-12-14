@@ -1,0 +1,24 @@
+{
+ "question": "No threshold gives recall of high of 0.95 in every language while flagging at most 35% of reports. Which limit do you relax?",
+ "options": [
+  {
+   "threshold": 0.25,
+   "gives": "worst language recall 0.967; 48.7% of reports flagged high",
+   "breaks": "the 35% crew limit",
+   "owner": "field supervisor"
+  },
+  {
+   "threshold": 0.45,
+   "gives": "34.4% flagged; worst language recall 0.833, in mixed text",
+   "breaks": "recall of 0.95 in every language",
+   "owner": "director"
+  },
+  {
+   "threshold": 0.45,
+   "gives": "mixed text and voice notes, 242 reports or about 60 a week, go to the supervisor; worst language recall 0.962 on the rest; 26.9% flagged",
+   "breaks": "neither limit, but it adds reading for the supervisor",
+   "owner": "field supervisor"
+  }
+ ],
+ "recommendation": "Option 3: keep 0.45 and send mixed text and voice notes to the supervisor until the model reads them; review after four weeks."
+}

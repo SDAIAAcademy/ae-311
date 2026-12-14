@@ -28,7 +28,7 @@ partner) and commit it beside the session notes.
 ```
 README.md              the recommendation in half a page, and how to run the prototype
 discovery/             interview notes, the workflow map, the selection record with the rejected use case
-SPEC.md                problem, users, non-goals, constraints, data classification, open questions
+SPEC.md                problem, users, non-goals, constraints, data, criteria with results, open questions
 cases.jsonl            at least ten evaluation cases in Arabic and English, with escalations
 prototype/             the thin prototype, the cases it ran on, the session notes and the finding
 decisions/             at least one decision record

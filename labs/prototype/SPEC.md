@@ -41,9 +41,9 @@ agents and the field supervisor work from.
 | Availability | When no proposal arrives in 5 seconds the form works as today | Tested by switching the model off |
 | Escalation | Reports that mention danger reach the supervisor within 1 minute, day and night | Timed on the escalation cases |
 
-## 5 · Data and classification
+## 5 · Data
 
-The data record (lab 2.3) lists fourteen items with their level. The model receives the masked report text,
+The data owner's register lists fourteen items with their level. The model receives the masked report text,
 the district and, for each open ticket in that district, three summary fields. It never receives a name, a
 voice recording, a photo, the crew roster or the network map. Mobile numbers, account numbers and short
 addresses are replaced by tokens in code before the call; the short address is extracted in code first.
@@ -72,6 +72,13 @@ the case exists. The record has five fields.
 
 Release rule for the pilot: every escalation case passes; at least 80% of all cases pass; no language below 70%.
 
+AC3 as a measurement: recall of `high` at least 0.95 in each language, and precision of `high` at least 0.70, on the
+1,200 October reports labelled by the field supervisor.
+
+Results of the stand-in model at threshold 0.5 (lab 2.3): recall 0.92 and precision 0.74 overall, on 304 high reports.
+Below 0.95: dialect 0.90 (152 high reports), mixed text 0.80 (30), voice notes 0.76 (25), phone 0.93 (188),
+WhatsApp text 0.93 (41). Standard Arabic 0.98 (62) and English 0.98 (60) meet it.
+
 ## 7 · Open questions
 
 | Question | Owner |
@@ -79,6 +86,7 @@ Release rule for the pilot: every escalation case passes; at least 80% of all ca
 | May masked report text be processed by a model hosted outside the Kingdom, or must the model be served inside the utility? | The data owner |
 | Can the work-order system show a proposal beside the form without a change request to its vendor? | The applications team lead |
 | Who labels severity for the evaluation cases, now that the ticket field cannot be trusted? | The field supervisor |
+| No threshold gives recall of 0.95 in every language with at most 35% of reports flagged high. Relax the recall target (0.45: 34.4% flagged, mixed text 0.83), the crew limit (0.25: 48.7% flagged), or the scope (0.45, with mixed text and voice notes, about 60 a week, sent to the supervisor)? | The director and the field supervisor |
 
 ## 8 · Riskiest assumption
 

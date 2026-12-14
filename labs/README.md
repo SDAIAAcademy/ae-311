@@ -43,7 +43,7 @@ Free models change often. If the default has gone, pick another free one and rer
 | 1 | Choosing the problem | [`D1_4_use_cases.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb) | no |
 | 2 | Specification as the deliverable | [`D2_1_specification.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb) | yes: a tutor that asks questions |
 | 2 | Acceptance criteria as evaluation cases | [`D2_2_evaluation_cases.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb) | no |
-| 2 | Data, permissions and classification | [`D2_3_data_classification.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb) | no |
+| 2 | Measurable criteria and honest results | [`D2_3_criteria_results.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb) | no |
 | 2 | Prototype the riskiest assumption | [`D2_4_thin_prototype.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb) | yes: the prototype |
 | 3 | Minimum viable decisions | [`D3_1_decisions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) | no |
 | 3 | The value case | [`D3_2_value_case.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb) | no |
@@ -67,7 +67,7 @@ The user session of lab 2.4 is role-played in pairs: one partner plays the call-
 
 ## Data
 
-Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
+Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. `prepare_scores.py` writes the stand-in model's severity scores for lab 2.3 (`data/severity_scores.csv`, seed 3112). No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
 
 `data/reference/` holds the reference answers. The computed ones are written by the generator; the written ones (a problem statement, a runbook) are captured from the solutions by running a solution with `SALSABIL_KEEP=1`.
 
