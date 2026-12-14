@@ -63,18 +63,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Hidden assumptions in the request memo | [`D1_1_request_memo.ipynb`](labs/D1_1_request_memo.ipynb) |
-| 1.2 | Day 1 · Session 2 | Two interviews about last week | [`D1_2_interviews.ipynb`](labs/D1_2_interviews.ipynb) |
-| 1.3 | Day 1 · Session 3 | The leak-report workflow and its exceptions | [`D1_3_workflow_map.ipynb`](labs/D1_3_workflow_map.ipynb) |
-| 1.4 | Day 1 · Session 4 | Three candidates, one rejected | [`D1_4_use_cases.ipynb`](labs/D1_4_use_cases.ipynb) |
-| 2.1 | Day 2 · Session 1 | Problem, users, non-goals, constraints | [`D2_1_specification.ipynb`](labs/D2_1_specification.ipynb) |
-| 2.2 | Day 2 · Session 2 | Ten cases in Arabic and English | [`D2_2_evaluation_cases.ipynb`](labs/D2_2_evaluation_cases.ipynb) |
-| 2.3 | Day 2 · Session 3 | Classify the data and record what leaves | [`D2_3_data_classification.ipynb`](labs/D2_3_data_classification.ipynb) |
-| 2.4 | Day 2 · Session 4 | A thin prototype on three cases | [`D2_4_thin_prototype.ipynb`](labs/D2_4_thin_prototype.ipynb) |
-| 3.1 | Day 3 · Session 1 | Five decisions, one record | [`D3_1_decisions.ipynb`](labs/D3_1_decisions.ipynb) |
-| 3.2 | Day 3 · Session 2 | The value case with ranges | [`D3_2_value_case.ipynb`](labs/D3_2_value_case.ipynb) |
-| 3.3 | Day 3 · Session 3 | One page for the director | [`D3_3_leader_update.ipynb`](labs/D3_3_leader_update.ipynb) |
-| 3.4 | Day 3 · Session 4 | Runbook, owners, exit criteria | [`D3_4_handover.ipynb`](labs/D3_4_handover.ipynb) |
+| 1.1 | Day 1 · Session 1 | Hidden assumptions in the request memo | [`D1_1_request_memo.ipynb`](labs/D1_1_request_memo.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb) |
+| 1.2 | Day 1 · Session 2 | Two interviews about last week | [`D1_2_interviews.ipynb`](labs/D1_2_interviews.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb) |
+| 1.3 | Day 1 · Session 3 | The leak-report workflow and its exceptions | [`D1_3_workflow_map.ipynb`](labs/D1_3_workflow_map.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb) |
+| 1.4 | Day 1 · Session 4 | Three candidates, one rejected | [`D1_4_use_cases.ipynb`](labs/D1_4_use_cases.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb) |
+| 2.1 | Day 2 · Session 1 | Problem, users, non-goals, constraints | [`D2_1_specification.ipynb`](labs/D2_1_specification.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb) |
+| 2.2 | Day 2 · Session 2 | Ten cases in Arabic and English | [`D2_2_evaluation_cases.ipynb`](labs/D2_2_evaluation_cases.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb) |
+| 2.3 | Day 2 · Session 3 | Classify the data and record what leaves | [`D2_3_data_classification.ipynb`](labs/D2_3_data_classification.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb) |
+| 2.4 | Day 2 · Session 4 | A thin prototype on three cases | [`D2_4_thin_prototype.ipynb`](labs/D2_4_thin_prototype.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb) |
+| 3.1 | Day 3 · Session 1 | Five decisions, one record | [`D3_1_decisions.ipynb`](labs/D3_1_decisions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) |
+| 3.2 | Day 3 · Session 2 | The value case with ranges | [`D3_2_value_case.ipynb`](labs/D3_2_value_case.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb) |
+| 3.3 | Day 3 · Session 3 | One page for the director | [`D3_3_leader_update.ipynb`](labs/D3_3_leader_update.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb) |
+| 3.4 | Day 3 · Session 4 | Runbook, owners, exit criteria | [`D3_4_handover.ipynb`](labs/D3_4_handover.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
