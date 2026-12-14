@@ -8,8 +8,8 @@
 #
 # Day 1 · Session 1 (The engineer's job before code) · 25 min.
 #
-# The director of customer operations at Salsabil Water Utility has sent a one-page memo asking for Balagh, an
-# AI chatbot for leak reports. You read it as an engineer: which sentences prescribe a solution, which claims
+# The director of customer operations at a regional water utility in three cities (the case organisation) has
+# sent a one-page memo asking for an AI chatbot for leak reports. You read it as an engineer: which sentences prescribe a solution, which claims
 # about the world does the plan rest on, how would you test each one, and who can tell you. You leave with an
 # assumption list that the next three labs test.
 #
@@ -36,11 +36,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · Read the memo (5')

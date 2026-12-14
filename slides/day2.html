@@ -61,7 +61,7 @@
     <tr><th>Who</th><th>Role</th><th>What they do with it, or what it does to them</th></tr>
     <tr><td>Call-centre agents</td><td>primary</td><td>See a proposal beside the ticket form; confirm or correct it</td></tr>
     <tr><td>Field supervisor</td><td>secondary</td><td>Receives escalations at once; reads links and severities each morning</td></tr>
-    <tr class="hl"><td>Households that report a leak</td><td>affected</td><td>Never see Balagh. An accepted wrong proposal decides how long they wait</td></tr>
+    <tr class="hl"><td>Households that report a leak</td><td>affected</td><td>Never see the leak-report assistant. An accepted wrong proposal decides how long they wait</td></tr>
     <tr><td>Applications team</td><td>operates</td><td>Runs it, watches its quality, switches it off</td></tr>
   </table>
   <aside class="notes"><p><b>Each row produces requirements.</b> The affected row becomes evaluation cases; the last row becomes the hand-over.</p><p>The table is section 2 of the reference specification. Ask who is missing from most specifications the room has written. Usually the last two rows. The households row is where yesterday's harm marks enter the document.</p></aside>
@@ -110,12 +110,12 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which line is a non-goal?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?</p>
+    <p class="lead">Four lines from a draft specification of the assistant. Which one belongs in the non-goals section?</p>
     <div class="opts">
-      <div class="opt" data-why="A limit on something the system does: it is a constraint, with a number and a measurement">Balagh returns a proposal within 5 seconds for 95% of reports</div>
+      <div class="opt" data-why="A limit on something the system does: it is a constraint, with a number and a measurement">The assistant returns a proposal within 5 seconds for 95% of reports</div>
       <div class="opt" data-why="A rule about how the system is used: it constrains the workflow, it does not exclude a function">An agent confirms every proposal before the ticket is saved</div>
       <div class="opt" data-why="Something not yet known: it is an open question and needs an owner, not a place among the non-goals">The field supervisor has not yet agreed to label the cases</div>
-      <div class="opt" data-ok>Balagh does not reply to customers, in any channel</div>
+      <div class="opt" data-ok>The assistant does not reply to customers, in any channel</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It names something a reader could expect, since the request asked for it, and rules it out.</div>
   </div>
@@ -123,7 +123,7 @@
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>AI-tutor: the tutor cell asks; nobody asks a chat assistant to write a section. Typical problems: a solution in the problem paragraph; non-goals nobody would expect; constraints without a number. The lab starts from the reference problem statement in data/reference, so a participant who did not finish lab 1.4 loses nothing. The tutor works without a key.</p><p>The tutor's instruction (in labs/salsabil.py): review a draft product specification; ask at most five short questions about what is missing or untestable; do not write, rewrite or complete any part of it. Example questions: 'What does the agent do when the model does not answer?' and 'May the assistant close a ticket or send a crew? Where does the specification say so?'</p><p>The instruction is the one in labs/salsabil.py. With a key the questions come from a free hosted model; without one, from a short list of scripted questions keyed to what the draft lacks. Either way the participant answers by editing the draft. Say why the policy is AI-tutor here: the supervised check asks participants to critique a flawed specification with no assistant, and a specification written by an assistant teaches nothing about that.</p></aside>
+  <aside class="notes"><p>AI-tutor: the tutor cell asks; nobody asks a chat assistant to write a section. Typical problems: a solution in the problem paragraph; non-goals nobody would expect; constraints without a number. The lab starts from the reference problem statement in data/reference, so a participant who did not finish lab 1.4 loses nothing. The tutor works without a key.</p><p>The tutor's instruction (in labs/water_utility.py): review a draft product specification; ask at most five short questions about what is missing or untestable; do not write, rewrite or complete any part of it. Example questions: 'What does the agent do when the model does not answer?' and 'May the assistant close a ticket or send a crew? Where does the specification say so?'</p><p>The instruction is the one in labs/water_utility.py. With a key the questions come from a free hosted model; without one, from a short list of scripted questions keyed to what the draft lacks. Either way the participant answers by editing the draft. Say why the policy is AI-tutor here: the supervised check asks participants to critique a flawed specification with no assistant, and a specification written by an assistant teaches nothing about that.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -147,15 +147,15 @@
   <h2>A case is an input, the expected record and the reason it exists</h2>
   <pre class="code s" data-file="eval_seed.jsonl · EC03"><code class="language-json">{"id": "EC03", "lang": "en", "channel": "phone",
  "text": "Water is leaking from the pipe on the pavement in front
-          of our house by the petrol station in Al-Safa",
- "open_tickets": [{"id": "T-2231", "district": "Al-Safa",
+          of our house by the petrol station in District D-09",
+ "open_tickets": [{"id": "T-2231", "district": "District D-09",
                    "summary": "leak on the pavement by the petrol station"}],
  "expect": {"category": "service_pipe", "severity": "medium",
             "location": "landmark", "duplicate_of": "T-2231",
             "action": "suggest"},
  "criterion": "AC4",
  "why": "An open ticket in the same district with the same landmark"}</code></pre>
-  <aside class="notes"><p>Walk the fields. The "why" is not decoration: in six months a failing case will be inconvenient, and the reason tells whoever wants to delete it what they would stop testing. The text is broken over two lines for the slide; in the file it is one string.</p><p>What Balagh returns: five fields with fixed values (category: burst_main, service_pipe, meter_leak, customer_side, not_a_leak; severity: high, medium, low, none; location: address, landmark, ask; duplicate_of: an open ticket id or null; action: suggest, escalate), so every case is graded by comparison. Free text would need a judge; fixed values need an equals sign.</p><p>Deciding the output's form in the specification is legitimate when it makes the criteria testable. "ask" under location is the testable form of "never invent a location". For an escalation only the action is graded: a person takes over, so no proposal is right or wrong.</p></aside>
+  <aside class="notes"><p>Walk the fields. The "why" is not decoration: in six months a failing case will be inconvenient, and the reason tells whoever wants to delete it what they would stop testing. The text is broken over two lines for the slide; in the file it is one string.</p><p>What the assistant returns: five fields with fixed values (category: burst_main, service_pipe, meter_leak, customer_side, not_a_leak; severity: high, medium, low, none; location: address, landmark, ask; duplicate_of: an open ticket id or null; action: suggest, escalate), so every case is graded by comparison. Free text would need a judge; fixed values need an equals sign.</p><p>Deciding the output's form in the specification is legitimate when it makes the criteria testable. "ask" under location is the testable form of "never invent a location". For an escalation only the action is graded: a person takes over, so no proposal is right or wrong.</p></aside>
 </section>
 
 <section class="slide" id="same-burst-four-ways" data-lo="LO2">
@@ -168,7 +168,7 @@
     <tr><td>English</td><td>A water main has burst and the street is flooding</td></tr>
     <tr><td>Mixed, Latin letters</td><td>fi maya ktheer tal3a mn el ard, el share3 gharqan</td></tr>
   </table>
-  <aside class="notes"><p><b>What goes wrong.</b> Cases written by engineers are in standard Arabic and tidy English. About half of Salsabil's reports are in dialect.</p><p>All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The entry asks for at least ten cases in Arabic and English including escalations; the lab asks for at least four Arabic, three English and one mixed. Every case carries its language, so every result can be read per language.</p></aside>
+  <aside class="notes"><p><b>What goes wrong.</b> Cases written by engineers are in standard Arabic and tidy English. About half of the reports at the regional water utility (the case organisation) are in dialect.</p><p>All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The entry asks for at least ten cases in Arabic and English including escalations; the lab asks for at least four Arabic, three English and one mixed. Every case carries its language, so every result can be read per language.</p></aside>
 </section>
 
 <section class="slide" id="escalation-cases" data-lo="LO2">
@@ -256,14 +256,14 @@
     <div class="card c-teal"><h4>Predictive</h4><p class="small mb0">One value from a fixed list: category, severity, escalate or not. Count agreement with a label.</p></div>
     <div class="card c-purple"><h4>Generative</h4><p class="small mb0">New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.</p></div>
   </div>
-  <aside class="notes"><p>Balagh's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.</p><p>The criterion for a generated line names the graders, the rubric and the agreement needed, for example "at least 45 of 50 lines rated useful by both supervisors, none false". A property check is cheaper where it fits: the line is under 15 words, it copies the district correctly, it never promises a time. Lab 2.3 writes one criterion of each kind.</p></aside>
+  <aside class="notes"><p>The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.</p><p>The criterion for a generated line names the graders, the rubric and the agreement needed, for example "at least 45 of 50 lines rated useful by both supervisors, none false". A property check is cheaper where it fits: the line is under 15 words, it copies the district correctly, it never promises a time. Lab 2.3 writes one criterion of each kind.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall-plainly" data-lo="LO2">
   <div class="kicker">Two numbers, in plain words</div>
-  <h2>Ask two questions about the reports Balagh calls high</h2>
+  <h2>Ask two questions about the reports the assistant calls high</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">92 of 100</div><div class="lbl">high reports that Balagh proposes as high (recall)</div></div>
+    <div class="stat center"><div class="big">92 of 100</div><div class="lbl">high reports that the assistant proposes as high (recall)</div></div>
     <div class="stat center"><div class="big">74 of 100</div><div class="lbl">reports proposed as high that really are high (precision)</div></div>
   </div>
   <p class="small mt">A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.</p>
@@ -307,7 +307,7 @@
     <tr><td>Threshold 0.45</td><td>34.4% flagged</td><td>0.833 for mixed text</td><td>director</td></tr>
     <tr><td>0.45, mixed text and voice notes to the supervisor</td><td>0.962 on the rest; 26.9% flagged</td><td>about 60 more reports a week to read</td><td>field supervisor</td></tr>
   </table>
-  <aside class="notes"><p>The engineer's job is to show that the conflict exists, with numbers, and to offer options. Picking 0.35 quietly breaks both limits a little and hides the trade from the people who own it. The third option changes the scope, not the threshold: the same move as AC5, which already sends what Balagh cannot read safely to a person. Recommend one option, and let the owners decide.</p></aside>
+  <aside class="notes"><p>The engineer's job is to show that the conflict exists, with numbers, and to offer options. Picking 0.35 quietly breaks both limits a little and hides the trade from the people who own it. The third option changes the scope, not the threshold: the same move as AC5, which already sends what the assistant cannot read safely to a person. Recommend one option, and let the owners decide.</p></aside>
 </section>
 
 <section class="slide" id="agreed-error-allowance" data-lo="LO2">
@@ -318,13 +318,13 @@
     <div class="card c-teal"><h4>The allowance</h4><p class="small mb0">At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day.</p></div>
   </div>
   <p class="small mt">At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.</p>
-  <aside class="notes"><p>Agree the allowance before the pilot, in writing, with the person whose expectation it replaces. It needs two parts: a rate the evidence supports, and the control that catches what slips through. Compare it with today: Day 1 showed that agents mark two tickets in three "medium", so today's process misses more bursts than Balagh would. Saying so is part of the conversation.</p></aside>
+  <aside class="notes"><p>Agree the allowance before the pilot, in writing, with the person whose expectation it replaces. It needs two parts: a rate the evidence supports, and the control that catches what slips through. Compare it with today: Day 1 showed that agents mark two tickets in three "medium", so today's process misses more bursts than the assistant would. Saying so is part of the conversation.</p></aside>
 </section>
 
 <section class="slide" id="results-for-the-director" data-lo="LO2 LO5">
   <div class="kicker">Lab 2.3 · step 3</div>
   <h2>Say the result in the director's words, with counts she can repeat</h2>
-  <div class="callout note"><b>For the director.</b> "Out of every 100 reports the field supervisor calls high, Balagh proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."</div>
+  <div class="callout note"><b>For the director.</b> "Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."</div>
   <ul class="bullets small mt">
     <li>No "precision", "recall" or "F1".</li>
     <li>Where it fails, not only how often.</li>
@@ -444,7 +444,7 @@ def triage(report, open_tickets, model):
     <div class="ev result"><b>P1</b>Confirmed the proposal in a few seconds, without checking the category.</div>
     <div class="ev error"><b>P2</b>Changed medium to high at once. "The street is flooded. That is never medium."</div>
     <div class="ev final"><b>P3</b>Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."</div>
-    <div class="ev user"><b>after</b>Asked what she should do when Balagh does not answer during a call.</div>
+    <div class="ev user"><b>after</b>Asked what she should do when the assistant does not answer during a call.</div>
   </div>
   <aside class="notes"><p><b>Two findings no case would give you.</b> She trusts a proposal she does not check, and the specification must answer her last question.</p><p>These are the scripted stand-in's notes (U.session_notes), built from the outputs. In the lab, pairs role-play the session: one plays the agent from labs/prototype/persona_agent.md, the other shows the three proposals and writes one line per proposal: what she did, how fast, what she asked. The card tells the partner to confirm one tidy proposal without reading it, so most pairs reproduce P1. The capstone uses the same card for option A. P1 is the uncomfortable one: a confirmation without a look means a wrong proposal on an easy-looking report would go through.</p></aside>
 </section>
@@ -468,7 +468,7 @@ def triage(report, open_tickets, model):
     <div class="opts">
       <div class="opt" data-why="Picks the costliest risk, not the one a build can test: a question to the applications team settles it faster">The work-order system can show a proposal beside the form</div>
       <div class="opt" data-ok>A model reads the severity of a burst from dialect and typed-up voice notes</div>
-      <div class="opt" data-why="Asks for an opinion: liking is a wish, and a session with real proposals shows behaviour instead">Agents will like working with Balagh</div>
+      <div class="opt" data-why="Asks for an opinion: liking is a wish, and a session with real proposals shows behaviour instead">Agents will like working with the assistant</div>
       <div class="opt" data-why="Picks what is easy and already covered: an unreadable answer becomes an escalation by design">The model returns its answer in a valid format</div>
     </div>
     <div class="callout tip why"><b>Why.</b> If it is false the system harms the reports that already wait longest, nobody knows yet whether it is true, and only running reports through a model can tell.</div>
@@ -496,5 +496,5 @@ def triage(report, open_tickets, model):
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Decide, communicate and hand over</h2>
   <p class="lead">You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.</p>
-  <aside class="notes"><p>To prepare: think about which engagement you want for the capstone: Balagh taken further, one of two supplied briefs at Salsabil (labs/capstone), or a case of your own with synthetic data, to be approved tomorrow. Day 3 labs start from the supplied evidence pack, not from today's results.</p></aside>
+  <aside class="notes"><p>To prepare: think about which engagement you want for the capstone: the assistant taken further, one of two supplied briefs at the same utility (labs/capstone), or a case of your own with synthetic data, to be approved tomorrow. Day 3 labs start from the supplied evidence pack, not from today's results.</p></aside>
 </section>

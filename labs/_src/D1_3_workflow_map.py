@@ -36,11 +36,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The observation notes (4')
@@ -183,7 +183,7 @@ U.check(any(U.has_any(m["who_harmed"] + m["why"], "dialect", "voice") for m in h
 # ## 5 · Save the map (2')
 
 # %%
-lines = ["# The leak-report workflow at Salsabil", "", "| Step | Actor | Action | System | Hands over to |", "|---|---|---|---|---|"]
+lines = ["# The leak-report workflow at the utility", "", "| Step | Actor | Action | System | Hands over to |", "|---|---|---|---|---|"]
 lines += [f"| {s['id']} | {s['actor']} | {s['action']} | {s['system']} | {s['to'] if s['to'] != s['actor'] else ''} |" for s in steps]
 lines += ["", "## Exceptions, four weeks", ""] + [f"- {k}: {v}" for k, v in rates.items()]
 lines += ["", "## Where an assistant could help or harm", ""]

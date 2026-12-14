@@ -37,7 +37,7 @@ Participants practise the engineer's part in deciding what to build. In a role-p
 
 ## Case study
 
-**Salsabil Water Utility** (مرفق سلسبيل للمياه) is a fictional regional water utility in three cities. Its director of customer operations asks for **Balagh** (بلاغ), an AI chatbot for leak reports, and the participant is the AI engineer sent to build it.
+The case organisation is a fictional regional water utility in three cities. Its director of customer operations asks for an AI chatbot for leak reports, and the participant is the AI engineer sent to build it.
 
 The engagement runs on one set of synthetic material, generated with a fixed seed by `labs/prepare_data.py`: a request memo with nine hidden assumptions; a call-centre agent and a field supervisor with scripted histories of last week; 1,200 leak reports over four weeks in Arabic (dialect and standard), English and mixed text; observation notes of the workflow; three candidate use cases; acceptance criteria and seed evaluation cases; a data inventory; five design decisions; the inputs of a value case; and a list of incidents for the runbook. Problems are planted in the memo and in the data, and each is found by a named lab. No report, name, number or address belongs to a real person or place.
 
@@ -81,7 +81,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 A specification, prototype repository, value model and hand-over package for the utility case or a similar case the participant brings, presented as a ten-minute recommendation to a role-played leadership panel with questions
 
-The panel plays the utility's director, finance lead and data owner. Participants take the Balagh engagement further, or one of two supplied briefs at the same utility (`labs/capstone/`), or a case of their own approved by the trainer, with synthetic data only.
+The panel plays the utility's director, finance lead and data owner. Participants take the leak-report assistant further, or one of two supplied briefs at the same utility (`labs/capstone/`), or a case of their own approved by the trainer, with synthetic data only.
 
 | Criterion | Weight |
 |---|---|

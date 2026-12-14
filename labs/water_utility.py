@@ -1,10 +1,9 @@
 """Helpers shared by every lab of Shaping the Build (AE-311).
 
-The case: Salsabil Water Utility, a fictional regional water utility that asks for an AI
-assistant for leak reports (Balagh). All data is synthetic (prepare_data.py). Standard library
-only: nothing to install.
+The case: a fictional regional water utility in three cities that asks for an AI assistant for
+leak reports. All data is synthetic (prepare_data.py). Standard library only: nothing to install.
 
-    import salsabil as U
+    import water_utility as U
     rows = U.reports()                     # the 1,200 leak reports, typed
     U.ask("agent", "What happened ...")   # the scripted interviewee
     U.check(cond, "what is true")          # prints a tick, or stops with what is missing
@@ -26,8 +25,8 @@ LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 REF = DATA / "reference"
 OUT = LABS / "out"
-QUICK = os.getenv("SALSABIL_QUICK", "0") == "1"
-KEEP = os.getenv("SALSABIL_KEEP", "0") == "1"   # the trainer's switch: write reference answers from a solution run
+QUICK = os.getenv("AE311_QUICK", "0") == "1"
+KEEP = os.getenv("AE311_KEEP", "0") == "1"   # the trainer's switch: write reference answers from a solution run
 DEFAULT_MODEL = "google/gemma-4-31b-it:free"
 
 
@@ -50,7 +49,7 @@ _load_env()
 
 # ------------------------------------------------------------------ files
 def pick(full, quick):
-    """The small value in quick mode (SALSABIL_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (AE311_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -88,7 +87,7 @@ def reference(name: str):
 
 
 def keep(name: str, value):
-    """Trainer only (SALSABIL_KEEP=1): store a solution's answer as the reference of that name."""
+    """Trainer only (AE311_KEEP=1): store a solution's answer as the reference of that name."""
     if KEEP:
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -259,11 +258,8 @@ SEVERITIES = ["high", "medium", "low", "none"]
 LOCATIONS = ["address", "landmark", "ask"]
 ACTIONS = ["suggest", "escalate"]
 FIELDS = ["category", "severity", "location", "duplicate_of", "action"]
-DISTRICT_AR = {  # how an Arabic report writes a district (the same list is in prepare_data.py)
-    "Al-Rawdah": "الروضة", "Al-Nakheel": "النخيل", "Al-Safa": "الصفا", "Al-Mina": "الميناء",
-    "Al-Wurud": "الورود", "Al-Badiah": "البادية", "Al-Qarya": "القرية", "Al-Sidr": "السدر",
-    "Al-Ghadir": "الغدير", "Al-Marsa": "المرسى", "Al-Sahil": "الساحل", "Al-Manar": "المنار",
-}
+# How an Arabic report writes a district: its code after «حي» (the same list is in prepare_data.py)
+DISTRICT_AR = {f"District D-{i:02d}": f"D-{i:02d}" for i in range(1, 13)}
 _ARABIC = re.compile(r"[؀-ۿ]")
 _LATIN = re.compile(r"[A-Za-z]{3,}")
 _ADDRESS = re.compile(r"\b[A-Z]{4}\d{4}\b")
@@ -356,11 +352,11 @@ def mask(s: str) -> str:
 
 # ------------------------------------------------------------------ the model (labs 2.1 and 2.4)
 def model_name() -> str:
-    return os.getenv("SALSABIL_MODEL", DEFAULT_MODEL)
+    return os.getenv("AE311_MODEL", DEFAULT_MODEL)
 
 
 def has_key() -> bool:
-    return bool(os.getenv("OPENROUTER_API_KEY", "").strip()) and os.getenv("SALSABIL_STANDIN", "0") != "1"
+    return bool(os.getenv("OPENROUTER_API_KEY", "").strip()) and os.getenv("AE311_STANDIN", "0") != "1"
 
 
 def _hosted(messages: list[dict], max_tokens: int = 400) -> str:
@@ -437,7 +433,7 @@ def load_prototype():
     """Your prototype (prototype/mine/triage.py) when it exists, the supplied one (prototype/triage.py) otherwise."""
     mine = LABS / "prototype" / "mine" / "triage.py"
     path = mine if mine.exists() else LABS / "prototype" / "triage.py"
-    spec = importlib.util.spec_from_file_location("balagh_triage", path)
+    spec = importlib.util.spec_from_file_location("prototype_triage", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     print("prototype:", path.relative_to(LABS).as_posix())
@@ -453,12 +449,12 @@ def session_notes(cases: list[dict], outputs: list[dict]) -> list[str]:
             notes.append(f"{c['id']}: read the escalation and called the supervisor. 'Good. I would not want to decide this one.'")
         elif not g["severity"]:
             notes.append(f"{c['id']}: changed the proposed severity from {o.get('severity')} to {c['expect']['severity']} at once. "
-                         "'The street is flooded. That is never medium.' Asked why Balagh did not see it.")
+                         "'The street is flooded. That is never medium.' Asked why the assistant did not see it.")
         elif c["expect"]["duplicate_of"] and g["duplicate_of"]:
             notes.append(f"{c['id']}: accepted the link to {o['duplicate_of']} in about five seconds. 'This is what I cannot see today.'")
         elif not g["pass"]:
             notes.append(f"{c['id']}: corrected {', '.join(f for f in FIELDS if not g[f])} by hand and looked unsure whether to trust the rest.")
         else:
             notes.append(f"{c['id']}: confirmed the proposal in a few seconds, without checking the category.")
-    notes.append("After the three: asked what she should do when Balagh does not answer during a call.")
+    notes.append("After the three: asked what she should do when the assistant does not answer during a call.")
     return notes

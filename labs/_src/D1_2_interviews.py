@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 2 (Interviews about past behaviour) · 25 min.
 #
-# You interview two people at Salsabil: a call-centre agent and the field
+# You interview two people at the regional water utility (the case organisation): a call-centre agent and the field
 # supervisor. Each has a scripted history of last week. They behave like real interviewees: ask what they would
 # like and you get politeness; ask what happened and you get facts with numbers. You leave with interview notes
 # and three places where what they did contradicts what the memo assumes.
@@ -38,11 +38,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · Plan the questions (4')
@@ -118,7 +118,7 @@ def questions_supervisor() -> list[str]:
     return [
         "Tell me about last week in the field.",
         "Walk me through the trips last week that fixed nothing.",
-        "What happened on Tuesday with the burst in Al-Rawdah?",
+        "What happened on Tuesday with the burst in District D-08?",
         "What did you do first thing in the morning yesterday?",
         "When did a crew last fail to find the address?",
         "Has a system ever closed a ticket by itself?",

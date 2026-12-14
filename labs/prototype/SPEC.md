@@ -1,11 +1,11 @@
-# Balagh · triage assist for leak reports · specification v0.3
+# Leak-report assistant · triage assist · specification v0.3
 
-Salsabil Water Utility (synthetic). Author: the AI engineer. Reviewed by: the field supervisor (field),
+A regional water utility in three cities (synthetic). Author: the AI engineer. Reviewed by: the field supervisor (field),
 the data owner (data). Status: supplied reference for lab 2.4 and for the capstone.
 
 ## 1 · Problem
 
-In four weeks Salsabil's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing: 122
+In four weeks the utility's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing: 122
 went to a leak that already had a ticket, 88 could not find the place and 62 were not the utility's to
 repair. The cause is at triage. Agents cannot see open tickets by street, 63.2% of reports carry a landmark
 or no location, and 67% of tickets are marked medium, so severe leaks wait a median of 15.2 hours against
@@ -18,7 +18,7 @@ agents and the field supervisor work from.
 |---|---|---|
 | Call-centre agents (8 per shift) | primary | See a proposal beside the ticket form and confirm or correct it before saving |
 | Field supervisor | secondary | Receives escalations at once; reads the proposed links and severities in the morning list |
-| Households that report a leak | affected | Never see Balagh; a wrong proposal that an agent accepts decides how long they wait |
+| Households that report a leak | affected | Never see the assistant; a wrong proposal that an agent accepts decides how long they wait |
 | Applications team | operates | Runs it, watches its quality, switches it off |
 
 ## 3 · Non-goals
@@ -91,5 +91,5 @@ WhatsApp text 0.93 (41). Standard Arabic 0.98 (62) and English 0.98 (60) meet it
 ## 8 · Riskiest assumption
 
 A language model reads the severity of a leak from a dialect report or a typed-up voice note well enough
-that agents accept the proposal. If it does not, Balagh adds a wrong suggestion to the reports that already
+that agents accept the proposal. If it does not, the assistant adds a wrong suggestion to the reports that already
 wait longest.

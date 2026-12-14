@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 1 (Specification as the deliverable) · 25 min.
 #
-# The use case chosen on Day 1 is triage assist: for every leak report Balagh proposes a location, a category,
+# The use case chosen on Day 1 is triage assist: for every report the leak-report assistant proposes a location, a category,
 # a severity and a possible open ticket, and an agent confirms. You write the first four sections of its
 # specification so that another engineer could build from them: the problem, the users, the non-goals and the
 # constraints. A tutor then questions the gaps.
@@ -38,11 +38,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The starting point (3')
@@ -66,7 +66,7 @@ print((U.LABS / "templates" / "spec_template.md").read_text(encoding="utf-8"))
 def problem() -> str:
     # BEGIN SOLUTION
     N = U.reference("numbers")
-    return (f"In four weeks Salsabil's crews made {N['dispatches']} trips for leak reports and {N['wasted']} ({N['wasted_pct']}%) fixed nothing: "
+    return (f"In four weeks the utility's crews made {N['dispatches']} trips for leak reports and {N['wasted']} ({N['wasted_pct']}%) fixed nothing: "
             f"{N['wasted_duplicate']} went to a leak that already had a ticket, {N['wasted_wrong_address']} could not find the place and "
             f"{N['wasted_not_ours']} were not the utility's to repair. The cause is at triage: agents cannot see open tickets by street, "
             f"{N['vague_location_pct']}% of reports carry a landmark or no location, and {N['medium_pct']}% of tickets are marked medium, so severe leaks wait.")
@@ -78,7 +78,7 @@ def users() -> list[dict]:
     return [
         {"who": "Call-centre agents", "role": "primary", "does": "See a proposal beside the ticket form and confirm or correct it before saving"},
         {"who": "Field supervisor", "role": "secondary", "does": "Receives escalations at once and reads proposed links and severities in the morning list"},
-        {"who": "Households that report a leak", "role": "affected", "does": "Never see Balagh; an accepted wrong proposal decides how long they wait"},
+        {"who": "Households that report a leak", "role": "affected", "does": "Never see the assistant; an accepted wrong proposal decides how long they wait"},
         {"who": "Applications team", "role": "operates", "does": "Runs it, watches its quality and can switch it off"},
     ]
     # END SOLUTION
@@ -94,7 +94,7 @@ print(prob, f"\n({U.words(prob)} words)\n")
 U.table(who, ["who", "role", "does"], width=90)
 U.check(U.words(prob) <= 90, "the problem fits in 90 words")
 U.check(len(U.numbers_in(prob)) >= 2 and not U.untraced(prob), "the problem carries at least two numbers, all from the evidence")
-U.check(not U.has_any(prob, "balagh will", "the assistant will", "we will build", "chatbot will"), "the problem holds no solution")
+U.check(not U.has_any(prob, "assistant will", "we will build", "chatbot will"), "the problem holds no solution")
 roles = {u["role"] for u in who}
 U.check(len(who) >= 3 and "primary" in roles, "three users or more, one of them primary")
 U.check("affected" in roles, "someone is named who is affected and never sees the system")
@@ -154,7 +154,7 @@ def constraints() -> list[dict]:
          "measured": "The form cannot be saved without the confirmation"},
         {"name": "Data", "limit": "0 items classified Restricted leave the utility unmasked; nothing classified Secret leaves",
          "measured": "The mask test of the data record, run on every release"},
-        {"name": "Availability", "limit": "When no proposal arrives in 5 seconds the form works as today, without Balagh",
+        {"name": "Availability", "limit": "When no proposal arrives in 5 seconds the form works as today, without the assistant",
          "measured": "Tested by switching the model off"},
         {"name": "Escalation", "limit": "Reports that mention danger reach the supervisor within 1 minute, day and night",
          "measured": "Timed on the escalation cases"},
@@ -191,7 +191,7 @@ for q in U.tutor(sections):
     print("Tutor:", q)
 
 # %%
-spec = ["# Balagh · triage assist for leak reports · specification (draft)", "", "## 1 · Problem", "", prob, "", "## 2 · Users", "",
+spec = ["# Leak-report assistant · triage assist · specification (draft)", "", "## 1 · Problem", "", prob, "", "## 2 · Users", "",
         "| Who | Role | What they do with it |", "|---|---|---|"] + [f"| {u['who']} | {u['role']} | {u['does']} |" for u in who]
 spec += ["", "## 3 · Non-goals", ""] + ["- " + g for g in ng]
 spec += ["", "## 4 · Constraints", "", "| Constraint | Limit | How it is measured |", "|---|---|---|"]

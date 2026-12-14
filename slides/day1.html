@@ -26,10 +26,10 @@
   <aside class="notes"><p>Say the AI policy aloud and why: the supervised check asks for exactly today's skills with no assistant. The policy comes from the course definition, not from the trainer. On Day 2 the tutor in the notebook only asks questions; if a participant asks a chat assistant to write the specification, they lose the practice the capstone needs.</p><p>Before the first session: everyone opens 00_setup_check.ipynb (Colab, or git clone, uv sync and uv run jupyter lab in ae-311/labs). The labs use the Python standard library only; a model key is optional.</p><p>Make everyone run the setup check now. It loads the 1,200 reports, asks the scripted interviewee one question and calls the model once. Without a key the last cell says "scripted stand-in": that is fine today. Anyone who wants a key creates a free one at openrouter.ai/keys this evening and puts it in labs/.env or in Colab's Secrets as OPENROUTER_API_KEY. For Day 2 they also need one coding agent installed (the pre-work covers it).</p></aside>
 </section>
 
-<section class="slide" id="salsabil-water-utility" data-label="Case study">
+<section class="slide" id="case-study" data-label="Case study">
   <div class="kicker">One case study for the whole course</div>
-  <h2>Salsabil Water Utility wants Balagh, an AI assistant for leak reports</h2>
-  <p class="lead">A fictional regional utility in three cities. Its director asks for <b>Balagh</b> (<span class="ar">بلاغ</span>), a chatbot. You are sent to build it.</p>
+  <h2>A regional water utility wants an AI assistant for leak reports</h2>
+  <p class="lead">A fictional regional water utility in three cities (the case organisation). Its director asks for a chatbot. You are sent to build it.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>A request memo</h4><p class="small mb0">Twelve sentences from the director. It reads like a requirement.</p></div>
     <div class="card c-cyan flat"><h4>People with a last week</h4><p class="small mb0">A call-centre agent and a field supervisor, each with a scripted history you can ask about.</p></div>
@@ -130,7 +130,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which sentence does the engineer test first?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The engineer has one day at Salsabil before she must answer the memo. Which sentence holds the assumption to test first?</p>
+    <p class="lead">The engineer has one day at the utility before she must answer the memo. Which sentence holds the assumption to test first?</p>
     <div class="opts">
       <div class="opt" data-why="Treats the shakiest claim as the riskiest: a count of reports by channel settles this one in minutes">S3: customers prefer chat to phone calls</div>
       <div class="opt" data-why="Takes a deadline for an assumption: it is a constraint to plan around, not a belief about the world to test">S11: launch before the summer peak</div>
@@ -156,7 +156,7 @@
     <div class="msg user"><span class="who">You</span>Would you like a chatbot for leak reports?</div>
     <div class="msg ai bad"><span class="who">The agent</span>A chatbot? Sure, that would be nice. I suppose customers would like it.</div>
     <div class="msg user"><span class="who">You</span>What happened on Tuesday with the burst?</div>
-    <div class="msg ai good"><span class="who">The agent</span>The burst in Al-Rawdah. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.</div>
+    <div class="msg ai good"><span class="who">The agent</span>The burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.</div>
   </div>
   <aside class="notes"><p>Both answers come from the scripted interviewee of lab 1.2, word for word. Ask the room what they could build from the first answer (nothing) and from the second (a search of open tickets by street). The first answer is not a lie. It is what a kind person says to a visitor with an idea.</p></aside>
 </section>
@@ -165,7 +165,7 @@
   <div class="kicker">The rules</div>
   <h2>Three rules make an interview produce evidence</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Their work, not your idea</h4><p class="small mb0">Do not describe Balagh. The moment you pitch, they start being helpful to you.</p></div>
+    <div class="card c-teal"><h4>Their work, not your idea</h4><p class="small mb0">Do not describe the assistant. The moment you pitch, they start being helpful to you.</p></div>
     <div class="card c-cyan"><h4>A specific time in the past</h4><p class="small mb0">"Last Tuesday", "the last report where". Not "usually", not "would".</p></div>
     <div class="card c-coral"><h4>Talk less</h4><p class="small mb0">Ask, then wait. The useful sentence often comes after a silence.</p></div>
   </div>
@@ -343,7 +343,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Where does a wrong proposal harm most?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Suppose Balagh proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?</p>
+    <p class="lead">Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?</p>
     <div class="opts">
       <div class="opt" data-why="Picks the easiest reports: clean text with a short address is where errors are rare and quickly seen">App-form reports in standard Arabic with a short address</div>
       <div class="opt" data-why="Overlooks the person in the loop: the agent hears the caller and can correct the proposal on the spot">Phone reports, while the agent is still talking to the caller</div>
@@ -438,7 +438,7 @@
       <li><b>The difference</b> from what was asked</li>
       <li><b>No solution</b> in it</li>
     </ul>
-    <div class="card c-teal"><h4>Opening of the reference</h4><p class="small mb0">"In four weeks Salsabil's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing. The cause is at triage, not in the length of calls ..."</p></div>
+    <div class="card c-teal"><h4>Opening of the reference</h4><p class="small mb0">"In four weeks the utility's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing. The cause is at triage, not in the length of calls ..."</p></div>
   </div>
   <aside class="notes"><p><b>What goes wrong.</b> "Agents need an AI assistant" is a solution wearing the title of a problem.</p><p>At most 110 words in the lab, with every number traced to the evidence. This paragraph is assessed work and AI-off: it is the first problem statement the entry's policy names. It opens the specification tomorrow. Read the full reference aloud after the lab, not before.</p></aside>
 </section>
@@ -449,7 +449,7 @@
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">On today's evidence, which candidate does the engineer reject in writing?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes only what was requested is legitimate: this candidate came from what staff did last week, which is stronger than a request">Triage assist, because nobody at Salsabil asked for it</div>
+      <div class="opt" data-why="Assumes only what was requested is legitimate: this candidate came from what staff did last week, which is stronger than a request">Triage assist, because nobody at the utility asked for it</div>
       <div class="opt" data-ok>The customer chatbot, which reaches a third of reports and decides severity alone</div>
       <div class="opt" data-why="Treats small as worthless: it is safe and cheap, so it waits as a second step and is not rejected">Voice-note transcription, because it touches a tenth of reports</div>
       <div class="opt" data-why="Avoids the choice: three builds triple the cost and carry the riskiest design along with the others">None of them: build all three and compare the results</div>
@@ -460,7 +460,7 @@
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>AI-off, and say again that the problem statement is assessed. Watch task 4: the usual failure is a solution in the paragraph ("Balagh will ..."), which the check refuses, and numbers typed from memory, which the check cannot trace. The lab loads data/candidates.json and the reference numbers; it needs nothing from the earlier labs. Ask participants to commit out/selection.md.</p></aside>
+  <aside class="notes"><p>AI-off, and say again that the problem statement is assessed. Watch task 4: the usual failure is a solution in the paragraph ("the assistant will ..."), which the check refuses, and numbers typed from memory, which the check cannot trace. The lab loads data/candidates.json and the reference numbers; it needs nothing from the earlier labs. Ask participants to commit out/selection.md.</p></aside>
 </section>
 
 <!-- ======================= CLOSING ======================= -->

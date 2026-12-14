@@ -62,8 +62,8 @@
   }
  ],
  "case_study": {
-  "name": "Salsabil Water Utility",
-  "summary": "Salsabil Water Utility is a fictional regional water utility whose director asks for Balagh, an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed."
+  "name": "A regional water utility in three cities",
+  "summary": "A fictional regional water utility in three cities, whose director asks for an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed."
  },
  "format": "intensive",
  "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",

@@ -21,7 +21,7 @@
  },
  {
   "name": "Availability",
-  "limit": "When no proposal arrives in 5 seconds the form works as today, without Balagh",
+  "limit": "When no proposal arrives in 5 seconds the form works as today, without the assistant",
   "measured": "Tested by switching the model off"
  },
  {

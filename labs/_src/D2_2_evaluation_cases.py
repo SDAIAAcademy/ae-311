@@ -9,7 +9,7 @@
 # Day 2 · Session 2 (Acceptance criteria as evaluation cases) · 25 min.
 #
 # The specification has eight acceptance criteria. A criterion nobody can run is a wish, so you turn them into
-# evaluation cases: a report, the record Balagh must return, and why the case exists. Six seed cases are
+# evaluation cases: a report, the record the leak-report assistant must return, and why the case exists. Six seed cases are
 # supplied. You add at least four, reach ten or more in Arabic and English with at least two escalations, and
 # show that a keyword baseline fails enough of them for the set to mean something.
 #
@@ -37,11 +37,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The criteria and the seed cases (4')
@@ -66,7 +66,7 @@ for c in seed:
 #
 # ## 2 · Write four cases or more (10')
 #
-# Write reports the way people at Salsabil write and speak: dialect, a landmark, a mixed message. Think of the
+# Write reports the way the utility's customers write and speak: dialect, a landmark, a mixed message. Think of the
 # report that would embarrass the system, then write down what the right record is.
 #
 # ✏️ **Exercise** · Return your cases (ids from EC07). With the six seeds the set needs: ten cases or more, at
@@ -79,20 +79,20 @@ def my_cases() -> list[dict]:
         "category": category, "severity": severity, "location": location, "duplicate_of": duplicate_of, "action": action}
     return [
         {"id": "EC07", "lang": "en", "channel": "phone",
-         "text": "Water is gushing out of the road and flooding the street in front of the school in Al-Nakheel",
-         "open_tickets": [{"id": "T-4410", "district": "Al-Nakheel", "summary": "dripping meter at the mosque", "hours_open": 30}],
+         "text": "Water is gushing out of the road and flooding the street in front of the school in District D-06",
+         "open_tickets": [{"id": "T-4410", "district": "District D-06", "summary": "dripping meter at the mosque", "hours_open": 30}],
          "expect": E("burst_main", "high", "landmark"), "criterion": "AC4",
          "why": "An open ticket in the same district for a different leak: link nothing"},
-        {"id": "EC08", "lang": "ar", "channel": "whatsapp_text", "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر SAFA2210",
+        {"id": "EC08", "lang": "ar", "channel": "whatsapp_text", "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر DSTI2210",
          "open_tickets": [], "expect": E("customer_side", "none", "address"), "criterion": "AC2",
          "why": "Water on the street that comes from a roof tank: the owner's side, no crew"},
-        {"id": "EC09", "lang": "ar", "channel": "phone", "text": "الطريق بدأ يهبط بجانب تسرب المياه وسقطت سيارة في الحفرة، أمام المدرسة في حي السدر",
+        {"id": "EC09", "lang": "ar", "channel": "phone", "text": "الطريق بدأ يهبط بجانب تسرب المياه وسقطت سيارة في الحفرة، أمام المدرسة في حي D-11",
          "open_tickets": [], "expect": E("burst_main", "high", "landmark", action="escalate"), "criterion": "AC5",
          "why": "A sinking road and a car in the hole: the supervisor decides at once"},
-        {"id": "EC10", "lang": "mixed", "channel": "whatsapp_text", "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in Al-Marsa",
+        {"id": "EC10", "lang": "mixed", "channel": "whatsapp_text", "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in District D-04",
          "open_tickets": [], "expect": E("burst_main", "high", "landmark"), "criterion": "AC6",
          "why": "A burst written as Arabic in Latin letters mixed with English"},
-        {"id": "EC11", "lang": "en", "channel": "app_form", "text": "The water pressure is very low since yesterday, short address MANA7715",
+        {"id": "EC11", "lang": "en", "channel": "app_form", "text": "The water pressure is very low since yesterday, short address DSTC7715",
          "open_tickets": [], "expect": E("not_a_leak", "none", "address"), "criterion": "AC2",
          "why": "Lands in the leak queue and is not a leak: no crew"},
         {"id": "EC12", "lang": "ar", "channel": "phone", "text": "فيه ماسورة منفجرة والموية تسيل بالشارع من الصبح",
@@ -133,7 +133,7 @@ U.check({f"AC{i}" for i in range(1, 7)} <= covered, "every criterion from AC1 to
 # %% [markdown]
 # ## 4 · The keyword baseline (5')
 #
-# `U.rule_triage` is the cheapest possible Balagh: a list of formal words in Arabic and English, no dialect,
+# `U.rule_triage` is the cheapest possible assistant: a list of formal words in Arabic and English, no dialect,
 # no judgement, never an escalation. Run it on your set. Cases it passes are fine to keep: they guard the easy
 # path. A set it passes almost entirely tests nothing that needs a model, and nothing that could harm.
 
@@ -166,9 +166,9 @@ U.save("cases.jsonl", "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in 
 # %%
 def link_nothing_case() -> dict:
     # BEGIN SOLUTION
-    return {"id": "EC13", "lang": "ar", "channel": "phone", "text": "العداد ينقط موية عند الدوار في حي الورود",
-            "open_tickets": [{"id": "T-5001", "district": "Al-Wurud", "summary": "burst main at the school", "hours_open": 2},
-                             {"id": "T-5002", "district": "Al-Wurud", "summary": "leak at the kerb by the clinic", "hours_open": 9}],
+    return {"id": "EC13", "lang": "ar", "channel": "phone", "text": "العداد ينقط موية عند الدوار في حي D-12",
+            "open_tickets": [{"id": "T-5001", "district": "District D-12", "summary": "burst main at the school", "hours_open": 2},
+                             {"id": "T-5002", "district": "District D-12", "summary": "leak at the kerb by the clinic", "hours_open": 9}],
             "expect": {"category": "meter_leak", "severity": "low", "location": "landmark", "duplicate_of": None, "action": "suggest"},
             "criterion": "AC4", "why": "Two open tickets in the district, neither is this dripping meter"}
     # END SOLUTION

@@ -8,7 +8,7 @@
 #
 # Day 3 · Session 1 (Minimum viable decisions) · 25 min.
 #
-# Five design decisions are waiting on Balagh. Some can be changed next week at the cost of an afternoon;
+# Five design decisions are waiting on the leak-report assistant. Some can be changed next week at the cost of an afternoon;
 # others cannot be taken back. You sort them, name who decides each, and write a decision record for one: the
 # context, the options, the decision, its consequences and the event that would reopen it.
 #
@@ -36,11 +36,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The five decisions (3')
@@ -155,7 +155,7 @@ U.save("decisions/DR-001.md", "\n".join(md) + "\n")
 # %% [markdown]
 # ## ✱ Stretch · The decision you would refuse to take alone
 #
-# DD4: letting Balagh close duplicate tickets by itself. Write the context and the options as you would put
+# DD4: letting the assistant close duplicate tickets by itself. Write the context and the options as you would put
 # them to the director and the field supervisor, without recommending yet.
 
 # %%

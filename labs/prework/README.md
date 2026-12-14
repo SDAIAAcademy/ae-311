@@ -4,8 +4,8 @@ Guided self-study before Day 1. Plan about two hours; bring the results with you
 
 ## 1 · Read the case brief (20 minutes)
 
-Salsabil Water Utility is a fictional regional water utility in three cities. Its director of customer
-operations has asked for Balagh, an AI assistant for leak reports. During the course you
+The case organisation is a fictional regional water utility in three cities. Its director of customer
+operations has asked for an AI assistant for leak reports. During the course you
 are the AI engineer sent to build it. You will meet a call-centre agent, a field supervisor,
 the finance lead, the data owner and the lead of the team that would run the system.
 

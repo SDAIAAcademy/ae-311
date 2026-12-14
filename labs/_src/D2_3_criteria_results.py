@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 3 (Measurable criteria and honest results) · 25 min.
 #
-# The specification says Balagh "proposes high for a burst, a flooded street or a sinking road, in standard
+# The specification says the leak-report assistant "proposes high for a burst, a flooded street or a sinking road, in standard
 # Arabic, dialect, English and mixed text alike" (AC3). A stand-in model has scored the 1,200 October reports.
 # You write three criteria that someone can run, measure the severity proposals overall and for every
 # language and channel, explain the result to the director without jargon, and find that two owners' limits
@@ -38,11 +38,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · Three criteria someone can run (5')
@@ -101,12 +101,12 @@ U.check(all(crit[k]["kind"] == "predictive" for k in ("severity", "escalation"))
 # %% [markdown]
 # ## 2 · Precision and recall, overall and by segment (8')
 #
-# The stand-in model gives each report a `score`: how sure it is that the report is high severity. Balagh
+# The stand-in model gives each report a `score`: how sure it is that the report is high severity. The assistant
 # proposes **high** when the score is at least a threshold, 0.5 for now.
 #
-# - **Recall** of high: of the reports the field supervisor labelled high, the share Balagh proposed as high.
+# - **Recall** of high: of the reports the field supervisor labelled high, the share the assistant proposed as high.
 #   A miss is a burst that waits in the medium queue.
-# - **Precision** of high: of the reports Balagh proposed as high, the share that were high. A false alarm
+# - **Precision** of high: of the reports the assistant proposed as high, the share that were high. A false alarm
 #   sends a priority crew to a small leak.
 #
 # ✏️ **Exercise** · Write `measure(rows, threshold)`: return `tp` (high, proposed high), `fp` (not high,
@@ -175,13 +175,13 @@ U.check(overall["recall"] < TARGET and set(missing) >= {"language=ar_dialect", "
 # The director does not use the words precision and recall. Counts out of 100 work for everyone.
 #
 # ✏️ **Exercise** · Write `for_director()`: at most three sentences and 60 words, with no "precision",
-# "recall" or "F1". Say, out of every 100 high reports, how many Balagh proposes as high; out of every 100 it
+# "recall" or "F1". Say, out of every 100 high reports, how many the assistant proposes as high; out of every 100 it
 # proposes as high, how many really are; and which reports it misses most.
 
 # %%
 def for_director() -> str:
     # BEGIN SOLUTION
-    return ("Out of every 100 reports the field supervisor calls high, Balagh proposes 92 as high, and it misses most in dialect, "
+    return ("Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, "
             "mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high. "
             "The misses wait in the medium queue unless a supervisor catches them.")
     # END SOLUTION
@@ -224,7 +224,7 @@ U.check(not feasible, "no threshold meets both owners' limits")
 
 # %% [markdown]
 # One more option changes the scope instead of the threshold: mixed text and voice notes go to the supervisor
-# with no proposal, as AC5 already does for what Balagh cannot read safely. Measure the rest at 0.45.
+# with no proposal, as AC5 already does for what the assistant cannot read safely. Measure the rest at 0.45.
 
 # %%
 hard = [r for r in rows if r["language"] == "mixed" or r["channel"] == "whatsapp_voice"]
@@ -278,7 +278,7 @@ U.check(all(o["threshold"] in [s["threshold"] for s in sweep] for o in dec["opti
 U.check(all(o.get("breaks") and o.get("owner") for o in dec["options"]), "each option says which limit it breaks and who must accept it")
 U.check(used <= allowed, f"every number in the options comes from the sweep: {sorted(used)}")
 
-lines = ["# Balagh · results against the criteria", "", "## Criteria", ""]
+lines = ["# Leak-report assistant · results against the criteria", "", "## Criteria", ""]
 lines += [f"- **{k}** ({c['kind']}): {c['instrument']}. Passes when: {c['threshold']}. On: {c['data']}." for k, c in crit.items()]
 lines += ["", f"## Severity, threshold 0.5", "", f"Overall: recall {overall['recall']}, precision {overall['precision']}, "
           f"{overall['tp'] + overall['fn']} high reports.", "", "| Segment | Reports | High | Recall | Precision | |", "|---|---|---|---|---|---|"]
@@ -294,14 +294,14 @@ U.save("results_report.md", "\n".join(lines) + "\n")
 # Shown these results, a sponsor often answers "it must never miss a burst". No threshold gives that. The
 # specification needs an **agreed error allowance** instead: how many misses are acceptable, and what catches them.
 #
-# ✏️ **Exercise** · At thresholds 0.25 and 0.45, how many high reports would Balagh miss in a month like
+# ✏️ **Exercise** · At thresholds 0.25 and 0.45, how many high reports would the assistant miss in a month like
 # October? Write the allowance you would put to the director in one sentence, with the check that catches a miss.
 
 # %%
 def allowance() -> str:
     # BEGIN SOLUTION
     misses = {t: measure(rows, t)["fn"] for t in (0.25, 0.45)}
-    return (f"In a month like October Balagh misses {misses[0.45]} of 304 high reports at 0.45 and {misses[0.25]} at 0.25; "
+    return (f"In a month like October the assistant misses {misses[0.45]} of 304 high reports at 0.45 and {misses[0.25]} at 0.25; "
             "we propose at most 1 in 20 high reports missed, and the field supervisor reviews the medium queue twice a day to catch them.")
     # END SOLUTION
 

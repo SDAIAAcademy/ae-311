@@ -37,11 +37,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The inputs (3')
@@ -162,7 +162,7 @@ try:
 except NotImplementedError:
     net, be, net_fn = V["base"]["monthly_net"], V["base"]["break_even_reports"], _ref_net
 print(f"Monthly net, base case:      SAR {net:,.0f}")
-print(f"Break-even volume:           {be:,.0f} reports a month (Salsabil has {base['reports_per_month']:,})")
+print(f"Break-even volume:           {be:,.0f} reports a month (the utility has {base['reports_per_month']:,})")
 print(f"Payback of the one-off cost: {base['one_off_sar'] / net:.1f} months")
 U.check(abs(net - V["base"]["monthly_net"]) <= 2, "the monthly net of the base case matches the reference")
 U.check(abs(be - V["base"]["break_even_reports"]) <= 1, "the break-even volume matches the reference")
@@ -226,7 +226,7 @@ def decision() -> dict:
         "assumptions": ["addressable_share: half of the wasted trips have a cause the assistant can see",
                         "fixed_monthly_sar: the system can be run for about SAR 19,000 a month",
                         "success_rate: agents accept 72% of proposals unchanged and they are right"],
-        "stop_if": "After 8 weeks, agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged",
+        "stop_if": "After 8 weeks, agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause the assistant flagged",
     }
     # END SOLUTION
 

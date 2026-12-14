@@ -8,9 +8,9 @@
 #
 # Day 3 · Session 4 (Hand-over) · 25 min.
 #
-# After the pilot the AI engineer leaves and the applications team runs Balagh. You draft what they need on
+# After the pilot the AI engineer leaves and the applications team runs the leak-report assistant. You draft what they need on
 # the day something goes wrong: a runbook entry for each incident, an owner inside the receiving team for every
-# asset, the measured conditions under which Balagh is paused or switched off, and the situations in which a
+# asset, the measured conditions under which the assistant is paused or switched off, and the situations in which a
 # person must review its output. Then you choose your capstone engagement.
 #
 # **AI policy.** An assistant may review the draft. The owners agree to their names in person, not in a
@@ -38,11 +38,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The incidents and the team (3')
@@ -62,7 +62,7 @@ TEAM = set(pack["team"]) - {"AI engineer"}
 #
 # A runbook entry is read by somebody who did not build the system, during a shift, with a caller waiting. It
 # says what was noticed, the first thing to do (an action, not an investigation), who owns it, who is told
-# next, and whether a person must now review Balagh's output until the incident is closed.
+# next, and whether a person must now review the assistant's output until the incident is closed.
 #
 # ✏️ **Exercise** · Return an entry for at least four of the six incidents: `incident`, `first_action`, `owner`,
 # `escalate_to` (names from the team) and `person_reviews` (True or False).
@@ -71,7 +71,7 @@ TEAM = set(pack["team"]) - {"AI engineer"}
 def runbook() -> list[dict]:
     # BEGIN SOLUTION
     return [
-        {"incident": "I1", "first_action": "Agents carry on with the form as today; the proposal panel shows that Balagh is unavailable",
+        {"incident": "I1", "first_action": "Agents carry on with the form as today; the proposal panel shows that the assistant is unavailable",
          "owner": "Applications team lead", "escalate_to": "Director of customer operations", "person_reviews": False},
         {"incident": "I2", "first_action": "Switch severity proposals off for dialect and voice-note reports; keep location and duplicate proposals on",
          "owner": "Call-centre agent", "escalate_to": "Field supervisor", "person_reviews": True},
@@ -79,7 +79,7 @@ def runbook() -> list[dict]:
          "owner": "Field supervisor", "escalate_to": "Director of customer operations", "person_reviews": True},
         {"incident": "I4", "first_action": "Run the evaluation set on the new version before any switch; stay on the current version until it passes the release rule",
          "owner": "Applications team lead", "escalate_to": "Field supervisor", "person_reviews": False},
-        {"incident": "I5", "first_action": "Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile",
+        {"incident": "I5", "first_action": "Revoke the key and issue a new one within the hour; the form works without the assistant meanwhile",
          "owner": "Applications team lead", "escalate_to": "Data owner", "person_reviews": False},
         {"incident": "I6", "first_action": "Stop sending reports to the model, delete the log entry, and add the missed pattern to the mask test",
          "owner": "Applications team lead", "escalate_to": "Data owner", "person_reviews": True},
@@ -143,9 +143,9 @@ U.check(own["evaluation set"] in ("Field supervisor", "Applications team lead", 
 # %% [markdown]
 # ## 4 · Exit criteria and human review (6')
 #
-# Exit criteria are decided now, while nobody has anything to defend: the measured results at which Balagh is
+# Exit criteria are decided now, while nobody has anything to defend: the measured results at which the assistant is
 # paused or switched off. Each has a number and a period. The human-review list says when a person must look at
-# the output whatever Balagh proposes, in words an agent on shift can apply.
+# the output whatever the assistant proposes, in words an agent on shift can apply.
 #
 # ✏️ **Exercise** · Return at least three exit criteria and at least three review situations.
 
@@ -154,9 +154,9 @@ def exit_criteria() -> list[str]:
     # BEGIN SOLUTION
     return [
         "Pause severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week",
-        "Switch Balagh off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks",
-        "Switch Balagh off at once if 1 wrong duplicate link leaves a severe leak without a crew, until the case passes in the evaluation set",
-        "Retire Balagh if the monthly net value is negative for 3 months running",
+        "Switch the assistant off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks",
+        "Switch the assistant off at once if 1 wrong duplicate link leaves a severe leak without a crew, until the case passes in the evaluation set",
+        "Retire the assistant if the monthly net value is negative for 3 months running",
     ]
     # END SOLUTION
 
@@ -189,7 +189,7 @@ U.check(len(hr) >= 3 and any(U.has_any(h, "danger", "escalat") for h in hr), "th
 # %% [markdown]
 # ## 5 · Choose the capstone engagement and save (4')
 #
-# Read `capstone/README.md`. Option A takes Balagh further; B and C are supplied briefs at Salsabil; D is a case
+# Read `capstone/README.md`. Option A takes the assistant further; B and C are supplied briefs at the same utility; D is a case
 # you bring, with synthetic data only, approved by the trainer today.
 #
 # ✏️ **Exercise** · Return your option and one sentence on why.
@@ -205,10 +205,10 @@ def capstone_choice() -> dict:
 try:
     choice = capstone_choice()
 except NotImplementedError:
-    choice = {"option": "A", "why": "The reference choice: Balagh taken further, starting from the supplied documents"}
+    choice = {"option": "A", "why": "The reference choice: the leak-report assistant taken further, starting from the supplied documents"}
 print(choice["option"], "·", choice["why"])
 U.check(choice["option"] in ("A", "B", "C", "D") and len(choice["why"].split()) >= 8, "an option from A to D, with a reason")
-pack_md = ["# Hand-over pack · Balagh", "", "## Runbook", "", "| Incident | First action | Owner | Escalate to | A person reviews |", "|---|---|---|---|---|"]
+pack_md = ["# Hand-over pack · leak-report assistant", "", "## Runbook", "", "| Incident | First action | Owner | Escalate to | A person reviews |", "|---|---|---|---|---|"]
 what = {i["id"]: i["what"] for i in pack["incidents"]}
 pack_md += [f"| {what[e['incident']]} | {e['first_action']} | {e['owner']} | {e['escalate_to']} | {'yes' if e['person_reviews'] else 'no'} |" for e in rb]
 pack_md += ["", "## Owners", "", "| Asset | Owner |", "|---|---|"] + [f"| {a} | {o} |" for a, o in own.items()]
@@ -219,12 +219,12 @@ U.save("handover.md", "\n".join(pack_md) + "\n")
 # %% [markdown]
 # ## ✱ Stretch · One hour of training
 #
-# The agents need an hour before the first shift with Balagh. What do they practise?
+# The agents need an hour before the first shift with the assistant. What do they practise?
 
 # %%
 def training_plan() -> list[str]:
     # BEGIN SOLUTION
-    return ["10 minutes: what Balagh does and the three things it never does",
+    return ["10 minutes: what the assistant does and the three things it never does",
             "25 minutes: twelve reports from the evaluation set on the real form, four of them with a wrong proposal to catch",
             "15 minutes: the two runbook entries an agent owns, played once each",
             "10 minutes: how to report a wrong proposal so that it becomes a case"]

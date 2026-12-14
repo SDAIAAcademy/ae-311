@@ -1,6 +1,6 @@
-"""Balagh, thin prototype: one path from a leak report to a proposed record.
+"""The leak-report assistant, thin prototype: one path from a leak report to a proposed record.
 
-The supplied reference for lab 2.4 of AE-311 (Salsabil Water Utility, synthetic). It answers one question:
+The supplied reference for lab 2.4 of AE-311 (a regional water utility, synthetic). It answers one question:
 does a language model read these reports well enough for an agent to accept its proposal? Nothing else is
 here on purpose: no screen, no database, no link to the work-order system.
 

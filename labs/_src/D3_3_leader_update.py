@@ -10,7 +10,7 @@
 #
 # The director of customer operations asked for a chatbot. You are about to tell her, on one page, that the evidence supports
 # something else, that the first test half worked, and what you need from her. The page states what works, what
-# does not, what Balagh cannot do, and the ask. Every number on it comes from the evidence pack.
+# does not, what the leak-report assistant cannot do, and the ask. Every number on it comes from the evidence pack.
 #
 # **AI policy.** An assistant may review the page for clarity. You write it, and you own every number.
 #
@@ -36,11 +36,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The evidence pack (3')
@@ -67,7 +67,7 @@ U.table([{"what": e["name"], "value": f"{e['value']:,}" if isinstance(e["value"]
 def headline_and_ask() -> dict:
     # BEGIN SOLUTION
     return {
-        "headline": "Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.",
+        "headline": "Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.",
         "ask": "Approve SAR 60,000 and 8 weeks for a pilot on one shift, owned by the applications team, and agree now that we stop "
                "if agents accept fewer than 60% of proposals unchanged and right.",
     }
@@ -97,8 +97,8 @@ def what_works() -> list[str]:
     # BEGIN SOLUTION
     return [
         "The cost is real and measured: 272 of 861 crew trips in four weeks (31.6%) fixed nothing, and 26.3% of reports repeat a leak that already has a ticket.",
-        "In the first test Balagh linked a repeat report to its open ticket, and the agent accepted the link in about five seconds.",
-        "In the base case each successful task costs about SAR 20.67 and Balagh returns about SAR 8,283 a month; the chance of a positive month is 82%.",
+        "In the first test the assistant linked a repeat report to its open ticket, and the agent accepted the link in about five seconds.",
+        "In the base case each successful task costs about SAR 20.67 and the assistant returns about SAR 8,283 a month; the chance of a positive month is 82%.",
     ]
     # END SOLUTION
 
@@ -117,7 +117,7 @@ U.check(all(U.numbers_in(w) or U.has_any(w, "five", "two", "three") for w in wor
 # ## 4 · What does not work, and what it cannot do (6')
 #
 # This section is why she will believe the previous one. State the failure as plainly as the success, in the
-# same size of type. Then say what Balagh cannot do and will not do, so that nobody promises it to the public.
+# same size of type. Then say what the assistant cannot do and will not do, so that nobody promises it to the public.
 #
 # ✏️ **Exercise** · At least three points: the failed test, the uncertainty of the value, and the limits.
 
@@ -126,8 +126,8 @@ def what_does_not() -> list[str]:
     # BEGIN SOLUTION
     return [
         "It read a burst described in dialect in a voice note as medium. 2 of 3 test cases passed; the one that failed is the kind that matters most.",
-        "The value is uncertain: in the low case Balagh loses SAR 23,587 a month, and it needs 907 reports a month to break even against 1,303 today.",
-        "Balagh cannot decide alone. It does not reply to customers, close tickets or send crews; an agent confirms every proposal and reports of danger go to the supervisor.",
+        "The value is uncertain: in the low case the assistant loses SAR 23,587 a month, and it needs 907 reports a month to break even against 1,303 today.",
+        "The assistant cannot decide alone. It does not reply to customers, close tickets or send crews; an agent confirms every proposal and reports of danger go to the supervisor.",
         "It cannot run on real reports yet: where the model may run is the data owner's decision.",
     ]
     # END SOLUTION
@@ -153,8 +153,8 @@ U.check(any(U.has_any(w, "low case", "uncertain", "loses", "break even", "break-
 # %%
 nxt = "In 8 weeks you receive the share of proposals accepted, by language, and a recommendation to go on or to stop."
 page = "\n".join([
-    "# Update for the Director of Customer Operations · Balagh", "", top["headline"], "", "**The ask.** " + top["ask"], "",
-    "## What works", "", *("- " + w for w in works), "", "## What does not work, and what Balagh cannot do", "", *("- " + w for w in limits), "",
+    "# Update for the Director of Customer Operations · leak-report assistant", "", top["headline"], "", "**The ask.** " + top["ask"], "",
+    "## What works", "", *("- " + w for w in works), "", "## What does not work, and what the assistant cannot do", "", *("- " + w for w in limits), "",
     "## What happens next", "", nxt, ""])
 body = re.sub(r"[#*]", "", page)
 JARGON = ["token", "prompt", "llm", "embedding", "json", " api", "fine-tun", "inference", "latency", "precision", "recall", "f1"]
@@ -177,7 +177,7 @@ def finance_questions() -> list[dict]:
     # BEGIN SOLUTION
     return [
         {"q": "What is the most we can lose?", "a": "The pilot's SAR 60,000. We stop at 8 weeks if fewer than 60% of proposals are accepted and right."},
-        {"q": "What has to be true for this to pay?", "a": "Half of the wasted trips must have a cause Balagh can see, and running it must cost about SAR 19,000 a month. The pilot measures the first."},
+        {"q": "What has to be true for this to pay?", "a": "Half of the wasted trips must have a cause the assistant can see, and running it must cost about SAR 19,000 a month. The pilot measures the first."},
         {"q": "When does it pay back?", "a": "At the base case, 19.3 months after a full build. That is why we ask for a pilot and not for the build."},
     ]
     # END SOLUTION

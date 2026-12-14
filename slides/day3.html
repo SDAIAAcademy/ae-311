@@ -12,7 +12,7 @@
     <p class="lead">The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?</p>
     <div class="opts">
       <div class="opt" data-why="Takes a tuned result for a test: cases you adjusted against can no longer refute anything">Go: the riskiest assumption held</div>
-      <div class="opt" data-why="Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports">Balagh now reads dialect with full accuracy</div>
+      <div class="opt" data-why="Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports">The leak-report assistant now reads dialect with full accuracy</div>
       <div class="opt" data-ok>It passes three cases it was tuned on; a finding needs cases it has not seen</div>
       <div class="opt" data-why="Over-corrects: changing instructions is normal work; what is missing is a fresh set, not a restart">Stop: a prototype that needed tuning has failed</div>
     </div>
@@ -47,7 +47,7 @@
 </section>
 
 <section class="slide" id="five-decisions-sorted" data-lo="LO3">
-  <div class="kicker">Balagh's five decisions</div>
+  <div class="kicker">The assistant's five decisions</div>
   <h2>Two are yours to take today; three are not yours to take alone</h2>
   <table class="t small">
     <tr><th>Decision</th><th>Kind</th><th>Cost of reversing</th><th>Who decides</th></tr>
@@ -67,9 +67,9 @@
     <li><b>One function for the model:</b> the provider becomes a setting, not an architecture</li>
     <li><b>Lists and rules in files:</b> the escalation words are edited by the person who knows them</li>
     <li><b>A proposal beside the form, not inside the ticket:</b> no vendor change until the pilot has earned it</li>
-    <li><b>A switch:</b> severity proposals can be turned off for one kind of report without turning Balagh off</li>
+    <li><b>A switch:</b> severity proposals can be turned off for one kind of report without turning the assistant off</li>
   </ul>
-  <aside class="notes"><p><b>The minimum viable decision</b> is the smallest commitment that lets you learn the next thing.</p><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep Balagh out of the ticket record. The third line postpones the DD5 decision, which is exactly its purpose.</p></aside>
+  <aside class="notes"><p><b>The minimum viable decision</b> is the smallest commitment that lets you learn the next thing.</p><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep the assistant out of the ticket record. The third line postpones the DD5 decision, which is exactly its purpose.</p></aside>
 </section>
 
 <section class="slide" id="decide-at-the-right-time" data-lo="LO3">
@@ -109,7 +109,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which decision gets a record today?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?</p>
+    <p class="lead">Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?</p>
     <div class="opts">
       <div class="opt" data-ok>Whether masked report text may go to a model hosted outside the Kingdom</div>
       <div class="opt" data-why="Mistakes a visible technical choice for an important one: it is a setting, changed in hours and checked by the cases">Which free hosted model the prototype calls this week</div>
@@ -151,7 +151,7 @@
       <li>A proposal the agent has to correct costs the same and produces nothing</li>
     </ul>
   </div>
-  <aside class="notes"><p><b>What goes wrong.</b> "Cost per request" flatters a system that is often wrong. Per report, Balagh costs SAR 14.88; per useful result, SAR 20.67.</p><p>From lab 3.2: monthly cost 19,395; successes 938; 19,395 / 938 = 20.67; per report 19,395 / 1,303 = 14.88. A success is defined in the inputs file: the agent accepted the proposal unchanged and it was right. Insist on the definition: without it, "success rate" means whatever the presenter needs.</p></aside>
+  <aside class="notes"><p><b>What goes wrong.</b> "Cost per request" flatters a system that is often wrong. Per report, the assistant costs SAR 14.88; per useful result, SAR 20.67.</p><p>From lab 3.2: monthly cost 19,395; successes 938; 19,395 / 938 = 20.67; per report 19,395 / 1,303 = 14.88. A success is defined in the inputs file: the agent accepted the proposal unchanged and it was right. Insist on the definition: without it, "success rate" means whatever the presenter needs.</p></aside>
 </section>
 
 <section class="slide" id="where-the-cost-is" data-lo="LO4">
@@ -175,7 +175,7 @@
     <tr><td>Agent minutes saved</td><td>72% success × 1.0 minute × SAR 0.90</td><td>uncertain · uncertain · measured</td></tr>
     <tr class="hl"><td><b>Benefit per report</b></td><td><b>SAR 21.24</b></td><td></td></tr>
   </table>
-  <aside class="notes"><p><b>Label every input</b> as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.</p><p>0.227 is wasted trips per report, counted in the four weeks (272 over 1,200). "Addressable" is the share of wasted trips whose cause Balagh can see: a duplicate, an owner's-side leak, not a leak, no location. Nobody has measured it; 45% is an estimate between 25% and 60%. Say that plainly: half of this table is belief.</p></aside>
+  <aside class="notes"><p><b>Label every input</b> as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.</p><p>0.227 is wasted trips per report, counted in the four weeks (272 over 1,200). "Addressable" is the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, no location. Nobody has measured it; 45% is an estimate between 25% and 60%. Say that plainly: half of this table is belief.</p></aside>
 </section>
 
 <section class="slide" id="ranges-not-points" data-lo="LO4">
@@ -195,7 +195,7 @@
   <h2>It breaks even at 907 reports a month, and is positive in 82% of simulated cases</h2>
   <div class="cols cols-2 mid">
     <ul class="bullets small">
-      <li><b>Break-even volume:</b> 907 reports a month; Salsabil has 1,303</li>
+      <li><b>Break-even volume:</b> 907 reports a month; the regional water utility (the case organisation) has 1,303</li>
       <li><b>Payback</b> of the SAR 160,000 one-off cost: 19.3 months at the base case</li>
       <li><b>Break-even success rate:</b> 50%; the base case assumes 72%</li>
     </ul>
@@ -217,7 +217,7 @@
     <div class="row"><span>Review seconds</span><div class="bar c-teal" style="--w:3%"></div><span class="val">586</span></div>
   </div>
   <p class="caption">Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.</p>
-  <aside class="notes"><p>From lab 3.2. Be precise: the cost of a crew trip, the volume and the success rate also swing the result by SAR 11,000 to 15,000; only minutes saved and review seconds are negligible. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running Balagh, which is why the pilot targets them.This chart tells the pilot what to measure: how many wasted trips had a cause Balagh flagged (addressable share), and what running it really costs. It also tells the presenter what not to defend: nobody should spend the panel's time on review seconds.</p></aside>
+  <aside class="notes"><p>From lab 3.2. Be precise: the cost of a crew trip, the volume and the success rate also swing the result by SAR 11,000 to 15,000; only minutes saved and review seconds are negligible. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running the assistant, which is why the pilot targets them.This chart tells the pilot what to measure: how many wasted trips had a cause the assistant flagged (addressable share), and what running it really costs. It also tells the presenter what not to defend: nobody should spend the panel's time on review seconds.</p></aside>
 </section>
 
 <section class="slide" id="proceed-pilot-stop" data-lo="LO4">
@@ -228,7 +228,7 @@
     <div class="card c-teal"><h4>Pilot</h4><p class="small mb0">Eight weeks that measure the two inputs the answer depends on. The reference decision.</p></div>
     <div class="card c-coral"><h4>Stop</h4><p class="small mb0">Not here: the base case is positive and most draws are too.</p></div>
   </div>
-  <aside class="notes"><p><b>Stop if:</b> after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged.</p><p>The outcome LO4 asks for is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns as an exit criterion in the last session.</p></aside>
+  <aside class="notes"><p><b>Stop if:</b> after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause the assistant flagged.</p><p>The outcome LO4 asks for is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns as an exit criterion in the last session.</p></aside>
 </section>
 
 <section class="slide" id="check-cost-per-task" data-lo="LO4">
@@ -292,7 +292,7 @@
   <h2>State the limits yourself, before somebody promises them away</h2>
   <ul class="bullets">
     <li>"It read a burst described in dialect in a voice note as medium."</li>
-    <li>"Balagh cannot decide alone. It does not reply to customers, close tickets or send crews."</li>
+    <li>"The assistant cannot decide alone. It does not reply to customers, close tickets or send crews."</li>
     <li>"It cannot run on real reports yet: where the model may run is the data owner's decision."</li>
     <li>"The value is uncertain: in the low case it loses SAR 23,587 a month."</li>
   </ul>
@@ -333,8 +333,8 @@
     <p class="lead">The engineer's one-page update to the director starts with one sentence. Which should it be?</p>
     <div class="opts">
       <div class="opt" data-why="Tells the story in the order it was lived: the reader must wait for the point, and may not reach it">Over three days we interviewed staff, mapped the workflow and built a prototype.</div>
-      <div class="opt" data-ok>Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.</div>
-      <div class="opt" data-why="Leads with a metric in the engineer's words, and turns three cases into a rate">Balagh reached 67% accuracy on the evaluation set with an open-weight model.</div>
+      <div class="opt" data-ok>Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.</div>
+      <div class="opt" data-why="Leads with a metric in the engineer's words, and turns three cases into a rate">The assistant reached 67% accuracy on the evaluation set with an open-weight model.</div>
       <div class="opt" data-why="Opens with a refusal and no recommendation, and the chatbot was rejected on evidence, not because it is impossible">Unfortunately the chatbot you asked for is not feasible.</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.</div>
@@ -381,7 +381,7 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>A surprise</b>A wrong proposal in the pilot becomes a new case, with its reason</div>
   </div>
-  <aside class="notes"><p><b>The provider will change the model.</b> When it does, the team that owns the set knows within an hour whether Balagh still works. The team without one finds out from customers.</p><p>The release rule is section 6 of the reference specification. Incident I4 in the lab is exactly this: the provider retires a model version. The runbook's answer is one line because the set exists. Regression gates in continuous integration and online monitoring are AE-303's subject.</p></aside>
+  <aside class="notes"><p><b>The provider will change the model.</b> When it does, the team that owns the set knows within an hour whether the assistant still works. The team without one finds out from customers.</p><p>The release rule is section 6 of the reference specification. Incident I4 in the lab is exactly this: the provider retires a model version. The runbook's answer is one line because the set exists. Regression gates in continuous integration and online monitoring are AE-303's subject.</p></aside>
 </section>
 
 <section class="slide" id="owners-in-the-receiving-team" data-lo="LO5">
@@ -427,7 +427,7 @@
   <div class="kicker">What the evidence covers</div>
   <h2>State the intended use, and what the evidence does not cover</h2>
   <table class="t small">
-    <tr><th>In the pack</th><th>For Balagh</th></tr>
+    <tr><th>In the pack</th><th>For the assistant</th></tr>
     <tr><td>Intended use</td><td>Proposals that an agent confirms, for leak reports in the four languages</td></tr>
     <tr><td>Evidence</td><td>1,200 October reports, the evaluation cases, one user session</td></tr>
     <tr class="hl"><td>Not covered</td><td>Use without an agent; voice notes from another transcription service; replies to customers</td></tr>
@@ -454,10 +454,10 @@
   <div class="kicker">Checkpoint</div>
   <h2>Who owns the evaluation set?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?</p>
+    <p class="lead">The pilot is over and the engineer leaves next week. Who should own the assistant's evaluation set?</p>
     <div class="opts">
       <div class="opt" data-why="Puts knowledge above presence: she wrote the cases, and she will not be there when one fails">The engineer, who wrote the cases and knows them best</div>
-      <div class="opt" data-why="Hands the test to the party being tested: the provider knows its model, not Salsabil's leaks or dialects">The model provider, who knows when the model changes</div>
+      <div class="opt" data-why="Hands the test to the party being tested: the provider knows its model, not the utility's leaks or dialects">The model provider, who knows when the model changes</div>
       <div class="opt" data-ok>The field supervisor, who decides what the expected record of a case is</div>
       <div class="opt" data-why="Treats the cases as scaffolding for the prototype: every later change is then released untested">Nobody: the cases served the prototype and are finished</div>
     </div>
@@ -467,7 +467,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>The lab loads data/incidents.json and the supplied prototype; it needs no earlier lab. Typical problems: first actions that begin with "investigate"; the engineer as an owner; exit criteria without a period. Task 5 is the choice of capstone engagement: walk the room and approve option D cases one by one. A case of the participant's own needs a request in the requester's words and synthetic data only; refuse anything with real personal data or a real organisation's documents.</p><p>Training the receiving team (the stretch): train on the failures, with the real form, before the first shift. 10 minutes on what Balagh does and the three things it never does; 25 minutes on twelve reports on the real form, four with a wrong proposal to catch; 15 minutes playing the two runbook entries an agent owns; 10 minutes on reporting a wrong proposal so it becomes a case. The applications team gets a different hour: run the evaluation set, rotate the key, switch one kind of proposal off.</p><p>The stretch of lab 3.4. Training that only shows the system working teaches people to trust it. Planting wrong proposals in the practice set teaches the one habit the design depends on: looking before confirming.</p></aside>
+  <aside class="notes"><p>The lab loads data/incidents.json and the supplied prototype; it needs no earlier lab. Typical problems: first actions that begin with "investigate"; the engineer as an owner; exit criteria without a period. Task 5 is the choice of capstone engagement: walk the room and approve option D cases one by one. A case of the participant's own needs a request in the requester's words and synthetic data only; refuse anything with real personal data or a real organisation's documents.</p><p>Training the receiving team (the stretch): train on the failures, with the real form, before the first shift. 10 minutes on what the assistant does and the three things it never does; 25 minutes on twelve reports on the real form, four with a wrong proposal to catch; 15 minutes playing the two runbook entries an agent owns; 10 minutes on reporting a wrong proposal so it becomes a case. The applications team gets a different hour: run the evaluation set, rotate the key, switch one kind of proposal off.</p><p>The stretch of lab 3.4. Training that only shows the system working teaches people to trust it. Planting wrong proposals in the practice set teaches the one habit the design depends on: looking before confirming.</p></aside>
 </section>
 
 <!-- ======================= CLOSING ======================= -->

@@ -1,5 +1,5 @@
 {
- "note": "Synthetic. The model prices are Salsabil's quoted price sheet in this case, not a vendor's: use this month's official prices for a real case.",
+ "note": "Synthetic. The model prices are the utility's quoted price sheet in this case, not a vendor's: use this month's official prices for a real case.",
  "measured": {
   "reports_per_month": 1303,
   "wasted_per_report": 0.227,

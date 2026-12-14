@@ -42,11 +42,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The riskiest assumption and its test (4')
@@ -150,7 +150,7 @@ print(f"\n{passed} of 3 cases passed.")
 #
 # A prototype is tested with a person, not only with cases. In pairs: your partner plays the agent from the
 # persona card `prototype/persona_agent.md`; you show the three proposals printed above, one at a time, and
-# say nothing about how Balagh works. Write one line per proposal: what she did, how fast, what she said, and
+# say nothing about how the leak-report assistant works. Write one line per proposal: what she did, how fast, what she said, and
 # her question at the end. Then swap roles for your partner's prototype. If you work alone, leave your list
 # empty: the scripted session below, built from your outputs, stands in for it.
 #
@@ -173,7 +173,7 @@ if my_session:
         print("-", n)
 
 # %% [markdown]
-# **Look at** what she did, not what she said about Balagh. Which proposal did she accept without reading?
+# **Look at** what she did, not what she said about the assistant. Which proposal did she accept without reading?
 # Which did she correct, and how fast? What did she ask that the specification does not answer?
 #
 # ## 5 · The finding, and commit (4')

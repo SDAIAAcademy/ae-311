@@ -35,11 +35,11 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ae-311"], check=True)
     os.chdir("/content/ae-311/labs")
 else:
-    while not Path("salsabil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water_utility.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import salsabil as U
+import water_utility as U
 
 # %% [markdown]
 # ## 1 · The candidates and the evidence (4')
@@ -144,7 +144,7 @@ U.check(U.has_any(rej["why"], "alone", "no person", "by itself", "without a pers
 def problem_statement() -> str:
     # BEGIN SOLUTION
     N = U.reference("numbers")
-    return (f"In four weeks Salsabil's crews made {N['dispatches']} trips for leak reports and {N['wasted']} of them ({N['wasted_pct']}%) fixed nothing. "
+    return (f"In four weeks the utility's crews made {N['dispatches']} trips for leak reports and {N['wasted']} of them ({N['wasted_pct']}%) fixed nothing. "
             f"The cause is at triage, not in the length of calls: {N['duplicate_pct']}% of reports repeat a leak that already has a ticket, "
             f"{N['vague_location_pct']}% carry a landmark or no location, and {N['medium_pct']}% of tickets are marked medium, so severe leaks wait. "
             "Agents cannot see open tickets by street, and the field supervisor repairs the queue by phone every morning. "
@@ -164,7 +164,7 @@ U.check(len(U.numbers_in(ps)) >= 2 and not U.untraced(ps), "at least two numbers
 U.check(U.has_any(ps, "agent") and U.has_any(ps, "supervisor", "crew"), "says who has the problem")
 U.check(sum(U.has_any(ps, w) for w in ("duplicate", "repeat", "location", "landmark", "severity", "medium")) >= 2, "names at least two causes")
 U.check(U.has_any(ps, "request", "asked", "chatbot"), "says how the problem differs from the request")
-U.check(not U.has_any(ps, "we will build", "the assistant will", "balagh will", "the solution"), "holds no solution")
+U.check(not U.has_any(ps, "we will build", "assistant will", "the solution"), "holds no solution")
 
 # %% [markdown]
 # ## 5 · Save the selection record (2')

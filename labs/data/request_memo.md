@@ -1,12 +1,12 @@
 # Request memo
 
 **To:** AI engineering team
-**From:** Director of Customer Operations, Salsabil Water Utility
-**Subject:** An AI assistant for leak reports (working name: Balagh)
+**From:** Director of Customer Operations
+**Subject:** An AI assistant for leak reports
 
 S1. Our call centre is overwhelmed by leak reports and customers wait too long for a repair.
 
-S2. We want an AI chatbot, Balagh, that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
+S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
 
 S3. Customers today prefer chat to phone calls, so the chatbot will take most of the load.
 
