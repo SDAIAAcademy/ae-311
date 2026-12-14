@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-311 · Level 300
 
 Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over
 
-Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
+Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,7 +19,7 @@ Participants practise the engineer's part in deciding what to build. In a role-p
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Analyse a requested AI use case through interviews about past behaviour and a workflow map, and restate the problem where the evidence differs from the request, given the utility's request memo and two role-played staff interviews | Applied | interview notes, a workflow map with exceptions and a one-paragraph problem statement |
-| LO2 | Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case | Applied | a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations |
+| LO2 | Draft a specification with users, non-goals, constraints and acceptance criteria that name an instrument, a threshold and the data, written as evaluation cases and reported for every segment, given the chosen use case and a stand-in model's scores | Applied | a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations, results for every segment that misses, and requirements that cannot all be met put to their owners |
 | LO3 | Test the riskiest assumption with a thin prototype and role-played user sessions, given a coding agent, a free model and the evaluation cases | Applied | a prototype repository, session notes and a go, change or stop finding |
 | LO4 | Build a value case with cost per successful task, ranges for uncertain inputs and a break-even point, and decide whether to proceed, given the utility's report volumes, staff costs and model prices | Performance | a value model and a decision with its stated assumptions |
 | LO5 | Deliver a recommendation and a hand-over package to non-technical leadership and the receiving team, given a ten-minute slot before a role-played leadership panel | Performance | a hand-over pack with runbook, evaluation set, owners and exit criteria, and answers to the panel's questions |
@@ -30,7 +30,7 @@ Participants practise the engineer's part in deciding what to build. In a role-p
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Discover | The engineer's job before code; Interviews about past behaviour; Workflows and their exceptions; Choosing the problem | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Specify and test | Specification as the deliverable; Acceptance criteria as evaluation cases; Data, permissions and classification; Prototype the riskiest assumption | [`slides/day2.html`](slides/day2.html) |
+| Day 2 | Specify and test | Specification as the deliverable; Acceptance criteria as evaluation cases; Measurable criteria and honest results; Prototype the riskiest assumption | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Decide, communicate and hand over | Minimum viable decisions; The value case; Talking to leaders; Hand-over | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -46,7 +46,7 @@ The roles: the director of customer operations (the sponsor), a call-centre agen
 ## How the course is organised
 
 - **Pre-work** (guided, about five hours with the follow-up): `labs/prework/README.md`. Read the case brief, run the setup check, install one coding agent, prepare one past project to describe.
-- **Three teaching days** of four sessions. Each session is about 25 minutes of concepts, one checkpoint and a 25-minute lab. Every lab starts from supplied files and leaves a document: an assumption list, interview notes, a workflow map, a selection record, specification sections, evaluation cases, a data record, a prototype finding, a decision record, a value model, a one-page update, a hand-over pack.
+- **Three teaching days** of four sessions. Each session is about 25 minutes of concepts, one checkpoint and a 25-minute lab. Every lab starts from supplied files and leaves a document: an assumption list, interview notes, a workflow map, a selection record, specification sections, evaluation cases, a results report, a prototype finding, a decision record, a value model, a one-page update, a hand-over pack.
 - **A capstone day**: the package and a ten-minute recommendation to a role-played leadership panel, followed by five minutes of questions.
 - **A follow-up task**, tracked for three weeks after the course: `labs/follow_up.md`.
 
@@ -69,7 +69,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.4 | Day 1 · Session 4 | Three candidates, one rejected | [`D1_4_use_cases.ipynb`](labs/D1_4_use_cases.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb) |
 | 2.1 | Day 2 · Session 1 | Problem, users, non-goals, constraints | [`D2_1_specification.ipynb`](labs/D2_1_specification.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb) |
 | 2.2 | Day 2 · Session 2 | Ten cases in Arabic and English | [`D2_2_evaluation_cases.ipynb`](labs/D2_2_evaluation_cases.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb) |
-| 2.3 | Day 2 · Session 3 | Classify the data and record what leaves | [`D2_3_data_classification.ipynb`](labs/D2_3_data_classification.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb) |
+| 2.3 | Day 2 · Session 3 | Results the owners can act on | [`D2_3_criteria_results.ipynb`](labs/D2_3_criteria_results.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb) |
 | 2.4 | Day 2 · Session 4 | A thin prototype on three cases | [`D2_4_thin_prototype.ipynb`](labs/D2_4_thin_prototype.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb) |
 | 3.1 | Day 3 · Session 1 | Five decisions, one record | [`D3_1_decisions.ipynb`](labs/D3_1_decisions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) |
 | 3.2 | Day 3 · Session 2 | The value case with ranges | [`D3_2_value_case.ipynb`](labs/D3_2_value_case.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb) |
@@ -97,6 +97,7 @@ The panel plays the utility's director, finance lead and data owner. Participant
 
 - AE-203 Building Applications on Language Models
 - AE-204 Software Engineering with Coding Agents
+- AE-207 Responsible and Secure AI Engineering Practice
 - Has built and demonstrated a working language model application
 - Writes a short technical document for a non-technical reader
 
@@ -121,8 +122,10 @@ Each line is a capability; the examples are interchangeable.
 - [Nielsen Norman Group: Interviewing Users](https://www.nngroup.com/articles/interviewing-users/)
 - [Teresa Torres: Why You Are Asking the Wrong Customer Interview Questions](https://www.producttalk.org/2021/08/customer-interview-questions/)
 
-### Decisions and hand-over
+### Criteria, decisions and hand-over
 
+- [Google for Developers: accuracy, recall, precision and related metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
+- [Mitchell et al.: Model Cards for Model Reporting (2019)](https://arxiv.org/abs/1810.03993)
 - [Michael Nygard: Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
 - [Architectural Decision Records (adr.github.io)](https://adr.github.io/)
 - [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)
