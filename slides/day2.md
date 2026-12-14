@@ -159,7 +159,7 @@ Lab 2.1 · 25 min
 
 Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing.
 
-[D2_1_specification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_1_specification.ipynb)
+[D2_1_specification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb)
 
 - [ ] Read the problem statement and the template (3 min)
 - [ ] Problem and users (7 min)
@@ -286,7 +286,7 @@ Lab 2.2 · 25 min
 
 Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor.
 
-[D2_2_evaluation_cases.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_2_evaluation_cases.ipynb)
+[D2_2_evaluation_cases.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb)
 
 - [ ] Read the criteria and the six seed cases (4 min)
 - [ ] Write four cases or more (10 min)
@@ -409,7 +409,7 @@ Lab 2.3 · 25 min
 
 Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.
 
-[D2_3_data_classification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_3_data_classification.ipynb)
+[D2_3_data_classification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb)
 
 - [ ] Read the fourteen data items (4 min)
 - [ ] Classify each one (8 min)
@@ -545,7 +545,7 @@ Lab 2.4 · 25 min
 
 Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full.
 
-[D2_4_thin_prototype.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_4_thin_prototype.ipynb)
+[D2_4_thin_prototype.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb)
 
 - [ ] Name the riskiest assumption and its test (4 min)
 - [ ] Brief the coding agent and build (9 min)

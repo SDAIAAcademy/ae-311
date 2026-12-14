@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day1.md
   - Separate the request, the claims and the assumptions in a memo
   - Name the four risks of a product idea
   - Choose which assumption to test first and who can test it
-  - [Lab 1.1: Hidden assumptions in the request memo (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D1_1_request_memo.ipynb)
+  - [Lab 1.1: Hidden assumptions in the request memo (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb)
 - **Session 2: Interviews about past behaviour**
   - Ask about a specific past event instead of a wish
   - Recognise a leading question and a pitch
   - Record facts, numbers and quotes that contradict the request
-  - [Lab 1.2: Two interviews about last week (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D1_2_interviews.ipynb)
+  - [Lab 1.2: Two interviews about last week (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb)
 - **Session 3: Workflows and their exceptions**
   - Map a workflow as steps, actors, systems and hand-offs
   - Measure how often each exception happens
   - Mark where AI could help or harm, and who is harmed
-  - [Lab 1.3: The leak-report workflow and its exceptions (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D1_3_workflow_map.ipynb)
+  - [Lab 1.3: The leak-report workflow and its exceptions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb)
 - **Session 4: Choosing the problem**
   - Score use cases on value, feasibility, data and risk
   - Reject a use case in writing, with evidence
   - State the problem in one paragraph that differs from the request where the evidence does
-  - [Lab 1.4: Three candidates, one rejected (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D1_4_use_cases.ipynb)
+  - [Lab 1.4: Three candidates, one rejected (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb)
 
 ### Day 2: Specify and test
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day2.md
   - State the problem and the users of a use case
   - Write non-goals that remove work and risk
   - Write constraints that can be measured
-  - [Lab 2.1: Problem, users, non-goals, constraints (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D2_1_specification.ipynb)
+  - [Lab 2.1: Problem, users, non-goals, constraints (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb)
 - **Session 2: Acceptance criteria as evaluation cases**
   - Turn an acceptance criterion into cases with expected results
   - Cover Arabic, English, mixed text and escalations
   - Show that the case set fails a trivial baseline
-  - [Lab 2.2: Ten cases in Arabic and English (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D2_2_evaluation_cases.ipynb)
+  - [Lab 2.2: Ten cases in Arabic and English (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb)
 - **Session 3: Data, permissions and classification**
   - Classify data items with the four national levels
   - Record what may leave the utility for each flow
   - Test a mask and state what it does not catch
-  - [Lab 2.3: Classify the data and record what leaves (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D2_3_data_classification.ipynb)
+  - [Lab 2.3: Classify the data and record what leaves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb)
 - **Session 4: Prototype the riskiest assumption**
   - Name the riskiest assumption and the result that would refute it
   - Brief a coding agent to build one thin path
   - Report a go, change or stop finding from cases and a user session
-  - [Lab 2.4: A thin prototype on three cases (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D2_4_thin_prototype.ipynb)
+  - [Lab 2.4: A thin prototype on three cases (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb)
 
 ### Day 3: Decide, communicate and hand over
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day3.md
   - Tell a reversible decision from an irreversible one
   - Name who decides each kind
   - Write a decision record with options and a trigger to revisit
-  - [Lab 3.1: Five decisions, one record (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D3_1_decisions.ipynb)
+  - [Lab 3.1: Five decisions, one record (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
 - **Session 2: The value case**
   - Compute the cost per successful task
   - Give ranges and a break-even point instead of one number
   - Decide whether to proceed, with the assumptions stated
-  - [Lab 3.2: The value case with ranges (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D3_2_value_case.ipynb)
+  - [Lab 3.2: The value case with ranges (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb)
 - **Session 3: Talking to leaders**
   - Lead with the recommendation and the ask
   - Say plainly what the system cannot do
   - Use only numbers a reader can trace
-  - [Lab 3.3: One page for the director (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D3_3_leader_update.ipynb)
+  - [Lab 3.3: One page for the director (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb)
 - **Session 4: Hand-over**
   - Write runbook entries with a trigger, a first action and an owner
   - Assign owners inside the receiving team
   - Write exit criteria and state when a person must review
-  - [Lab 3.4: Runbook, owners, exit criteria (25 min)](https://sdaiaacademy.github.io/ae-311/labs/D3_4_handover.ipynb)
+  - [Lab 3.4: Runbook, owners, exit criteria (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -181,4 +181,4 @@ A specification, prototype repository, value model and hand-over package for the
 
 SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 64d1928
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 503759b

@@ -191,7 +191,7 @@ Lab 1.1 · 25 min
 
 Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off.
 
-[D1_1_request_memo.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D1_1_request_memo.ipynb)
+[D1_1_request_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb)
 
 - [ ] Read the memo: request, claims, assumptions (5 min)
 - [ ] List at least six hidden assumptions (8 min)
@@ -309,7 +309,7 @@ Lab 1.2 · 25 min
 
 Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off.
 
-[D1_2_interviews.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D1_2_interviews.ipynb)
+[D1_2_interviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb)
 
 - [ ] Plan the questions for both people (4 min)
 - [ ] Interview the call-centre agent (7 min)
@@ -434,7 +434,7 @@ Lab 1.3 · 25 min
 
 Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off.
 
-[D1_3_workflow_map.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D1_3_workflow_map.ipynb)
+[D1_3_workflow_map.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb)
 
 - [ ] Read the observation notes (4 min)
 - [ ] List the steps, actors and hand-offs (7 min)
@@ -542,7 +542,7 @@ Lab 1.4 · 25 min
 
 Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off.
 
-[D1_4_use_cases.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D1_4_use_cases.ipynb)
+[D1_4_use_cases.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb)
 
 - [ ] Read the three candidates and the evidence (4 min)
 - [ ] Score each on four criteria (8 min)
@@ -713,7 +713,7 @@ Lab 2.1 · 25 min
 
 Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing.
 
-[D2_1_specification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_1_specification.ipynb)
+[D2_1_specification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb)
 
 - [ ] Read the problem statement and the template (3 min)
 - [ ] Problem and users (7 min)
@@ -840,7 +840,7 @@ Lab 2.2 · 25 min
 
 Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor.
 
-[D2_2_evaluation_cases.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_2_evaluation_cases.ipynb)
+[D2_2_evaluation_cases.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb)
 
 - [ ] Read the criteria and the six seed cases (4 min)
 - [ ] Write four cases or more (10 min)
@@ -963,7 +963,7 @@ Lab 2.3 · 25 min
 
 Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.
 
-[D2_3_data_classification.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_3_data_classification.ipynb)
+[D2_3_data_classification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb)
 
 - [ ] Read the fourteen data items (4 min)
 - [ ] Classify each one (8 min)
@@ -1099,7 +1099,7 @@ Lab 2.4 · 25 min
 
 Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full.
 
-[D2_4_thin_prototype.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D2_4_thin_prototype.ipynb)
+[D2_4_thin_prototype.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb)
 
 - [ ] Name the riskiest assumption and its test (4 min)
 - [ ] Brief the coding agent and build (9 min)
@@ -1259,7 +1259,7 @@ Lab 3.1 · 25 min
 
 Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.
 
-[D3_1_decisions.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_1_decisions.ipynb)
+[D3_1_decisions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
 
 - [ ] Read the five decisions (3 min)
 - [ ] Sort them and name who decides (7 min)
@@ -1394,7 +1394,7 @@ Lab 3.2 · 25 min
 
 Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed.
 
-[D3_2_value_case.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_2_value_case.ipynb)
+[D3_2_value_case.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb)
 
 - [ ] Read the inputs: measured and uncertain (3 min)
 - [ ] Cost per successful task (6 min)
@@ -1510,7 +1510,7 @@ Lab 3.3 · 25 min
 
 Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack.
 
-[D3_3_leader_update.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_3_leader_update.ipynb)
+[D3_3_leader_update.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb)
 
 - [ ] Read the evidence pack (3 min)
 - [ ] Headline and ask (6 min)
@@ -1636,7 +1636,7 @@ Lab 3.4 · 25 min
 
 Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement.
 
-[D3_4_handover.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_4_handover.ipynb)
+[D3_4_handover.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb)
 
 - [ ] Read the incidents and the team (3 min)
 - [ ] Runbook entries (8 min)

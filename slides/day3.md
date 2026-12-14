@@ -148,7 +148,7 @@ Lab 3.1 · 25 min
 
 Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.
 
-[D3_1_decisions.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_1_decisions.ipynb)
+[D3_1_decisions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
 
 - [ ] Read the five decisions (3 min)
 - [ ] Sort them and name who decides (7 min)
@@ -283,7 +283,7 @@ Lab 3.2 · 25 min
 
 Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed.
 
-[D3_2_value_case.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_2_value_case.ipynb)
+[D3_2_value_case.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb)
 
 - [ ] Read the inputs: measured and uncertain (3 min)
 - [ ] Cost per successful task (6 min)
@@ -399,7 +399,7 @@ Lab 3.3 · 25 min
 
 Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack.
 
-[D3_3_leader_update.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_3_leader_update.ipynb)
+[D3_3_leader_update.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb)
 
 - [ ] Read the evidence pack (3 min)
 - [ ] Headline and ask (6 min)
@@ -525,7 +525,7 @@ Lab 3.4 · 25 min
 
 Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement.
 
-[D3_4_handover.ipynb](https://sdaiaacademy.github.io/ae-311/labs/D3_4_handover.ipynb)
+[D3_4_handover.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb)
 
 - [ ] Read the incidents and the team (3 min)
 - [ ] Runbook entries (8 min)
