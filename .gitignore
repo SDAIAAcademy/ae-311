@@ -34,3 +34,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /*.log
+
+# What the labs write (the README says so; delete labs/out before "academy check": it reports ignored files under labs/)
+labs/out/

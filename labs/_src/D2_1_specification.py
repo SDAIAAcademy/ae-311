@@ -153,7 +153,7 @@ def constraints() -> list[dict]:
         {"name": "A person decides", "limit": "100% of proposals are confirmed or corrected by an agent before a ticket is saved",
          "measured": "The form cannot be saved without the confirmation"},
         {"name": "Data", "limit": "0 items classified Restricted leave the utility unmasked; nothing classified Secret leaves",
-         "measured": "The mask test of the data record, run on every release"},
+         "measured": "A mask test on sampled reports, run on every release"},
         {"name": "Availability", "limit": "When no proposal arrives in 5 seconds the form works as today, without the assistant",
          "measured": "Tested by switching the model off"},
         {"name": "Escalation", "limit": "Reports that mention danger reach the supervisor within 1 minute, day and night",

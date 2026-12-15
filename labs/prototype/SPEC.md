@@ -37,7 +37,7 @@ agents and the field supervisor work from.
 | Response time | A proposal within 5 seconds for 95% of reports | Timed on the evaluation cases and in the pilot log |
 | Languages | Standard Arabic, dialect, English, mixed and Latin-letter Arabic from the first day | Pass rate reported per language on the evaluation cases |
 | A person decides | 100% of proposals are confirmed or corrected by an agent before a ticket is saved | The form cannot be saved without the confirmation |
-| Data | No data classified Restricted leaves the utility unmasked; nothing classified Secret leaves at all | The mask test of the data record, run on every release |
+| Data | No data classified Restricted leaves the utility unmasked; nothing classified Secret leaves at all | A mask test on sampled reports, run on every release |
 | Availability | When no proposal arrives in 5 seconds the form works as today | Tested by switching the model off |
 | Escalation | Reports that mention danger reach the supervisor within 1 minute, day and night | Timed on the escalation cases |
 
