@@ -30,7 +30,7 @@
      "tuesday",
      "burst"
     ],
-    "answer": "Tuesday. The burst in Al-Rawdah. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street, so I cannot see that a ticket is already open.",
+    "answer": "Tuesday. The burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street, so I cannot see that a ticket is already open.",
     "note": "31 reports for one burst, each its own ticket; search is by account, not by street"
    },
    {
@@ -175,7 +175,7 @@
      "medium",
      "high"
     ],
-    "answer": "Tuesday in Al-Rawdah. A main burst early in the day. The ticket said medium, so it waited 6.5 hours while a crew went to a dripping meter marked high within 1.5 hours. I do not trust the severity field.",
+    "answer": "Tuesday in District D-08. A main burst early in the day. The ticket said medium, so it waited 6.5 hours while a crew went to a dripping meter marked high within 1.5 hours. I do not trust the severity field.",
     "note": "A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5"
    },
    {

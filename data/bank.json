@@ -6,13 +6,13 @@
     "code": "AE-311",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.1"
   },
   "questions": [
     {
       "id": "check-first-assumption-q1",
       "type": "single",
-      "prompt": "The engineer has one day at Salsabil before she must answer the memo. Which sentence holds the assumption to test first?",
+      "prompt": "The engineer has one day at the utility before she must answer the memo. Which sentence holds the assumption to test first?",
       "options": [
         "S3: customers prefer chat to phone calls",
         "S11: launch before the summer peak",
@@ -72,7 +72,7 @@
     {
       "id": "check-where-harm-q1",
       "type": "single",
-      "prompt": "Suppose Balagh proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?",
+      "prompt": "Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?",
       "options": [
         "App-form reports in standard Arabic with a short address",
         "Phone reports, while the agent is still talking to the caller",
@@ -104,7 +104,7 @@
       "type": "single",
       "prompt": "On today's evidence, which candidate does the engineer reject in writing?",
       "options": [
-        "Triage assist, because nobody at Salsabil asked for it",
+        "Triage assist, because nobody at the utility asked for it",
         "The customer chatbot, which reaches a third of reports and decides severity alone",
         "Voice-note transcription, because it touches a tenth of reports",
         "None of them: build all three and compare the results"
@@ -161,12 +161,12 @@
     {
       "id": "check-non-goal-q1",
       "type": "single",
-      "prompt": "Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?",
+      "prompt": "Four lines from a draft specification of the assistant. Which one belongs in the non-goals section?",
       "options": [
-        "Balagh returns a proposal within 5 seconds for 95% of reports",
+        "The assistant returns a proposal within 5 seconds for 95% of reports",
         "An agent confirms every proposal before the ticket is saved",
         "The field supervisor has not yet agreed to label the cases",
-        "Balagh does not reply to customers, in any channel"
+        "The assistant does not reply to customers, in any channel"
       ],
       "correct": [
         3
@@ -219,31 +219,31 @@
       "timer": 30
     },
     {
-      "id": "check-what-leaves-q1",
+      "id": "check-segment-report-q1",
       "type": "single",
-      "prompt": "Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?",
+      "prompt": "Recall of high is 0.92 overall against a target of 0.95: dialect 0.90, mixed text 0.80, standard Arabic and English 0.98. What does the results section report?",
       "options": [
-        "The full ticket, because the provider's terms say it will not train on it",
-        "Nothing from the utility: only invented examples",
-        "The masked report text, the district and three summary fields per open ticket",
-        "The voice recording, since a transcript loses information"
+        "The overall 0.92, the figure the sponsor asked for",
+        "The 0.98 of standard Arabic and English, where the target is met",
+        "The overall figure and each segment that misses, with its number of reports",
+        "A new target of 0.90, which the overall figure now meets"
       ],
       "correct": [
         2
       ],
-      "explanation": "It is the least that does the task, and every item in it is either Public or masked Restricted data that the owner has approved.",
+      "explanation": "AC3 says \"alike\". A reader needs the overall figure and every segment below target, and how many reports each figure rests on.",
       "misconceptions": [
-        "Lets a contract change a classification: the provider's promise does not make Restricted data Public",
-        "Over-corrects: masked text and Public data may go once the owner has decided, and the task needs them",
+        "Hides the segments where the misses are; an average is not the criterion",
+        "Reports only the good news; the criterion says every language",
         "",
-        "Puts usefulness above the level: a voice identifies a person and this prototype cannot mask it"
+        "Changes the criterion after seeing the result, which the owners did not agree"
       ],
       "lo": [
         "LO2"
       ],
       "day": 2,
       "session": 3,
-      "slide": "check-what-leaves",
+      "slide": "check-segment-report",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -255,7 +255,7 @@
       "options": [
         "The work-order system can show a proposal beside the form",
         "A model reads the severity of a burst from dialect and typed-up voice notes",
-        "Agents will like working with Balagh",
+        "Agents will like working with the assistant",
         "The model returns its answer in a valid format"
       ],
       "correct": [
@@ -284,7 +284,7 @@
       "prompt": "The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?",
       "options": [
         "Go: the riskiest assumption held",
-        "Balagh now reads dialect with full accuracy",
+        "The leak-report assistant now reads dialect with full accuracy",
         "It passes three cases it was tuned on; a finding needs cases it has not seen",
         "Stop: a prototype that needed tuning has failed"
       ],
@@ -310,7 +310,7 @@
     {
       "id": "check-which-record-q1",
       "type": "single",
-      "prompt": "Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?",
+      "prompt": "Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?",
       "options": [
         "Whether masked report text may go to a model hosted outside the Kingdom",
         "Which free hosted model the prototype calls this week",
@@ -373,8 +373,8 @@
       "prompt": "The engineer's one-page update to the director starts with one sentence. Which should it be?",
       "options": [
         "Over three days we interviewed staff, mapped the workflow and built a prototype.",
-        "Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.",
-        "Balagh reached 67% accuracy on the evaluation set with an open-weight model.",
+        "Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.",
+        "The assistant reached 67% accuracy on the evaluation set with an open-weight model.",
         "Unfortunately the chatbot you asked for is not feasible."
       ],
       "correct": [
@@ -400,7 +400,7 @@
     {
       "id": "check-who-owns-the-set-q1",
       "type": "single",
-      "prompt": "The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?",
+      "prompt": "The pilot is over and the engineer leaves next week. Who should own the assistant's evaluation set?",
       "options": [
         "The engineer, who wrote the cases and knows them best",
         "The model provider, who knows when the model changes",
@@ -413,7 +413,7 @@
       "explanation": "The set is only as good as its expected records, and he is the one who knows whether a leak is severe or already reported. The applications team runs it; he owns what it says.",
       "misconceptions": [
         "Puts knowledge above presence: she wrote the cases, and she will not be there when one fails",
-        "Hands the test to the party being tested: the provider knows its model, not Salsabil's leaks or dialects",
+        "Hands the test to the party being tested: the provider knows its model, not the utility's leaks or dialects",
         "",
         "Treats the cases as scaffolding for the prototype: every later change is then released untested"
       ],
@@ -645,68 +645,6 @@
       "timer": 60
     },
     {
-      "id": "q-data-01",
-      "type": "single",
-      "prompt": "An engineer finds a table of maintenance requests with names and mobile numbers. The entity's register holds no classification for it. Under the national Data Classification Policy, how is the table treated until its owner classifies it?",
-      "options": [
-        "As Public, since nothing marks it otherwise",
-        "At the level the engineer judges suitable",
-        "As Top Secret, to be on the safe side",
-        "As Restricted"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The policy treats data that has not been classified as Restricted until it is classified. The data owner then sets the level.",
-      "misconceptions": [
-        "Assumes that missing classification means no restriction",
-        "Takes a decision that belongs to the data owner",
-        "Over-classifies: the policy sets a default, and it is not the highest level",
-        ""
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 3,
-      "slide": "four-national-levels",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-data-02",
-      "type": "single",
-      "prompt": "A mask is run on 50 sample requests before text goes to a hosted model. The test finds no readable phone or account number, and a person's name still present in 6 requests. What may the team state in the specification?",
-      "options": [
-        "Numbers are masked; names remain in 6 of 50",
-        "The text that leaves is anonymous",
-        "The mask works: the test found no leak at all",
-        "The mask has failed and should be removed"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "State what was measured, with its counts. The data owner decides whether names in 6 of 50 texts are acceptable.",
-      "misconceptions": [
-        "",
-        "Claims more than the test shows: names are personal data and some remain",
-        "Counts only the pattern the mask was built for",
-        "Discards a control that works for numbers because it is incomplete"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 3,
-      "slide": "mask-is-code",
-      "level": "analyze",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
       "id": "q-proto-01",
       "type": "single",
       "prompt": "An engineer will build a thin prototype this afternoon. She has written the riskiest assumption: \"The model finds the street name in a free-text request.\" What does she write next, before the first run?",
@@ -917,9 +855,10 @@
       "type": "single",
       "prompt": "A sensitivity table shows how much the monthly net moves when one input goes from its low to its high value: the share of requests the assistant can handle, SAR 18,000; the price of the model, SAR 2,000; the seconds an officer needs to review a draft, SAR 900. The team can measure one input before the decision. Which one?",
       "options": [
-        "The price of the model",
+        "The price per call of the hosted model",
         "The share of requests the assistant can handle",
-        "The seconds an officer needs to review a draft"
+        "The seconds an officer needs to review a draft",
+        "None yet: build first, then measure all three in service"
       ],
       "correct": [
         1
@@ -928,7 +867,8 @@
       "misconceptions": [
         "Chooses the number that is easy to look up, not the one that moves the answer",
         "",
-        "Chooses the input that is easy to time, although it moves the result least"
+        "Chooses the input that is easy to time, although it moves the result least",
+        "Postpones the measurement until after the commitment it was meant to inform"
       ],
       "lo": [
         "LO4"
@@ -1039,10 +979,10 @@
       "type": "single",
       "prompt": "A receiving team reviews four exit criteria proposed for an assistant that drafts replies. Which one is complete?",
       "options": [
-        "Switch off if the quality of drafts becomes unacceptable",
-        "Switch off if fewer than 55% of drafts are accepted unchanged over 4 weeks running",
-        "Switch off if fewer than 55% of drafts are accepted unchanged",
-        "Review the assistant if several officers complain about it"
+        "Switch off if the quality of the drafts becomes unacceptable to the officers",
+        "Switch off if under 55% of drafts are accepted unchanged for 4 weeks running",
+        "Switch off as soon as fewer than 55% of drafts are accepted unchanged",
+        "Review the assistant if several officers complain about it to the team lead"
       ],
       "correct": [
         1
@@ -1091,6 +1031,504 @@
       "pool": "practice",
       "weight": 1,
       "timer": 30
+    },
+    {
+      "id": "q-request-02",
+      "type": "single",
+      "prompt": "A municipality sends the AI team a request memo about building permits. It contains these sentences:\nS1: Citizens wait too long for answers about their permit applications;\nS2: Most permit questions are about fees, so a chatbot could answer them;\nS3: Please deliver the chatbot before the end of this quarter;\nS4: Our call centre received 18,400 permit calls last quarter.\nThe engineer can test one assumption this week. Which assumption should she test first, and how?",
+      "options": [
+        "S3: ask the sender whether the end of the quarter is a fixed deadline or can move",
+        "S2: count the reasons for permit calls in a sample of last quarter's logged calls",
+        "S4: check the call total against the telephone system's reports for each month",
+        "S1: survey citizens about whether they would use a chatbot for their permit questions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "S2 is the claim the whole solution rests on. If fees were only a fifth of the 18,400 calls, a fee chatbot would touch about 18,400 × 0.2 = 3,680 calls and leave the rest of the waiting untouched. Logged calls from last quarter settle it this week.",
+      "misconceptions": [
+        "Treats the ask as an assumption: a deadline is a constraint, not a belief about the world.",
+        "",
+        "Checks a count that nobody doubts and that changes no decision.",
+        "Asks about a wish: agreeing with a future chatbot is not evidence about past calls."
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "assumption-test-source",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-interview-02",
+      "type": "single",
+      "prompt": "An engineer interviews a duty officer at a health cluster's appointment line about last week. He says: \"Last Sunday I moved 23 appointments by hand, because the booking system closed slots that doctors had opened. Each one takes me about four minutes. I think a chatbot for patients would fix all of it.\" Which line belongs in the engineer's interview notes as a fact?",
+      "options": [
+        "The duty officer needs a chatbot for patients to solve the problem of closed slots",
+        "The booking system usually closes slots, so patients often cannot book appointments",
+        "Patients wait too long because the officer reschedules their appointments too slowly",
+        "Last Sunday: 23 appointments moved by hand, about 4 minutes each, about 92 minutes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The fact is one day, one count and one duration: 23 × 4 = 92 minutes of manual work last Sunday. The chatbot is his opinion about a solution; it goes in a separate line, tied to the fact.",
+      "misconceptions": [
+        "Records a proposed solution as if it were a fact.",
+        "Turns one day into \"usually\" and adds a consequence he did not describe.",
+        "Adds a conclusion that blames a person; the notes record what happened.",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "notes-are-facts",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-workflow-02",
+      "type": "single",
+      "prompt": "A team maps one month of meter-reading complaints at a utility. The map lists these counts:\nall complaints: 2,000;\nnormal path, closed by the first agent: 1,400 complaints, 10 minutes each;\nexception E1, sent to the billing team: 450 complaints, 3 days of waiting each;\nexception E2, a field visit: 150 complaints, 6 days of waiting each.\nThe director asks where an assistant could cut the most waiting. Which reading of the map is right?",
+      "options": [
+        "E1, because its 450 complaints wait 1,350 days in total, more than E2's 900",
+        "E2, because each field visit waits 6 days, the longest wait anywhere on the map",
+        "The normal path, because it carries 70% of all the complaints in the month",
+        "Neither exception, because together they hold only 30% of the month's complaints"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Total waiting is count × wait: E1 = 450 × 3 = 1,350 complaint-days; E2 = 150 × 6 = 900 complaint-days. The normal path holds 1,400 × 10 = 14,000 minutes, under 10 days in all. The longest single wait is not where most waiting is.",
+      "misconceptions": [
+        "",
+        "Reads the longest wait per complaint instead of the total waiting.",
+        "Counts complaints instead of waiting: the normal path holds under 10 days in total.",
+        "Dismisses exceptions by their share of complaints, though they hold nearly all the waiting."
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "exceptions-with-counts",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-select-02",
+      "type": "single",
+      "prompt": "A regional health cluster asks an AI engineer to choose one of two use cases for its patient line. Use case A is a chatbot that answers questions about opening hours. These questions are 900 of the line's 12,000 calls a month, and an agent answers each one in about 1 minute. Use case B proposes a referral clinic for the agent to confirm. Referral calls are 3,000 a month. Today 600 of them are sent to the wrong clinic, and each mistake costs the patient a second visit and the cluster about SAR 150. Two nurses checked the referral field of 400 past calls and agreed with it 96% of the time. Agents would confirm every proposal of B before a referral is saved. Which choice, with its reason, should the engineer record?",
+      "options": [
+        "Choose A: an opening-hours chatbot is simple, safe and quick to build this quarter",
+        "Choose B, and let it send patients to clinics without an agent, to save the most time",
+        "Choose B: about SAR 90,000 a month at stake, labels checked, and an agent confirms",
+        "Choose neither until the nurses have labelled all 12,000 calls of a whole month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A saves 900 × 1 minute = 15 agent-hours a month. B addresses 600 × SAR 150 = SAR 90,000 a month of wrong referrals. Its labels were checked on a sample of 400 calls with 96% agreement, and an agent confirms each proposal, so a wrong one costs a glance. A is rejected in writing with its number: 15 hours a month.",
+      "misconceptions": [
+        "Picks the easiest build and ignores the measured value: 15 agent-hours a month.",
+        "Removes the person who catches a wrong referral, which raises the risk score.",
+        "",
+        "Asks for more labels than the decision needs: a checked sample of 400 is enough to choose."
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "four-criteria",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-spec-03",
+      "type": "single",
+      "prompt": "An engineer drafts the constraints section for an assistant that proposes a category for citizens' complaints. Four lines are in the draft:\nC1: The assistant responds quickly enough for agents;\nC2: At least 90% of proposals arrive within 3 seconds, timed on the evaluation cases;\nC3: No dialect falls below 80% of cases passed, reported for each dialect;\nC4: When no proposal arrives in 3 seconds, the form works as it does today.\nA reviewer says one line cannot be tested. Which line is it, and why?",
+      "options": [
+        "C1, because \"quickly enough\" has no limit and no measurement; C2 states it measurably",
+        "C2, because 3 seconds is too strict for a model hosted outside the agency's network",
+        "C3, because dialects cannot be told apart reliably, so one overall pass rate is enough",
+        "C4, because a fallback is a design decision for the code, not for the specification"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A constraint names a limit and how it is measured. C1 has neither. C2 gives the limit (90% within 3 seconds) and the measurement (timed on the cases); C3 gives 80% per dialect; C4 is tested by switching the model off.",
+      "misconceptions": [
+        "",
+        "Argues with the limit's value; a strict limit can still be tested.",
+        "Drops the per-dialect figure that would show where the assistant fails.",
+        "A fallback is a requirement the agents rely on, so the specification must state it."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "constraints-have-limits",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-cases-02",
+      "type": "single",
+      "prompt": "A team writes 40 evaluation cases for an assistant that flags urgent requests to a municipality. A keyword baseline flags any request that contains \"urgent\" or \"danger\", and it passes 34 of the 40 cases. The team's rule says a trivial baseline may pass at most 70% of the set. What should the team conclude and do?",
+      "options": [
+        "The baseline is good enough at 85%, so the team can ship the keyword list instead of a model",
+        "The set is too easy at 85%; add cases where danger is described without those keywords",
+        "Remove the six cases the baseline fails, because those cases are probably labelled wrongly",
+        "Raise the rule's limit to 90%, because a baseline that passes most cases is normal"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "34 ÷ 40 = 85%, above the 70% limit, so the set does not test what is hard. Adding 12 cases that the baseline fails gives 34 ÷ 52 = 65%, within the rule. Keep the easy cases: they guard the easy path.",
+      "misconceptions": [
+        "Takes a pass on an easy set for evidence that keywords work on real requests.",
+        "",
+        "Deletes the only cases that test anything beyond keywords.",
+        "Moves the rule after seeing the result, so the set can never be judged too easy."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "baseline-must-fail",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-criteria-01",
+      "type": "single",
+      "prompt": "An assistant writes a one-line summary of each of about 1,200 monthly complaints for the supervisor. Which acceptance criterion suits this generated text and names an instrument, a threshold and the data?",
+      "options": [
+        "Summaries are accurate and helpful for the supervisor in every one of the four dialects",
+        "Two supervisors rate 50 sampled summaries with a rubric; at least 45 useful and none false",
+        "Each summary matches the reference summary word for word in 95% of the evaluation cases",
+        "Summary quality improves every month as the team adds new cases to the evaluation set"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The instrument is two graders with a rubric, the threshold is 45 of 50 (90%) with none false, and the data is 50 sampled summaries. A summary is generated text: many right summaries differ from any one reference, so it is graded, not matched.",
+      "misconceptions": [
+        "A wish: no instrument, no threshold and no data.",
+        "",
+        "Treats generated text as a predictive output with one right answer.",
+        "Describes a trend with no number that passes or fails."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "predictive-or-generative",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-results-01",
+      "type": "multi",
+      "prompt": "An engineer evaluates an assistant that flags urgent requests. The target is a recall of 0.90 in each channel. The results are:\noverall: 400 urgent requests, 364 flagged;\nweb form: 200 urgent requests, 192 flagged;\nphone transcripts: 160 urgent requests, 148 flagged;\nvoice notes: 40 urgent requests, 24 flagged.\nWhich TWO statements belong in the results section? (Choose TWO.)",
+      "options": [
+        "Overall recall is 0.91 and meets the target, so no single channel needs to be reported",
+        "Voice notes miss the target at 0.60, a figure that rests on only 40 urgent requests",
+        "Overall recall is 0.91 on 400 urgent requests, and voice notes are the one channel below 0.90",
+        "Phone transcripts miss the target at 0.925, because they fall below the web form's 0.96"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Overall 364 ÷ 400 = 0.91; web form 192 ÷ 200 = 0.96; phone 148 ÷ 160 = 0.925; voice notes 24 ÷ 40 = 0.60. Report the overall figure and every segment below target, each with its count; only voice notes miss 0.90.",
+      "misconceptions": [
+        "Lets the average hide the one channel that misses.",
+        "",
+        "",
+        "Compares channels with each other instead of with the target: 0.925 meets 0.90."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "segments-that-miss",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-results-02",
+      "type": "single",
+      "prompt": "Over one month, an assistant proposed \"high\" for 250 leak reports at a water utility. The field supervisor later labelled 200 of those 250 as high, and labelled 240 reports high in total that month. The director asks for one sentence without technical words. Which sentence is correct?",
+      "options": [
+        "Of every 100 truly high reports it flagged 80, and 83 of every 100 it flagged were high",
+        "It is 80% accurate, because the supervisor confirmed 200 of its 250 proposals as high",
+        "Of every 100 truly high reports it flagged about 83, and 80 of every 100 it flagged were high",
+        "It missed 50 high reports, because it flagged 250 and the supervisor confirmed only 200"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Recall: 200 ÷ 240 = 0.83, so about 83 of every 100 high reports were flagged. Precision: 200 ÷ 250 = 0.80, so 80 of every 100 flags were right. It missed 240 − 200 = 40 high reports and raised 250 − 200 = 50 false alarms.",
+      "misconceptions": [
+        "Swaps the two figures.",
+        "Calls precision \"accuracy\", which a reader takes to mean all reports.",
+        "",
+        "Confuses the 50 false alarms with the 40 misses."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "precision-recall-plainly",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-results-03",
+      "type": "single",
+      "prompt": "An emergency call centre pilots an assistant that proposes \"urgent\" for incoming reports. Two owners set limits in the specification. The operations director requires a recall of urgent of at least 0.95 in Arabic and in English. The shift supervisor allows at most 30% of reports to be proposed urgent, because only that many can be called back within 10 minutes. The engineer runs the evaluation at four thresholds:\nthreshold 0.3: lowest language recall 0.97, proposed urgent 41%;\nthreshold 0.4: lowest language recall 0.95, proposed urgent 34%;\nthreshold 0.5: lowest language recall 0.91, proposed urgent 29%;\nthreshold 0.6: lowest language recall 0.86, proposed urgent 24%.\nWhat should the engineer do next?",
+      "options": [
+        "Set the threshold at 0.4, because it comes closest to meeting both limits at the same time",
+        "Set the threshold at 0.5, because the call-back limit is a physical limit of the shift",
+        "Put both limits, and each option's numbers, to the two owners as one decision to take",
+        "Report recall at 0.4 and the urgent share at 0.5, so that both limits appear to be met"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Recall of 0.95 needs a threshold of 0.4 or lower; 30% urgent needs 0.5 or higher. At 0.4, 34% is 4 points over the call-back limit; at 0.5, recall is 0.91, about 4 more misses per 100 urgent reports in the weaker language. No threshold meets both, so which limit gives way belongs to the owners, with these numbers.",
+      "misconceptions": [
+        "Breaks the supervisor's limit by 4 points and hides that trade from its owner.",
+        "Decides for the director that her recall target is the one to give way.",
+        "",
+        "Reports two settings as one system, which misleads both owners."
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "jointly-infeasible",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-proto-03",
+      "type": "single",
+      "prompt": "Before running a prototype, an engineer writes: \"The assumption fails if fewer than 8 of the 12 dialect cases get the right severity.\" The prototype gets 7 of the 12 right. The sponsor says 7 of 12 is close and asks to call the test a success. What should the engineer report?",
+      "options": [
+        "The assumption is refuted: 7 of 12 is below the line of 8 that was written before the run",
+        "Go: 7 of 12 is 58%, which is more than half of the dialect cases in the set",
+        "Go, after moving the line to 7 of 12, because the first line was only an estimate",
+        "No finding: 12 cases are too few, so the team must run 100 cases before reporting"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The line was set before the result: 8 of 12 is 67%, and 7 of 12 is 58%. A line moved after the result can never be failed. Twelve cases are few, but the test was designed for them: the finding is which cases failed and that the line was not met.",
+      "misconceptions": [
+        "",
+        "Replaces the agreed line with \"more than half\", which nobody agreed.",
+        "Moves the line after seeing the result, so the test cannot fail.",
+        "Discards a designed test because its result is unwelcome."
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "refuting-result-first",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-decide-03",
+      "type": "single",
+      "prompt": "A team building a complaints assistant for a government agency lists four open decisions, and the pilot starts in 10 days. The engineer may take reversible decisions alone. Which decision should she take herself today?",
+      "options": [
+        "Whether complaint text with national ID numbers may go to a model outside the agency",
+        "Whether the agency's case system gets three new fields, under a vendor contract",
+        "Whether the assistant may close duplicate complaints with no person checking them",
+        "Which free hosted model the prototype calls, chosen in its configuration file"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The model choice costs about an hour to reverse: change one setting and rerun the evaluation cases. Data that has left the agency cannot be recalled (the data owner decides); new fields cost months and a contract (the applications owner); closing complaints without a person risks one nobody handles (the director).",
+      "misconceptions": [
+        "Data sent outside cannot be recalled, so it is irreversible and belongs to the data owner.",
+        "A vendor contract takes months to undo, so the applications owner decides.",
+        "A wrongly closed complaint has no one to notice it, so the director decides.",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "three-tests-of-reversibility",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-value-05",
+      "type": "single",
+      "prompt": "An engineer's value model for a permits assistant has these base-case inputs:\nfixed running cost: SAR 18,000 a month;\nvariable cost: SAR 1.50 per request handled;\nbenefit: SAR 12.00 per successful request;\nsuccess rate: 75% of requests handled.\nAt how many requests a month does the assistant break even?",
+      "options": [
+        "1,500 requests a month, from 18,000 divided by SAR 12 of benefit per request",
+        "2,000 requests a month, from 18,000 divided by SAR 9 of expected benefit per request",
+        "1,714 requests a month, from 18,000 divided by SAR 10.50 of benefit less variable cost",
+        "2,400 requests a month, from 18,000 divided by a net of SAR 7.50 per request"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each request earns 0.75 × 12 = SAR 9 and costs SAR 1.50, a net of SAR 7.50. Break-even = 18,000 ÷ 7.50 = 2,400 requests a month.",
+      "misconceptions": [
+        "Ignores both the success rate and the variable cost.",
+        "Applies the success rate but forgets the variable cost of SAR 1.50.",
+        "Subtracts the variable cost but forgets that only 75% of requests succeed.",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "break-even-and-simulation",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-update-03",
+      "type": "single",
+      "prompt": "A water utility's director sponsored an assistant that proposes the severity of leak reports for agents to confirm. At the first meeting she said: \"It must never miss a burst.\" The pilot evaluation covered 2,400 reports from one month, and the field supervisor labelled 300 of them high. Every burst is labelled high. The assistant proposed high for 282 of those 300. Today, without the assistant, agents mark 240 of the 300 high. A supervisor's review of the medium queue twice a day caught 14 of the 18 high reports the assistant missed. Which sentence should the engineer write in the limits paragraph of her update?",
+      "options": [
+        "It misses no burst once the supervisor reviews the medium queue every 12 hours",
+        "It finds 94 of every 100 high reports, so its accuracy meets the director's goal",
+        "It missed 18 of 300 high reports; review caught 14; we propose at most 5 uncaught a month",
+        "It cannot be trusted with bursts, because it missed 18 of the 300 high reports in one month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The assistant missed 300 − 282 = 18; the review caught 14, so 4 reached nobody. Today agents miss 300 − 240 = 60. \"Never\" cannot be promised, so the update states the misses and proposes an error allowance the evidence supports, with the review that catches the rest. The evidence covers one month of 2,400 reports.",
+      "misconceptions": [
+        "Promises what the evidence contradicts: 4 high reports reached nobody.",
+        "Uses \"accuracy\" and implies \"never miss\" is met when 18 were missed.",
+        "",
+        "Ignores that today's process misses 60, more than three times as many."
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "say-what-it-cannot-do",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-handover-04",
+      "type": "multi",
+      "prompt": "An assistant proposes a category for citizens' complaints, and agents confirm each proposal. Its evaluation used 3,000 complaints typed into the web form in Arabic and English during one quarter. After hand-over, the receiving team plans two new uses: complaints from voice calls transcribed automatically, and replies sent to citizens with no agent. Which TWO lines belong in the hand-over pack's scope of evidence? (Choose TWO.)",
+      "options": [
+        "Evidence covers 3,000 web-form complaints typed in Arabic and English during one quarter",
+        "Evidence covers all complaints, because 3,000 cases are enough for any channel or language",
+        "Voice transcripts and replies to citizens are not covered; run an evaluation before either",
+        "Replies to citizens are covered, because the category proposals were already tested well"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "The 3,000 cases are typed web-form complaints, so the evidence says nothing about transcribed calls, whose errors differ, or about replies, which are generated text sent with no person. Each new use needs its own evaluation first.",
+      "misconceptions": [
+        "",
+        "Treats a large sample as covering inputs it never contained.",
+        "",
+        "Takes a predictive result as evidence for a generative use with no person."
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "intended-use-and-evidence",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-handover-05",
+      "type": "single",
+      "prompt": "After hand-over, the team wants to rename the output value \"none\" to \"no_crew\". 3 other systems read the output. What should happen first?",
+      "options": [
+        "Tell each reading system's owner, agree a date, and run both values side by side",
+        "Rename the value at once, because every evaluation case still passes after the change",
+        "Rename the value and update the 3 systems' code yourself on the same night",
+        "Never change the value, because any change to an output format breaks its readers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The output is an interface. Passing cases tests the assistant, not the 3 systems that read it. List the readers, add a version, run both values for a period such as two weeks, and retire the old one after each owner confirms.",
+      "misconceptions": [
+        "",
+        "Tests only the assistant, not the systems that read its output.",
+        "Changes other teams' systems without their owners, in one risky step.",
+        "Freezes the interface instead of changing it with its readers."
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "format-change-with-readers",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
     }
   ]
 }

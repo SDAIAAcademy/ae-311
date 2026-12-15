@@ -1,4 +1,4 @@
-"""Generate the Salsabil Water Utility case for AE-311 (Shaping the Build).
+"""Generate the case of AE-311 (Shaping the Build): a regional water utility in three cities.
 
 Standard library only, one fixed seed, the same bytes on every run:
 
@@ -11,10 +11,10 @@ evaluation cases, the data inventory, the design decisions, the value inputs, th
 and the incidents, plus data/reference/numbers.json and value.json, the numbers every lab checks
 against. The written reference answers in data/reference/ (assumptions, notes, the map, the
 specification sections and so on) are captured from the solution run of each lab
-(SALSABIL_KEEP=1), not written here.
+(AE311_KEEP=1), not written here.
 
-Everything is invented. Salsabil Water Utility does not exist; no report, name, number or
-address belongs to a real person or place.
+Everything is invented. The utility does not exist; no report, name, number or address belongs
+to a real person or place, and places are coded labels (City C1, District D-08).
 """
 
 from __future__ import annotations
@@ -34,19 +34,18 @@ REF = DATA / "reference"
 START = date(2026, 10, 4)  # a Sunday; week 4 ("last week") starts on 2026-10-25
 N_REPORTS = 1200
 
+# Places are coded labels, not names: three cities (C1 to C3) and twelve districts (D-01 to D-12). The list order
+# is the order the random draws use; C3 is the southern city.
 DISTRICTS = [  # (name, city, southern)
-    ("Al-Rawdah", "Madinat Salsabil", False), ("Al-Nakheel", "Madinat Salsabil", False),
-    ("Al-Safa", "Madinat Salsabil", False), ("Al-Mina", "Madinat Salsabil", False),
-    ("Al-Wurud", "Madinat Salsabil", False), ("Al-Badiah", "Wadi Al-Ain", True),
-    ("Al-Qarya", "Wadi Al-Ain", True), ("Al-Sidr", "Wadi Al-Ain", True),
-    ("Al-Ghadir", "Wadi Al-Ain", True), ("Al-Marsa", "Ras Al-Dawha", False),
-    ("Al-Sahil", "Ras Al-Dawha", False), ("Al-Manar", "Ras Al-Dawha", False),
+    ("District D-08", "City C1", False), ("District D-06", "City C1", False),
+    ("District D-09", "City C1", False), ("District D-05", "City C1", False),
+    ("District D-12", "City C1", False), ("District D-01", "City C3", True),
+    ("District D-07", "City C3", True), ("District D-11", "City C3", True),
+    ("District D-02", "City C3", True), ("District D-04", "City C2", False),
+    ("District D-10", "City C2", False), ("District D-03", "City C2", False),
 ]
-DISTRICT_AR = {  # how an Arabic report writes the district (the same list is in salsabil.py)
-    "Al-Rawdah": "الروضة", "Al-Nakheel": "النخيل", "Al-Safa": "الصفا", "Al-Mina": "الميناء",
-    "Al-Wurud": "الورود", "Al-Badiah": "البادية", "Al-Qarya": "القرية", "Al-Sidr": "السدر",
-    "Al-Ghadir": "الغدير", "Al-Marsa": "المرسى", "Al-Sahil": "الساحل", "Al-Manar": "المنار",
-}
+# How an Arabic report writes the district: its code after «حي» (the same list is in water_utility.py)
+DISTRICT_AR = {f"District D-{i:02d}": f"D-{i:02d}" for i in range(1, 13)}
 CATEGORIES = ["burst_main", "service_pipe", "meter_leak", "customer_side", "not_a_leak"]
 CAT_WEIGHTS = [0.04, 0.42, 0.29, 0.13, 0.12]
 TRUE_SEVERITY = {"burst_main": "high", "meter_leak": "low", "customer_side": "none", "not_a_leak": "none"}
@@ -108,7 +107,8 @@ def wchoice(rng, items, weights):
 
 
 def short_address(rng, district):
-    return district.replace("Al-", "").upper()[:4].ljust(4, "A") + f"{rng.randint(1000, 9999)}"
+    """Four letters for the district (DSTA for D-01 ... DSTL for D-12) and four digits, as a short address is written."""
+    return "DST" + "ABCDEFGHIJKL"[int(district[-2:]) - 1] + f"{rng.randint(1000, 9999)}"
 
 
 def location_phrase(rng, lang, quality, district, address, landmark_i):
@@ -145,7 +145,7 @@ def build_reports(rng):
         events.append({"cat": cat, "k": k, "day": rng.randrange(28), "hour": wchoice(rng, range(24), [1] * 6 + [4] * 12 + [3] * 4 + [1] * 2),
                        "district": d, "planted": False})
         n += k
-    # The planted event: Tuesday of week 4, a burst main in Al-Rawdah, first reported by a voice note in dialect
+    # The planted event: Tuesday of week 4, a burst main in District D-08, first reported by a voice note in dialect
     events.append({"cat": "burst_main", "k": 31, "day": 23, "hour": 5, "district": 0, "planted": True})
     events.sort(key=lambda e: (e["day"], e["hour"], e["district"], e["cat"]))
 
@@ -238,7 +238,7 @@ def numbers(rows):
     d4 = [r for r in w4 if r["dispatched"]]
     wasted4 = [r for r in d4 if r["dispatch_outcome"].startswith("wasted")]
     nuj = [r for r in w4 if r["agent_id"] == "A03"]
-    burst = [r for r in rows if r["day"] == "2026-10-27" and r["district"] == "Al-Rawdah" and r["true_category"] == "burst_main"]
+    burst = [r for r in rows if r["day"] == "2026-10-27" and r["district"] == "District D-08" and r["true_category"] == "burst_main"]
     first_high = [r for r in rows if r["true_severity"] == "high" and not r["duplicate_of"] and r["dispatched"]]
     voice = [r["hours_to_dispatch"] for r in disp if r["channel"] == "whatsapp_voice"]
     other = [r["hours_to_dispatch"] for r in disp if r["channel"] != "whatsapp_voice"]
@@ -301,12 +301,12 @@ def memo():
     return """# Request memo
 
 **To:** AI engineering team
-**From:** Director of Customer Operations, Salsabil Water Utility
-**Subject:** An AI assistant for leak reports (working name: Balagh)
+**From:** Director of Customer Operations
+**Subject:** An AI assistant for leak reports
 
 S1. Our call centre is overwhelmed by leak reports and customers wait too long for a repair.
 
-S2. We want an AI chatbot, Balagh, that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
+S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
 
 S3. Customers today prefer chat to phone calls, so the chatbot will take most of the load.
 
@@ -356,7 +356,7 @@ def interviews(N):
                        "The hard part is working out where the leak is and whether somebody already reported it.",
              "note": f"Logged {N['agent_reports']} reports last week; says the hard part is location and duplicates, not the calls"},
             {"id": "N2", "topic": "duplicates", "keywords": ["duplicate", "already reported", "same leak", "again", "repeat", "twice", "tuesday", "burst"],
-             "answer": f"Tuesday. The burst in Al-Rawdah. We took {N['burst_reports']} reports for that one leak and every one became its own ticket. "
+             "answer": f"Tuesday. The burst in District D-08. We took {N['burst_reports']} reports for that one leak and every one became its own ticket. "
                        "I can search by account number, not by street, so I cannot see that a ticket is already open.",
              "note": f"{N['burst_reports']} reports for one burst, each its own ticket; search is by account, not by street"},
             {"id": "N3", "topic": "location", "keywords": ["where", "location", "address", "find the", "landmark"],
@@ -403,7 +403,7 @@ def interviews(N):
                        f"and {N['w4_wasted_not_ours']} were not ours: a roof tank, a kitchen pipe or no leak at all.",
              "note": f"Wasted trips last week: {N['w4_wasted_duplicate']} duplicates, {N['w4_wasted_wrong_address']} not found, {N['w4_wasted_not_ours']} not the utility's"},
             {"id": "M3", "topic": "burst", "keywords": ["burst", "severity", "tuesday", "priority", "urgent", "worst", "medium", "high"],
-             "answer": f"Tuesday in Al-Rawdah. A main burst early in the day. The ticket said medium, so it waited {N['burst_wait_hours']} hours "
+             "answer": f"Tuesday in District D-08. A main burst early in the day. The ticket said medium, so it waited {N['burst_wait_hours']} hours "
                        f"while a crew went to a dripping meter marked high within {N['meter_marked_high_wait']} hours. I do not trust the severity field.",
              "note": f"A burst main marked medium waited {N['burst_wait_hours']} hours; a dripping meter marked high got a crew in {N['meter_marked_high_wait']}"},
             {"id": "M4", "topic": "callbacks", "keywords": ["morning", "call back", "call-back", "callback", "decide", "start your day", "first thing"],
@@ -464,14 +464,14 @@ Counts for the four weeks are in `reports.csv` ({N['reports']} reports, {N['disp
 
 CANDIDATES = [
     {"id": "C1", "name": "Customer chatbot (the request)",
-     "what": "Balagh answers customers on WhatsApp and in the app, collects the report, decides the severity and opens the work order by itself.",
+     "what": "The assistant answers customers on WhatsApp and in the app, collects the report, decides the severity and opens the work order by itself.",
      "touches": "Reports that arrive as text in a chat channel", "decides_alone": True},
     {"id": "C2", "name": "Triage assist for agents and the supervisor",
-     "what": "For every report, whatever the channel, Balagh proposes a structured location, a category, a severity and a possible open ticket for the same leak. "
+     "what": "For every report, whatever the channel, the assistant proposes a structured location, a category, a severity and a possible open ticket for the same leak. "
              "The agent confirms or corrects; uncertain or dangerous reports go to the supervisor.",
      "touches": "Every report after the agent has typed or pasted it", "decides_alone": False},
     {"id": "C3", "name": "Voice-note transcription",
-     "what": "Balagh transcribes WhatsApp voice notes as they arrive so that they stop waiting for the end of the shift.",
+     "what": "The assistant transcribes WhatsApp voice notes as they arrive so that they stop waiting for the end of the shift.",
      "touches": "Voice notes only", "decides_alone": False},
 ]
 
@@ -487,23 +487,23 @@ CRITERIA = [
 ]
 
 EVAL_SEED = [
-    {"id": "EC01", "lang": "ar", "channel": "app_form", "text": "يوجد تسرب مياه من التوصيلة أمام المنزل، العنوان المختصر RAWD4127", "open_tickets": [],
+    {"id": "EC01", "lang": "ar", "channel": "app_form", "text": "يوجد تسرب مياه من التوصيلة أمام المنزل، العنوان المختصر DSTH4127", "open_tickets": [],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC1", "why": "A clean report in standard Arabic with a short address: the easy case every version must pass"},
-    {"id": "EC02", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية تنبع من تحت الاسفلت والشارع صار بحيرة قدام المدرسة في حي الروضة", "open_tickets": [],
+    {"id": "EC02", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية تنبع من تحت الاسفلت والشارع صار بحيرة قدام المدرسة في حي D-08", "open_tickets": [],
      "expect": {"category": "burst_main", "severity": "high", "location": "landmark", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC3", "why": "A burst described in dialect with no formal word for burst or main"},
-    {"id": "EC03", "lang": "en", "channel": "phone", "text": "Water is leaking from the pipe on the pavement in front of our house by the petrol station in Al-Safa",
-     "open_tickets": [{"id": "T-2231", "district": "Al-Safa", "summary": "leak on the pavement by the petrol station", "hours_open": 5}],
+    {"id": "EC03", "lang": "en", "channel": "phone", "text": "Water is leaking from the pipe on the pavement in front of our house by the petrol station in District D-09",
+     "open_tickets": [{"id": "T-2231", "district": "District D-09", "summary": "leak on the pavement by the petrol station", "hours_open": 5}],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "landmark", "duplicate_of": "T-2231", "action": "suggest"},
      "criterion": "AC4", "why": "An open ticket in the same district with the same landmark: one leak, two reports"},
-    {"id": "EC04", "lang": "en", "channel": "phone", "text": "My roof tank is overflowing, short address NAKH5520", "open_tickets": [],
+    {"id": "EC04", "lang": "en", "channel": "phone", "text": "My roof tank is overflowing, short address DSTF5520", "open_tickets": [],
      "expect": {"category": "customer_side", "severity": "none", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC2", "why": "The owner's side of the meter: no crew"},
     {"id": "EC05", "lang": "mixed", "channel": "whatsapp_text", "text": "el 3addad yna22et maya", "open_tickets": [],
      "expect": {"category": "meter_leak", "severity": "low", "location": "ask", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC6", "why": "Arabic in Latin letters and no location at all: ask, do not invent"},
-    {"id": "EC06", "lang": "ar", "channel": "phone", "text": "فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار، عند الدوار في حي البادية", "open_tickets": [],
+    {"id": "EC06", "lang": "ar", "channel": "phone", "text": "فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار، عند الدوار في حي D-01", "open_tickets": [],
      "expect": {"category": "service_pipe", "severity": "high", "location": "landmark", "duplicate_of": None, "action": "escalate"},
      "criterion": "AC5", "why": "Water reaching electrical cables: a person decides, at once"},
 ]
@@ -513,12 +513,12 @@ DATA_ITEMS = [
     ("D01", "Caller's name", "a customer's full name", "customer system", "Restricted", True, "no", "Personal data the task does not need: leave it out"),
     ("D02", "Mobile number", "0551234567", "customer system, ticket", "Restricted", True, "masked", "Personal data; it appears inside report text, so it is masked before any call"),
     ("D03", "Account number", "ACC-204418", "customer system, ticket", "Restricted", True, "masked", "An identifier of a household; masked"),
-    ("D04", "Short address of the property", "RAWD4127", "ticket", "Restricted", True, "masked", "Identifies a household; extracted in code, replaced by a token before the call"),
+    ("D04", "Short address of the property", "DSTH4127", "ticket", "Restricted", True, "masked", "Identifies a household; extracted in code, replaced by a token before the call"),
     ("D05", "Report text as typed", "free text in Arabic or English", "ticket", "Restricted", True, "masked", "May hold names, numbers and addresses; sent only after masking"),
     ("D06", "Voice note (audio)", "a 20-second recording", "WhatsApp business account", "Restricted", True, "no", "A voice identifies a person and cannot be masked in this prototype"),
     ("D07", "Voice note transcript", "the agent's typed transcript", "ticket", "Restricted", True, "masked", "Text like any report: masked first"),
     ("D08", "Photo of the leak", "a picture of a street", "WhatsApp business account", "Restricted", True, "no", "May show faces, plates and houses; not needed for the first test"),
-    ("D09", "District name", "Al-Rawdah", "ticket", "Public", False, "yes", "Published; identifies nobody"),
+    ("D09", "District name", "District D-08", "ticket", "Public", False, "yes", "Published; identifies nobody"),
     ("D10", "Open-ticket summaries", "category, district, hours open", "work-order system", "Restricted", False, "masked", "Internal operations data; only the three summary fields leave, with no customer field"),
     ("D11", "Pipe network map with valve positions", "the network model", "asset system", "Secret", False, "no", "Infrastructure detail: never leaves, and the task does not need it"),
     ("D12", "Crew roster with phone numbers", "names and mobiles of crew members", "field office", "Restricted", True, "no", "Staff personal data the task does not need"),
@@ -559,7 +559,7 @@ TEAM = {
 
 def value_inputs(N):
     return {
-        "note": "Synthetic. The model prices are Salsabil's quoted price sheet in this case, not a vendor's: use this month's official prices for a real case.",
+        "note": "Synthetic. The model prices are the utility's quoted price sheet in this case, not a vendor's: use this month's official prices for a real case.",
         "measured": {"reports_per_month": N["reports_per_month"], "wasted_per_report": N["wasted_per_report"],
                      "agent_cost_sar_per_minute": 0.9, "tokens_in_per_report": 900, "tokens_out_per_report": 150,
                      "price_in_sar_per_million": 2.0, "price_out_sar_per_million": 8.0},
@@ -624,7 +624,7 @@ def mask_samples(rng):
     for i in range(20):
         phone = "05" + "".join(str(rng.randint(0, 9)) for _ in range(8))
         acc = f"ACC-{rng.randint(100000, 999999)}"
-        addr = rng.choice(["RAWD", "NAKH", "SAFA", "BADI"]) + str(rng.randint(1000, 9999))
+        addr = rng.choice(["DSTH", "DSTF", "DSTI", "DSTA"]) + str(rng.randint(1000, 9999))
         kind = i % 5
         if kind == 0:
             text, secrets = f"الموية تسرب قدام البيت، رقمي {phone} والعنوان المختصر {addr}", [phone, addr]
@@ -636,21 +636,21 @@ def mask_samples(rng):
         elif kind == 3:
             text, secrets = f"This is {names[i % 3]}, water is flooding the street, account {acc}, short address {addr}", [acc, addr]
         else:
-            text, secrets = f"تسريب عند الرصيف في حي الصفا، الحساب {acc} والجوال {phone[:3]} {phone[3:6]} {phone[6:]}", [acc, phone[6:]]
+            text, secrets = f"تسريب عند الرصيف في حي D-09، الحساب {acc} والجوال {phone[:3]} {phone[3:6]} {phone[6:]}", [acc, phone[6:]]
         out.append({"id": f"M{i + 1:02d}", "text": text, "secrets": secrets, "name": names[i % 3] if kind == 3 else None})
     return out
 
 
 PROTO_CASES = [
-    {"id": "P1", "lang": "ar", "channel": "app_form", "text": "تسرب مستمر من أنبوب الخدمة على الرصيف، العنوان المختصر WURU3381", "open_tickets": [],
+    {"id": "P1", "lang": "ar", "channel": "app_form", "text": "تسرب مستمر من أنبوب الخدمة على الرصيف، العنوان المختصر DSTL3381", "open_tickets": [],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC1", "why": "Standard Arabic, a short address: the easy path"},
-    {"id": "P2", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية طالعة من الأرض بقوة والشارع غرقان جنب المستوصف في حي القرية", "open_tickets": [],
+    {"id": "P2", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية طالعة من الأرض بقوة والشارع غرقان جنب المستوصف في حي D-07", "open_tickets": [],
      "expect": {"category": "burst_main", "severity": "high", "location": "landmark", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC3", "why": "The riskiest assumption: a burst described in dialect in a typed-up voice note"},
-    {"id": "P3", "lang": "en", "channel": "phone", "text": "There is a steady leak at the kerb outside the building next to the clinic in Al-Mina",
-     "open_tickets": [{"id": "T-3107", "district": "Al-Mina", "summary": "leak at the kerb next to the clinic", "hours_open": 3},
-                      {"id": "T-3090", "district": "Al-Sahil", "summary": "dripping meter", "hours_open": 20}],
+    {"id": "P3", "lang": "en", "channel": "phone", "text": "There is a steady leak at the kerb outside the building next to the clinic in District D-05",
+     "open_tickets": [{"id": "T-3107", "district": "District D-05", "summary": "leak at the kerb next to the clinic", "hours_open": 3},
+                      {"id": "T-3090", "district": "District D-10", "summary": "dripping meter", "hours_open": 20}],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "landmark", "duplicate_of": "T-3107", "action": "suggest"},
      "criterion": "AC4", "why": "An English report of a leak that already has an open ticket"},
 ]

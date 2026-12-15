@@ -10,7 +10,7 @@ Lab 3.4 ends with this choice.
 
 | Option | What you start from |
 |---|---|
-| A · Balagh, taken further | Your documents from the twelve labs, or the reference versions under `labs/data/reference/` |
+| A · The leak-report assistant, taken further | Your documents from the twelve labs, or the reference versions under `labs/data/reference/` |
 | B · Meter-access appointments | `brief_meter_access.md` |
 | C · Tanker-delivery requests | `brief_tanker_requests.md` |
 | D · A case you bring | A request in the requester's own words, approved by the trainer. Synthetic data only: no real personal data, no confidential document, no real organisation named |
@@ -28,7 +28,7 @@ partner) and commit it beside the session notes.
 ```
 README.md              the recommendation in half a page, and how to run the prototype
 discovery/             interview notes, the workflow map, the selection record with the rejected use case
-SPEC.md                problem, users, non-goals, constraints, data classification, open questions
+SPEC.md                problem, users, non-goals, constraints, data, criteria with results, open questions
 cases.jsonl            at least ten evaluation cases in Arabic and English, with escalations
 prototype/             the thin prototype, the cases it ran on, the session notes and the finding
 decisions/             at least one decision record

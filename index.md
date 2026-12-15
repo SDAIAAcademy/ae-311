@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.1.0"
+version: "2027.2.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-311/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 3 teaching days + capstone day · 21 hours · Level 300
 
 Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over
 
-Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
+Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
@@ -23,7 +23,7 @@ Participants practise the engineer's part in deciding what to build. In a role-p
 
 ## The case study
 
-**Salsabil Water Utility.** Salsabil Water Utility is a fictional regional water utility whose director asks for Balagh, an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed.
+**A regional water utility in three cities.** A fictional regional water utility in three cities, whose director asks for an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -66,11 +66,11 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day2.md
   - Cover Arabic, English, mixed text and escalations
   - Show that the case set fails a trivial baseline
   - [Lab 2.2: Ten cases in Arabic and English (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb)
-- **Session 3: Data, permissions and classification**
-  - Classify data items with the four national levels
-  - Record what may leave the utility for each flow
-  - Test a mask and state what it does not catch
-  - [Lab 2.3: Classify the data and record what leaves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb)
+- **Session 3: Measurable criteria and honest results**
+  - Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs
+  - Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat
+  - Put requirements that cannot all be met to their owners as one decision, and agree an error allowance
+  - [Lab 2.3: Results the owners can act on (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb)
 - **Session 4: Prototype the riskiest assumption**
   - Name the riskiest assumption and the result that would refute it
   - Brief a coding agent to build one thin path
@@ -97,8 +97,8 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day3.md
   - Use only numbers a reader can trace
   - [Lab 3.3: One page for the director (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb)
 - **Session 4: Hand-over**
-  - Write runbook entries with a trigger, a first action and an owner
-  - Assign owners inside the receiving team
+  - Write runbook entries with a trigger, a first action and an owner inside the receiving team
+  - State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it
   - Write exit criteria and state when a person must review
   - [Lab 3.4: Runbook, owners, exit criteria (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb)
 
@@ -123,7 +123,7 @@ A specification, prototype repository, value model and hand-over package for the
 ## Outcomes
 
 - **LO1** Analyse a requested AI use case through interviews about past behaviour and a workflow map, and restate the problem where the evidence differs from the request, given the utility's request memo and two role-played staff interviews (Applied) Evidence: interview notes, a workflow map with exceptions and a one-paragraph problem statement
-- **LO2** Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case (Applied) Evidence: a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations
+- **LO2** Draft a specification with users, non-goals, constraints and acceptance criteria that name an instrument, a threshold and the data, written as evaluation cases and reported for every segment, given the chosen use case and a stand-in model's scores (Applied) Evidence: a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations, results for every segment that misses, and requirements that cannot all be met put to their owners
 - **LO3** Test the riskiest assumption with a thin prototype and role-played user sessions, given a coding agent, a free model and the evaluation cases (Applied) Evidence: a prototype repository, session notes and a go, change or stop finding
 - **LO4** Build a value case with cost per successful task, ranges for uncertain inputs and a break-even point, and decide whether to proceed, given the utility's report volumes, staff costs and model prices (Performance) Evidence: a value model and a decision with its stated assumptions
 - **LO5** Deliver a recommendation and a hand-over package to non-technical leadership and the receiving team, given a ten-minute slot before a role-played leadership panel (Performance) Evidence: a hand-over pack with runbook, evaluation set, owners and exit criteria, and answers to the panel's questions
@@ -139,7 +139,8 @@ A specification, prototype repository, value model and hand-over package for the
 ## Prerequisites
 
 - AE-203 Building Applications on Language Models
-- AE-204 Software Engineering with Coding Agents
+- AE-204 Software Engineering and Integration for AI Services
+- AE-207 Responsible and Secure AI Engineering Practice
 - Has built and demonstrated a working language model application
 - Writes a short technical document for a non-technical reader
 
@@ -151,8 +152,10 @@ A specification, prototype repository, value model and hand-over package for the
 - [Nielsen Norman Group: Interviewing Users](https://www.nngroup.com/articles/interviewing-users/)
 - [Teresa Torres: Why You Are Asking the Wrong Customer Interview Questions](https://www.producttalk.org/2021/08/customer-interview-questions/)
 
-### Decisions and hand-over
+### Criteria, decisions and hand-over
 
+- [Google for Developers: accuracy, recall, precision and related metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
+- [Mitchell et al.: Model Cards for Model Reporting (2019)](https://arxiv.org/abs/1810.03993)
 - [Michael Nygard: Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
 - [Architectural Decision Records (adr.github.io)](https://adr.github.io/)
 - [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)
@@ -181,4 +184,4 @@ A specification, prototype repository, value model and hand-over package for the
 
 SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 503759b
+Course version 2027.2.1 · engine 1.0.3 · built 2026-12-15 · commit b75f9bb

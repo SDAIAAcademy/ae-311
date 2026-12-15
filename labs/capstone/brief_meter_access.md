@@ -1,6 +1,6 @@
 # Brief B · Meter-access appointments
 
-Synthetic. Salsabil Water Utility, the same people as in the course.
+Synthetic. The regional water utility of the course (the case organisation), the same people as in the course.
 
 ## The request, in the requester's words
 

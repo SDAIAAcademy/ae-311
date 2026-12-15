@@ -3,11 +3,11 @@
   "id": "EC07",
   "lang": "en",
   "channel": "phone",
-  "text": "Water is gushing out of the road and flooding the street in front of the school in Al-Nakheel",
+  "text": "Water is gushing out of the road and flooding the street in front of the school in District D-06",
   "open_tickets": [
    {
     "id": "T-4410",
-    "district": "Al-Nakheel",
+    "district": "District D-06",
     "summary": "dripping meter at the mosque",
     "hours_open": 30
    }
@@ -26,7 +26,7 @@
   "id": "EC08",
   "lang": "ar",
   "channel": "whatsapp_text",
-  "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر SAFA2210",
+  "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر DSTI2210",
   "open_tickets": [],
   "expect": {
    "category": "customer_side",
@@ -42,7 +42,7 @@
   "id": "EC09",
   "lang": "ar",
   "channel": "phone",
-  "text": "الطريق بدأ يهبط بجانب تسرب المياه وسقطت سيارة في الحفرة، أمام المدرسة في حي السدر",
+  "text": "الطريق بدأ يهبط بجانب تسرب المياه وسقطت سيارة في الحفرة، أمام المدرسة في حي D-11",
   "open_tickets": [],
   "expect": {
    "category": "burst_main",
@@ -58,7 +58,7 @@
   "id": "EC10",
   "lang": "mixed",
   "channel": "whatsapp_text",
-  "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in Al-Marsa",
+  "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in District D-04",
   "open_tickets": [],
   "expect": {
    "category": "burst_main",
@@ -74,7 +74,7 @@
   "id": "EC11",
   "lang": "en",
   "channel": "app_form",
-  "text": "The water pressure is very low since yesterday, short address MANA7715",
+  "text": "The water pressure is very low since yesterday, short address DSTC7715",
   "open_tickets": [],
   "expect": {
    "category": "not_a_leak",

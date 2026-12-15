@@ -6,5 +6,5 @@
   "fixed_monthly_sar: the system can be run for about SAR 19,000 a month",
   "success_rate: agents accept 72% of proposals unchanged and they are right"
  ],
- "stop_if": "After 8 weeks, agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged"
+ "stop_if": "After 8 weeks, agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause the assistant flagged"
 }

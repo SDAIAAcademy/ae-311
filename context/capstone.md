@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "capstone"
 day: 4
 language: "en"
@@ -35,12 +35,12 @@ AI Engineering Track · 3 teaching days + capstone day · 10 min talk and demo �
 
 *The deliverable*
 
-- **Specification.** Problem, users, non-goals, constraints, data classification, and ten cases or more.
+- **Specification.** Problem, users, non-goals, constraints, criteria someone can run, and ten cases or more.
 - **Prototype.** The riskiest assumption, the cases it ran on, a role-played user session, the finding as it went.
 - **Value model.** Cost per successful task, ranges, a break-even point, a decision.
 - **Hand-over pack.** Runbook, owners, exit criteria, when a person reviews.
 
-> **The case** is Balagh taken further, one of the two supplied briefs, or a case of your own that the trainer approved. No real personal data and no secret in the repository.
+> **The case** is the leak-report assistant taken further, one of the two supplied briefs, or a case of your own that the trainer approved. No real personal data and no secret in the repository.
 
 #### [capstone#rubric] The rubric
 

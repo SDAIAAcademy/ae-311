@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -30,7 +30,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Minimum viable decisions**: Decide late what is cheap to change, decide carefully what is not, and write down why
 - **Session 2 · The value case**: Cost per successful task, benefit per task, ranges for what is uncertain and the volume at which it pays
 - **Session 3 · Talking to leaders**: One page a director can act on: the answer first, what works, what does not, and the ask
-- **Session 4 · Hand-over**: A system is handed over when its new owners can run it, check it and switch it off
+- **Session 4 · Hand-over**: A system is handed over when its new owners can run it, check it and switch it off, and know what its evidence covers
 
 #### [day3#review-day-2] What can she report?
 
@@ -39,7 +39,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 **Question:** The engineer's prototype failed the dialect case. She rewrote the instructions four times while looking at the three cases. Now all three pass. What can she report?
 
 - A. Go: the riskiest assumption held
-- B. Balagh now reads dialect with full accuracy
+- B. The leak-report assistant now reads dialect with full accuracy
 - C. It passes three cases it was tuned on; a finding needs cases it has not seen
 - D. Stop: a prototype that needed tuning has failed
 
@@ -60,8 +60,6 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - **Cheap to change.** Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.
 - **Costly or impossible to change.** Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.
 
-> **What goes wrong, both ways.** A week of meetings about a setting; a shrug about a choice nobody can undo.
-
 #### [day3#three-tests-of-reversibility] Three questions tell you which kind of decision you are facing
 
 *Reversible or irreversible*
@@ -72,11 +70,9 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 | Who is affected before you undo it? | Nobody outside the team | Customers, staff, another organisation |
 | Would you find out that it was wrong? | Yes: a test fails | Late, or only when harm appears |
 
-> **One "irreversible" answer is enough.** Technical ease does not make a decision reversible: a schema change is one line of code and four months of vendor work.
-
 #### [day3#five-decisions-sorted] Two are yours to take today; three are not yours to take alone
 
-*Balagh's five decisions*
+*The assistant's five decisions*
 
 | Decision | Kind | Cost of reversing | Who decides |
 | --- | --- | --- | --- |
@@ -93,9 +89,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - **One function for the model:** the provider becomes a setting, not an architecture
 - **Lists and rules in files:** the escalation words are edited by the person who knows them
 - **A proposal beside the form, not inside the ticket:** no vendor change until the pilot has earned it
-- **A switch:** severity proposals can be turned off for one kind of report without turning Balagh off
-
-> **The minimum viable decision** is the smallest commitment that lets you learn the next thing.
+- **A switch:** severity proposals can be turned off for one kind of report without turning the assistant off
 
 #### [day3#decide-at-the-right-time] Decide the irreversible late enough to know, and early enough to still have the choice
 
@@ -120,22 +114,11 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Revisit when.** "The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases."
 
-> **Kept as Markdown files in the repository,** numbered, never deleted: a replaced record points to its successor.
-
-#### [day3#record-only-what-matters] Write a record for what a newcomer would otherwise undo by accident
-
-*How many records*
-
-- **Deserves a record.** "An agent confirms every proposal." In a year somebody will propose removing the click to save time. The record tells them what the click is for.
-- **Does not.** The name of a function, the model used this week, the wording of an instruction. The repository's history already says it.
-
-> **What goes wrong.** Forty records nobody reads. Three that matter are read.
-
 #### [day3#check-which-record] Which decision gets a record today?
 
 *Checkpoint*
 
-**Question:** Four decisions are open on Balagh this morning. Which one deserves a written decision record with a named decider?
+**Question:** Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?
 
 - A. Whether masked report text may go to a model hosted outside the Kingdom
 - B. Which free hosted model the prototype calls this week
@@ -176,8 +159,6 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 - **Break-even.** The volume at which it pays
 - **What it depends on.** The two inputs that move the answer
 
-> **A spreadsheet is enough.** One row per input, three columns: low, base, high. The lab does the same in a notebook.
-
 #### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports processed
 
 *The unit that matters*
@@ -187,8 +168,6 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 - Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed
 - Successes: 72% of reports, 938 a month
 - A proposal the agent has to correct costs the same and produces nothing
-
-> **What goes wrong.** "Cost per request" flatters a system that is often wrong. Per report, Balagh costs SAR 14.88; per useful result, SAR 20.67.
 
 #### [day3#where-the-cost-is] The model's price is the smallest cost on the page
 
@@ -202,8 +181,6 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 
 Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.
 
-> **Ask what the fixed cost holds:** hosting, somebody on call, the weekly review, keeping the evaluation set alive. That is the system; the model is a part.
-
 #### [day3#benefit-per-task] The benefit is wasted trips avoided and minutes saved, and only successes earn it
 
 *The other side*
@@ -213,8 +190,6 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 | Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | measured · uncertain · uncertain · uncertain |
 | Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | uncertain · uncertain · measured |
 | **Benefit per report** | **SAR 21.24** |  |
-
-> **Label every input** as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.
 
 #### [day3#ranges-not-points] One number hides what you do not know; three show it
 
@@ -226,19 +201,15 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 | Base | 1,303 | 72% | SAR 8,283 |
 | High | 1,694 | 85% | SAR 60,934 |
 
-> **What goes wrong.** "It saves SAR 8,283 a month" becomes a promise. "Between a loss of 23,587 and a gain of 60,934, most likely near 8,000" is a forecast.
-
 #### [day3#break-even-and-simulation] It breaks even at 907 reports a month, and is positive in 82% of simulated cases
 
 *Two more readings of the same model*
 
-- **Break-even volume:** 907 reports a month; Salsabil has 1,303
+- **Break-even volume:** 907 reports a month; the regional water utility (the case organisation) has 1,303
 - **Payback** of the SAR 160,000 one-off cost: 19.3 months at the base case
 - **Break-even success rate:** 50%; the base case assumes 72%
 
 - **5,000 draws.** Each uncertain input drawn between its low and high. Monthly net positive in **82%** of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.
-
-> **Break-even turns an argument into a check:** nobody can verify "it will be worth it"; anybody can count whether reports exceed 907 a month.
 
 #### [day3#what-it-depends-on] Two inputs move the answer most, and the reviewers' time hardly moves it
 
@@ -263,8 +234,6 @@ Change in monthly net (SAR) when one input moves from its low to its high value 
 - **Proceed.** Build and roll out. Not here: the low case loses money and payback is over a year.
 - **Pilot.** Eight weeks that measure the two inputs the answer depends on. The reference decision.
 - **Stop.** Not here: the base case is positive and most draws are too.
-
-> **Stop if:** after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause Balagh flagged.
 
 #### [day3#check-cost-per-task] What does one successful task cost?
 
@@ -309,8 +278,6 @@ Cost the value case with cost per successful task, ranges and a break-even point
 - **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.
 - **The order she reads it.** The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.
 
-> **She may read two lines.** Those two lines must be enough to decide, or to know what to ask.
-
 #### [day3#works-does-not-ask] An update says what works, what does not, and what you need
 
 *The three parts*
@@ -318,8 +285,6 @@ Cost the value case with cost per successful task, ranges and a break-even point
 - **What works.** Three points at most. Each one claim, one or two numbers, a source.
 - **What does not.** The failed test and the uncertainty, in the same size of type as the successes.
 - **The ask.** One decision: an amount, a duration, an owner, and the result at which you stop.
-
-> **What goes wrong.** An update with no ask is a report. The reader thanks you and nothing happens.
 
 #### [day3#the-ask] A good ask is a decision the reader can take today and knows how to end
 
@@ -335,18 +300,14 @@ and agree now that we stop if agents accept fewer than 60% of proposals unchange
 
 Amount and duration · Scope and owner · Stop line
 
-> **The stop line is what makes yes easy.** The most she can lose and the day she will know are both on the page.
-
 #### [day3#say-what-it-cannot-do] State the limits yourself, before somebody promises them away
 
 *Saying what the system cannot do*
 
 - "It read a burst described in dialect in a voice note as medium."
-- "Balagh cannot decide alone. It does not reply to customers, close tickets or send crews."
+- "The assistant cannot decide alone. It does not reply to customers, close tickets or send crews."
 - "It cannot run on real reports yet: where the model may run is the data owner's decision."
 - "The value is uncertain: in the low case it loses SAR 23,587 a month."
-
-> **A limit stated is a design.** A limit discovered by a customer is an incident.
 
 #### [day3#plain-words] Write in the words of the reader's job, not of yours
 
@@ -357,9 +318,6 @@ Amount and duration · Scope and owner · Stop line
 | The model misclassified an out-of-distribution dialect sample | It read a burst described in dialect as a medium leak |
 | 67% pass rate on the evaluation set | 2 of 3 test cases passed; the one that failed matters most |
 | Human-in-the-loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |
-| P(net > 0) = 0.82 under triangular priors | Across the range of what we do not yet know, it pays in about four cases out of five |
-
-> **The test:** could she repeat your sentence to the chief executive?
 
 #### [day3#numbers-they-can-trace] Every number on the page is one the reader could trace
 
@@ -372,16 +330,6 @@ Amount and duration · Scope and owner · Stop line
 
 - **What the lab does.** It lists every number in your page and looks each one up in `data/evidence.json`. A number it cannot find is a typing error, a rounding nobody approved, or an invention.
 
-#### [day3#three-readers] Three leaders read the same page with three different questions
-
-*The panel on capstone day*
-
-- **The director.** What exactly am I deciding, and what do I tell people who expected a chatbot?
-- **The finance lead.** What is the most we can lose, and what has to be true for it to pay?
-- **The data owner.** What leaves the utility, what survives the mask, and who signed for it?
-
-> **Write the answers before the questions are asked.** The stretch of the lab does it for finance.
-
 #### [day3#check-opening-line] Which opening line?
 
 *Checkpoint*
@@ -389,8 +337,8 @@ Amount and duration · Scope and owner · Stop line
 **Question:** The engineer's one-page update to the director starts with one sentence. Which should it be?
 
 - A. Over three days we interviewed staff, mapped the workflow and built a prototype.
-- B. Run an eight-week pilot of Balagh as a triage assistant for your agents, not as a chatbot for customers.
-- C. Balagh reached 67% accuracy on the evaluation set with an open-weight model.
+- B. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.
+- C. The assistant reached 67% accuracy on the evaluation set with an open-weight model.
 - D. Unfortunately the chatbot you asked for is not feasible.
 
 #### [day3#lab-3-3] One page for the director
@@ -414,8 +362,8 @@ Write a one-page update for the utility's director stating what works, what does
 
 *Session 4*
 
-- Write runbook entries with a trigger, a first action and an owner
-- Assign owners inside the receiving team
+- Write runbook entries with a trigger, a first action and an owner inside the receiving team
+- State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it
 - Write exit criteria and state when a person must review
 
 #### [day3#handed-over-means] A system is handed over when its new owners can run it, check it and switch it off without you
@@ -426,31 +374,14 @@ Write a one-page update for the utility's director stating what works, what does
 - **Check it.** The evaluation set and a weekly review: is it still good enough?
 - **Switch it off.** Exit criteria agreed in advance, and a form that works without it.
 
-> **What goes wrong.** A demonstration, a repository link and a phone number. Six months later nobody dares to touch it and nobody dares to stop it.
-
-#### [day3#planned-from-the-start] Most of the hand-over pack was written on Day 1 and Day 2
-
-*Hand-over starts on the first day*
-
-| In the pack | Where it came from |
-| --- | --- |
-| Who operates it | The "operates" row of the users section (lab 2.1) |
-| The evaluation set | The acceptance criteria as cases (lab 2.2) |
-| What may leave, and the mask test | The data record (lab 2.3) |
-| What it never does | The non-goals (lab 2.1) and the harm marks (lab 1.3) |
-| Why it is built this way | The decision records (lab 3.1) |
-| Runbook, owners, exit criteria | Today |
-
 #### [day3#runbook-entry] A runbook entry is read during a shift, by somebody who did not build the system
 
 *Runbooks*
 
 | When this happens | First action | Owner | Escalate to | A person reviews |
 | --- | --- | --- | --- | --- |
-| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice-note reports; keep location and duplicate proposals on | Call-centre agent | Field supervisor | yes |
-| The model key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile | Applications team lead | Data owner | no |
-
-> **The first action is something to do,** not something to study. "Investigate the cause" comes after the system is safe.
+| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice notes; keep the others on | Call-centre agent | Field supervisor | yes |
+| The model key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour | Applications team lead | Data owner | no |
 
 #### [day3#evaluation-set-is-an-asset] The evaluation set is run on every change and grows with every surprise
 
@@ -459,8 +390,6 @@ Write a one-page update for the utility's director stating what works, what does
 1. **A change** A new model version, a new instruction, a new escalation word
 2. **Run the set** Every escalation passes; 80% overall; no language below 70%
 3. **A surprise** A wrong proposal in the pilot becomes a new case, with its reason
-
-> **The provider will change the model.** When it does, the team that owns the set knows within an hour whether Balagh still works. The team without one finds out from customers.
 
 #### [day3#owners-in-the-receiving-team] Every asset has one named owner who stays
 
@@ -473,8 +402,6 @@ Write a one-page update for the utility's director stating what works, what does
 | Weekly quality review | Call-centre agent |
 | Classification register entry | Data owner |
 
-> **Not owners:** "the vendor", "the project", "IT", and the engineer who built it. An owner is a person who has said yes, in person.
-
 #### [day3#exit-criteria] Agree on the results that pause or end the system before anybody has something to defend
 
 *Exit criteria*
@@ -482,9 +409,6 @@ Write a one-page update for the utility's director stating what works, what does
 - **Pause** severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week
 - **Switch off** if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks
 - **Switch off at once** if 1 wrong duplicate link leaves a severe leak without a crew
-- **Retire** if the monthly net value is negative for 3 months running
-
-> **Each has a number, a period and an owner.** Switching off is then a result of the plan, not a defeat.
 
 #### [day3#when-a-person-reviews] Say when a person must look, in words an agent on shift can apply
 
@@ -497,22 +421,32 @@ Write a one-page update for the utility's director stating what works, what does
 
 - **A confirmation is not a review.** In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.
 
-#### [day3#train-the-receiving-team] Train on the failures, with the real form, before the first shift
+#### [day3#intended-use-and-evidence] State the intended use, and what the evidence does not cover
 
-*Training the receiving team*
+*What the evidence covers*
 
-- **10 minutes.** What Balagh does and the three things it never does.
-- **25 minutes.** Twelve reports on the real form; four carry a wrong proposal to catch.
-- **15 minutes.** The two runbook entries an agent owns, played once each.
-- **10 minutes.** How to report a wrong proposal so that it becomes a case.
+| In the pack | For the assistant |
+| --- | --- |
+| Intended use | Proposals that an agent confirms, for leak reports in the four languages |
+| Evidence | 1,200 October reports, the evaluation cases, one user session |
+| Not covered | Use without an agent; voice notes from another transcription service; replies to customers |
+| Before any new use | Run the evaluation set on the new reports, and update this section |
 
-> **The applications team gets a different hour:** run the evaluation set, rotate the key, switch one kind of proposal off.
+#### [day3#format-change-with-readers] Agree a change to the output format with every system that reads it
+
+*Changing the output*
+
+1. **List the readers** The ticket form, the medium queue, the weekly quality report
+2. **Announce, then run both** A version field; old and new values side by side for two weeks
+3. **Retire the old** Only after each reader's owner confirms
+
+Renaming the severity value `none` to `no_crew` passes every evaluation case and empties the weekly report's count.
 
 #### [day3#check-who-owns-the-set] Who owns the evaluation set?
 
 *Checkpoint*
 
-**Question:** The pilot is over and the engineer leaves next week. Who should own Balagh's evaluation set?
+**Question:** The pilot is over and the engineer leaves next week. Who should own the assistant's evaluation set?
 
 - A. The engineer, who wrote the cases and knows them best
 - B. The model provider, who knows when the model changes
@@ -541,24 +475,12 @@ Draft the runbook, owners and exit criteria for the supplied prototype, state wh
 - **Decisions.** Take the reversible ones; record the irreversible ones with their decider.
 - **Value.** Cost per successful task, a range, a break-even point, the two inputs that matter.
 - **Leaders.** The recommendation first; the failure and the limits stated; one ask.
-- **Hand-over.** A runbook, owners who stay, exit criteria, when a person reviews.
-
-#### [day3#capstone-kickoff] Tomorrow: ten minutes to recommend, five to answer
-
-*Capstone kickoff*
-
-1. The recommendation and the ask (1 minute)
-2. The problem, from evidence (2 minutes)
-3. What you specified and tested, as it went (3 minutes)
-4. The value case and what it depends on (2 minutes)
-5. Limits, owners and the stop line (2 minutes)
-
-- **The repository.** The specification with ten cases or more, the prototype with its finding, the value model, the hand-over pack. Public, with no real personal data and no secret. The structure is in `labs/capstone/README.md`.
-
-> **Starting points.** Your own documents from the twelve labs, or the reference versions in `labs/data/reference/` and `labs/prototype/`.
+- **Hand-over.** A runbook, owners who stay, exit criteria, the scope of the evidence.
 
 #### [day3#tomorrow-capstone] Bring a recommendation you would sign
 
 *Tomorrow · Capstone*
 
-Prepare the repository and the ten minutes. Rehearse once aloud with a timer. Write down the three questions you least want to be asked, and answer them.
+Ten minutes to recommend, five to answer: the ask, the problem, what you tested, the value case, limits and owners. Rehearse once aloud with a timer, and answer the three questions you least want to be asked.
+
+The repository's structure is in `labs/capstone/README.md`.

@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -29,7 +29,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Specification as the deliverable**: The specification is what you deliver: problem, users, non-goals and constraints a builder can test
 - **Session 2 · Acceptance criteria as evaluation cases**: A criterion you cannot run is a wish: write each one as cases with an expected result
-- **Session 3 · Data, permissions and classification**: Classify every data item, decide what may leave the utility, and mask before anything does
+- **Session 3 · Measurable criteria and honest results**: A result is honest when it names its instrument, its data and every segment that misses
 - **Session 4 · Prototype the riskiest assumption**: Build only what answers the question that could stop the project, and say what you found
 
 #### [day2#review-day-1] What did the answer tell you?
@@ -73,8 +73,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 | 2 · Users | Who touches it, and who is touched by it? | 2.1 |
 | 3 · Non-goals | What will it not do? | 2.1 |
 | 4 · Constraints | Within which limits, measured how? | 2.1 |
-| 5 · Data and classification | Which data, at which level, going where? | 2.3 |
-| 6 · Acceptance criteria | How will we know it works? | 2.2 |
+| 5 · Data | Which data, at the level its owner set, going where? | given |
+| 6 · Criteria and results | How will we know it works, and does it? | 2.2, 2.3 |
 | 7 · Open questions | What do we not know, and who owns each answer? | 2.1 |
 
 #### [day2#users-include-the-affected] The users section names people who will never see the screen
@@ -85,10 +85,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 | --- | --- | --- |
 | Call-centre agents | primary | See a proposal beside the ticket form; confirm or correct it |
 | Field supervisor | secondary | Receives escalations at once; reads links and severities each morning |
-| Households that report a leak | affected | Never see Balagh. An accepted wrong proposal decides how long they wait |
+| Households that report a leak | affected | Never see the leak-report assistant. An accepted wrong proposal decides how long they wait |
 | Applications team | operates | Runs it, watches its quality, switches it off |
-
-> **Each row produces requirements.** The affected row becomes evaluation cases; the last row becomes the hand-over.
 
 #### [day2#non-goals-remove-risk] A non-goal says no before anybody has to ask
 
@@ -102,8 +100,6 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Where they come from.** The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.
 
-> **What goes wrong.** An unwritten non-goal returns in week three as "a small addition".
-
 #### [day2#constraints-have-limits] A constraint has a limit and a way to measure it
 
 *Section 4*
@@ -113,9 +109,6 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 | Fast | A proposal within 5 seconds for 95% of reports | Timing the evaluation cases |
 | Works in Arabic | No language below 70% of cases passed: standard Arabic, dialect, English, mixed | Pass rate per language |
 | Human in the loop | 100% of proposals confirmed by an agent before a ticket is saved | The form cannot be saved without it |
-| Reliable | With no proposal in 5 seconds, the form works as today | Switching the model off |
-
-> **The limits are proposals.** Their owners (the supervisor, the data owner, the director) change the numbers. They cannot change a wish.
 
 #### [day2#open-questions-have-owners] Write down what you do not know, with the person who owns the answer
 
@@ -125,33 +118,16 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - **Integration.** Can the work-order system show a proposal beside the form without a vendor change request? **The applications team lead**
 - **Labels.** Who labels severity for the cases, now that the ticket field cannot be trusted? **The field supervisor**
 
-> **An honest gap is a strength.** A specification with no open questions has hidden them.
-
-#### [day2#tutor-asks-not-writes] The tutor questions your draft; it does not write it
-
-*AI-tutor*
-
-Prompt for The tutor's instruction:
-
-```text
-You review a draft product specification.
-Ask at most five short questions about what is missing or untestable.
-Do not write, rewrite or complete any part of the specification.
-```
-
-- "What does the agent do when the model does not answer?"
-- "May the assistant close a ticket or send a crew? Where does the specification say so?"
-
 #### [day2#check-non-goal] Which line is a non-goal?
 
 *Checkpoint*
 
-**Question:** Four lines from a draft specification of Balagh. Which one belongs in the non-goals section?
+**Question:** Four lines from a draft specification of the assistant. Which one belongs in the non-goals section?
 
-- A. Balagh returns a proposal within 5 seconds for 95% of reports
+- A. The assistant returns a proposal within 5 seconds for 95% of reports
 - B. An agent confirms every proposal before the ticket is saved
 - C. The field supervisor has not yet agreed to label the cases
-- D. Balagh does not reply to customers, in any channel
+- D. The assistant does not reply to customers, in any channel
 
 #### [day2#lab-2-1] Problem, users, non-goals, constraints
 
@@ -186,8 +162,6 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 2. **Criterion** AC3: proposes high for a burst, in dialect as in standard Arabic
 3. **Case** This voice note, this expected record, this reason
 
-> **The cases are the criterion.** When the director asks "does it work in dialect?", the answer is a pass rate on named cases, not an opinion.
-
 #### [day2#anatomy-of-a-case] A case is an input, the expected record and the reason it exists
 
 *One case*
@@ -196,8 +170,8 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 // file: eval_seed.jsonl · EC03
 {"id": "EC03", "lang": "en", "channel": "phone",
  "text": "Water is leaking from the pipe on the pavement in front
-          of our house by the petrol station in Al-Safa",
- "open_tickets": [{"id": "T-2231", "district": "Al-Safa",
+          of our house by the petrol station in District D-09",
+ "open_tickets": [{"id": "T-2231", "district": "District D-09",
                    "summary": "leak on the pavement by the petrol station"}],
  "expect": {"category": "service_pipe", "severity": "medium",
             "location": "landmark", "duplicate_of": "T-2231",
@@ -205,20 +179,6 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
  "criterion": "AC4",
  "why": "An open ticket in the same district with the same landmark"}
 ```
-
-#### [day2#five-fields] Five fields with fixed values make every case gradable by comparison
-
-*What Balagh returns*
-
-| Field | Values |
-| --- | --- |
-| `category` | burst_main, service_pipe, meter_leak, customer_side, not_a_leak |
-| `severity` | high, medium, low, none |
-| `location` | address, landmark, ask |
-| `duplicate_of` | the id of an open ticket, or null |
-| `action` | suggest, escalate |
-
-> **A design choice made for testing.** Free text would need a judge. Fixed values need an equals sign.
 
 #### [day2#same-burst-four-ways] The same burst arrives in four forms, and the set needs all four
 
@@ -231,8 +191,6 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 | English | A water main has burst and the street is flooding |
 | Mixed, Latin letters | fi maya ktheer tal3a mn el ard, el share3 gharqan |
 
-> **What goes wrong.** Cases written by engineers are in standard Arabic and tidy English. About half of Salsabil's reports are in dialect.
-
 #### [day2#escalation-cases] Some cases pass only if the system hands the report to a person
 
 *When the right output is no proposal*
@@ -242,8 +200,6 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 - Danger: electricity, a sinking road, an injury
 - A report that contradicts itself
 - An answer from the model that cannot be read
-
-> **Write these first.** They are the cases whose failure hurts somebody, and the ones a demonstration never shows.
 
 #### [day2#baseline-must-fail] A case set that a keyword list passes tests nothing that matters
 
@@ -258,8 +214,6 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 - A keyword baseline passes **5 of 12** reference cases
 - It fails both escalations: it never escalates
 - Keep the cases it passes: they guard the easy path
-
-> **The check in the lab.** The baseline may pass at most 70% of your set.
 
 #### [day2#who-labels-the-cases] The people who know leaks decide the expected record, and the set becomes an asset
 
@@ -295,128 +249,119 @@ Turn the criteria into at least ten Arabic and English cases, including ones the
 - [ ] Save the case set (2 min)
 - [ ] ✱ Stretch: Write one case in which the right output is to link nothing
 
-### Session 3: Data, permissions and classification
+### Session 3: Measurable criteria and honest results
 
-#### [day2#s3] Data, permissions and classification
+#### [day2#s3] Measurable criteria and honest results
 
 *Session 3*
 
-- Classify data items with the four national levels
-- Record what may leave the utility for each flow
-- Test a mask and state what it does not catch
+- Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs
+- Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat
+- Put requirements that cannot all be met to their owners as one decision, and agree an error allowance
 
-#### [day2#nothing-sensitive] "The reports contain nothing sensitive" is a claim you can test by reading one
+#### [day2#criterion-three-parts] A measurable criterion names the instrument, the threshold and the data
 
-*Sentence S8 of the memo*
+*A criterion someone can run*
 
-- **A synthetic report.** "This is Abu Fulan, water is flooding the street, account ACC-204418, short address RAWD4127, call me on 0551234567."
-
-- A name, an account, an address and a mobile number in one sentence
-- Add the voice recording and the photo of the street
-- Behind the ticket: the customer record, the crew roster, the network map
-
-> **The specification lists every data item the system touches,** not only the ones the design intends to use.
-
-#### [day2#four-national-levels] Four levels, set by the impact of disclosure
-
-*The national Data Classification Policy*
-
-| Level | Impact of unauthorised disclosure | At Salsabil |
+| Part | The question it answers | AC3, severity |
 | --- | --- | --- |
-| **Top Secret** | High | Nothing in this engagement |
-| **Secret** | Medium | The pipe network map with valve positions |
-| **Restricted** | Low | Report text, mobile numbers, accounts, open-ticket summaries |
-| **Public** | None | District names, the category list, published counts |
+| Instrument | How is a result measured? | Proposed severity against the field supervisor's label |
+| Threshold | Which number passes? | Recall of high at least 0.95 in each language |
+| Data | Which reports, how many, labelled by whom? | The 1,200 October reports, labelled by the field supervisor |
 
-> **Unclassified is not Public.** Data nobody has classified is handled as Restricted until somebody classifies it.
+#### [day2#predictive-or-generative] A predictive output is compared with a label; a generative one is graded
 
-#### [day2#three-answers-per-item] For every item: its level, whether it is personal, and whether it may leave
+*The kind of task decides the instrument*
 
-*The data record*
+- **Predictive.** One value from a fixed list: category, severity, escalate or not. Count agreement with a label.
+- **Generative.** New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.
 
-| Item | Level | Personal | May leave |
+#### [day2#precision-recall-plainly] Ask two questions about the reports the assistant calls high
+
+*Two numbers, in plain words*
+
+- **92 of 100** high reports that the assistant proposes as high (recall)
+- **74 of 100** reports proposed as high that really are high (precision)
+
+A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.
+
+#### [day2#segments-that-miss] Report the overall figure and every segment that misses its target
+
+*Lab 2.3 · step 2*
+
+| Reports | High reports | Recall of high | Target 0.95 |
 | --- | --- | --- | --- |
-| Report text as typed | Restricted | yes | masked |
-| Voice note (audio) | Restricted | yes | no |
-| Open-ticket summaries | Restricted | no | masked: three fields only |
-| Pipe network map | Secret | no | no |
-| District name | Public | no | yes |
+| All | 304 | 0.92 | misses |
+| Standard Arabic · English | 62 · 60 | 0.98 · 0.98 | meets |
+| Dialect | 152 | 0.90 | misses |
+| Mixed text | 30 | 0.80 | misses |
+| Voice notes, typed up | 25 | 0.76 | misses |
 
-> **"No" is a design input.** The task must be done without the recording, the photo and the map, and the specification says so.
+#### [day2#threshold-trade] Lowering the threshold catches more bursts and flags more reports
 
-#### [day2#three-flows] Record each flow, and send the model the least that does the task
+*Lab 2.3 · step 4*
 
-*Where data goes*
-
-1. **To the hosted model** Masked report text, district, three summary fields per open ticket
-2. **To the work-order system** The confirmed record, where the ticket already lives
-3. **To the log** Masked text, the proposal, the agent's correction
-
-- The first flow leaves the utility. The third stays, and is the copy everybody forgets
-- The law's condition for a transfer outside the Kingdom includes limiting it to the **minimum** personal data needed
-
-#### [day2#guideline-for-government] The national guideline keeps Restricted data out of generative AI tools
-
-*Generative AI in a government entity*
-
-- **Data.** Employees do not enter data classified Restricted or higher; use is limited to Public data.
-- **People.** Tell beneficiaries when content is generated, and offer a channel with a person.
-- **Decisions.** Results are reviewed by a person; no critical decision about individuals is left to the tool.
-
-> **What it means here.** In class the model sees synthetic reports only. For real reports, where the model runs is the data owner's decision, and an open question in the specification.
-
-#### [day2#mask-is-code] Test the mask on reports, and write down what it misses
-
-*"Masked" is a promise code must keep*
-
-```python
-# file: D2_3_data_classification.ipynb
-def mask(text):
-    text = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
-    text = re.sub(r"(?:\+?966\s?|0)5\d(?:\s?\d){7}", "[MOBILE]", text)
-    text = re.sub(r"\bACC-\d{6}\b", "[ACCOUNT]", text)
-    return re.sub(r"\b[A-Z]{4}\d{4}\b", "[ADDRESS]", text)
-```
-
-- Twenty test reports: **0** numbers or addresses readable after the mask
-- **4** reports still hold a person's name. A pattern cannot find names: a residual risk, written into the record
-
-#### [day2#permissions-by-role] Each role sees what its task needs, and the specification says which
-
-*Permissions*
-
-| Role | Sees | Does not see |
+| Threshold | Worst language recall | Reports flagged high |
 | --- | --- | --- |
-| Call-centre agent | The report, the proposal, open tickets in the district | Other customers' accounts |
-| The hosted model | Masked text, district, ticket summaries | Names, numbers, audio, photos, the map |
-| Applications team | The log: masked text, proposals, corrections | Unmasked reports |
-| The engineer, after hand-over | Nothing | Everything |
+| 0.25 | 0.967 | 48.7% |
+| 0.35 | 0.900 | 40.3% |
+| 0.45 | 0.833 | 34.4% |
+| 0.50 | 0.800 | 31.5% |
 
-#### [day2#check-what-leaves] What goes to the hosted model?
+The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.
+
+#### [day2#jointly-infeasible] Put requirements that cannot all be met to their owners as one decision
+
+*When no setting meets every limit*
+
+| Option | Gives | Breaks | Owner |
+| --- | --- | --- | --- |
+| Threshold 0.25 | 0.967 in every language | 48.7% flagged | field supervisor |
+| Threshold 0.45 | 34.4% flagged | 0.833 for mixed text | director |
+| 0.45, mixed text and voice notes to the supervisor | 0.962 on the rest; 26.9% flagged | about 60 more reports a week to read | field supervisor |
+
+#### [day2#agreed-error-allowance] Replace "it must never miss a burst" with an agreed error allowance
+
+*Expectations and an allowance*
+
+- **The expectation.** "It must never miss a burst." No threshold gives that, and no agent does either.
+- **The allowance.** At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day.
+
+At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.
+
+#### [day2#results-for-the-director] Say the result in the director's words, with counts she can repeat
+
+*Lab 2.3 · step 3*
+
+> **For the director.** "Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."
+
+- No "precision", "recall" or "F1".
+- Where it fails, not only how often.
+
+#### [day2#check-segment-report] What goes in the results section?
 
 *Checkpoint*
 
-**Question:** Suppose the data owner approves a pilot with a hosted model for masked text. What does Balagh send for each report?
+**Question:** Recall of high is 0.92 overall against a target of 0.95: dialect 0.90, mixed text 0.80, standard Arabic and English 0.98. What does the results section report?
 
-- A. The full ticket, because the provider's terms say it will not train on it
-- B. Nothing from the utility: only invented examples
-- C. The masked report text, the district and three summary fields per open ticket
-- D. The voice recording, since a transcript loses information
+- A. The overall 0.92, the figure the sponsor asked for
+- B. The 0.98 of standard Arabic and English, where the target is met
+- C. The overall figure and each segment that misses, with its number of reports
+- D. A new target of 0.90, which the overall figure now meets
 
-#### [day2#lab-2-3] Classify the data and record what leaves
+#### [day2#lab-2-3] Results the owners can act on
 
 Lab 2.3 · 25 min
 
-Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.
+Write three criteria someone can run, measure severity proposals overall and for every language and channel, explain the result to the director, and put two limits that cannot both be met to their owners. AI-tutor.
 
-[D2_3_data_classification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb)
+[D2_3_criteria_results.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb)
 
-- [ ] Read the fourteen data items (4 min)
-- [ ] Classify each one (8 min)
-- [ ] Record what leaves in three flows (6 min)
-- [ ] Write and test the mask (5 min)
-- [ ] Save the data record (2 min)
-- [ ] ✱ Stretch: Say what the log of the prototype may keep, and for how long
+- [ ] Three criteria someone can run (5 min)
+- [ ] Precision and recall, overall and by segment (8 min)
+- [ ] Say it to the director (4 min)
+- [ ] Thresholds, and a decision for the owners (8 min)
+- [ ] ✱ Stretch: Turn "never miss a burst" into an agreed error allowance per month
 
 ### Session 4: Prototype the riskiest assumption
 
@@ -437,9 +382,6 @@ Classify each data item the system touches, record what may leave the utility fo
 | A model reads severity from dialect and typed-up voice notes | Wrong proposals on the reports that wait longest | A thin prototype on a few such reports |
 | The work-order system can show a proposal beside the form | Months of vendor work | A question to the applications team |
 | Agents confirm a proposal in a few seconds | No time saved | A role-played session |
-| The model returns a valid record | An escalation, by design | Already handled in code |
-
-> **Not every assumption needs a build.** Prototype the one that only a build can test.
 
 #### [day2#refuting-result-first] Write the result that would refute the assumption before you see any result
 
@@ -447,8 +389,6 @@ Classify each data item the system touches, record what may leave the utility fo
 
 - **Written before the run.** "Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."
 - **Decided after the run.** "Two out of three is promising for a first version." Every result looks acceptable once you have it.
-
-> **A prototype is an experiment.** It has a question, a prediction and a result you report as it was.
 
 #### [day2#thin-is-one-path] Thin means one path from a report to a record, and nothing else
 
@@ -514,9 +454,7 @@ def triage(report, open_tickets, model):
 - P1: Confirmed the proposal in a few seconds, without checking the category.
 - P2: Changed medium to high at once. "The street is flooded. That is never medium."
 - P3: Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."
-- after: Asked what she should do when Balagh does not answer during a call.
-
-> **Two findings no case would give you.** She trusts a proposal she does not check, and the specification must answer her last question.
+- after: Asked what she should do when the assistant does not answer during a call.
 
 #### [day2#go-change-stop] A prototype ends in one of three words, with its evidence
 
@@ -526,8 +464,6 @@ def triage(report, open_tickets, model):
 - **Change.** It held in part. Say what changes and what you test next.
 - **Stop.** It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.
 
-> **Here: change.** Add dialect phrases for flooding to the instructions and the escalation rule, then run thirty dialect and voice-note cases labelled by the field supervisor.
-
 #### [day2#check-first-prototype] Which assumption gets the prototype?
 
 *Checkpoint*
@@ -536,7 +472,7 @@ def triage(report, open_tickets, model):
 
 - A. The work-order system can show a proposal beside the form
 - B. A model reads the severity of a burst from dialect and typed-up voice notes
-- C. Agents will like working with Balagh
+- C. Agents will like working with the assistant
 - D. The model returns its answer in a valid format
 
 #### [day2#lab-2-4] A thin prototype on three cases
@@ -559,7 +495,7 @@ Build a thin prototype with a coding agent from the supplied specification, run 
 *Day 2 recap*
 
 - **The specification.** Problem, users including the affected, non-goals, constraints with limits, open questions with owners.
-- **Cases and data.** Criteria as Arabic and English cases a baseline fails; every data item classified; a mask that is tested.
+- **Cases and results.** Criteria as cases a baseline fails; results for every segment; a conflict put to its owners.
 - **The finding.** Change: the dialect voice note of a burst was read as medium. Reported as it was.
 
 #### [day2#tomorrow-decide] Decide, communicate and hand over

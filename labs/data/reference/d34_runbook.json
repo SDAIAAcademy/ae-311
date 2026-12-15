@@ -1,7 +1,7 @@
 [
  {
   "incident": "I1",
-  "first_action": "Agents carry on with the form as today; the proposal panel shows that Balagh is unavailable",
+  "first_action": "Agents carry on with the form as today; the proposal panel shows that the assistant is unavailable",
   "owner": "Applications team lead",
   "escalate_to": "Director of customer operations",
   "person_reviews": false
@@ -29,7 +29,7 @@
  },
  {
   "incident": "I5",
-  "first_action": "Revoke the key and issue a new one within the hour; the form works without Balagh meanwhile",
+  "first_action": "Revoke the key and issue a new one within the hour; the form works without the assistant meanwhile",
   "owner": "Applications team lead",
   "escalate_to": "Data owner",
   "person_reviews": false

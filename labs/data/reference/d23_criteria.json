@@ -1,0 +1,20 @@
+{
+ "severity": {
+  "kind": "predictive",
+  "instrument": "Compare the proposed severity with the field supervisor's label; recall and precision of high",
+  "threshold": "Recall of high at least 0.95 in each of the four languages; precision of high at least 0.70",
+  "data": "The 1,200 October reports, each labelled by the field supervisor"
+ },
+ "escalation": {
+  "kind": "predictive",
+  "instrument": "Compare the action with the expected action of each escalation case",
+  "threshold": "All 10 danger cases escalated; at most 2 of 40 ordinary cases escalated",
+  "data": "50 cases written with the supervisors: 10 that mention danger and 40 ordinary ones, in Arabic and English"
+ },
+ "reason_line": {
+  "kind": "generative",
+  "instrument": "Two supervisors grade each line with a three-point rubric: true to the report, useful, short",
+  "threshold": "At least 45 of 50 lines rated useful by both graders, and none false",
+  "data": "50 reports drawn from the evaluation set: 20 dialect, 10 mixed, 10 standard Arabic, 10 English"
+ }
+}

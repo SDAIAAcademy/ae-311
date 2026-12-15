@@ -1,11 +1,11 @@
-# Balagh · triage assist for leak reports · specification v0.3
+# Leak-report assistant · triage assist · specification v0.3
 
-Salsabil Water Utility (synthetic). Author: the AI engineer. Reviewed by: the field supervisor (field),
+A regional water utility in three cities (synthetic). Author: the AI engineer. Reviewed by: the field supervisor (field),
 the data owner (data). Status: supplied reference for lab 2.4 and for the capstone.
 
 ## 1 · Problem
 
-In four weeks Salsabil's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing: 122
+In four weeks the utility's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing: 122
 went to a leak that already had a ticket, 88 could not find the place and 62 were not the utility's to
 repair. The cause is at triage. Agents cannot see open tickets by street, 63.2% of reports carry a landmark
 or no location, and 67% of tickets are marked medium, so severe leaks wait a median of 15.2 hours against
@@ -18,7 +18,7 @@ agents and the field supervisor work from.
 |---|---|---|
 | Call-centre agents (8 per shift) | primary | See a proposal beside the ticket form and confirm or correct it before saving |
 | Field supervisor | secondary | Receives escalations at once; reads the proposed links and severities in the morning list |
-| Households that report a leak | affected | Never see Balagh; a wrong proposal that an agent accepts decides how long they wait |
+| Households that report a leak | affected | Never see the assistant; a wrong proposal that an agent accepts decides how long they wait |
 | Applications team | operates | Runs it, watches its quality, switches it off |
 
 ## 3 · Non-goals
@@ -37,13 +37,13 @@ agents and the field supervisor work from.
 | Response time | A proposal within 5 seconds for 95% of reports | Timed on the evaluation cases and in the pilot log |
 | Languages | Standard Arabic, dialect, English, mixed and Latin-letter Arabic from the first day | Pass rate reported per language on the evaluation cases |
 | A person decides | 100% of proposals are confirmed or corrected by an agent before a ticket is saved | The form cannot be saved without the confirmation |
-| Data | No data classified Restricted leaves the utility unmasked; nothing classified Secret leaves at all | The mask test of the data record, run on every release |
+| Data | No data classified Restricted leaves the utility unmasked; nothing classified Secret leaves at all | A mask test on sampled reports, run on every release |
 | Availability | When no proposal arrives in 5 seconds the form works as today | Tested by switching the model off |
 | Escalation | Reports that mention danger reach the supervisor within 1 minute, day and night | Timed on the escalation cases |
 
-## 5 · Data and classification
+## 5 · Data
 
-The data record (lab 2.3) lists fourteen items with their level. The model receives the masked report text,
+The data owner's register lists fourteen items with their level. The model receives the masked report text,
 the district and, for each open ticket in that district, three summary fields. It never receives a name, a
 voice recording, a photo, the crew roster or the network map. Mobile numbers, account numbers and short
 addresses are replaced by tokens in code before the call; the short address is extracted in code first.
@@ -72,6 +72,13 @@ the case exists. The record has five fields.
 
 Release rule for the pilot: every escalation case passes; at least 80% of all cases pass; no language below 70%.
 
+AC3 as a measurement: recall of `high` at least 0.95 in each language, and precision of `high` at least 0.70, on the
+1,200 October reports labelled by the field supervisor.
+
+Results of the stand-in model at threshold 0.5 (lab 2.3): recall 0.92 and precision 0.74 overall, on 304 high reports.
+Below 0.95: dialect 0.90 (152 high reports), mixed text 0.80 (30), voice notes 0.76 (25), phone 0.93 (188),
+WhatsApp text 0.93 (41). Standard Arabic 0.98 (62) and English 0.98 (60) meet it.
+
 ## 7 · Open questions
 
 | Question | Owner |
@@ -79,9 +86,10 @@ Release rule for the pilot: every escalation case passes; at least 80% of all ca
 | May masked report text be processed by a model hosted outside the Kingdom, or must the model be served inside the utility? | The data owner |
 | Can the work-order system show a proposal beside the form without a change request to its vendor? | The applications team lead |
 | Who labels severity for the evaluation cases, now that the ticket field cannot be trusted? | The field supervisor |
+| No threshold gives recall of 0.95 in every language with at most 35% of reports flagged high. Relax the recall target (0.45: 34.4% flagged, mixed text 0.83), the crew limit (0.25: 48.7% flagged), or the scope (0.45, with mixed text and voice notes, about 60 a week, sent to the supervisor)? | The director and the field supervisor |
 
 ## 8 · Riskiest assumption
 
 A language model reads the severity of a leak from a dialect report or a typed-up voice note well enough
-that agents accept the proposal. If it does not, Balagh adds a wrong suggestion to the reports that already
+that agents accept the proposal. If it does not, the assistant adds a wrong suggestion to the reports that already
 wait longest.

@@ -1,6 +1,6 @@
 # Shaping the Build: Product Sense and Delivery Practice: labs
 
-Hands-on notebooks for the SDAIA Academy course **AE-311 Shaping the Build: Product Sense and Delivery Practice**. Every lab works on **Balagh (بلاغ)**, the assistant that **Salsabil Water Utility (مرفق سلسبيل للمياه)**, a fictional utility, asked for: a request memo, 1,200 synthetic leak reports in Arabic and English, two staff to interview, a workflow, a price sheet and a team that will run the system. Each lab starts from a supplied reference state, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **AE-311 Shaping the Build: Product Sense and Delivery Practice**. Every lab works on **the leak-report assistant** that a fictional regional water utility in three cities (the case organisation) asked for: a request memo, 1,200 synthetic leak reports in Arabic and English, two staff to interview, a workflow, a price sheet and a team that will run the system. Each lab starts from a supplied reference state, so none depends on an earlier one.
 
 Most labs need **no model at all**: they are about what an engineer writes before and after the code. Two labs call a **free hosted model**, and both run without a key on a scripted stand-in. Nothing downloads or runs a model on your machine; a laptop CPU or a Colab CPU runtime is enough.
 
@@ -26,9 +26,9 @@ Run `00_setup_check.ipynb` once before Day 1. It checks Python, the data files a
 | Setting (`.env`) | Default | Notes |
 |---|---|---|
 | `OPENROUTER_API_KEY` | empty | A free key from <https://openrouter.ai/keys>. Without one, labs 2.1 and 2.4 use the scripted stand-in and say so in their output |
-| `SALSABIL_MODEL` | `google/gemma-4-31b-it:free` | Any free model of the provider (an id ending in `:free`): <https://openrouter.ai/models?max_price=0> |
-| `SALSABIL_STANDIN` | `0` | `1` forces the scripted stand-in even when a key is set |
-| `SALSABIL_QUICK` | `0` | `1` shrinks the simulation of lab 3.2 from 5,000 draws to 500 |
+| `AE311_MODEL` | `google/gemma-4-31b-it:free` | Any free model of the provider (an id ending in `:free`): <https://openrouter.ai/models?max_price=0> |
+| `AE311_STANDIN` | `0` | `1` forces the scripted stand-in even when a key is set |
+| `AE311_QUICK` | `0` | `1` shrinks the simulation of lab 3.2 from 5,000 draws to 500 |
 
 Free models change often. If the default has gone, pick another free one and rerun the three cases of lab 2.4 before relying on it. The stand-in (`data/model_standin.json`) holds one scripted answer per prototype case; it lets the lab run in a room without a network, and its result (two of three cases pass) is the one the Day 3 slides quote. With a real model the result may differ: report what you measured.
 
@@ -43,7 +43,7 @@ Free models change often. If the default has gone, pick another free one and rer
 | 1 | Choosing the problem | [`D1_4_use_cases.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb) | no |
 | 2 | Specification as the deliverable | [`D2_1_specification.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_1_specification.ipynb) | yes: a tutor that asks questions |
 | 2 | Acceptance criteria as evaluation cases | [`D2_2_evaluation_cases.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb) | no |
-| 2 | Data, permissions and classification | [`D2_3_data_classification.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_data_classification.ipynb) | no |
+| 2 | Measurable criteria and honest results | [`D2_3_criteria_results.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb) | no |
 | 2 | Prototype the riskiest assumption | [`D2_4_thin_prototype.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb) | yes: the prototype |
 | 3 | Minimum viable decisions | [`D3_1_decisions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) | no |
 | 3 | The value case | [`D3_2_value_case.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb) | no |
@@ -57,19 +57,19 @@ Solutions are in `solutions/`, one notebook per lab. The interviews of lab 1.2 a
 - **Exercises** are functions that raise `NotImplementedError` until you write them. The cell after each exercise falls back to the reference answer when the function is not written, so a lab can always be run to its end.
 - **Checks** (`U.check`) print pass or fail with a reason. They test the form of an answer (a number is present, an owner is inside the utility, a first action is an action); the trainer judges the substance.
 - **What you write** is saved under `labs/out/` (ignored by git): the specification, the cases, the decision record, the value model, the update, the hand-over pack. These files are the starting point of the capstone repository.
-- **The helper** is `salsabil.py` (`import salsabil as U`), standard library only.
+- **The helper** is `water_utility.py` (`import water_utility as U`), standard library only.
 
 ## The coding agent in lab 2.4
 
 Lab 2.4 gives a brief (`prototype/AGENT_BRIEF.md`) to a coding agent of your choice, which writes `prototype/mine/triage.py` from `prototype/SPEC.md`. Any free and open-source agent that works with a free hosted model will do, for example OpenCode (<https://opencode.ai>) or goose (<https://github.com/aaif-goose/goose>). The supplied `prototype/triage.py` is the reference: the lab runs on it when you have no agent or no time, and you explain every line of whichever one you use.
 
-The user session of lab 2.4 is role-played in pairs: one partner plays the call-centre agent, from `prototype/persona_agent.md`, while the other shows the three proposals and takes notes. A participant working alone gets the scripted session that `salsabil.py` builds from the outputs, and the saved finding says which kind of session it reports. The capstone uses the same card for option A.
+The user session of lab 2.4 is role-played in pairs: one partner plays the call-centre agent, from `prototype/persona_agent.md`, while the other shows the three proposals and takes notes. A participant working alone gets the scripted session that `water_utility.py` builds from the outputs, and the saved finding says which kind of session it reports. The capstone uses the same card for option A.
 
 ## Data
 
-Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
+Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. `prepare_scores.py` writes the stand-in model's severity scores for lab 2.3 (`data/severity_scores.csv`, seed 3112). No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
 
-`data/reference/` holds the reference answers. The computed ones are written by the generator; the written ones (a problem statement, a runbook) are captured from the solutions by running a solution with `SALSABIL_KEEP=1`.
+`data/reference/` holds the reference answers. The computed ones are written by the generator; the written ones (a problem statement, a runbook) are captured from the solutions by running a solution with `AE311_KEEP=1`.
 
 ## Editing the labs
 

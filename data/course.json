@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.2",
+  "engine": "1.0.3",
   "build": {
-    "at": "2026-12-14T17:16:27Z",
-    "version": "2027.1.0",
-    "commit": "503759b"
+    "at": "2026-12-15T06:47:13Z",
+    "version": "2027.2.1",
+    "commit": "b75f9bb"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-311",
     "code": "AE-311",
-    "version": "2027.1.0",
+    "version": "2027.2.1",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "tagline": "Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over",
-    "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",
+    "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 300,
@@ -29,7 +29,8 @@
     "audience": "Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.",
     "prerequisites": [
       "AE-203 Building Applications on Language Models",
-      "AE-204 Software Engineering with Coding Agents",
+      "AE-204 Software Engineering and Integration for AI Services",
+      "AE-207 Responsible and Secure AI Engineering Practice",
       "Has built and demonstrated a working language model application",
       "Writes a short technical document for a non-technical reader"
     ],
@@ -57,9 +58,9 @@
       },
       {
         "id": "LO2",
-        "text": "Draft a specification with users, non-goals, constraints, data classification and acceptance criteria written as evaluation cases, given the chosen use case",
+        "text": "Draft a specification with users, non-goals, constraints and acceptance criteria that name an instrument, a threshold and the data, written as evaluation cases and reported for every segment, given the chosen use case and a stand-in model's scores",
         "level": "Applied",
-        "evidence": "a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations"
+        "evidence": "a specification another engineer can build from, with at least ten Arabic and English evaluation cases including escalations, results for every segment that misses, and requirements that cannot all be met put to their owners"
       },
       {
         "id": "LO3",
@@ -81,8 +82,8 @@
       }
     ],
     "case_study": {
-      "name": "Salsabil Water Utility",
-      "summary": "Salsabil Water Utility is a fictional regional water utility whose director asks for Balagh, an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed."
+      "name": "A regional water utility in three cities",
+      "summary": "A fictional regional water utility in three cities, whose director asks for an AI chatbot for leak reports. Participants work the engagement as its AI engineer on a request memo, two staff with scripted histories of last week, 1,200 synthetic leak reports in Arabic and English, a workflow with exceptions, three candidate use cases, a specification with evaluation cases, a thin prototype, a value case with ranges and a hand-over pack. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -386,12 +387,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Data, permissions and classification",
-            "summary": "Classify every data item, decide what may leave the utility, and mask before anything does",
+            "title": "Measurable criteria and honest results",
+            "summary": "A result is honest when it names its instrument, its data and every segment that misses",
             "outcomes": [
-              "Classify data items with the four national levels",
-              "Record what may leave the utility for each flow",
-              "Test a mask and state what it does not catch"
+              "Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs",
+              "Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat",
+              "Put requirements that cannot all be met to their owners as one decision, and agree an error allowance"
             ],
             "lo": [
               "LO2"
@@ -399,33 +400,29 @@
             "minutes": 50,
             "lab": {
               "id": "2.3",
-              "title": "Classify the data and record what leaves",
-              "summary": "Classify each data item the system touches, record what may leave the utility for three flows, and test a mask on twenty reports. AI-tutor.",
+              "title": "Results the owners can act on",
+              "summary": "Write three criteria someone can run, measure severity proposals overall and for every language and channel, explain the result to the director, and put two limits that cannot both be met to their owners. AI-tutor.",
               "minutes": 25,
-              "href": "../labs/D2_3_data_classification.ipynb",
+              "href": "../labs/D2_3_criteria_results.ipynb",
               "steps": [
                 {
-                  "text": "Read the fourteen data items",
-                  "minutes": 4
-                },
-                {
-                  "text": "Classify each one",
-                  "minutes": 8
-                },
-                {
-                  "text": "Record what leaves in three flows",
-                  "minutes": 6
-                },
-                {
-                  "text": "Write and test the mask",
+                  "text": "Three criteria someone can run",
                   "minutes": 5
                 },
                 {
-                  "text": "Save the data record",
-                  "minutes": 2
+                  "text": "Precision and recall, overall and by segment",
+                  "minutes": 8
+                },
+                {
+                  "text": "Say it to the director",
+                  "minutes": 4
+                },
+                {
+                  "text": "Thresholds, and a decision for the owners",
+                  "minutes": 8
                 }
               ],
-              "stretch": "Say what the log of the prototype may keep, and for how long"
+              "stretch": "Turn \"never miss a burst\" into an agreed error allowance per month"
             }
           },
           {
@@ -627,10 +624,10 @@
             "n": 4,
             "label": "Session 4",
             "title": "Hand-over",
-            "summary": "A system is handed over when its new owners can run it, check it and switch it off",
+            "summary": "A system is handed over when its new owners can run it, check it and switch it off, and know what its evidence covers",
             "outcomes": [
-              "Write runbook entries with a trigger, a first action and an owner",
-              "Assign owners inside the receiving team",
+              "Write runbook entries with a trigger, a first action and an owner inside the receiving team",
+              "State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it",
               "Write exit criteria and state when a person must review"
             ],
             "lo": [
@@ -774,8 +771,16 @@
         ]
       },
       {
-        "group": "Decisions and hand-over",
+        "group": "Criteria, decisions and hand-over",
         "items": [
+          {
+            "title": "Google for Developers: accuracy, recall, precision and related metrics",
+            "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+          },
+          {
+            "title": "Mitchell et al.: Model Cards for Model Reporting (2019)",
+            "url": "https://arxiv.org/abs/1810.03993"
+          },
           {
             "title": "Michael Nygard: Documenting Architecture Decisions",
             "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
