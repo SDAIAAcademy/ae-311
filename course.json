@@ -3,7 +3,7 @@
  "engine": "1",
  "id": "ae-311",
  "code": "AE-311",
- "version": "2027.2.0",
+ "version": "2027.2.1",
  "lang": "en",
  "title": {
   "en": "Shaping the Build: Product Sense and Delivery Practice",
@@ -20,7 +20,7 @@
  "audience": "Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.",
  "prerequisites": [
   "AE-203 Building Applications on Language Models",
-  "AE-204 Software Engineering with Coding Agents",
+  "AE-204 Software Engineering and Integration for AI Services",
   "AE-207 Responsible and Secure AI Engineering Practice",
   "Has built and demonstrated a working language model application",
   "Writes a short technical document for a non-technical reader"

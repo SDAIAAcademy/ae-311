@@ -96,7 +96,7 @@ The panel plays the utility's director, finance lead and data owner. Participant
 ## Prerequisites
 
 - AE-203 Building Applications on Language Models
-- AE-204 Software Engineering with Coding Agents
+- AE-204 Software Engineering and Integration for AI Services
 - AE-207 Responsible and Secure AI Engineering Practice
 - Has built and demonstrated a working language model application
 - Writes a short technical document for a non-technical reader

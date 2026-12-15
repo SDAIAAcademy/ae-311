@@ -35,7 +35,7 @@
     </ul>
     <div class="card c-teal"><h4>The test of a specification</h4><p class="small mb0">Could another engineer build from it without phoning you? Could two engineers read any line of it differently?</p></div>
   </div>
-  <aside class="notes"><p>AE-204 taught a specification for one code change, with five acceptance criteria. Today's document is one level up: the specification of a use case, written before anyone knows which changes will be needed. Same discipline, different object. Do not re-teach AE-204; point to it.</p></aside>
+  <aside class="notes"><p>AE-204 wrote acceptance tests first, from a supplied specification of one code change. Today's document is one level up: the specification of a use case, written before anyone knows which changes will be needed. Same discipline, different object. Do not re-teach AE-204; point to it.</p></aside>
 </section>
 
 <section class="slide" id="seven-sections" data-lo="LO2">
@@ -51,7 +51,7 @@
     <tr><td>6 · Criteria and results</td><td>How will we know it works, and does it?</td><td>2.2, 2.3</td></tr>
     <tr><td>7 · Open questions</td><td>What do we not know, and who owns each answer?</td><td>2.1</td></tr>
   </table>
-  <aside class="notes"><p>The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Note what is absent: no architecture, no model name, no prompt. Those are the builder's decisions, and most of them are reversible (Day 3). Section 5 records the levels the data owner set, with the national classification levels from AE-207; this course does not teach classification again.</p></aside>
+  <aside class="notes"><p>The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Note what is absent: no architecture, no model name, no prompt. Those are the builder's decisions, and most of them are reversible (Day 3). Section 5 records the levels the data owner set, with the national classification levels of FN-106, applied in AE-207; this course does not teach classification again.</p></aside>
 </section>
 
 <section class="slide" id="users-include-the-affected" data-lo="LO2">
@@ -405,7 +405,7 @@
     <span class="seg c-purple">Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.</span>
   </div>
   <div class="legend"><span class="c-teal">Read</span><span class="c-cyan">Build</span><span class="c-coral">Leave out</span><span class="c-purple">Stop</span></div>
-  <aside class="notes"><p>AE-204 covers context files, permissions and reviewing an agent's work; this slide only applies it. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void. Participants must be able to explain every line; the panel may ask.</p></aside>
+  <aside class="notes"><p>AE-204 covers writing the acceptance tests first, keeping them out of the agent's reach and reviewing an agent's work by risk; this slide only applies it. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void. Participants must be able to explain every line; the panel may ask.</p></aside>
 </section>
 
 <section class="slide" id="code-for-never" data-lo="LO3">
