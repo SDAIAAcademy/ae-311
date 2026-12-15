@@ -429,9 +429,10 @@
       "type": "single",
       "prompt": "A sensitivity table shows how much the monthly net moves when one input goes from its low to its high value: the share of requests the assistant can handle, SAR 18,000; the price of the model, SAR 2,000; the seconds an officer needs to review a draft, SAR 900. The team can measure one input before the decision. Which one?",
       "options": [
-        "The price of the model",
+        "The price per call of the hosted model",
         "The share of requests the assistant can handle",
-        "The seconds an officer needs to review a draft"
+        "The seconds an officer needs to review a draft",
+        "None yet: build first, then measure all three in service"
       ],
       "correct": [
         1
@@ -440,7 +441,8 @@
       "misconceptions": [
         "Chooses the number that is easy to look up, not the one that moves the answer",
         "",
-        "Chooses the input that is easy to time, although it moves the result least"
+        "Chooses the input that is easy to time, although it moves the result least",
+        "Postpones the measurement until after the commitment it was meant to inform"
       ],
       "lo": [
         "LO4"
@@ -551,10 +553,10 @@
       "type": "single",
       "prompt": "A receiving team reviews four exit criteria proposed for an assistant that drafts replies. Which one is complete?",
       "options": [
-        "Switch off if the quality of drafts becomes unacceptable",
-        "Switch off if fewer than 55% of drafts are accepted unchanged over 4 weeks running",
-        "Switch off if fewer than 55% of drafts are accepted unchanged",
-        "Review the assistant if several officers complain about it"
+        "Switch off if the quality of the drafts becomes unacceptable to the officers",
+        "Switch off if under 55% of drafts are accepted unchanged for 4 weeks running",
+        "Switch off as soon as fewer than 55% of drafts are accepted unchanged",
+        "Review the assistant if several officers complain about it to the team lead"
       ],
       "correct": [
         1
@@ -1015,7 +1017,7 @@
       "options": [
         "It misses no burst once the supervisor reviews the medium queue every 12 hours",
         "It finds 94 of every 100 high reports, so its accuracy meets the director's goal",
-        "It missed 18 of 300 high reports, the review caught 14, and we propose at most 5 uncaught a month",
+        "It missed 18 of 300 high reports; review caught 14; we propose at most 5 uncaught a month",
         "It cannot be trusted with bursts, because it missed 18 of the 300 high reports in one month"
       ],
       "correct": [
@@ -1076,7 +1078,7 @@
       "type": "single",
       "prompt": "After hand-over, the team wants to rename the output value \"none\" to \"no_crew\". 3 other systems read the output. What should happen first?",
       "options": [
-        "Tell each reading system's owner, agree a date, and run old and new values side by side",
+        "Tell each reading system's owner, agree a date, and run both values side by side",
         "Rename the value at once, because every evaluation case still passes after the change",
         "Rename the value and update the 3 systems' code yourself on the same night",
         "Never change the value, because any change to an output format breaks its readers"

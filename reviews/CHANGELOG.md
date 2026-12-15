@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027.2.1 (2026-12-15)
+
+Independent review of the track alignment.
+
+- Prerequisites: AE-204 is named by its new title, "Software Engineering and Integration for AI Services".
+- Speaker notes: what AE-204 teaches now (acceptance tests written first and kept from the agent, review by risk) on `spec-is-the-deliverable` and `brief-the-agent`; the national classification levels are FN-106's, applied in AE-207; Day 1 no longer says that viability is classification on Day 2.
+- The specification's data constraint is measured by "a mask test on sampled reports", in `prototype/SPEC.md` and the solution of lab 2.1; the data record it named came from the removed lab 2.3.
+- Practice bank: `q-value-04` has a fourth option; `q-handover-02`, `q-update-03` and `q-handover-05` no longer give the key away as the longest option.
+- `.gitignore` ignores `labs/out/`, as the labs README already said.
+
 ## 2027.2.0 (2026-12-14)
 
 - Day 2 Session 3 is now "Measurable criteria and honest results" (lab 2.3 "Results the owners can act on"): criteria named by instrument, threshold and data, for predictive and generative outputs; precision and recall said in counts a non-specialist can repeat; the overall figure and every segment that misses; two owners' limits that no threshold meets, put to them as one decision; an agreed error allowance. It replaces "Data, permissions and classification", which FN-106 and AE-207 teach; AE-207 is added to the prerequisites.
