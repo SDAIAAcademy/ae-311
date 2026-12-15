@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T06:47:13Z",
     "version": "2027.2.1",
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 1,
       "title": "Hidden assumptions in the request memo",
-      "text": "Lab 1.1 · 25 min Hidden assumptions in the request memo Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off. D1_1_request_memo.ipynb Read the memo: request, claims, assumptions 5 min List at least six hidden assumptions 8 min A test and a source for each 6 min Rank the three riskiest 4 min Save the assumption list 2 min ✱ Stretch: Write the two questions you would send back to the director today",
+      "text": "Lab 1.1 · 25 min Hidden assumptions in the request memo Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off. Open in Colab Read the memo: request, claims, assumptions 5 min List at least six hidden assumptions 8 min A test and a source for each 6 min Rank the three riskiest 4 min Save the assumption list 2 min ✱ Stretch: Write the two questions you would send back to the director today",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "Two interviews about last week",
-      "text": "Lab 1.2 · 25 min Two interviews about last week Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off. D1_2_interviews.ipynb Plan the questions for both people 4 min Interview the call-centre agent 7 min Interview the field supervisor 7 min Notes: facts, and three contradictions with the memo 5 min Save the interview notes 2 min ✱ Stretch: Ask each of them one question about a wish and compare what you learn",
+      "text": "Lab 1.2 · 25 min Two interviews about last week Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off. Open in Colab Plan the questions for both people 4 min Interview the call-centre agent 7 min Interview the field supervisor 7 min Notes: facts, and three contradictions with the memo 5 min Save the interview notes 2 min ✱ Stretch: Ask each of them one question about a wish and compare what you learn",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 3,
       "title": "The leak-report workflow and its exceptions",
-      "text": "Lab 1.3 · 25 min The leak-report workflow and its exceptions Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off. D1_3_workflow_map.ipynb Read the observation notes 4 min List the steps, actors and hand-offs 7 min Measure five exceptions in the reports 6 min Mark help and harm, and who is harmed 6 min Save the map 2 min ✱ Stretch: Draw the map in a diagram tool and add the night shift",
+      "text": "Lab 1.3 · 25 min The leak-report workflow and its exceptions Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off. Open in Colab Read the observation notes 4 min List the steps, actors and hand-offs 7 min Measure five exceptions in the reports 6 min Mark help and harm, and who is harmed 6 min Save the map 2 min ✱ Stretch: Draw the map in a diagram tool and add the night shift",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -393,7 +393,7 @@
       "n": 43,
       "session": 4,
       "title": "Three candidates, one rejected",
-      "text": "Lab 1.4 · 25 min Three candidates, one rejected Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off. D1_4_use_cases.ipynb Read the three candidates and the evidence 4 min Score each on four criteria 8 min Reject one in writing 5 min Write the problem statement 6 min Save the selection record 2 min ✱ Stretch: Write the sentence that would make you reopen the rejected candidate",
+      "text": "Lab 1.4 · 25 min Three candidates, one rejected Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off. Open in Colab Read the three candidates and the evidence 4 min Score each on four criteria 8 min Reject one in writing 5 min Write the problem statement 6 min Save the selection record 2 min ✱ Stretch: Write the sentence that would make you reopen the rejected candidate",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -519,7 +519,7 @@
       "n": 12,
       "session": 1,
       "title": "Problem, users, non-goals, constraints",
-      "text": "Lab 2.1 · 25 min Problem, users, non-goals, constraints Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing. D2_1_specification.ipynb Read the problem statement and the template 3 min Problem and users 7 min Non-goals 5 min Constraints with numbers 6 min Answer the tutor's questions and save 4 min ✱ Stretch: Add the open questions section, each with an owner",
+      "text": "Lab 2.1 · 25 min Problem, users, non-goals, constraints Write the problem, users, non-goals and constraints for the chosen use case, triage assist. AI-tutor: the tutor questions the gaps and writes nothing. Open in Colab Read the problem statement and the template 3 min Problem and users 7 min Non-goals 5 min Constraints with numbers 6 min Answer the tutor's questions and save 4 min ✱ Stretch: Add the open questions section, each with an owner",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -600,7 +600,7 @@
       "n": 21,
       "session": 2,
       "title": "Ten cases in Arabic and English",
-      "text": "Lab 2.2 · 25 min Ten cases in Arabic and English Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor. D2_2_evaluation_cases.ipynb Read the criteria and the six seed cases 4 min Write four cases or more 10 min Check the form and the coverage 4 min Run the keyword baseline on your set 5 min Save the case set 2 min ✱ Stretch: Write one case in which the right output is to link nothing",
+      "text": "Lab 2.2 · 25 min Ten cases in Arabic and English Turn the criteria into at least ten Arabic and English cases, including ones the system must escalate, and run them against a keyword baseline. AI-tutor. Open in Colab Read the criteria and the six seed cases 4 min Write four cases or more 10 min Check the form and the coverage 4 min Run the keyword baseline on your set 5 min Save the case set 2 min ✱ Stretch: Write one case in which the right output is to link nothing",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -699,7 +699,7 @@
       "n": 32,
       "session": 3,
       "title": "Results the owners can act on",
-      "text": "Lab 2.3 · 25 min Results the owners can act on Write three criteria someone can run, measure severity proposals overall and for every language and channel, explain the result to the director, and put two limits that cannot both be met to their owners. AI-tutor. D2_3_criteria_results.ipynb Three criteria someone can run 5 min Precision and recall, overall and by segment 8 min Say it to the director 4 min Thresholds, and a decision for the owners 8 min ✱ Stretch: Turn \"never miss a burst\" into an agreed error allowance per month",
+      "text": "Lab 2.3 · 25 min Results the owners can act on Write three criteria someone can run, measure severity proposals overall and for every language and channel, explain the result to the director, and put two limits that cannot both be met to their owners. AI-tutor. Open in Colab Three criteria someone can run 5 min Precision and recall, overall and by segment 8 min Say it to the director 4 min Thresholds, and a decision for the owners 8 min ✱ Stretch: Turn \"never miss a burst\" into an agreed error allowance per month",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -798,7 +798,7 @@
       "n": 43,
       "session": 4,
       "title": "A thin prototype on three cases",
-      "text": "Lab 2.4 · 25 min A thin prototype on three cases Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full. D2_4_thin_prototype.ipynb Name the riskiest assumption and its test 4 min Brief the coding agent and build 9 min Run the three cases 5 min Role-play the user session with a partner 3 min Write the finding and commit 4 min ✱ Stretch: Run the six seed cases and report the pass rate by language",
+      "text": "Lab 2.4 · 25 min A thin prototype on three cases Build a thin prototype with a coding agent from the supplied specification, run it on three cases, role-play a short user session with a partner from a persona card and write a go, change or stop finding. AI-full. Open in Colab Name the riskiest assumption and its test 4 min Brief the coding agent and build 9 min Run the three cases 5 min Role-play the user session with a partner 3 min Write the finding and commit 4 min ✱ Stretch: Run the six seed cases and report the pass rate by language",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -924,7 +924,7 @@
       "n": 12,
       "session": 1,
       "title": "Five decisions, one record",
-      "text": "Lab 3.1 · 25 min Five decisions, one record Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one. D3_1_decisions.ipynb Read the five decisions 3 min Sort them and name who decides 7 min Write the decision record 10 min Check the record 3 min Save the record 2 min ✱ Stretch: Write the record of the decision you would refuse to take alone",
+      "text": "Lab 3.1 · 25 min Five decisions, one record Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one. Open in Colab Read the five decisions 3 min Sort them and name who decides 7 min Write the decision record 10 min Check the record 3 min Save the record 2 min ✱ Stretch: Write the record of the decision you would refuse to take alone",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 23,
       "session": 2,
       "title": "The value case with ranges",
-      "text": "Lab 3.2 · 25 min The value case with ranges Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed. D3_2_value_case.ipynb Read the inputs: measured and uncertain 3 min Cost per successful task 6 min Monthly net and break-even 6 min Low, base, high and the simulation 5 min Decide, state assumptions, save 5 min ✱ Stretch: Find the success rate at which the base case breaks even",
+      "text": "Lab 3.2 · 25 min The value case with ranges Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed. Open in Colab Read the inputs: measured and uncertain 3 min Cost per successful task 6 min Monthly net and break-even 6 min Low, base, high and the simulation 5 min Decide, state assumptions, save 5 min ✱ Stretch: Find the success rate at which the base case breaks even",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1104,7 +1104,7 @@
       "n": 32,
       "session": 3,
       "title": "One page for the director",
-      "text": "Lab 3.3 · 25 min One page for the director Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack. D3_3_leader_update.ipynb Read the evidence pack 3 min Headline and ask 6 min What works, with numbers 6 min What does not, and what it cannot do 6 min Trace the numbers and save 4 min ✱ Stretch: Write the three questions the finance lead will ask, with your answers",
+      "text": "Lab 3.3 · 25 min One page for the director Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack. Open in Colab Read the evidence pack 3 min Headline and ask 6 min What works, with numbers 6 min What does not, and what it cannot do 6 min Trace the numbers and save 4 min ✱ Stretch: Write the three questions the finance lead will ask, with your answers",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 43,
       "session": 4,
       "title": "Runbook, owners, exit criteria",
-      "text": "Lab 3.4 · 25 min Runbook, owners, exit criteria Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement. D3_4_handover.ipynb Read the incidents and the team 3 min Runbook entries 8 min Owners 4 min Exit criteria and human review 6 min Choose the capstone engagement and save 4 min ✱ Stretch: Plan a one-hour training session for the agents",
+      "text": "Lab 3.4 · 25 min Runbook, owners, exit criteria Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement. Open in Colab Read the incidents and the team 3 min Runbook entries 8 min Owners 4 min Exit criteria and human review 6 min Choose the capstone engagement and save 4 min ✱ Stretch: Plan a one-hour training session for the agents",
       "href": "../slides/day3.html#lab-3-4"
     },
     {

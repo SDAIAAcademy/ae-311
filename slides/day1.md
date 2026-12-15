@@ -145,7 +145,7 @@ Lab 1.1 · 25 min
 
 Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off.
 
-[D1_1_request_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_1_request_memo.ipynb)
 
 - [ ] Read the memo: request, claims, assumptions (5 min)
 - [ ] List at least six hidden assumptions (8 min)
@@ -234,7 +234,7 @@ Lab 1.2 · 25 min
 
 Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off.
 
-[D1_2_interviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_2_interviews.ipynb)
 
 - [ ] Plan the questions for both people (4 min)
 - [ ] Interview the call-centre agent (7 min)
@@ -346,7 +346,7 @@ Lab 1.3 · 25 min
 
 Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off.
 
-[D1_3_workflow_map.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_3_workflow_map.ipynb)
 
 - [ ] Read the observation notes (4 min)
 - [ ] List the steps, actors and hand-offs (7 min)
@@ -446,7 +446,7 @@ Lab 1.4 · 25 min
 
 Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off.
 
-[D1_4_use_cases.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D1_4_use_cases.ipynb)
 
 - [ ] Read the three candidates and the evidence (4 min)
 - [ ] Score each on four criteria (8 min)
