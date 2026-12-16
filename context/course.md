@@ -85,6 +85,8 @@ A fictional regional water utility in three cities (the case organisation). Its 
 - Name the four risks of a product idea
 - Choose which assumption to test first and who can test it
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#request-is-a-solution] A request arrives as a solution; your job starts at the problem behind it
 
 *What arrives on your desk*
@@ -179,6 +181,8 @@ Read the utility's request memo and list the assumptions it hides: for each, the
 - Recognise a leading question and a pitch
 - Record facts, numbers and quotes that contradict the request
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#wishes-and-last-week] Ask about a wish and you get politeness; ask about last week and you get facts
 
 *Two questions, one person*
@@ -267,6 +271,8 @@ Interview a role-played call-centre agent and field supervisor about last week's
 - Map a workflow as steps, actors, systems and hand-offs
 - Measure how often each exception happens
 - Mark where AI could help or harm, and who is harmed
+
+Course map: Day 1 of 3, session 3 of 4
 
 #### [day1#happy-path] The happy path has five steps and describes two crew trips in three
 
@@ -379,6 +385,8 @@ Map the leak-report workflow with hand-offs and exceptions, measure five excepti
 - Score use cases on value, feasibility, data and risk
 - Reject a use case in writing, with evidence
 - State the problem in one paragraph that differs from the request where the evidence does
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#three-candidates] The evidence suggests three candidates, and the request is only one of them
 
@@ -526,6 +534,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Write non-goals that remove work and risk
 - Write constraints that can be measured
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#spec-is-the-deliverable] When code is cheap to produce, the specification is the deliverable
 
 *What you hand over*
@@ -626,6 +636,8 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 - Turn an acceptance criterion into cases with expected results
 - Cover Arabic, English, mixed text and escalations
 - Show that the case set fails a trivial baseline
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#criterion-is-a-test] An acceptance criterion nobody can run is a wish
 
@@ -731,6 +743,8 @@ Turn the criteria into at least ten Arabic and English cases, including ones the
 - Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs
 - Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat
 - Put requirements that cannot all be met to their owners as one decision, and agree an error allowance
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#criterion-three-parts] A measurable criterion names the instrument, the threshold and the data
 
@@ -845,6 +859,8 @@ Write three criteria someone can run, measure severity proposals overall and for
 - Name the riskiest assumption and the result that would refute it
 - Brief a coding agent to build one thin path
 - Report a go, change or stop finding from cases and a user session
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#riskiest-first] Build first whatever answers the question that could stop the project
 
@@ -1019,6 +1035,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Name who decides each kind
 - Write a decision record with options and a trigger to revisit
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#not-all-decisions-equal] Decisions differ in what it costs to be wrong, and deserve different care
 
 *Deciding under uncertainty*
@@ -1115,6 +1133,8 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 - Compute the cost per successful task
 - Give ranges and a break-even point instead of one number
 - Decide whether to proceed, with the assumptions stated
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-finance-asks] "Is it worth it?" has an answer in four numbers, not in one
 
@@ -1237,6 +1257,8 @@ Cost the value case with cost per successful task, ranges and a break-even point
 - Say plainly what the system cannot do
 - Use only numbers a reader can trace
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#answer-first] You found it in one order; a leader needs it in the opposite one
 
 *The order of the page*
@@ -1331,6 +1353,8 @@ Write a one-page update for the utility's director stating what works, what does
 - Write runbook entries with a trigger, a first action and an owner inside the receiving team
 - State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it
 - Write exit criteria and state when a person must review
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#handed-over-means] A system is handed over when its new owners can run it, check it and switch it off without you
 

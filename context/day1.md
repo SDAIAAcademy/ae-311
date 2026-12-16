@@ -70,6 +70,8 @@ A fictional regional water utility in three cities (the case organisation). Its 
 - Name the four risks of a product idea
 - Choose which assumption to test first and who can test it
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#request-is-a-solution] A request arrives as a solution; your job starts at the problem behind it
 
 *What arrives on your desk*
@@ -164,6 +166,8 @@ Read the utility's request memo and list the assumptions it hides: for each, the
 - Recognise a leading question and a pitch
 - Record facts, numbers and quotes that contradict the request
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#wishes-and-last-week] Ask about a wish and you get politeness; ask about last week and you get facts
 
 *Two questions, one person*
@@ -252,6 +256,8 @@ Interview a role-played call-centre agent and field supervisor about last week's
 - Map a workflow as steps, actors, systems and hand-offs
 - Measure how often each exception happens
 - Mark where AI could help or harm, and who is harmed
+
+Course map: Day 1 of 3, session 3 of 4
 
 #### [day1#happy-path] The happy path has five steps and describes two crew trips in three
 
@@ -364,6 +370,8 @@ Map the leak-report workflow with hand-offs and exceptions, measure five excepti
 - Score use cases on value, feasibility, data and risk
 - Reject a use case in writing, with evidence
 - State the problem in one paragraph that differs from the request where the evidence does
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#three-candidates] The evidence suggests three candidates, and the request is only one of them
 

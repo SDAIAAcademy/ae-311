@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T06:47:13Z",
     "version": "2027.2.1",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 1,
       "title": "The engineer's job before code",
-      "text": "Session 1 The engineer's job before code Separate the request, the claims and the assumptions in a memo Name the four risks of a product idea Choose which assumption to test first and who can test it 01",
+      "text": "Session 1 The engineer's job before code Separate the request, the claims and the assumptions in a memo Name the four risks of a product idea Choose which assumption to test first and who can test it 01 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 2,
       "title": "Interviews about past behaviour",
-      "text": "Session 2 Interviews about past behaviour Ask about a specific past event instead of a wish Recognise a leading question and a pitch Record facts, numbers and quotes that contradict the request 02",
+      "text": "Session 2 Interviews about past behaviour Ask about a specific past event instead of a wish Recognise a leading question and a pitch Record facts, numbers and quotes that contradict the request 02 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 3,
       "title": "Workflows and their exceptions",
-      "text": "Session 3 Workflows and their exceptions Map a workflow as steps, actors, systems and hand-offs Measure how often each exception happens Mark where AI could help or harm, and who is harmed 03",
+      "text": "Session 3 Workflows and their exceptions Map a workflow as steps, actors, systems and hand-offs Measure how often each exception happens Mark where AI could help or harm, and who is harmed 03 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -321,7 +321,7 @@
       "n": 35,
       "session": 4,
       "title": "Choosing the problem",
-      "text": "Session 4 Choosing the problem Score use cases on value, feasibility, data and risk Reject a use case in writing, with evidence State the problem in one paragraph that differs from the request where the evidence does 04",
+      "text": "Session 4 Choosing the problem Score use cases on value, feasibility, data and risk Reject a use case in writing, with evidence State the problem in one paragraph that differs from the request where the evidence does 04 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -447,7 +447,7 @@
       "n": 4,
       "session": 1,
       "title": "Specification as the deliverable",
-      "text": "Session 1 Specification as the deliverable State the problem and the users of a use case Write non-goals that remove work and risk Write constraints that can be measured 01",
+      "text": "Session 1 Specification as the deliverable State the problem and the users of a use case Write non-goals that remove work and risk Write constraints that can be measured 01 Day 1 Discover Day 2 Specify and test You are here Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -528,7 +528,7 @@
       "n": 13,
       "session": 2,
       "title": "Acceptance criteria as evaluation cases",
-      "text": "Session 2 Acceptance criteria as evaluation cases Turn an acceptance criterion into cases with expected results Cover Arabic, English, mixed text and escalations Show that the case set fails a trivial baseline 02",
+      "text": "Session 2 Acceptance criteria as evaluation cases Turn an acceptance criterion into cases with expected results Cover Arabic, English, mixed text and escalations Show that the case set fails a trivial baseline 02 Day 1 Discover Day 2 Specify and test You are here Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -609,7 +609,7 @@
       "n": 22,
       "session": 3,
       "title": "Measurable criteria and honest results",
-      "text": "Session 3 Measurable criteria and honest results Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat Put requirements that cannot all be met to their owners as one decision, and agree an error allowance 03",
+      "text": "Session 3 Measurable criteria and honest results Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat Put requirements that cannot all be met to their owners as one decision, and agree an error allowance 03 Day 1 Discover Day 2 Specify and test You are here Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -708,7 +708,7 @@
       "n": 33,
       "session": 4,
       "title": "Prototype the riskiest assumption",
-      "text": "Session 4 Prototype the riskiest assumption Name the riskiest assumption and the result that would refute it Brief a coding agent to build one thin path Report a go, change or stop finding from cases and a user session 04",
+      "text": "Session 4 Prototype the riskiest assumption Name the riskiest assumption and the result that would refute it Brief a coding agent to build one thin path Report a go, change or stop finding from cases and a user session 04 Day 1 Discover Day 2 Specify and test You are here Day 3 Decide, communicate and hand over Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 4,
       "session": 1,
       "title": "Minimum viable decisions",
-      "text": "Session 1 Minimum viable decisions Tell a reversible decision from an irreversible one Name who decides each kind Write a decision record with options and a trigger to revisit 01",
+      "text": "Session 1 Minimum viable decisions Tell a reversible decision from an irreversible one Name who decides each kind Write a decision record with options and a trigger to revisit 01 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -933,7 +933,7 @@
       "n": 13,
       "session": 2,
       "title": "The value case",
-      "text": "Session 2 The value case Compute the cost per successful task Give ranges and a break-even point instead of one number Decide whether to proceed, with the assumptions stated 02",
+      "text": "Session 2 The value case Compute the cost per successful task Give ranges and a break-even point instead of one number Decide whether to proceed, with the assumptions stated 02 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 24,
       "session": 3,
       "title": "Talking to leaders",
-      "text": "Session 3 Talking to leaders Lead with the recommendation and the ask Say plainly what the system cannot do Use only numbers a reader can trace 03",
+      "text": "Session 3 Talking to leaders Lead with the recommendation and the ask Say plainly what the system cannot do Use only numbers a reader can trace 03 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 33,
       "session": 4,
       "title": "Hand-over",
-      "text": "Session 4 Hand-over Write runbook entries with a trigger, a first action and an owner inside the receiving team State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it Write exit criteria and state when a person must review 04",
+      "text": "Session 4 Hand-over Write runbook entries with a trigger, a first action and an owner inside the receiving team State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it Write exit criteria and state when a person must review 04 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {

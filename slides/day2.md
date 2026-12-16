@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Write non-goals that remove work and risk
 - Write constraints that can be measured
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#spec-is-the-deliverable] When code is cheap to produce, the specification is the deliverable
 
 *What you hand over*
@@ -153,6 +155,8 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 - Turn an acceptance criterion into cases with expected results
 - Cover Arabic, English, mixed text and escalations
 - Show that the case set fails a trivial baseline
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#criterion-is-a-test] An acceptance criterion nobody can run is a wish
 
@@ -258,6 +262,8 @@ Turn the criteria into at least ten Arabic and English cases, including ones the
 - Write a criterion as an instrument, a threshold and the data, for predictive and generative outputs
 - Report the overall figure and every segment that misses its target, in counts a non-specialist can repeat
 - Put requirements that cannot all be met to their owners as one decision, and agree an error allowance
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#criterion-three-parts] A measurable criterion names the instrument, the threshold and the data
 
@@ -372,6 +378,8 @@ Write three criteria someone can run, measure severity proposals overall and for
 - Name the riskiest assumption and the result that would refute it
 - Brief a coding agent to build one thin path
 - Report a go, change or stop finding from cases and a user session
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#riskiest-first] Build first whatever answers the question that could stop the project
 

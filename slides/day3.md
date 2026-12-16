@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Name who decides each kind
 - Write a decision record with options and a trigger to revisit
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#not-all-decisions-equal] Decisions differ in what it costs to be wrong, and deserve different care
 
 *Deciding under uncertainty*
@@ -149,6 +151,8 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 - Compute the cost per successful task
 - Give ranges and a break-even point instead of one number
 - Decide whether to proceed, with the assumptions stated
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-finance-asks] "Is it worth it?" has an answer in four numbers, not in one
 
@@ -271,6 +275,8 @@ Cost the value case with cost per successful task, ranges and a break-even point
 - Say plainly what the system cannot do
 - Use only numbers a reader can trace
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#answer-first] You found it in one order; a leader needs it in the opposite one
 
 *The order of the page*
@@ -365,6 +371,8 @@ Write a one-page update for the utility's director stating what works, what does
 - Write runbook entries with a trigger, a first action and an owner inside the receiving team
 - State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it
 - Write exit criteria and state when a person must review
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#handed-over-means] A system is handed over when its new owners can run it, check it and switch it off without you
 
