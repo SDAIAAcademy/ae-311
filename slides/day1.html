@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Quick poll: who has built something that worked and was never used? Keep two of the stories; you will return to them in Session 1. Everyone here has built a working application on a language model. This course is about the days before the code and the days after it.</p></aside>
+  <aside class="notes"><p>Welcome the room. Quick poll: who has built something that worked and was never used? Keep two of the stories; you will return to them in Session 1. Session 1 opens with a short refresher of the three ideas the course assumes. This course is about the days before the code and the days after it.</p></aside>
 </section>
 
 <section class="slide" id="three-days-one-engagement" data-label="The course">
@@ -86,13 +86,13 @@
   <div class="kicker">One fact, four moments</div>
   <h2>How long does each correction take?</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Today</b>An interview and a count of reports<span class="frag" data-frag="a">: hours</span></div>
+    <div class="step c-teal"><b>Today</b>An interview and a count of reports<br><span class="frag" data-frag="a">hours</span></div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>After the specification</b>A paragraph to rewrite<span class="frag" data-frag="a">: a day</span></div>
+    <div class="step c-cyan"><b>After the specification</b>A paragraph to rewrite<br><span class="frag" data-frag="a">a day</span></div>
     <div class="arrow">→</div>
-    <div class="step c-amber"><b>After the build</b>A system to rework<span class="frag" data-frag="b">: weeks</span></div>
+    <div class="step c-amber"><b>After the build</b>A system to rework<br><span class="frag" data-frag="b">weeks</span></div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>After launch</b>A promise to customers to take back<span class="frag" data-frag="b">: months, and trust</span></div>
+    <div class="step c-coral"><b>After launch</b>A promise to customers to take back<br><span class="frag" data-frag="b">months, and trust</span></div>
   </div>
   <div class="callout tip mt frag" data-frag="c">The same fact costs an afternoon now and a quarter later.</div>
   <aside class="notes"><p>The fact: where a leak report loses its time. You learn it at one of these four moments. Ask the room to put a duration on each box.</p><p><b>Press 1:</b> the first two, hours and a day. <b>Press 2:</b> the last two, weeks and months. <b>Press 3:</b> the sentence to remember.</p><p>The durations are orders of magnitude, not measurements; say so. Finding this fact out today costs two interviews and one table. Discovery is the cheapest engineering you will do on this project, and it is still engineering: it ends in a tested claim.</p></aside>
@@ -223,10 +223,10 @@
   <h2>Which of these two lines belongs in your notes?</h2>
   <div class="cols cols-2">
     <div class="card c-navy"><p class="small">"Severity is broken, they need AI to decide it."</p><p class="small mb0 frag" data-frag="a"><b>Not in the notes.</b> A conclusion goes in a separate line, tied to a fact.</p></div>
-    <div class="card c-navy"><p class="small">"M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5."</p><p class="small mb0 frag" data-frag="b"><b>In the notes.</b> Who said it, the number, the day.</p></div>
+    <div class="card c-navy"><p class="small">"M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5."</p><p class="small mb0 frag" data-frag="b"><b>In the notes.</b> Who said it, and the numbers.</p></div>
   </div>
   <div class="callout tip mt frag" data-frag="c">Keep what was said and done apart from what you think it means.</div>
-  <aside class="notes"><p>Ask the heading, with a reason.</p><p><b>Press 1:</b> the left line. <b>Press 2:</b> the right line. <b>Press 3:</b> the rule.</p><p><b>Then set each fact against the request.</b> Where what people did contradicts what the memo assumes, you have a finding.</p><p>The lab prints one line per fact uncovered, with an id (N for the agent, M for the supervisor), and wants three contradictions with the memo's assumptions A1 to A9. Interview notes are time-stamped during the course as part of the assessment, so participants commit the saved file. Lab 1.2 saves it to out/interview_notes.md.</p></aside>
+  <aside class="notes"><p>Ask the heading, then: "What would you write in place of the other line?"</p><p><b>Press 1:</b> the left line. <b>Press 2:</b> the right line. <b>Press 3:</b> the rule.</p><p><b>Then set each fact against the request.</b> Where what people did contradicts what the memo assumes, you have a finding.</p><p>The lab prints one line per fact uncovered, with an id (N for the agent, M for the supervisor), and wants three contradictions with the memo's assumptions A1 to A9. Interview notes are time-stamped during the course as part of the assessment, so participants commit the saved file. Lab 1.2 saves it to out/interview_notes.md.</p></aside>
 </section>
 
 <section class="slide" id="two-sides-of-a-handoff" data-lo="LO1">
@@ -291,7 +291,7 @@
     <tr><td>W5</td><td>supervisor</td><td>calls customers back, drops duplicates and non-leaks</td><td>work-order system</td><td>(no change)</td></tr>
   </table>
   <div class="callout tip mt frag"><b>W5 is in no written procedure.</b> Write what people do, not what the procedure says.</div>
-  <aside class="notes"><p>Give the room half a minute to read. Ask: "Two of these steps are in the utility's written procedure. Which one is not?"</p><p><b>Press 1:</b> W5. It is where bad tickets are caught before a crew leaves.</p><p>Three rows of the eight in the lab's reference map. The next step, W6, is the supervisor sending crews. A table is enough; participants who like a drawing use Excalidraw or bpmn.io in the stretch, one lane per actor. The notation does not matter. What matters is that every hand-off and every system is on it, because each is a place where information is lost.</p></aside>
+  <aside class="notes"><p>Give the room half a minute to read. Ask: "One of these three steps is in no written procedure. Which one would you guess?"</p><p><b>Press 1:</b> W5. It is where bad tickets are caught before a crew leaves.</p><p>Three rows of the eight in the lab's reference map. The next step, W6, is the supervisor sending crews. A table is enough; participants who like a drawing use Excalidraw or bpmn.io in the stretch, one lane per actor. The notation does not matter. What matters is that every hand-off and every system is on it, because each is a place where information is lost.</p></aside>
 </section>
 
 <section class="slide" id="handoffs-are-waits" data-lo="LO1">
@@ -449,7 +449,7 @@
     <li class="frag"><b>The evidence,</b> with its numbers: reach, the cost it leaves untouched, the risk</li>
     <li class="frag"><b>What would bring it back:</b> a measurable condition, not "later"</li>
   </ol>
-  <aside class="notes"><p>Ask: "What must the paragraph say, so that the idea does not come back next month unchanged?"</p><p><b>Press 1 to 3:</b> the three parts.</p><p>A rejection without reasons returns in a month; a rejection with her own data and a condition for return is a plan. The sponsor can check every line of it. After the lab, read the reference's condition aloud: "It can return when triage is reliable and a person confirms every severity." Do not read it now: it gives the checkpoint away.</p><p>The national AI Adoption Framework asks entities to give priority to projects that address practical use cases; this paragraph is how an engineer shows which one is practical. Source: SDAIA, AI Adoption Framework.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> the candidate. <b>Press 2:</b> the evidence. Ask: "She can still bring the idea back next month, unchanged. What else must the paragraph say?" <b>Press 3:</b> the condition for return.</p><p>A rejection without reasons returns in a month; a rejection with her own data and a condition for return is a plan. The sponsor can check every line of it. After the lab, read the reference's condition aloud: "It can return when triage is reliable and a person confirms every severity." Do not read it now: it gives the checkpoint away.</p><p>The national AI Adoption Framework asks entities to give priority to projects that address practical use cases; this paragraph is how an engineer shows which one is practical. Source: SDAIA, AI Adoption Framework.</p></aside>
 </section>
 
 <section class="slide" id="problem-statement" data-lo="LO1">
