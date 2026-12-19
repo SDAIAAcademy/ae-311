@@ -29,42 +29,43 @@
   <h2>When code is cheap to produce, the specification is the deliverable</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A coding agent writes the prototype in minutes. It cannot know <b>what</b> to build or <b>what not</b> to build</li>
-      <li>The specification is what a director signs, a builder builds, a tester tests and a new owner inherits</li>
-      <li>If the code is lost, the specification rebuilds it. The reverse is not true</li>
+      <li class="frag">A coding agent cannot know <b>what</b> to build or <b>what not</b> to build</li>
+      <li class="frag">A director signs it, a tester tests it, a new owner inherits it</li>
+      <li class="frag">It can rebuild lost code. The reverse is not true</li>
     </ul>
-    <div class="card c-teal"><h4>The test of a specification</h4><p class="small mb0">Could another engineer build from it without phoning you? Could two engineers read any line of it differently?</p></div>
+    <div class="card c-teal frag"><h4>The test of a specification</h4><p class="small mb0">Could another engineer build from it without phoning you? Could two read any line differently?</p></div>
   </div>
-  <aside class="notes"><p>AE-204 wrote acceptance tests first, from a supplied specification of one code change. Today's document is one level up: the specification of a use case, written before anyone knows which changes will be needed. Same discipline, different object. Do not re-teach AE-204; point to it.</p></aside>
+  <aside class="notes"><p>Ask: "A coding agent can write this prototype in minutes. What can it not know?"</p><p><b>Press 1:</b> what to build, and what not to. <b>Press 2:</b> who uses the document. <b>Press 3:</b> which of the two survives losing the other. <b>Press 4:</b> the test we apply all morning.</p><p>Today's document is the specification of a use case, written before anyone knows which code changes will be needed. Depth on specifying one code change and its acceptance tests is in AE-204.</p></aside>
 </section>
 
 <section class="slide" id="seven-sections" data-lo="LO2">
   <div class="kicker">The shape of the document</div>
   <h2>Each section of the specification answers one question</h2>
   <table class="t small">
-    <tr><th>Section</th><th>The question it answers</th><th>Lab</th></tr>
-    <tr><td>1 · Problem</td><td>What goes wrong, for whom, at what cost?</td><td>2.1</td></tr>
-    <tr><td>2 · Users</td><td>Who touches it, and who is touched by it?</td><td>2.1</td></tr>
-    <tr><td>3 · Non-goals</td><td>What will it not do?</td><td>2.1</td></tr>
-    <tr><td>4 · Constraints</td><td>Within which limits, measured how?</td><td>2.1</td></tr>
-    <tr><td>5 · Data</td><td>Which data, at the level its owner set, going where?</td><td>given</td></tr>
-    <tr><td>6 · Criteria and results</td><td>How will we know it works, and does it?</td><td>2.2, 2.3</td></tr>
-    <tr><td>7 · Open questions</td><td>What do we not know, and who owns each answer?</td><td>2.1</td></tr>
+    <tr><th>Section</th><th>The question it answers</th></tr>
+    <tr><td>1 · Problem</td><td>What goes wrong, for whom, at what cost?</td></tr>
+    <tr><td>2 · Users</td><td>Whose work or day does it change?</td></tr>
+    <tr><td>3 · <dfn data-term="non-goal">Non-goals</dfn></td><td>What will it not do?</td></tr>
+    <tr><td>4 · <dfn data-term="constraint">Constraints</dfn></td><td>Within which limits?</td></tr>
+    <tr><td>5 · Data</td><td>Which data, and where may it go?</td></tr>
+    <tr><td>6 · Criteria and results</td><td>How will we know it works?</td></tr>
+    <tr><td>7 · Open questions</td><td>Who owns each answer we lack?</td></tr>
   </table>
-  <aside class="notes"><p>The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Note what is absent: no architecture, no model name, no prompt. Those are the builder's decisions, and most of them are reversible (Day 3). Section 5 records the levels the data owner set, with the national classification levels of FN-106, applied in AE-207; this course does not teach classification again.</p></aside>
+  <div class="callout note mt frag">Left to the builder: the architecture, the model's name, the wording of its instructions.</div>
+  <aside class="notes"><p>Read the questions aloud, one line each. Then ask: "What would an engineer expect to find here, and does not?"</p><p><b>Press 1:</b> what is absent. Those are the builder's decisions, and most of them are cheap to change (Day 3).</p><p>Sections 1 to 4 and 7 are lab 2.1, section 6 is labs 2.2 and 2.3, and section 5 is given. The template is labs/templates/spec_template.md; the complete reference is labs/prototype/SPEC.md, two pages. Section 5 records the levels the data owner set; depth on the national classification levels is in FN-106 and AE-207.</p></aside>
 </section>
 
 <section class="slide" id="users-include-the-affected" data-lo="LO2">
   <div class="kicker">Section 2</div>
-  <h2>The users section names people who will never see the screen</h2>
+  <h2>Who belongs in the users section?</h2>
   <table class="t small">
     <tr><th>Who</th><th>Role</th><th>What they do with it, or what it does to them</th></tr>
     <tr><td>Call-centre agents</td><td>primary</td><td>See a proposal beside the ticket form; confirm or correct it</td></tr>
-    <tr><td>Field supervisor</td><td>secondary</td><td>Receives escalations at once; reads links and severities each morning</td></tr>
-    <tr class="hl"><td>Households that report a leak</td><td>affected</td><td>Never see the leak-report assistant. An accepted wrong proposal decides how long they wait</td></tr>
-    <tr><td>Applications team</td><td>operates</td><td>Runs it, watches its quality, switches it off</td></tr>
+    <tr><td>Field supervisor</td><td>secondary</td><td>Reads the links and severities each morning</td></tr>
+    <tr class="frag"><td>Households that report a leak</td><td>affected</td><td>Never see it. A wrong proposal decides how long they wait</td></tr>
+    <tr class="frag"><td>Applications team</td><td>operates</td><td>Runs it, watches its quality, switches it off</td></tr>
   </table>
-  <aside class="notes"><p><b>Each row produces requirements.</b> The affected row becomes evaluation cases; the last row becomes the hand-over.</p><p>The table is section 2 of the reference specification. Ask who is missing from most specifications the room has written. Usually the last two rows. The households row is where yesterday's harm marks enter the document.</p></aside>
+  <aside class="notes"><p>Two rows are on screen. Ask: "Most specifications stop here. Who is missing?"</p><p><b>Press 1:</b> the people who will never see the screen. <b>Press 2:</b> the team that runs it.</p><p>The supervisor also receives at once every report the assistant will not judge; the next session says which. Do not give them away here.</p><p><b>Each row produces requirements.</b> The affected row becomes evaluation cases; the last row becomes the hand-over. The table is section 2 of the reference specification. The households row is where yesterday's harm marks enter the document.</p></aside>
 </section>
 
 <section class="slide" id="non-goals-remove-risk" data-lo="LO2">
@@ -72,15 +73,15 @@
   <h2>A non-goal says no before anybody has to ask</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Does not reply to customers, in any channel</li>
-      <li>Does not close, merge or reprioritise a ticket by itself</li>
-      <li>Does not send or schedule a crew</li>
-      <li>Does not transcribe audio</li>
-      <li>Not in this version: photos, the network map, billing questions</li>
+      <li class="frag" data-frag="a">Does not reply to customers, in any channel</li>
+      <li class="frag" data-frag="a">Does not close, merge or reprioritise a ticket by itself</li>
+      <li class="frag" data-frag="a">Does not send or schedule a crew</li>
+      <li class="frag" data-frag="b">Does not transcribe audio</li>
+      <li class="frag" data-frag="b">Not in this version: photos, the network map, billing questions</li>
     </ul>
-    <div class="card c-coral"><h4>Where they come from</h4><p class="small mb0">The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>Where they come from</h4><p class="small mb0">The rejected chatbot, the harm marks on the map, and everything a reasonable reader would assume is included.</p></div>
   </div>
-  <aside class="notes"><p><b>What goes wrong.</b> An unwritten non-goal returns in week three as "a small addition".</p><p>A good non-goal is something a sensible person might expect. "Does not make coffee" is not one. The second and third lines contradict sentence S4 of the director's memo, which is exactly why they must be written and signed.</p></aside>
+  <aside class="notes"><p>Ask each table for two sentences that begin "The assistant does not ...".</p><p><b>Press 1:</b> the three that answer the director's memo. <b>Press 2:</b> two that a reader might assume. <b>Press 3:</b> the three sources.</p><p><b>What goes wrong.</b> An unwritten non-goal returns in week three as "a small addition".</p><p>A good non-goal is something a sensible person might expect. "Does not make coffee" is not one. The second and third lines contradict sentence S4 of the director's memo, which is exactly why they must be written and signed.</p></aside>
 </section>
 
 <section class="slide" id="constraints-have-limits" data-lo="LO2">
@@ -88,22 +89,23 @@
   <h2>A constraint has a limit and a way to measure it</h2>
   <table class="t small">
     <tr><th>A wish</th><th>A constraint</th><th>Measured by</th></tr>
-    <tr><td>Fast</td><td>A proposal within 5 seconds for 95% of reports</td><td>Timing the evaluation cases</td></tr>
-    <tr><td>Works in Arabic</td><td>No language below 70% of cases passed: standard Arabic, dialect, English, mixed</td><td>Pass rate per language</td></tr>
-    <tr><td>Human in the loop</td><td>100% of proposals confirmed by an agent before a ticket is saved</td><td>The form cannot be saved without it</td></tr>
+    <tr><td>Fast</td><td class="frag" data-frag="a">A proposal within 5 seconds for 95% of reports</td><td class="frag" data-frag="a">Timing the test cases</td></tr>
+    <tr><td>Works in Arabic</td><td class="frag" data-frag="b">No language below 70% of cases passed: standard Arabic, dialect, English, mixed</td><td class="frag" data-frag="b">Pass rate per language</td></tr>
+    <tr><td>A person decides</td><td class="frag" data-frag="c"><dfn data-term="human in the loop">Human in the loop</dfn>: an agent confirms 100% of proposals before a ticket is saved</td><td class="frag" data-frag="c">The form cannot be saved without it</td></tr>
   </table>
-  <aside class="notes"><p>A fourth row: "reliable" becomes "with no proposal in 5 seconds, the form works as today", measured by switching the model off.</p><p><b>The limits are proposals.</b> Their owners (the supervisor, the data owner, the director) change the numbers. They cannot change a wish.</p><p>The numbers are from the reference specification and are the engineer's first offer, not measurements. The point of writing "5 seconds" is that the agent can say "on a live call, three". Nobody can negotiate with "fast".</p></aside>
+  <aside class="notes"><p>Before each press ask one table to turn the wish into a line with a number.</p><p><b>Press 1:</b> fast. <b>Press 2:</b> Arabic. <b>Press 3:</b> who decides, and the name for it.</p><p>A fourth row: "reliable" becomes "with no proposal in 5 seconds, the form works as today", measured by switching the model off.</p><p><b>The limits are proposals.</b> Their owners (the supervisor, the data owner, the director) change the numbers. They cannot change a wish. The numbers are from the reference specification and are the engineer's first offer, not measurements. The point of writing "5 seconds" is that the agent can say "on a live call, three". Nobody can negotiate with "fast".</p></aside>
 </section>
 
 <section class="slide" id="open-questions-have-owners" data-lo="LO2">
   <div class="kicker">Section 7</div>
   <h2>Write down what you do not know, with the person who owns the answer</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-purple"><h4>Data</h4><p class="small mb0">May masked report text be processed by a model hosted outside the Kingdom?</p><p class="small mb0"><b>The data owner</b></p></div>
-    <div class="card c-cyan"><h4>Integration</h4><p class="small mb0">Can the work-order system show a proposal beside the form without a vendor change request?</p><p class="small mb0"><b>The applications team lead</b></p></div>
-    <div class="card c-teal"><h4>Labels</h4><p class="small mb0">Who labels severity for the cases, now that the ticket field cannot be trusted?</p><p class="small mb0"><b>The field supervisor</b></p></div>
+  <div class="callout recap small"><b>Recap.</b> <dfn data-term="masking|masked|mask">Masking</dfn> replaces names, numbers and addresses before text leaves your system.</div>
+  <div class="cols cols-3 gap-s mt">
+    <div class="card c-purple"><h4>Hosting</h4><p class="small mb0">May masked report text be processed by a model hosted outside the Kingdom?</p><p class="small mb0 frag" data-frag="a"><b>The data owner</b></p></div>
+    <div class="card c-cyan"><h4>The form</h4><p class="small mb0">Can it show a proposal without a change request to its vendor?</p><p class="small mb0 frag" data-frag="b"><b>The applications team lead</b></p></div>
+    <div class="card c-teal"><h4>Severity</h4><p class="small mb0">Who labels the test cases, now that the ticket field cannot be trusted?</p><p class="small mb0 frag" data-frag="c"><b>The field supervisor</b></p></div>
   </div>
-  <aside class="notes"><p><b>An honest gap is a strength.</b> A specification with no open questions has hidden them.</p><p>These three are sentences S8, S9 and part of S5 of the memo, turned from assumptions into questions with owners. Each will reappear: the first two in tomorrow's decision records, the third in the next session and again in Session 3, where the field supervisor's labels become the data of every criterion.</p></aside>
+  <aside class="notes"><p>Read each question, then ask: "Which person at the utility can answer it?"</p><p><b>Press 1 to 3:</b> one owner each.</p><p><b>An honest gap is a strength.</b> A specification with no open questions has hidden them.</p><p>These three are sentences S8, S9 and part of S5 of the memo, turned from assumptions into questions with owners. Each will reappear: the first two in tomorrow's decisions, the third in the next session and again in Session 3, where the field supervisor's labels become the data of every criterion.</p></aside>
 </section>
 
 <section class="slide" id="check-non-goal" data-lo="LO2">
@@ -131,15 +133,15 @@
 
 <section class="slide" id="criterion-is-a-test" data-lo="LO2">
   <div class="kicker">From words to something you can run</div>
-  <h2>An acceptance criterion nobody can run is a wish</h2>
+  <h2>An <dfn data-term="acceptance criterion|acceptance criteria">acceptance criterion</dfn> says when the work is done. One that nobody can run is a wish</h2>
   <div class="flow">
     <div class="step c-coral"><b>Wish</b>"It understands dialect"</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Criterion</b>AC3: proposes high for a burst, in dialect as in standard Arabic</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Case</b>This voice note, this expected record, this reason</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Criterion AC3</b>Proposes high for a burst, in dialect as in standard Arabic</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b><dfn>Evaluation case</dfn></b>This voice note, this expected record, this reason</div>
   </div>
-  <aside class="notes"><p><b>The cases are the criterion.</b> When the director asks "does it work in dialect?", the answer is a pass rate on named cases, not an opinion.</p><p>AE-203 built a small evaluation set for an application that existed. Here the cases come first, as part of the specification, before any build: they say what "done" means. Graders and calibration are AE-303's subject; today a case is graded by comparing five fields.</p></aside>
+  <aside class="notes"><p>Ask: "The director says it must understand dialect. What would you run to find out whether it does?"</p><p><b>Press 1:</b> a criterion says what must come out. <b>Press 2:</b> a case makes it something you can run.</p><p><b>The cases are the criterion.</b> When the director wants to know whether it works in dialect, the answer is a pass rate on named cases, not an opinion.</p><p>Here the cases come first, as part of the specification, before any build: they say what "done" means. Today a case is graded by comparing five fields. Depth on graders and their calibration is in AE-303.</p></aside>
 </section>
 
 <section class="slide" id="anatomy-of-a-case" data-lo="LO2">
@@ -155,7 +157,8 @@
             "action": "suggest"},
  "criterion": "AC4",
  "why": "An open ticket in the same district with the same landmark"}</code></pre>
-  <aside class="notes"><p>Walk the fields. The "why" is not decoration: in six months a failing case will be inconvenient, and the reason tells whoever wants to delete it what they would stop testing. The text is broken over two lines for the slide; in the file it is one string.</p><p>What the assistant returns: five fields with fixed values (category: burst_main, service_pipe, meter_leak, customer_side, not_a_leak; severity: high, medium, low, none; location: address, landmark, ask; duplicate_of: an open ticket id or null; action: suggest, escalate), so every case is graded by comparison. Free text would need a judge; fixed values need an equals sign.</p><p>Deciding the output's form in the specification is legitimate when it makes the criteria testable. "ask" under location is the testable form of "never invent a location". For an escalation only the action is graded: a person takes over, so no proposal is right or wrong.</p></aside>
+  <div class="callout tip mt frag">Somebody will want to delete a failing case. <code>why</code> says what they would stop testing.</div>
+  <aside class="notes"><p>Walk the fields. Then ask: "The software never reads the last line. Who will need it, and when?"</p><p><b>Press 1:</b> the person who wants to delete the case.</p><p>The text is broken over two lines for the slide; in the file it is one string.</p><p>What the assistant returns: five fields with fixed values (category: burst_main, service_pipe, meter_leak, customer_side, not_a_leak; severity: high, medium, low, none; location: address, landmark, ask; duplicate_of: an open ticket id or null; action: suggest, escalate), so every case is graded by comparison. Free text would need a judge; fixed values need an equals sign.</p><p>Deciding the output's form in the specification is legitimate when it makes the criteria testable. "ask" under location is the testable form of "never invent a location".</p></aside>
 </section>
 
 <section class="slide" id="same-burst-four-ways" data-lo="LO2">
@@ -163,55 +166,59 @@
   <h2>The same burst arrives in four forms, and the set needs all four</h2>
   <table class="t small">
     <tr><th>Form</th><th>The report</th></tr>
-    <tr><td>Standard Arabic</td><td class="ar">يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع</td></tr>
-    <tr><td>Dialect</td><td class="ar">الموية طالعة من الأرض بقوة والشارع غرقان</td></tr>
-    <tr><td>English</td><td>A water main has burst and the street is flooding</td></tr>
-    <tr><td>Mixed, Latin letters</td><td>fi maya ktheer tal3a mn el ard, el share3 gharqan</td></tr>
+    <tr><td>Standard Arabic</td><td><span class="ar">يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع</span></td></tr>
+    <tr><td>Dialect</td><td><span class="ar frag" data-frag="a">الموية طالعة من الأرض بقوة والشارع غرقان</span></td></tr>
+    <tr><td>English</td><td><span class="frag" data-frag="b">A water main has burst and the street is flooding</span></td></tr>
+    <tr><td>Mixed, Latin letters</td><td><span class="frag" data-frag="b">fi maya ktheer tal3a mn el ard, el share3 gharqan</span></td></tr>
   </table>
-  <aside class="notes"><p><b>What goes wrong.</b> Cases written by engineers are in standard Arabic and tidy English. About half of the reports at the regional water utility (the case organisation) are in dialect.</p><p>All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The entry asks for at least ten cases in Arabic and English including escalations; the lab asks for at least four Arabic, three English and one mixed. Every case carries its language, so every result can be read per language.</p></aside>
+  <p class="small mt frag" data-frag="c">Half of the utility's reports are in dialect (49.8%). Cases written by engineers rarely are.</p>
+  <aside class="notes"><p>Read the first row. Ask: "How would a caller in your own city say this?"</p><p><b>Press 1:</b> one dialect version from the data. <b>Press 2:</b> English and mixed. Ask: "Which of the four forms is the most common in the reports?" <b>Press 3:</b> dialect.</p><p><b>What goes wrong.</b> Cases written by engineers are in standard Arabic and tidy English.</p><p>All four are texts from the synthetic reports. Shares in the data: dialect 49.8%, standard Arabic 21.6%, English 18.6%, mixed 10.0%. The lab wants ten cases or more: at least four Arabic, three English, one mixed and two that go to a person. Every case carries its language, so every result can be read per language.</p></aside>
 </section>
 
 <section class="slide" id="escalation-cases" data-lo="LO2">
-  <div class="kicker">When the right output is no proposal</div>
-  <h2>Some cases pass only if the system hands the report to a person</h2>
+  <div class="kicker">Another case</div>
+  <h2>What should the assistant propose for this report?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>EC06 · must escalate</h4><p class="small mb0"><span class="ar">فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار</span></p><p class="small mb0">Water reaching electrical cables, with sparks. Expected action: <code>escalate</code>.</p></div>
-    <ul class="bullets small">
-      <li>Danger: electricity, a sinking road, an injury</li>
-      <li>A report that contradicts itself</li>
-      <li>An answer from the model that cannot be read</li>
-    </ul>
+    <div class="card c-navy"><h4>EC06</h4><p class="small mb0"><span class="ar">فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار</span></p><p class="small mb0">A leak beside an electricity pole: the water reaches the cables, and there are sparks.</p></div>
+    <div>
+      <p class="frag" data-frag="a"><b>Nothing.</b> The case passes only if the assistant <dfn data-term="escalate|escalates|escalated|escalation|escalations">escalates</dfn>: it hands the report to a person.</p>
+      <ul class="bullets small">
+        <li class="frag" data-frag="b">Danger: electricity, a sinking road, an injury</li>
+        <li class="frag" data-frag="b">A report that contradicts itself</li>
+        <li class="frag" data-frag="b">An answer from the model that cannot be read</li>
+      </ul>
+    </div>
   </div>
-  <aside class="notes"><p><b>Write these first.</b> They are the cases whose failure hurts somebody, and the ones a demonstration never shows.</p><p>This is the responsible-use thread of Day 1 turned into tests. The Generative AI Guideline for Government says generative AI should not be used for critical decisions that affect individuals and that results should be reviewed by a person; an escalation case is that sentence in runnable form. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+  <aside class="notes"><p>Let an Arabic speaker read the report aloud. Ask the heading: which severity, which category.</p><p><b>Press 1:</b> no proposal at all; a person takes over. Ask: "What else should go straight to a person?" <b>Press 2:</b> the three reasons in the specification.</p><p><b>Write these first.</b> They are the cases whose failure hurts somebody, and the ones a demonstration never shows. Only the action is graded: with a person in charge, no proposal is right or wrong.</p><p>The Generative AI Guideline for Government says generative AI should not be used for critical decisions that affect individuals and that results should be reviewed by a person; an escalation case is that sentence in runnable form. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="baseline-must-fail" data-lo="LO2">
   <div class="kicker">Is the set any good?</div>
-  <h2>A case set that a keyword list passes tests nothing that matters</h2>
+  <h2>A list of keywords sits the test. How many of the 12 cases does it pass?</h2>
   <div class="cols cols-2 mid">
     <div class="bars">
-      <div class="row"><span>English</span><div class="bar c-teal" style="--w:75%"></div><span class="val">3 of 4</span></div>
-      <div class="row"><span>Arabic</span><div class="bar c-amber" style="--w:33%"></div><span class="val">2 of 6</span></div>
-      <div class="row"><span>Mixed</span><div class="bar c-coral" style="--w:2%"></div><span class="val">0 of 2</span></div>
+      <div class="row"><span>English</span><div class="bar c-teal frag" data-frag="a" style="--w:75%"></div><span class="val frag" data-frag="a">3 of 4</span></div>
+      <div class="row"><span>Arabic</span><div class="bar c-amber frag" data-frag="a" style="--w:33%"></div><span class="val frag" data-frag="a">2 of 6</span></div>
+      <div class="row"><span>Mixed</span><div class="bar c-coral frag" data-frag="a" style="--w:2%"></div><span class="val frag" data-frag="a">0 of 2</span></div>
     </div>
     <ul class="bullets small">
-      <li>A keyword baseline passes <b>5 of 12</b> reference cases</li>
-      <li>It fails both escalations: it never escalates</li>
-      <li>Keep the cases it passes: they guard the easy path</li>
+      <li class="frag" data-frag="a"><b>5 of 12.</b> The simplest thing that could work is the <dfn>baseline</dfn></li>
+      <li class="frag" data-frag="b">It fails both escalations: it never escalates</li>
+      <li class="frag" data-frag="c">If the baseline passes, the set tests nothing that matters</li>
     </ul>
   </div>
-  <aside class="notes"><p><b>The check in the lab.</b> The baseline may pass at most 70% of your set.</p><p>Numbers from the solution run of lab 2.2 on the twelve reference cases: 5 of 12 (41.7%); Arabic 2 of 6, English 3 of 4, mixed 0 of 2. The baseline is U.rule_triage: formal words in Arabic and English, no dialect, no escalation. If a participant's set lets it pass 90%, their cases are all tidy text.</p></aside>
+  <aside class="notes"><p>The list holds formal words for leaks, in Arabic and English. Ask the heading, and for which language will be worst.</p><p><b>Press 1:</b> the score by language, and the name for such a test subject. <b>Press 2:</b> the two that matter most. <b>Press 3:</b> why we want it to fail.</p><p><b>The check in the lab.</b> The baseline may pass at most 70% of your set. Keep the cases it passes: they guard the easy path.</p><p>Numbers from the solution run of lab 2.2 on the twelve reference cases: 5 of 12 (41.7%); Arabic 2 of 6, English 3 of 4, mixed 0 of 2. The baseline is U.rule_triage: no dialect, no escalation. If a participant's set lets it pass 90%, their cases are all tidy text.</p></aside>
 </section>
 
 <section class="slide" id="who-labels-the-cases" data-lo="LO2">
   <div class="kicker">Whose judgement is in "expected"</div>
-  <h2>The people who know leaks decide the expected record, and the set becomes an asset</h2>
+  <h2>Three hands on every expected record</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Written by</h4><p class="small mb0">The engineer, from real-looking reports, with the criterion each case tests.</p></div>
-    <div class="card c-cyan"><h4>Decided by</h4><p class="small mb0">The field supervisor: is this high? Is it the same leak? The ticket field cannot say.</p></div>
-    <div class="card c-purple"><h4>Owned by</h4><p class="small mb0">The receiving team after hand-over. It is versioned, and it grows with every surprise.</p></div>
+    <div class="card c-teal"><h4>Written by</h4><p class="small mb0 frag">The engineer, from realistic reports, with the criterion each case tests.</p></div>
+    <div class="card c-cyan"><h4>Decided by</h4><p class="small mb0 frag">The field supervisor: is this high? Is it one leak?</p></div>
+    <div class="card c-purple"><h4>Owned by</h4><p class="small mb0 frag">The receiving team. All the cases together, the <dfn>evaluation set</dfn>, grow with every surprise.</p></div>
   </div>
-  <aside class="notes"><p>Yesterday: 67% of tickets say medium. The evaluation set is therefore the first trustworthy label the project has, and its "expected" column is a negotiated fact, not the engineer's guess. Ownership returns on Day 3. Depth on graders, calibration and regression gates is in AE-303.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> the engineer writes. <b>Press 2:</b> the people who know leaks decide. Ask: "You leave after the pilot. Whose is the set then?" <b>Press 3:</b> the receiving team's.</p><p>Yesterday: 67% of tickets say medium. The evaluation set is therefore the first trustworthy label the project has, and its "expected" column is a negotiated fact, not the engineer's guess. The set is versioned like code. Ownership returns on Day 3. Depth on graders, calibration and regression gates is in AE-303.</p></aside>
 </section>
 
 <section class="slide" id="check-which-case" data-lo="LO2">
@@ -242,94 +249,94 @@
   <h2>A measurable criterion names the instrument, the threshold and the data</h2>
   <table class="t small">
     <tr><th>Part</th><th>The question it answers</th><th>AC3, severity</th></tr>
-    <tr><td>Instrument</td><td>How is a result measured?</td><td>Proposed severity against the field supervisor's label</td></tr>
-    <tr><td>Threshold</td><td>Which number passes?</td><td>Recall of high at least 0.95 in each language</td></tr>
-    <tr><td>Data</td><td>Which reports, how many, labelled by whom?</td><td>The 1,200 October reports, labelled by the field supervisor</td></tr>
+    <tr><td>Instrument</td><td>How is a result measured?</td><td class="frag">Proposed severity against the supervisor's label</td></tr>
+    <tr><td>Threshold</td><td>Which number passes?</td><td class="frag">In each language, at least 95 of 100 high reports proposed as high</td></tr>
+    <tr><td>Data</td><td>Which reports, how many, labelled by whom?</td><td class="frag">1,200 October reports, labelled by the field supervisor</td></tr>
   </table>
-  <aside class="notes"><p>Session 2 turned each criterion into cases with an expected record. This session adds the numbers: how many cases must pass, on which reports, before the criterion is met. Ask the room to take "works well in Arabic" and fill in the three parts. Most will find they cannot fill in the data part without asking who labels the reports.</p></aside>
+  <aside class="notes"><p>AC3 says: high for a burst, in dialect as in standard Arabic. Ask the room to fill in the three parts for it before you show them.</p><p><b>Press 1:</b> the instrument. <b>Press 2:</b> the threshold. <b>Press 3:</b> the data.</p><p>Session 2 turned each criterion into cases with an expected record. This session adds the numbers: how many must pass, on which reports, before the criterion is met. Most will find they cannot fill in the data part without knowing who labels the reports.</p></aside>
 </section>
 
 <section class="slide" id="predictive-or-generative" data-lo="LO2">
-  <div class="kicker">The kind of task decides the instrument</div>
-  <h2>A predictive output is compared with a label; a generative one is graded</h2>
+  <div class="kicker">The kind of output decides the instrument</div>
+  <h2>Two kinds of output. How would you check each?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Predictive</h4><p class="small mb0">One value from a fixed list: category, severity, escalate or not. Count agreement with a label.</p></div>
-    <div class="card c-purple"><h4>Generative</h4><p class="small mb0">New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.</p></div>
+    <div class="card c-teal"><h4><dfn>Predictive</dfn></h4><p class="small">One value from a fixed list, such as a severity.</p><p class="small mb0 frag" data-frag="a"><b>Compare it with a label</b> and count how often they agree.</p></div>
+    <div class="card c-purple"><h4><dfn>Generative</dfn></h4><p class="small">New text, such as a one-line reason.</p><p class="small mb0 frag" data-frag="b"><b>Grade it.</b> People use a rubric (what earns each mark), or code checks one property.</p></div>
   </div>
-  <aside class="notes"><p>The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.</p><p>The criterion for a generated line names the graders, the rubric and the agreement needed, for example "at least 45 of 50 lines rated useful by both supervisors, none false". A property check is cheaper where it fits: the line is under 15 words, it copies the district correctly, it never promises a time. Lab 2.3 writes one criterion of each kind.</p></aside>
+  <div class="callout note mt frag" data-frag="c">The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.</div>
+  <aside class="notes"><p>Ask the heading for the left card, then for the right one.</p><p><b>Press 1:</b> compare and count. <b>Press 2:</b> grade. Ask: "Which kind is the record our assistant returns?" <b>Press 3:</b> the answer, and the one output that would be the other kind.</p><p>The criterion for a generated line names the graders, the rubric and the agreement needed, for example "at least 45 of 50 lines rated useful by both supervisors, none false". A property check is cheaper where it fits: the line is under 15 words, it copies the district correctly, it never promises a time. Lab 2.3 writes one criterion of each kind.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall-plainly" data-lo="LO2">
   <div class="kicker">Two numbers, in plain words</div>
-  <h2>Ask two questions about the reports the assistant calls high</h2>
+  <h2>Two questions about the reports that are called high</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">92 of 100</div><div class="lbl">high reports that the assistant proposes as high (recall)</div></div>
-    <div class="stat center"><div class="big">74 of 100</div><div class="lbl">reports proposed as high that really are high (precision)</div></div>
+    <div class="stat center"><div class="big frag" data-frag="a">92 of 100</div><div class="lbl">Of the reports that are high, how many does the assistant propose as high? This is <dfn>recall</dfn></div></div>
+    <div class="stat center"><div class="big frag" data-frag="b">74 of 100</div><div class="lbl">Of the reports it proposes as high, how many really are? This is <dfn>precision</dfn></div></div>
   </div>
-  <p class="small mt">A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.</p>
-  <aside class="notes"><p>You met precision and recall in FN-105. The new skill is saying them to someone who will not learn the words: counts out of 100, and what each kind of error costs in the field. Accuracy is the wrong summary here: three reports in four are not high, so a model can be accurate and still miss many bursts. Figures from Lab 2.3 at a threshold of 0.5.</p></aside>
+  <p class="small mt frag" data-frag="c">A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.</p>
+  <aside class="notes"><p>Read both questions aloud; they count from different groups. Ask for a guess at each.</p><p><b>Press 1:</b> 92. <b>Press 2:</b> 74. Ask: "What does each kind of error cost in the field?" <b>Press 3:</b> the two costs.</p><p>The skill here is to say the two numbers to someone who will not learn the words: counts out of 100, and what each error costs. Accuracy is the wrong summary: three reports in four are not high, so a model can be accurate and still miss many bursts. Depth is in FN-105. Figures from lab 2.3 at a threshold of 0.5.</p></aside>
 </section>
 
 <section class="slide" id="segments-that-miss" data-lo="LO2">
-  <div class="kicker">Lab 2.3 · step 2</div>
-  <h2>Report the overall figure and every segment that misses its target</h2>
+  <div class="kicker">Behind the average</div>
+  <h2>Overall recall is 0.92 and the target is 0.95. Where are the misses?</h2>
   <table class="t small">
     <tr><th>Reports</th><th>High reports</th><th>Recall of high</th><th>Target 0.95</th></tr>
     <tr><td>All</td><td>304</td><td>0.92</td><td>misses</td></tr>
-    <tr><td>Standard Arabic · English</td><td>62 · 60</td><td>0.98 · 0.98</td><td>meets</td></tr>
-    <tr class="hl"><td>Dialect</td><td>152</td><td>0.90</td><td>misses</td></tr>
-    <tr class="hl"><td>Mixed text</td><td>30</td><td>0.80</td><td>misses</td></tr>
-    <tr class="hl"><td>Voice notes, typed up</td><td>25</td><td>0.76</td><td>misses</td></tr>
+    <tr><td>Standard Arabic · English</td><td>62 · 60</td><td class="frag" data-frag="a">0.98 · 0.98</td><td class="frag" data-frag="a">meets</td></tr>
+    <tr><td>Dialect</td><td>152</td><td class="frag" data-frag="b">0.90</td><td class="frag" data-frag="b">misses</td></tr>
+    <tr><td>Mixed text</td><td>30</td><td class="frag" data-frag="b">0.80</td><td class="frag" data-frag="b">misses</td></tr>
+    <tr><td>Voice notes, typed up</td><td>25</td><td class="frag" data-frag="c">0.76</td><td class="frag" data-frag="c">misses</td></tr>
   </table>
-  <aside class="notes"><p>The overall 0.92 sits between segments that differ by more than 0.2. The misses fall on the reports that already wait longest, so an average would hide exactly the harm Day 1 found. Small segments move a lot: with 25 high voice notes, one report more or less changes recall by 0.04. Write the count next to every figure. Phone and WhatsApp text also miss slightly; the lab lists them.</p></aside>
+  <div class="callout tip mt frag" data-frag="d">Report the overall figure and every <dfn>segment</dfn>, or group of reports, that misses its target, with its count.</div>
+  <aside class="notes"><p>Ask for a guess at the recall of each row.</p><p><b>Press 1:</b> the two that meet the target. <b>Press 2:</b> dialect and mixed text. <b>Press 3:</b> voice notes. <b>Press 4:</b> the rule.</p><p>The overall 0.92 sits between segments that differ by more than 0.2. The misses fall on the reports that already wait longest, so an average would hide exactly the harm Day 1 found. Small segments move a lot: with 25 high voice notes, one report more or less changes recall by 0.04. Write the count next to every figure. Phone and WhatsApp text also miss slightly; lab 2.3, task 2, lists them.</p></aside>
 </section>
 
 <section class="slide" id="threshold-trade" data-lo="LO2">
-  <div class="kicker">Lab 2.3 · step 4</div>
-  <h2>Lowering the threshold catches more bursts and flags more reports</h2>
+  <div class="kicker">One model, four settings</div>
+  <h2>Every report gets a score. From which score do we propose high?</h2>
   <table class="t small">
     <tr><th>Threshold</th><th>Worst language recall</th><th>Reports flagged high</th></tr>
-    <tr><td>0.25</td><td>0.967</td><td>48.7%</td></tr>
-    <tr><td>0.35</td><td>0.900</td><td>40.3%</td></tr>
-    <tr><td>0.45</td><td>0.833</td><td>34.4%</td></tr>
-    <tr><td>0.50</td><td>0.800</td><td>31.5%</td></tr>
+    <tr><td>0.25</td><td class="frag" data-frag="a">0.967</td><td class="frag" data-frag="b">48.7%</td></tr>
+    <tr><td>0.35</td><td class="frag" data-frag="a">0.900</td><td class="frag" data-frag="b">40.3%</td></tr>
+    <tr><td>0.45</td><td class="frag" data-frag="a">0.833</td><td class="frag" data-frag="b">34.4%</td></tr>
+    <tr><td>0.50</td><td class="frag" data-frag="a">0.800</td><td class="frag" data-frag="b">31.5%</td></tr>
   </table>
-  <p class="small">The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.</p>
-  <aside class="notes"><p>Each row is the same model with a different cut-off on its score. Read the two limits against the table before the next slide: the director's limit needs 0.25 or lower, the supervisor's needs 0.45 or higher. The two limits were each reasonable when written, by different people, on different days.</p></aside>
+  <p class="small mt frag" data-frag="c">The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.</p>
+  <aside class="notes"><p>Each row is the same model with a different cut-off on its score. Ask: "We lower the threshold from 0.50 to 0.25. What happens to the misses, and what does it cost?"</p><p><b>Press 1:</b> recall rises: we catch more bursts. <b>Press 2:</b> the price: half of all reports are flagged. <b>Press 3:</b> two owners' limits. Ask: "Which row meets both?" Let the room search. No row does: the director's limit needs 0.25 or lower, the supervisor's needs 0.45 or higher. Say so, and move on.</p><p>The two limits were each reasonable when written, by different people, on different days. This is lab 2.3, task 4.</p></aside>
 </section>
 
 <section class="slide" id="jointly-infeasible" data-lo="LO2">
-  <div class="kicker">When no setting meets every limit</div>
-  <h2>Put requirements that cannot all be met to their owners as one decision</h2>
+  <div class="kicker">Two reasonable limits</div>
+  <h2>No threshold meets both limits. Which options are left?</h2>
   <table class="t small">
     <tr><th>Option</th><th>Gives</th><th>Breaks</th><th>Owner</th></tr>
-    <tr><td>Threshold 0.25</td><td>0.967 in every language</td><td>48.7% flagged</td><td>field supervisor</td></tr>
-    <tr><td>Threshold 0.45</td><td>34.4% flagged</td><td>0.833 for mixed text</td><td>director</td></tr>
-    <tr><td>0.45, mixed text and voice notes to the supervisor</td><td>0.962 on the rest; 26.9% flagged</td><td>about 60 more reports a week to read</td><td>field supervisor</td></tr>
+    <tr><td>Threshold 0.25</td><td class="frag" data-frag="a">0.967 in every language</td><td class="frag" data-frag="a">48.7% flagged</td><td class="frag" data-frag="a">field supervisor</td></tr>
+    <tr><td>Threshold 0.45</td><td class="frag" data-frag="a">34.4% flagged</td><td class="frag" data-frag="a">0.833 for mixed text</td><td class="frag" data-frag="a">director</td></tr>
+    <tr class="frag" data-frag="b"><td>0.45, mixed text and voice notes to the supervisor</td><td>0.962 on the rest; 26.9% flagged</td><td>about 60 more reports a week to read</td><td>field supervisor</td></tr>
   </table>
-  <aside class="notes"><p>The engineer's job is to show that the conflict exists, with numbers, and to offer options. Picking 0.35 quietly breaks both limits a little and hides the trade from the people who own it. The third option changes the scope, not the threshold: the same move as AC5, which already sends what the assistant cannot read safely to a person. Recommend one option, and let the owners decide.</p></aside>
+  <div class="callout tip mt frag" data-frag="c">Put requirements that cannot all be met to their owners, as one decision, with the numbers.</div>
+  <aside class="notes"><p>Two options are on screen. Ask: "Whose limit does each one break?"</p><p><b>Press 1:</b> what each gives, what it breaks, and whose limit that is. Somebody will say "take 0.35 and split the difference": it quietly breaks both limits and hides the trade from the people who own it. Ask: "What could you change instead of the threshold?" <b>Press 2:</b> the scope. <b>Press 3:</b> the rule.</p><p>The engineer's job is to show that the conflict exists, with numbers, and to offer options. The third option is the same move as AC5, which already sends what the assistant cannot read safely to a person. Recommend one option, and let the owners decide.</p></aside>
 </section>
 
 <section class="slide" id="agreed-error-allowance" data-lo="LO2">
-  <div class="kicker">Expectations and an allowance</div>
-  <h2>Replace "it must never miss a burst" with an agreed error allowance</h2>
+  <div class="kicker">An expectation</div>
+  <h2>The director says: "It must never miss a burst"</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>The expectation</h4><p class="small mb0">"It must never miss a burst." No threshold gives that, and no agent does either.</p></div>
-    <div class="card c-teal"><h4>The allowance</h4><p class="small mb0">At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day.</p></div>
+    <div class="card c-coral frag"><h4>What you cannot promise</h4><p class="small mb0">Never. No threshold gives that, and no agent does either.</p></div>
+    <div class="card c-teal frag"><h4>An agreed <dfn>error allowance</dfn></h4><p class="small mb0">How many misses, and what catches them: at most 1 high report in 20, and the supervisor reviews the medium queue twice a day.</p></div>
   </div>
-  <p class="small mt">At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.</p>
-  <aside class="notes"><p>Agree the allowance before the pilot, in writing, with the person whose expectation it replaces. It needs two parts: a rate the evidence supports, and the control that catches what slips through. Compare it with today: Day 1 showed that agents mark two tickets in three "medium", so today's process misses more bursts than the assistant would. Saying so is part of the conversation.</p></aside>
+  <p class="small mt frag">At 0.45, October gives 15 missed of 304: 4.9%, inside the allowance.</p>
+  <aside class="notes"><p>Ask: "What can you truthfully promise her? Give her one number." Let one participant play the director and another answer.</p><p><b>Press 1:</b> what nobody can promise. <b>Press 2:</b> what you offer instead. <b>Press 3:</b> whether the evidence supports it.</p><p>Agree the allowance before the pilot, in writing, with the person whose expectation it replaces. It needs two parts: a rate the evidence supports, and the control that catches what slips through. Compare it with today: Day 1 showed that agents mark two tickets in three "medium", so today's process misses more bursts than the assistant would. Saying so is part of the conversation.</p></aside>
 </section>
 
 <section class="slide" id="results-for-the-director" data-lo="LO2 LO5">
-  <div class="kicker">Lab 2.3 · step 3</div>
-  <h2>Say the result in the director's words, with counts she can repeat</h2>
-  <div class="callout note"><b>For the director.</b> "Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."</div>
-  <ul class="bullets small mt">
-    <li>No "precision", "recall" or "F1".</li>
-    <li>Where it fails, not only how often.</li>
-  </ul>
-  <aside class="notes"><p>Day 3 Session 3 builds the one-page update on this. Two failure modes to avoid: an average that hides the dialect segment, and a percentage with no base. "92 of 100" can be checked against the results table; "92%" of what cannot.</p></aside>
+  <div class="kicker">The same result, for another reader</div>
+  <h2>"Recall of high 0.92, precision 0.74." Now say it to the director</h2>
+  <div class="callout note frag" data-frag="a"><b>For the director.</b> "Of every 100 reports the supervisor calls high, the assistant proposes 92 as high. It misses most in dialect, mixed text and voice notes. Of every 100 it proposes as high, 74 really are."</div>
+  <p class="small mt frag" data-frag="b">Counts she can repeat, none of your terms, and where it fails.</p>
+  <aside class="notes"><p>Ask two people to say it aloud, in two sentences, without either technical word.</p><p><b>Press 1:</b> one good version. <b>Press 2:</b> what makes it good.</p><p>Day 3 Session 3 builds the one-page update on this. Two failure modes to avoid: an average that hides the dialect segment, and a percentage with no base. "92 of 100" can be checked against the results table; "92%" leaves the reader wondering of what. This is lab 2.3, task 3.</p></aside>
 </section>
 
 <section class="slide" id="check-segment-report" data-lo="LO2">
@@ -357,24 +364,26 @@
 
 <section class="slide" id="riskiest-first" data-lo="LO3">
   <div class="kicker">What to build first</div>
-  <h2>Build first whatever answers the question that could stop the project</h2>
+  <h2>Three assumptions in the specification. How would you test each, cheaply?</h2>
   <table class="t small">
     <tr><th>The specification assumes</th><th>If false</th><th>Cheapest test</th></tr>
-    <tr class="hl"><td>A model reads severity from dialect and typed-up voice notes</td><td>Wrong proposals on the reports that wait longest</td><td>A thin prototype on a few such reports</td></tr>
-    <tr><td>The work-order system can show a proposal beside the form</td><td>Months of vendor work</td><td>A question to the applications team</td></tr>
-    <tr><td>Agents confirm a proposal in a few seconds</td><td>No time saved</td><td>A role-played session</td></tr>
+    <tr><td>The form can show a proposal</td><td>Months of vendor work</td><td class="frag" data-frag="a">A question to the applications team</td></tr>
+    <tr><td>Agents confirm a proposal in a few seconds</td><td>No time saved</td><td class="frag" data-frag="a">A role-played session</td></tr>
+    <tr><td>A model reads severity from dialect voice notes</td><td>Wrong where reports wait longest</td><td class="frag" data-frag="b">A <dfn>thin prototype</dfn>: one path, built to answer one question</td></tr>
   </table>
-  <aside class="notes"><p>A fourth row: the model returns a valid record. If false, the answer becomes an escalation by design, already handled in code.</p><p><b>Not every assumption needs a build.</b> Prototype the one that only a build can test.</p><p>The same ranking as Day 1, applied to the specification instead of the memo: damage if false, times how little is known. The second row is riskier in money but is settled by a conversation, so it is not what the prototype is for.</p></aside>
+  <div class="callout tip mt frag" data-frag="c">Build first whatever answers the question that could stop the project.</div>
+  <aside class="notes"><p>Ask the heading, one row at a time.</p><p><b>Press 1:</b> the first two need no code. <b>Press 2:</b> the third does. <b>Press 3:</b> the rule.</p><p><b>Not every assumption needs a build.</b> Prototype the one that only a build can test. A fourth row: the model returns a valid record. If false, the answer becomes an escalation by design, already handled in code.</p><p>The same ranking as Day 1, applied to the specification instead of the memo: damage if false, times how little is known. The first row is riskier in money but is settled by a conversation, so it is not what the prototype is for.</p></aside>
 </section>
 
 <section class="slide" id="refuting-result-first" data-lo="LO3">
-  <div class="kicker">Before you run anything</div>
-  <h2>Write the result that would refute the assumption before you see any result</h2>
+  <div class="kicker">Pass or fail</div>
+  <h2>When do you decide which result is good enough?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Written before the run</h4><p class="small mb0">"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."</p></div>
-    <div class="card c-coral"><h4>Decided after the run</h4><p class="small mb0">"Two out of three is promising for a first version." Every result looks acceptable once you have it.</p></div>
+    <div class="card c-coral frag"><h4>Decided after the run</h4><p class="small mb0">"Most of it worked. Promising." Every result looks acceptable once you have it.</p></div>
+    <div class="card c-teal frag"><h4>Written before the run</h4><p class="small mb0">"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."</p></div>
   </div>
-  <aside class="notes"><p><b>A prototype is an experiment.</b> It has a question, a prediction and a result you report as it was.</p><p>The lab asks for three things before any code runs: the assumption, the test and the refuting result. In the capstone the panel will ask what would have made the participant stop. An answer invented afterwards is easy to hear.</p></aside>
+  <div class="callout tip mt frag">Write the result that would refute the assumption before you see any result.</div>
+  <aside class="notes"><p>Ask the heading and let the room describe what their own teams do.</p><p><b>Press 1:</b> what happens when you decide afterwards. <b>Press 2:</b> what the reference wrote beforehand. <b>Press 3:</b> the rule.</p><p><b>A prototype is an experiment.</b> It has a question, a prediction and a result you report as it was.</p><p>The lab wants three things before any code runs: the assumption, the test and the refuting result. In the capstone the panel will want to know what would have made the participant stop. An answer invented afterwards is easy to hear.</p></aside>
 </section>
 
 <section class="slide" id="thin-is-one-path" data-lo="LO3">
@@ -391,21 +400,21 @@
     <div class="arrow">→</div>
     <div class="step c-green"><b>Record</b>five fields</div>
   </div>
-  <div class="callout warn mt"><b>Left out on purpose:</b> a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.</div>
-  <aside class="notes"><p>The supplied prototype, labs/prototype/triage.py, is about sixty lines. A demonstration that looks finished is the most dangerous output of this session: a director who has seen a working screen hears "it exists". Thin, ugly and honest is the goal.</p></aside>
+  <div class="callout warn mt frag"><b>Left out on purpose:</b> a screen, a database, the link to the work-order system, logins, logging. None answers today's question.</div>
+  <aside class="notes"><p>Walk the path from left to right. Ask: "Your team would normally add several things to this. Name three."</p><p><b>Press 1:</b> the list of what is missing, and why. You would be asked to keep each one.</p><p>The supplied prototype, labs/prototype/triage.py, is about sixty lines. A demonstration that looks finished is the most dangerous output of this session: a director who has seen a working screen hears "it exists". Thin, ugly and honest is the goal.</p></aside>
 </section>
 
 <section class="slide" id="brief-the-agent" data-lo="LO3">
-  <div class="kicker">AI-full</div>
+  <div class="kicker">Working with the agent</div>
   <h2>The brief is a specification for the coding agent: read, build, leave out, stop</h2>
   <div class="prompt" data-tool="Coding agent">
     <span class="seg c-teal">Read SPEC.md, sections 6 and 8, and cases_three.jsonl.</span>
-    <span class="seg c-cyan">Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -&gt; dict.</span>
-    <span class="seg c-coral">Out of scope: any screen, any database, any dependency outside the standard library.</span>
-    <span class="seg c-purple">Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.</span>
+    <span class="seg c-cyan frag">Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -&gt; dict.</span>
+    <span class="seg c-coral frag">Out of scope: any screen, any database, any dependency outside the standard library.</span>
+    <span class="seg c-purple frag">Done when it returns a valid record for each of the three cases. Stop there. Do not tune the instructions to make them pass.</span>
   </div>
   <div class="legend"><span class="c-teal">Read</span><span class="c-cyan">Build</span><span class="c-coral">Leave out</span><span class="c-purple">Stop</span></div>
-  <aside class="notes"><p>AE-204 covers writing the acceptance tests first, keeping them out of the agent's reach and reviewing an agent's work by risk; this slide only applies it. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void. Participants must be able to explain every line; the panel may ask.</p></aside>
+  <aside class="notes"><p>The first part, what to read, is on screen. Ask for the other three in the room's own words before you show them.</p><p><b>Press 1:</b> build. <b>Press 2:</b> leave out. <b>Press 3:</b> stop.</p><p>The last sentence matters: an agent told to make three cases pass will make three cases pass, and the experiment is void.</p><p>This is the AI-full lab. Any coding agent serves: an open one such as OpenCode or goose with a free hosted model, or a commercial one the participant's data rules allow. Participants must be able to explain every line; the panel may want to hear it. Depth on keeping acceptance tests out of the agent's reach and reviewing its work by risk is in AE-204.</p></aside>
 </section>
 
 <section class="slide" id="code-for-never" data-lo="LO3">
@@ -421,43 +430,45 @@ def triage(report, open_tickets, model):
     payload = {"id": report["id"], "report": mask(text), ...}
     reply = model([...])
     ...  # an answer that cannot be read also becomes an escalation</code></pre>
-  <aside class="notes"><p>Abridged from the supplied prototype. Two rules live in code: danger words escalate without a model call (criterion AC5), and an unreadable answer becomes an escalation (AC8). A word list is crude and will miss phrasings; that is a known limit to write down, and it is still the same every time, which a model's reading is not.</p></aside>
+  <div class="callout warn mt frag">A word list misses phrasings. It is also the same every time, which a model is not.</div>
+  <aside class="notes"><p>Walk the code to the first return. Ask: "What is the weakness of this rule, and why keep it?"</p><p><b>Press 1:</b> both halves of the answer.</p><p>Abridged from the supplied prototype. Two rules live in code: danger words escalate without a model call (criterion AC5), and an unreadable answer becomes an escalation (AC8). The phrasings the list misses are a known limit to write down.</p></aside>
 </section>
 
 <section class="slide" id="three-cases-result" data-lo="LO3">
   <div class="kicker">The run</div>
-  <h2>Two of three cases pass, and the one that fails is the one the assumption was about</h2>
+  <h2>Three cases, one run. Which of them pass?</h2>
   <table class="t small">
     <tr><th>Case</th><th>The report</th><th>Result</th><th>Missed</th></tr>
-    <tr><td>P1</td><td>Standard Arabic, app form, a short address</td><td>pass</td><td></td></tr>
-    <tr class="hl"><td>P2</td><td>Dialect voice note of a burst, a landmark</td><td><b>FAIL</b></td><td>category, severity: proposed medium</td></tr>
-    <tr><td>P3</td><td>English, a leak that already has a ticket</td><td>pass</td><td></td></tr>
+    <tr><td>P1</td><td>Standard Arabic, app form, a short address</td><td class="frag" data-frag="a">pass</td><td class="frag" data-frag="a">nothing</td></tr>
+    <tr><td>P2</td><td>Dialect voice note of a burst, a landmark</td><td class="frag" data-frag="b"><b>FAIL</b></td><td class="frag" data-frag="b">category, severity: proposed medium</td></tr>
+    <tr><td>P3</td><td>English, a leak that already has a ticket</td><td class="frag" data-frag="a">pass</td><td class="frag" data-frag="a">nothing</td></tr>
   </table>
-  <div class="callout warn mt"><b>Not "67% accuracy".</b> Three cases are not a rate. The finding is which case failed.</div>
-  <aside class="notes"><p>This is the scripted stand-in's run, the same for everybody without a key. With a free hosted model results differ from person to person and day to day: have two or three participants read theirs aloud, and treat the differences as the lesson. The supplied cases are in labs/prototype/cases_three.jsonl.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>Not "67% accuracy".</b> Three cases are not a rate. The finding is which case failed.</div>
+  <aside class="notes"><p>Ask for a vote on each case.</p><p><b>Press 1:</b> P1 and P3 pass. <b>Press 2:</b> P2 fails. Ask: "How do you report this in one sentence?" <b>Press 3:</b> how not to. The case that failed is the one the assumption was about.</p><p>This is the scripted stand-in's run, the same for everybody without a key. With a free hosted model results differ from person to person and day to day: have two or three participants read theirs aloud, and treat the differences as the lesson. The supplied cases are in labs/prototype/cases_three.jsonl.</p></aside>
 </section>
 
 <section class="slide" id="session-with-a-user" data-lo="LO3">
   <div class="kicker">A person in front of the proposals</div>
   <h2>Watch what the user does with each proposal, not what she says about the idea</h2>
   <div class="trace s">
-    <div class="ev result"><b>P1</b>Confirmed the proposal in a few seconds, without checking the category.</div>
-    <div class="ev error"><b>P2</b>Changed medium to high at once. "The street is flooded. That is never medium."</div>
-    <div class="ev final"><b>P3</b>Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."</div>
-    <div class="ev user"><b>after</b>Asked what she should do when the assistant does not answer during a call.</div>
+    <div class="ev result frag"><b>P1</b>Confirmed in a few seconds, without checking the category.</div>
+    <div class="ev error frag"><b>P2</b>Changed medium to high at once. "The street is flooded. That is never medium."</div>
+    <div class="ev final frag"><b>P3</b>Accepted the link to T-3107. "This is what I cannot see today."</div>
+    <div class="ev user frag"><b>after</b>Asked what to do when the assistant does not answer during a call.</div>
   </div>
-  <aside class="notes"><p><b>Two findings no case would give you.</b> She trusts a proposal she does not check, and the specification must answer her last question.</p><p>These are the scripted stand-in's notes (U.session_notes), built from the outputs. In the lab, pairs role-play the session: one plays the agent from labs/prototype/persona_agent.md, the other shows the three proposals and writes one line per proposal: what she did, how fast, what she asked. The card tells the partner to confirm one tidy proposal without reading it, so most pairs reproduce P1. The capstone uses the same card for option A. P1 is the uncomfortable one: a confirmation without a look means a wrong proposal on an easy-looking report would go through.</p></aside>
+  <aside class="notes"><p>The agent now sees the three proposals, one at a time. Ask: "P1 was right. What do you expect her to do with it?"</p><p><b>Press 1:</b> she confirms without looking. <b>Press 2:</b> she corrects P2. <b>Press 3:</b> she welcomes the link. <b>Press 4:</b> her own question.</p><p><b>Two findings no case would give you.</b> She trusts a proposal she does not check, and the specification must answer her last question. P1 is the uncomfortable one: a confirmation without a look means a wrong proposal on an easy-looking report would go through.</p><p>These are the scripted stand-in's notes (U.session_notes), built from the outputs. In the lab, pairs role-play the session: one plays the agent from labs/prototype/persona_agent.md, the other shows the three proposals and writes one line per proposal: what she did, how fast, what she wanted to know. The card tells the partner to confirm one tidy proposal without reading it, so most pairs reproduce P1. The capstone uses the same card for option A.</p></aside>
 </section>
 
 <section class="slide" id="go-change-stop" data-lo="LO3">
   <div class="kicker">What you report</div>
   <h2>A prototype ends in one of three words, with its evidence</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-green"><h4>Go</h4><p class="small mb0">The assumption held. Test it wider before anyone calls it proven.</p></div>
+    <div class="card c-green"><h4>Go</h4><p class="small mb0">The assumption held. Test it wider.</p></div>
     <div class="card c-amber"><h4>Change</h4><p class="small mb0">It held in part. Say what changes and what you test next.</p></div>
-    <div class="card c-coral"><h4>Stop</h4><p class="small mb0">It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.</p></div>
+    <div class="card c-coral"><h4>Stop</h4><p class="small mb0">It failed in a way a change cannot repair. A cheap result.</p></div>
   </div>
-  <aside class="notes"><p><b>Here: change.</b> Add dialect phrases for flooding to the instructions and the escalation rule, then run thirty dialect and voice-note cases labelled by the field supervisor.</p><p>The lab's check depends on the participant's own run: with all three passing, go or change is defensible; with P2 failing, change; with two or more failing, change or stop. Three cases can show that something does not work; they cannot show that it does. Participants commit the prototype and the finding at the end: the time stamp is part of the assessment.</p></aside>
+  <div class="callout note mt frag"><b>Here: change.</b> Add dialect phrases for flooding, then run thirty new dialect and voice-note cases.</div>
+  <aside class="notes"><p>Read the three definitions. Ask: "P1 and P3 passed, P2 failed. Which word do you report, and what do you do next?"</p><p><b>Press 1:</b> the reference finding.</p><p>The phrases go into the instructions and the escalation rule; the field supervisor labels the thirty cases. The lab's check depends on the participant's own run: with all three passing, go or change is defensible; with P2 failing, change; with two or more failing, change or stop. Three cases can show that something does not work; they cannot show that it does. Participants commit the prototype and the finding at the end: the time stamp is part of the assessment.</p></aside>
 </section>
 
 <section class="slide" id="check-first-prototype" data-lo="LO3">
@@ -485,16 +496,16 @@ def triage(report, open_tickets, model):
   <div class="kicker">Day 2 recap</div>
   <h2>A document to build from, and one honest experiment</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The specification</h4><p class="small mb0">Problem, users including the affected, non-goals, constraints with limits, open questions with owners.</p></div>
-    <div class="card c-cyan"><h4>Cases and results</h4><p class="small mb0">Criteria as cases a baseline fails; results for every segment; a conflict put to its owners.</p></div>
-    <div class="card c-coral"><h4>The finding</h4><p class="small mb0">Change: the dialect voice note of a burst was read as medium. Reported as it was.</p></div>
+    <div class="card c-teal frag"><h4>The specification</h4><p class="small mb0">Users including the affected, non-goals, limits, open questions with owners.</p></div>
+    <div class="card c-cyan frag"><h4>Cases and results</h4><p class="small mb0">Criteria as cases a baseline fails; results for every segment.</p></div>
+    <div class="card c-coral frag"><h4>The finding</h4><p class="small mb0">Change: a dialect voice note of a burst was read as medium.</p></div>
   </div>
-  <aside class="notes"><p>Ask: what do you know tonight that the director does not? That the idea works on tidy text and fails on the reports it matters for most, and what the next test is. Tomorrow that becomes a decision, a number and a page.</p></aside>
+  <aside class="notes"><p>Ask, before any press: "What do you know tonight that the director does not?" Collect two or three answers: the idea works on tidy text, fails on the reports it matters for most, and has a next test.</p><p><b>Press 1 to 3:</b> the document, the cases, the finding. Tomorrow they become a decision, a number and a page.</p></aside>
 </section>
 
 <section class="slide dark" id="tomorrow-decide" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Decide, communicate and hand over</h2>
-  <p class="lead">You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.</p>
+  <p class="lead">Which decisions need care, what the assistant is worth, one page for the director, and what the new owners need. You end by choosing your capstone.</p>
   <aside class="notes"><p>To prepare: think about which engagement you want for the capstone: the assistant taken further, one of two supplied briefs at the same utility (labs/capstone), or a case of your own with synthetic data, to be approved tomorrow. Day 3 labs start from the supplied evidence pack, not from today's results.</p></aside>
 </section>
