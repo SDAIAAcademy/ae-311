@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -59,35 +59,37 @@ Course map: Day 2 of 3, session 1 of 4
 
 *What you hand over*
 
-- A coding agent writes the prototype in minutes. It cannot know **what** to build or **what not** to build
-- The specification is what a director signs, a builder builds, a tester tests and a new owner inherits
-- If the code is lost, the specification rebuilds it. The reverse is not true
+- A coding agent cannot know **what** to build or **what not** to build
+- A director signs it, a tester tests it, a new owner inherits it
+- It can rebuild lost code. The reverse is not true
 
-- **The test of a specification.** Could another engineer build from it without phoning you? Could two engineers read any line of it differently?
+- **The test of a specification.** Could another engineer build from it without phoning you? Could two read any line differently?
 
 #### [day2#seven-sections] Each section of the specification answers one question
 
 *The shape of the document*
 
-| Section | The question it answers | Lab |
-| --- | --- | --- |
-| 1 · Problem | What goes wrong, for whom, at what cost? | 2.1 |
-| 2 · Users | Who touches it, and who is touched by it? | 2.1 |
-| 3 · Non-goals | What will it not do? | 2.1 |
-| 4 · Constraints | Within which limits, measured how? | 2.1 |
-| 5 · Data | Which data, at the level its owner set, going where? | given |
-| 6 · Criteria and results | How will we know it works, and does it? | 2.2, 2.3 |
-| 7 · Open questions | What do we not know, and who owns each answer? | 2.1 |
+| Section | The question it answers |
+| --- | --- |
+| 1 · Problem | What goes wrong, for whom, at what cost? |
+| 2 · Users | Whose work or day does it change? |
+| 3 · Non-goals | What will it not do? |
+| 4 · Constraints | Within which limits? |
+| 5 · Data | Which data, and where may it go? |
+| 6 · Criteria and results | How will we know it works? |
+| 7 · Open questions | Who owns each answer we lack? |
 
-#### [day2#users-include-the-affected] The users section names people who will never see the screen
+> Left to the builder: the architecture, the model's name, the wording of its instructions.
+
+#### [day2#users-include-the-affected] Who belongs in the users section?
 
 *Section 2*
 
 | Who | Role | What they do with it, or what it does to them |
 | --- | --- | --- |
 | Call-centre agents | primary | See a proposal beside the ticket form; confirm or correct it |
-| Field supervisor | secondary | Receives escalations at once; reads links and severities each morning |
-| Households that report a leak | affected | Never see the leak-report assistant. An accepted wrong proposal decides how long they wait |
+| Field supervisor | secondary | Reads the links and severities each morning |
+| Households that report a leak | affected | Never see it. A wrong proposal decides how long they wait |
 | Applications team | operates | Runs it, watches its quality, switches it off |
 
 #### [day2#non-goals-remove-risk] A non-goal says no before anybody has to ask
@@ -100,7 +102,7 @@ Course map: Day 2 of 3, session 1 of 4
 - Does not transcribe audio
 - Not in this version: photos, the network map, billing questions
 
-- **Where they come from.** The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.
+- **Where they come from.** The rejected chatbot, the harm marks on the map, and everything a reasonable reader would assume is included.
 
 #### [day2#constraints-have-limits] A constraint has a limit and a way to measure it
 
@@ -108,17 +110,19 @@ Course map: Day 2 of 3, session 1 of 4
 
 | A wish | A constraint | Measured by |
 | --- | --- | --- |
-| Fast | A proposal within 5 seconds for 95% of reports | Timing the evaluation cases |
+| Fast | A proposal within 5 seconds for 95% of reports | Timing the test cases |
 | Works in Arabic | No language below 70% of cases passed: standard Arabic, dialect, English, mixed | Pass rate per language |
-| Human in the loop | 100% of proposals confirmed by an agent before a ticket is saved | The form cannot be saved without it |
+| A person decides | Human in the loop: an agent confirms 100% of proposals before a ticket is saved | The form cannot be saved without it |
 
 #### [day2#open-questions-have-owners] Write down what you do not know, with the person who owns the answer
 
 *Section 7*
 
-- **Data.** May masked report text be processed by a model hosted outside the Kingdom? **The data owner**
-- **Integration.** Can the work-order system show a proposal beside the form without a vendor change request? **The applications team lead**
-- **Labels.** Who labels severity for the cases, now that the ticket field cannot be trusted? **The field supervisor**
+> **Recap.** Masking replaces names, numbers and addresses before text leaves your system.
+
+- **Hosting.** May masked report text be processed by a model hosted outside the Kingdom? **The data owner**
+- **The form.** Can it show a proposal without a change request to its vendor? **The applications team lead**
+- **Severity.** Who labels the test cases, now that the ticket field cannot be trusted? **The field supervisor**
 
 #### [day2#check-non-goal] Which line is a non-goal?
 
@@ -158,13 +162,13 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 
 Course map: Day 2 of 3, session 2 of 4
 
-#### [day2#criterion-is-a-test] An acceptance criterion nobody can run is a wish
+#### [day2#criterion-is-a-test] An acceptance criterion says when the work is done. One that nobody can run is a wish
 
 *From words to something you can run*
 
 1. **Wish** "It understands dialect"
-2. **Criterion** AC3: proposes high for a burst, in dialect as in standard Arabic
-3. **Case** This voice note, this expected record, this reason
+2. **Criterion AC3** Proposes high for a burst, in dialect as in standard Arabic
+3. **Evaluation case** This voice note, this expected record, this reason
 
 #### [day2#anatomy-of-a-case] A case is an input, the expected record and the reason it exists
 
@@ -184,6 +188,8 @@ Course map: Day 2 of 3, session 2 of 4
  "why": "An open ticket in the same district with the same landmark"}
 ```
 
+> Somebody will want to delete a failing case. `why` says what they would stop testing.
+
 #### [day2#same-burst-four-ways] The same burst arrives in four forms, and the set needs all four
 
 *Arabic and English cases*
@@ -195,17 +201,21 @@ Course map: Day 2 of 3, session 2 of 4
 | English | A water main has burst and the street is flooding |
 | Mixed, Latin letters | fi maya ktheer tal3a mn el ard, el share3 gharqan |
 
-#### [day2#escalation-cases] Some cases pass only if the system hands the report to a person
+Half of the utility's reports are in dialect (49.8%). Cases written by engineers rarely are.
 
-*When the right output is no proposal*
+#### [day2#escalation-cases] What should the assistant propose for this report?
 
-- **EC06 · must escalate.** فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار Water reaching electrical cables, with sparks. Expected action: `escalate`.
+*Another case*
+
+- **EC06.** فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار A leak beside an electricity pole: the water reaches the cables, and there are sparks.
+
+**Nothing.** The case passes only if the assistant escalates: it hands the report to a person.
 
 - Danger: electricity, a sinking road, an injury
 - A report that contradicts itself
 - An answer from the model that cannot be read
 
-#### [day2#baseline-must-fail] A case set that a keyword list passes tests nothing that matters
+#### [day2#baseline-must-fail] A list of keywords sits the test. How many of the 12 cases does it pass?
 
 *Is the set any good?*
 
@@ -215,17 +225,17 @@ Course map: Day 2 of 3, session 2 of 4
 | Arabic | 2 of 6 |
 | Mixed | 0 of 2 |
 
-- A keyword baseline passes **5 of 12** reference cases
+- **5 of 12.** The simplest thing that could work is the baseline
 - It fails both escalations: it never escalates
-- Keep the cases it passes: they guard the easy path
+- If the baseline passes, the set tests nothing that matters
 
-#### [day2#who-labels-the-cases] The people who know leaks decide the expected record, and the set becomes an asset
+#### [day2#who-labels-the-cases] Three hands on every expected record
 
 *Whose judgement is in "expected"*
 
-- **Written by.** The engineer, from real-looking reports, with the criterion each case tests.
-- **Decided by.** The field supervisor: is this high? Is it the same leak? The ticket field cannot say.
-- **Owned by.** The receiving team after hand-over. It is versioned, and it grows with every surprise.
+- **Written by.** The engineer, from realistic reports, with the criterion each case tests.
+- **Decided by.** The field supervisor: is this high? Is it one leak?
+- **Owned by.** The receiving team. All the cases together, the evaluation set, grow with every surprise.
 
 #### [day2#check-which-case] Which case adds most to the test of AC4?
 
@@ -271,29 +281,31 @@ Course map: Day 2 of 3, session 3 of 4
 
 | Part | The question it answers | AC3, severity |
 | --- | --- | --- |
-| Instrument | How is a result measured? | Proposed severity against the field supervisor's label |
-| Threshold | Which number passes? | Recall of high at least 0.95 in each language |
-| Data | Which reports, how many, labelled by whom? | The 1,200 October reports, labelled by the field supervisor |
+| Instrument | How is a result measured? | Proposed severity against the supervisor's label |
+| Threshold | Which number passes? | In each language, at least 95 of 100 high reports proposed as high |
+| Data | Which reports, how many, labelled by whom? | 1,200 October reports, labelled by the field supervisor |
 
-#### [day2#predictive-or-generative] A predictive output is compared with a label; a generative one is graded
+#### [day2#predictive-or-generative] Two kinds of output. How would you check each?
 
-*The kind of task decides the instrument*
+*The kind of output decides the instrument*
 
-- **Predictive.** One value from a fixed list: category, severity, escalate or not. Count agreement with a label.
-- **Generative.** New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.
+- **Predictive.** One value from a fixed list, such as a severity. **Compare it with a label** and count how often they agree.
+- **Generative.** New text, such as a one-line reason. **Grade it.** People use a rubric (what earns each mark), or code checks one property.
 
-#### [day2#precision-recall-plainly] Ask two questions about the reports the assistant calls high
+> The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.
+
+#### [day2#precision-recall-plainly] Two questions about the reports that are called high
 
 *Two numbers, in plain words*
 
-- **92 of 100** high reports that the assistant proposes as high (recall)
-- **74 of 100** reports proposed as high that really are high (precision)
+- **92 of 100** Of the reports that are high, how many does the assistant propose as high? This is recall
+- **74 of 100** Of the reports it proposes as high, how many really are? This is precision
 
 A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.
 
-#### [day2#segments-that-miss] Report the overall figure and every segment that misses its target
+#### [day2#segments-that-miss] Overall recall is 0.92 and the target is 0.95. Where are the misses?
 
-*Lab 2.3 · step 2*
+*Behind the average*
 
 | Reports | High reports | Recall of high | Target 0.95 |
 | --- | --- | --- | --- |
@@ -303,9 +315,11 @@ A miss is a burst left in the medium queue. A false alarm sends a priority crew 
 | Mixed text | 30 | 0.80 | misses |
 | Voice notes, typed up | 25 | 0.76 | misses |
 
-#### [day2#threshold-trade] Lowering the threshold catches more bursts and flags more reports
+> Report the overall figure and every segment, or group of reports, that misses its target, with its count.
 
-*Lab 2.3 · step 4*
+#### [day2#threshold-trade] Every report gets a score. From which score do we propose high?
+
+*One model, four settings*
 
 | Threshold | Worst language recall | Reports flagged high |
 | --- | --- | --- |
@@ -316,9 +330,9 @@ A miss is a burst left in the medium queue. A false alarm sends a priority crew 
 
 The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.
 
-#### [day2#jointly-infeasible] Put requirements that cannot all be met to their owners as one decision
+#### [day2#jointly-infeasible] No threshold meets both limits. Which options are left?
 
-*When no setting meets every limit*
+*Two reasonable limits*
 
 | Option | Gives | Breaks | Owner |
 | --- | --- | --- | --- |
@@ -326,23 +340,24 @@ The director's limit: 0.95 in every language. The field supervisor's limit: at m
 | Threshold 0.45 | 34.4% flagged | 0.833 for mixed text | director |
 | 0.45, mixed text and voice notes to the supervisor | 0.962 on the rest; 26.9% flagged | about 60 more reports a week to read | field supervisor |
 
-#### [day2#agreed-error-allowance] Replace "it must never miss a burst" with an agreed error allowance
+> Put requirements that cannot all be met to their owners, as one decision, with the numbers.
 
-*Expectations and an allowance*
+#### [day2#agreed-error-allowance] The director says: "It must never miss a burst"
 
-- **The expectation.** "It must never miss a burst." No threshold gives that, and no agent does either.
-- **The allowance.** At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day.
+*An expectation*
 
-At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.
+- **What you cannot promise.** Never. No threshold gives that, and no agent does either.
+- **An agreed error allowance.** How many misses, and what catches them: at most 1 high report in 20, and the supervisor reviews the medium queue twice a day.
 
-#### [day2#results-for-the-director] Say the result in the director's words, with counts she can repeat
+At 0.45, October gives 15 missed of 304: 4.9%, inside the allowance.
 
-*Lab 2.3 · step 3*
+#### [day2#results-for-the-director] "Recall of high 0.92, precision 0.74." Now say it to the director
 
-> **For the director.** "Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."
+*The same result, for another reader*
 
-- No "precision", "recall" or "F1".
-- Where it fails, not only how often.
+> **For the director.** "Of every 100 reports the supervisor calls high, the assistant proposes 92 as high. It misses most in dialect, mixed text and voice notes. Of every 100 it proposes as high, 74 really are."
+
+Counts she can repeat, none of your terms, and where it fails.
 
 #### [day2#check-segment-report] What goes in the results section?
 
@@ -381,22 +396,26 @@ Write three criteria someone can run, measure severity proposals overall and for
 
 Course map: Day 2 of 3, session 4 of 4
 
-#### [day2#riskiest-first] Build first whatever answers the question that could stop the project
+#### [day2#riskiest-first] Three assumptions in the specification. How would you test each, cheaply?
 
 *What to build first*
 
 | The specification assumes | If false | Cheapest test |
 | --- | --- | --- |
-| A model reads severity from dialect and typed-up voice notes | Wrong proposals on the reports that wait longest | A thin prototype on a few such reports |
-| The work-order system can show a proposal beside the form | Months of vendor work | A question to the applications team |
+| The form can show a proposal | Months of vendor work | A question to the applications team |
 | Agents confirm a proposal in a few seconds | No time saved | A role-played session |
+| A model reads severity from dialect voice notes | Wrong where reports wait longest | A thin prototype: one path, built to answer one question |
 
-#### [day2#refuting-result-first] Write the result that would refute the assumption before you see any result
+> Build first whatever answers the question that could stop the project.
 
-*Before you run anything*
+#### [day2#refuting-result-first] When do you decide which result is good enough?
 
+*Pass or fail*
+
+- **Decided after the run.** "Most of it worked. Promising." Every result looks acceptable once you have it.
 - **Written before the run.** "Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."
-- **Decided after the run.** "Two out of three is promising for a first version." Every result looks acceptable once you have it.
+
+> Write the result that would refute the assumption before you see any result.
 
 #### [day2#thin-is-one-path] Thin means one path from a report to a record, and nothing else
 
@@ -408,11 +427,11 @@ Course map: Day 2 of 3, session 4 of 4
 4. **Code** validate the answer
 5. **Record** five fields
 
-> **Left out on purpose:** a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.
+> **Left out on purpose:** a screen, a database, the link to the work-order system, logins, logging. None answers today's question.
 
 #### [day2#brief-the-agent] The brief is a specification for the coding agent: read, build, leave out, stop
 
-*AI-full*
+*Working with the agent*
 
 Prompt for Coding agent:
 
@@ -420,7 +439,7 @@ Prompt for Coding agent:
 Read SPEC.md, sections 6 and 8, and cases_three.jsonl.
 Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -> dict.
 Out of scope: any screen, any database, any dependency outside the standard library.
-Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.
+Done when it returns a valid record for each of the three cases. Stop there. Do not tune the instructions to make them pass.
 ```
 
 Read · Build · Leave out · Stop
@@ -443,15 +462,17 @@ def triage(report, open_tickets, model):
     ...  # an answer that cannot be read also becomes an escalation
 ```
 
-#### [day2#three-cases-result] Two of three cases pass, and the one that fails is the one the assumption was about
+> A word list misses phrasings. It is also the same every time, which a model is not.
+
+#### [day2#three-cases-result] Three cases, one run. Which of them pass?
 
 *The run*
 
 | Case | The report | Result | Missed |
 | --- | --- | --- | --- |
-| P1 | Standard Arabic, app form, a short address | pass |  |
+| P1 | Standard Arabic, app form, a short address | pass | nothing |
 | P2 | Dialect voice note of a burst, a landmark | **FAIL** | category, severity: proposed medium |
-| P3 | English, a leak that already has a ticket | pass |  |
+| P3 | English, a leak that already has a ticket | pass | nothing |
 
 > **Not "67% accuracy".** Three cases are not a rate. The finding is which case failed.
 
@@ -459,18 +480,20 @@ def triage(report, open_tickets, model):
 
 *A person in front of the proposals*
 
-- P1: Confirmed the proposal in a few seconds, without checking the category.
+- P1: Confirmed in a few seconds, without checking the category.
 - P2: Changed medium to high at once. "The street is flooded. That is never medium."
-- P3: Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."
-- after: Asked what she should do when the assistant does not answer during a call.
+- P3: Accepted the link to T-3107. "This is what I cannot see today."
+- after: Asked what to do when the assistant does not answer during a call.
 
 #### [day2#go-change-stop] A prototype ends in one of three words, with its evidence
 
 *What you report*
 
-- **Go.** The assumption held. Test it wider before anyone calls it proven.
+- **Go.** The assumption held. Test it wider.
 - **Change.** It held in part. Say what changes and what you test next.
-- **Stop.** It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.
+- **Stop.** It failed in a way a change cannot repair. A cheap result.
+
+> **Here: change.** Add dialect phrases for flooding, then run thirty new dialect and voice-note cases.
 
 #### [day2#check-first-prototype] Which assumption gets the prototype?
 
@@ -502,12 +525,12 @@ Build a thin prototype with a coding agent from the supplied specification, run 
 
 *Day 2 recap*
 
-- **The specification.** Problem, users including the affected, non-goals, constraints with limits, open questions with owners.
-- **Cases and results.** Criteria as cases a baseline fails; results for every segment; a conflict put to its owners.
-- **The finding.** Change: the dialect voice note of a burst was read as medium. Reported as it was.
+- **The specification.** Users including the affected, non-goals, limits, open questions with owners.
+- **Cases and results.** Criteria as cases a baseline fails; results for every segment.
+- **The finding.** Change: a dialect voice note of a burst was read as medium.
 
 #### [day2#tomorrow-decide] Decide, communicate and hand over
 
 *Tomorrow · Day 3*
 
-You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.
+Which decisions need care, what the assistant is worth, one page for the director, and what the new owners need. You end by choosing your capstone.

@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.2.1"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-311/index.html"
@@ -184,4 +184,4 @@ A specification, prototype repository, value model and hand-over package for the
 
 SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice
 
-Course version 2027.2.1 · engine 1.1.1 · built 2026-12-15 · commit b75f9bb
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-19 · commit 274274b

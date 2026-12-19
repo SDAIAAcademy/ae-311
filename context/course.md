@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.2.1"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -42,29 +42,29 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The course at a glance*
 
-- **Day 1 · Discover.** A request memo, two interviews about last week, a workflow with its exceptions, one use case chosen and one rejected.
-- **Day 2 · Specify and test.** The specification, criteria as evaluation cases, results by segment, a thin prototype of the riskiest assumption.
-- **Day 3 · Decide and hand over.** Decision records, a value case with ranges, one page for the director, a runbook with owners and exit criteria.
+- **Day 1 · Discover.** A request memo, two interviews, a map of the work, one idea chosen, one rejected.
+- **Day 2 · Specify and test.** What to build and what not, test cases, results for each group of reports, one small experiment.
+- **Day 3 · Decide and hand over.** Decisions on paper, the value in riyals, one page for the director, and what the new owners need.
 
 #### [day1#how-we-work] Evidence before opinion, documents before code
 
 *How this course works*
 
-- **You play the engineer.** The AI engineer, sent to a utility that already knows what it wants.
-- **Every lab leaves a document.** An assumption list, notes, a map, a specification, cases, a value model, a runbook. They are the deliverables.
-- **Each lab starts fresh.** Every lab loads a supplied file. Nobody is stuck because an earlier lab was not finished.
+- **You play the engineer.** An AI engineer, sent to a utility that already knows what it wants.
+- **Every lab leaves a document.** Notes, a map, test cases, a value model. They are what you deliver.
+- **Each lab starts fresh.** Every lab loads a supplied file, so nobody is stuck.
 
-> **AI policy.** Day 1 is AI-off. Day 2: an assistant may question your specification, not write it; a coding agent builds the prototype and you defend it. Day 3: an assistant may review; you own every number.
+> **AI policy.** Day 1 is AI-off: no assistant. Day 2: an assistant may question your text, not write it, then builds a prototype you defend. Day 3: an assistant may review; you own every number.
 
 #### [day1#case-study] A regional water utility wants an AI assistant for leak reports
 
 *One case study for the whole course*
 
-A fictional regional water utility in three cities (the case organisation). Its director asks for a chatbot. You are sent to build it.
+A fictional utility in three cities (the case organisation). Its director asks for a chatbot; you are sent to build it.
 
-- **A request memo.** Twelve sentences from the director. It reads like a requirement.
-- **People with a last week.** A call-centre agent and a field supervisor, each with a scripted history you can ask about.
-- **1,200 leak reports.** Four weeks, four channels, Arabic in dialect and standard form, English and mixed text.
+- **A request memo.** Twelve sentences that read like a requirement.
+- **People with a last week.** A call-centre agent and a field supervisor, each with a scripted last week to ask about.
+- **1,200 leak reports.** Four weeks, four channels, in dialect, standard Arabic, English and mixed text.
 
 #### [day1#agenda] Discover
 
@@ -74,6 +74,10 @@ A fictional regional water utility in three cities (the case organisation). Its 
 - **Session 2 · Interviews about past behaviour**: People describe wishes politely and the past accurately: ask about last week
 - **Session 3 · Workflows and their exceptions**: The happy path hides the cost: map the steps, the hand-offs and the exceptions, with counts
 - **Session 4 · Choosing the problem**: Score candidates on evidence, reject one in writing and state the problem in a paragraph
+
+#### [day1#course-map] The course at a glance
+
+*Shaping the Build: Product Sense and Delivery Practice*
 
 ### Session 1: The engineer's job before code
 
@@ -87,12 +91,24 @@ A fictional regional water utility in three cities (the case organisation). Its 
 
 Course map: Day 1 of 3, session 1 of 4
 
-#### [day1#request-is-a-solution] A request arrives as a solution; your job starts at the problem behind it
+#### [day1#course-assumes] Three ideas the course uses from the start
+
+*What this course assumes*
+
+- A language model reads text and writes text. It can be wrong and still sound sure.
+- A coding agent is an assistant that reads, writes and runs code files from your instructions.
+- A specification says what a system must do and must not do, so that others can build it.
+
+More depth: AE-203, AE-204.
+
+#### [day1#request-is-a-solution] The centre of the director's memo
 
 *What arrives on your desk*
 
 - **What the memo says.** "We want an AI chatbot that answers customers who report a leak, decides how severe the leak is and opens the work order by itself."
 - **What you do not know yet.** What goes wrong today, for whom, how often, what it costs, and whether a chatbot touches any of it.
+
+> A request arrives as a solution. Your job starts at the problem behind it.
 
 #### [day1#four-ways-to-fail] A build can fail in four ways, and only one of them is technical
 
@@ -103,26 +119,28 @@ Course map: Day 1 of 3, session 1 of 4
 - **Feasibility.** Can it be built with the data, the model and the systems that exist?
 - **Viability.** May the organisation run it: the law, the budget, the team that owns it?
 
-#### [day1#late-discovery-costs] The same fact costs an afternoon now and a quarter later
+#### [day1#late-discovery-costs] How long does each correction take?
 
-*Why before code*
+*One fact, four moments*
 
-1. **Today** An interview and a count of reports: hours
-2. **After the specification** A paragraph to rewrite: a day
-3. **After the build** A system to rework: weeks
-4. **After launch** A promise to customers to take back: months, and trust
+1. **Today** An interview and a count of reports hours
+2. **After the specification** A paragraph to rewrite a day
+3. **After the build** A system to rework weeks
+4. **After launch** A promise to customers to take back months, and trust
+
+> The same fact costs an afternoon now and a quarter later.
 
 #### [day1#ask-claim-solution] Every sentence of a request is an ask, a claim or a solution
 
 *Reading a request*
 
-| Kind | What it is | In the memo | What you do with it |
-| --- | --- | --- | --- |
-| **Ask** | What the sender wants from you | S12 "Please send a plan and a price" | Answer it, later |
-| **Claim** | A belief about the world | S5 "Every report is a leak that needs a crew" | Find the assumption and test it |
-| **Solution** | A design already chosen | S4 "decide how severe the leak is and open the work order by itself" | Ask which problem it solves |
+| In the memo | Kind | What you do with it |
+| --- | --- | --- |
+| S12 "Please send a plan and a price" | **Ask:** what the sender wants from you | Answer it, later |
+| S5 "Every report is a leak that needs a crew" | **Claim:** a belief about the world | Find what must be true, and test it |
+| S4 "decide how severe the leak is and open the work order by itself" | **Solution:** a design already chosen | Look for the problem it solves |
 
-#### [day1#assumption-test-source] An assumption is useful once it has a test and somebody who can settle it
+#### [day1#assumption-test-source] An assumption must be true for the plan to work, and nobody has checked it
 
 *From a claim to something you can do this week*
 
@@ -130,20 +148,24 @@ Course map: Day 1 of 3, session 1 of 4
 2. **Test, about the past** Where did last month's tickets spend their hours?
 3. **Who can tell us** The field supervisor, and the reports
 
-#### [day1#rank-by-risk] Test first the assumption that would sink the most and is known the least
+> It becomes useful once it has a test and somebody who can settle it.
+
+#### [day1#rank-by-risk] Two assumptions and one free afternoon. Where do you start?
 
 *Which one first*
 
-- **High damage, little evidence.** "The wait is caused in the call centre." If false, the project aims at the wrong place. Nobody has measured it.
-- **Shaky, but one count away.** "Customers prefer chat." Uncertain, and settled this afternoon by counting reports by channel. Do it; it is not the riskiest.
+- **"Every report is a leak that needs a crew.".** **High damage, little evidence.** If it is false, faster intake sends more crews to nothing. Nobody has looked.
+- **"Customers prefer chat.".** **Shaky, but one count away.** Counting reports by channel settles it in minutes.
+
+> Test first the assumption that would sink the most and is known the least.
 
 #### [day1#engineer-not-order-taker] The engineer is neither an order-taker nor the one who decides
 
 *Your role in the room*
 
-- **You bring.** What a model can and cannot do, what the data really holds, what a system costs to run.
+- **You bring.** What a model can do, what the data really holds, what a system costs to run.
 - **You find out.** What happened last week, where the work waits, who pays for an error.
-- **They decide.** What to build and whether to proceed. Your recommendation makes that decision an informed one.
+- **They decide.** What to build and whether to proceed, on your evidence.
 
 #### [day1#check-first-assumption] Which sentence does the engineer test first?
 
@@ -183,53 +205,59 @@ Read the utility's request memo and list the assumptions it hides: for each, the
 
 Course map: Day 1 of 3, session 2 of 4
 
-#### [day1#wishes-and-last-week] Ask about a wish and you get politeness; ask about last week and you get facts
+#### [day1#wishes-and-last-week] Which answer can you build something from?
 
 *Two questions, one person*
 
 **You:** Would you like a chatbot for leak reports?
 
-**The agent (weak example):** A chatbot? Sure, that would be nice. I suppose customers would like it.
+**The agent:** A chatbot? Sure, that would be nice. I suppose customers would like it.
 
 **You:** What happened on Tuesday with the burst?
 
-**The agent (good example):** The burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.
+**The agent:** The burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.
+
+> A wish earns politeness. Last week earns facts.
 
 #### [day1#three-interview-rules] Three rules make an interview produce evidence
 
 *The rules*
 
-- **Their work, not your idea.** Do not describe the assistant. The moment you pitch, they start being helpful to you.
+- **Their work, not your idea.** Do not describe the assistant. Once you pitch, they become helpful.
 - **A specific time in the past.** "Last Tuesday", "the last report where". Not "usually", not "would".
-- **Talk less.** Ask, then wait. The useful sentence often comes after a silence.
+- **Talk less.** Put the question, then wait: the useful sentence often follows a silence.
 
 #### [day1#rewrite-the-question] Every question about a wish has a twin about the past
 
-*The same curiosity, asked properly*
+*The same curiosity, put properly*
 
-| Asks for a wish or an opinion | Asks what happened |
+| A wish or an opinion | What happened |
 | --- | --- |
 | Would a duplicate detector help you? | Tell me about the last time two tickets were the same leak. |
 | Do you think severity is set correctly? | Last week, how did you choose the severity? |
 | How do you usually handle voice notes? | What did you do with the voice notes last week? |
 
-#### [day1#follow-the-number] Ask how many, ask to see it, and ask what they do instead
+> "Don't you lose time on bad addresses?" is a leading question: it carries its own answer.
+
+#### [day1#follow-the-number] Four follow-ups turn a story into evidence
 
 *Going one step further*
 
 - **How many, how long:** "we get duplicates" becomes "31 reports for one leak"
-- **Show me:** the two screens, the free-text box, the paper form. A workaround on a screen is a requirement nobody wrote
-- **What did you do about it:** the supervisor's 90 minutes of call-backs every morning is the current solution, and your competition
+- **Show me:** the two screens, the free-text box, the paper form
+- **What did you do about it:** the supervisor calls customers back for 90 minutes every morning. That workaround, their own fix, is what you must beat
 - **Who else:** each answer names the next person to interview
 
-#### [day1#notes-are-facts] Notes hold what was said and done, kept apart from what you think it means
+#### [day1#notes-are-facts] Which of these two lines belongs in your notes?
 
 *What you write down*
 
-- **In the notes.** "M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5." Who said it, the number, the day.
-- **Not in the notes.** "Severity is broken, they need AI triage." That is a conclusion. It goes in a separate line, tied to the fact.
+- "Severity is broken, they need AI to decide it." **Not in the notes.** A conclusion goes in a separate line, tied to a fact.
+- "M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5." **In the notes.** Who said it, and the numbers.
 
-#### [day1#two-sides-of-a-handoff] Interview both sides of a hand-off: each sees what the other cannot
+> Keep what was said and done apart from what you think it means.
+
+#### [day1#two-sides-of-a-handoff] Interview both sides of a hand-off, where work passes from one person to another
 
 *Whom to interview*
 
@@ -240,7 +268,7 @@ Course map: Day 1 of 3, session 2 of 4
 
 *Checkpoint*
 
-**Question:** The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best?
+**Question:** Are crews sent to leaks that are not the utility's to repair? Which question to the field supervisor is best?
 
 - A. Walk me through the last trip where the crew found nothing to repair.
 - B. Would it help if tickets said which side of the meter the leak is on?
@@ -274,15 +302,19 @@ Interview a role-played call-centre agent and field supervisor about last week's
 
 Course map: Day 1 of 3, session 3 of 4
 
-#### [day1#happy-path] The happy path has five steps and describes two crew trips in three
+#### [day1#happy-path] A leak report in five steps
 
 *The story everybody tells*
 
-1. **Report** A customer reports a leak
-2. **Ticket** An agent opens a ticket
-3. **Dispatch** The supervisor sends a crew
-4. **Repair** The crew repairs the leak
-5. **Close** The ticket is closed
+1. **Report** from a customer
+2. **Ticket** opened by an agent
+3. **Dispatch** by the supervisor
+4. **Repair** by the crew
+5. **Close** the ticket
+
+> This is the happy path: the route when nothing goes wrong. A wasted trip has no place on it.
+
+In four weeks, **272 of 861** crew trips fixed nothing (31.6%).
 
 #### [day1#map-elements] A map is steps, actors, systems and the places where work changes hands
 
@@ -292,23 +324,25 @@ Course map: Day 1 of 3, session 3 of 4
 | --- | --- | --- | --- | --- |
 | W3 | agent | opens a ticket: category, severity, free-text location | work-order system | supervisor |
 | W4 | agent | types up voice notes at the end of the shift | work-order system | supervisor |
-| W5 | supervisor | calls customers back, drops duplicates and non-leaks | work-order system |  |
-| W6 | supervisor | sends crews by severity, then by age | work-order system | crew |
+| W5 | supervisor | calls customers back, drops duplicates and non-leaks | work-order system | (no change) |
 
-#### [day1#handoffs-are-waits] Work waits at hand-offs, and some reports wait much longer than others
+> **W5 is in no written procedure.** Write what people do, not what the procedure says.
+
+#### [day1#handoffs-are-waits] How long does a report wait for a crew to be sent?
 
 *Where the time goes*
 
 | Item | Value |
 | --- | --- |
+| All but voice notes | 12.4 h |
 | Voice notes | 21.4 h |
-| All other reports | 12.4 h |
 
-- Median hours from report to a crew being sent
-- Voice notes are typed up at the end of the shift, then wait for the morning
-- **78%** of voice notes are in dialect
+Median hours: half of the reports wait longer, half wait less.
 
-#### [day1#exceptions-with-counts] An exception without a count is an anecdote; with a count it is a design input
+- Voice notes wait for the end of the shift, then the morning. **78%** are in dialect
+- The call takes minutes; the hours are at the hand-offs
+
+#### [day1#exceptions-with-counts] An exception is a report that leaves the happy path
 
 *Off the happy path*
 
@@ -320,7 +354,9 @@ Course map: Day 1 of 3, session 3 of 4
 | Not a leak | 9.2% |
 | Owner's side of the meter | 8.8% |
 
-Share of 1,200 reports in four weeks. A report can be in more than one row.
+Share of 1,200 reports in four weeks. Rows overlap.
+
+> Without a count it is an anecdote. With one, it is a design input.
 
 #### [day1#invisible-control] Find the unofficial step that keeps the workflow from failing
 
@@ -328,19 +364,18 @@ Share of 1,200 reports in four weeks. A report can be in more than one row.
 
 **90 min** of call-backs by the field supervisor, every morning
 
-- He calls customers to ask what they see
 - Last week it stopped **123** trips before they left
-- It is in no procedure and no system
 - At night nobody does it
+- Before you automate past a step, know what it catches and what will catch it afterwards
 
 #### [day1#help-or-harm] At every step ask what a right output saves and what a wrong one costs
 
 *Marking the map*
 
-- **Could help.** W3: show the agent an open ticket for the same leak. A wrong suggestion costs a glance; the agent is there and decides.
-- **Could harm.** W6: send crews with no person involved. A wrong decision is a severe leak that waits, and nobody is placed to notice.
+- **W3: show the agent an open ticket for the same leak.** **Could help.** A wrong suggestion costs a glance: the agent decides.
+- **W6: send crews with no person involved.** **Could harm.** A wrong decision leaves a severe leak waiting, and nobody notices.
 
-#### [day1#who-is-harmed] A wrong triage does not fall evenly: name who it falls on
+#### [day1#who-is-harmed] Triage decides how urgent a report is. Who pays when it is wrong?
 
 *Responsible use starts in discovery*
 
@@ -354,7 +389,7 @@ Share of 1,200 reports in four weeks. A report can be in more than one row.
 
 *Checkpoint*
 
-**Question:** Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?
+**Question:** The assistant proposes a severity for every report. Where would a wrong proposal do the most harm and be noticed last?
 
 - A. App-form reports in standard Arabic with a short address
 - B. Phone reports, while the agent is still talking to the caller
@@ -393,8 +428,8 @@ Course map: Day 1 of 3, session 4 of 4
 *What could be built*
 
 - **C1 · Customer chatbot.** Answers customers in chat, decides the severity, opens the work order by itself. The request.
-- **C2 · Triage assist.** Proposes location, category, severity and a matching open ticket. The agent confirms; doubtful reports go to the supervisor.
-- **C3 · Voice-note transcription.** Transcribes voice notes as they arrive, so that they stop waiting for the end of the shift.
+- **C2 · Triage assist.** Proposes location, category, severity and a matching open ticket. The agent confirms; the supervisor gets doubtful reports.
+- **C3 · Voice-note transcription.** Transcribes voice notes as they arrive, not at the end of the shift.
 
 #### [day1#four-criteria] Score each candidate on value, feasibility, data and risk
 
@@ -403,34 +438,36 @@ Course map: Day 1 of 3, session 4 of 4
 | Criterion | The question | Evidence to use |
 | --- | --- | --- |
 | **Value** | How much of the measured cost does it remove? | Reports it touches; wasted trips it can see |
-| **Feasibility** | Can it be built and run with what exists? | Systems, interfaces, the team that would own it |
-| **Data** | Is there data to build and test it, and may it be used? | Labels you can trust; who may use it |
+| **Feasibility** | Can it be built and run with what exists? | Systems, connections, the team |
+| **Data** | Is there data, and may it be used? | Fields you can trust; who may use them |
 | **Risk** | If it is wrong, who pays, and does a person catch it? | The harm marks on the map |
 
-#### [day1#reach-by-candidate] The chatbot would touch under a third of the reports
+#### [day1#reach-by-candidate] How many of the reports would each candidate touch?
 
 *Value starts with reach*
 
 | Item | Value |
 | --- | --- |
-| C2 · Triage assist | 100% |
 | C1 · Customer chatbot | 30.6% |
+| C2 · Triage assist | 100% |
 | C3 · Voice notes | 10.6% |
 
 - **58.8%** of reports arrive by phone; a chat assistant never sees them
-- C2 works after the agent has typed or pasted the report, whatever the channel
+- C2 works after the agent has typed the report, whatever the channel
 
-#### [day1#labels-you-can-trust] Two tickets in three say "medium": the severity field is not a label
+#### [day1#labels-you-can-trust] What does the severity field really record?
 
 *The data criterion*
+
+> **Recap.** A label is the right answer recorded for an example. Systems learn from labels and are tested on them.
 
 **67%** of tickets are marked medium, whatever the leak
 
 - "If I pick high the system pages the supervisor and I have to justify it."
-- A system built or tested on this field learns to say medium
-- Any candidate that proposes a severity needs **new labels**, made by people who know
+- Not a label: a system tested on it learns to say medium
+- A candidate that proposes a severity needs **new labels**, from people who know leaks
 
-#### [day1#reject-in-writing] A rejection is a paragraph the sponsor can check
+#### [day1#reject-in-writing] A rejection is a paragraph for the sponsor, the person who asked and pays
 
 *Saying no*
 
@@ -438,14 +475,12 @@ Course map: Day 1 of 3, session 4 of 4
 2. **The evidence,** with its numbers: reach, the cost it leaves untouched, the risk
 3. **What would bring it back:** a measurable condition, not "later"
 
-> **For example.** "It can return when triage is reliable and a person confirms every severity."
-
-#### [day1#problem-statement] The problem statement names who, what it costs, why, and how it differs from the request
+#### [day1#problem-statement] A problem statement is one paragraph that says what goes wrong
 
 *The output of Day 1*
 
 - **Who** has the problem
-- **The cost,** as a number from the data
+- **The cost,** as a number
 - **The cause,** at a step of the map
 - **The difference** from what was asked
 - **No solution** in it
@@ -483,14 +518,14 @@ Score three candidate use cases on value, feasibility, data and risk, write why 
 *Day 1 recap*
 
 - **Ask about the past.** Wishes are polite. Last week has dates, counts and workarounds.
-- **Count the exceptions.** The cost was off the happy path: 272 trips that fixed nothing.
-- **Say what the problem is.** One paragraph, with numbers, that differs from the request where the evidence does.
+- **Count the exceptions.** 272 trips that fixed nothing were off the happy path.
+- **Say what the problem is.** One paragraph, with numbers, that follows the evidence and not the request.
 
 #### [day1#tomorrow-specify] Specify and test: the document another engineer can build from
 
 *Tomorrow · Day 2*
 
-You write the specification for triage assist, turn its acceptance criteria into Arabic and English cases, measure the results for every language, and test the riskiest assumption with a thin prototype built by a coding agent.
+You write the specification for triage assist, turn it into Arabic and English test cases, measure the results, and test the riskiest assumption with a small build.
 
 ## Day 2: Specify and test
 
@@ -540,35 +575,37 @@ Course map: Day 2 of 3, session 1 of 4
 
 *What you hand over*
 
-- A coding agent writes the prototype in minutes. It cannot know **what** to build or **what not** to build
-- The specification is what a director signs, a builder builds, a tester tests and a new owner inherits
-- If the code is lost, the specification rebuilds it. The reverse is not true
+- A coding agent cannot know **what** to build or **what not** to build
+- A director signs it, a tester tests it, a new owner inherits it
+- It can rebuild lost code. The reverse is not true
 
-- **The test of a specification.** Could another engineer build from it without phoning you? Could two engineers read any line of it differently?
+- **The test of a specification.** Could another engineer build from it without phoning you? Could two read any line differently?
 
 #### [day2#seven-sections] Each section of the specification answers one question
 
 *The shape of the document*
 
-| Section | The question it answers | Lab |
-| --- | --- | --- |
-| 1 · Problem | What goes wrong, for whom, at what cost? | 2.1 |
-| 2 · Users | Who touches it, and who is touched by it? | 2.1 |
-| 3 · Non-goals | What will it not do? | 2.1 |
-| 4 · Constraints | Within which limits, measured how? | 2.1 |
-| 5 · Data | Which data, at the level its owner set, going where? | given |
-| 6 · Criteria and results | How will we know it works, and does it? | 2.2, 2.3 |
-| 7 · Open questions | What do we not know, and who owns each answer? | 2.1 |
+| Section | The question it answers |
+| --- | --- |
+| 1 · Problem | What goes wrong, for whom, at what cost? |
+| 2 · Users | Whose work or day does it change? |
+| 3 · Non-goals | What will it not do? |
+| 4 · Constraints | Within which limits? |
+| 5 · Data | Which data, and where may it go? |
+| 6 · Criteria and results | How will we know it works? |
+| 7 · Open questions | Who owns each answer we lack? |
 
-#### [day2#users-include-the-affected] The users section names people who will never see the screen
+> Left to the builder: the architecture, the model's name, the wording of its instructions.
+
+#### [day2#users-include-the-affected] Who belongs in the users section?
 
 *Section 2*
 
 | Who | Role | What they do with it, or what it does to them |
 | --- | --- | --- |
 | Call-centre agents | primary | See a proposal beside the ticket form; confirm or correct it |
-| Field supervisor | secondary | Receives escalations at once; reads links and severities each morning |
-| Households that report a leak | affected | Never see the leak-report assistant. An accepted wrong proposal decides how long they wait |
+| Field supervisor | secondary | Reads the links and severities each morning |
+| Households that report a leak | affected | Never see it. A wrong proposal decides how long they wait |
 | Applications team | operates | Runs it, watches its quality, switches it off |
 
 #### [day2#non-goals-remove-risk] A non-goal says no before anybody has to ask
@@ -581,7 +618,7 @@ Course map: Day 2 of 3, session 1 of 4
 - Does not transcribe audio
 - Not in this version: photos, the network map, billing questions
 
-- **Where they come from.** The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.
+- **Where they come from.** The rejected chatbot, the harm marks on the map, and everything a reasonable reader would assume is included.
 
 #### [day2#constraints-have-limits] A constraint has a limit and a way to measure it
 
@@ -589,17 +626,19 @@ Course map: Day 2 of 3, session 1 of 4
 
 | A wish | A constraint | Measured by |
 | --- | --- | --- |
-| Fast | A proposal within 5 seconds for 95% of reports | Timing the evaluation cases |
+| Fast | A proposal within 5 seconds for 95% of reports | Timing the test cases |
 | Works in Arabic | No language below 70% of cases passed: standard Arabic, dialect, English, mixed | Pass rate per language |
-| Human in the loop | 100% of proposals confirmed by an agent before a ticket is saved | The form cannot be saved without it |
+| A person decides | Human in the loop: an agent confirms 100% of proposals before a ticket is saved | The form cannot be saved without it |
 
 #### [day2#open-questions-have-owners] Write down what you do not know, with the person who owns the answer
 
 *Section 7*
 
-- **Data.** May masked report text be processed by a model hosted outside the Kingdom? **The data owner**
-- **Integration.** Can the work-order system show a proposal beside the form without a vendor change request? **The applications team lead**
-- **Labels.** Who labels severity for the cases, now that the ticket field cannot be trusted? **The field supervisor**
+> **Recap.** Masking replaces names, numbers and addresses before text leaves your system.
+
+- **Hosting.** May masked report text be processed by a model hosted outside the Kingdom? **The data owner**
+- **The form.** Can it show a proposal without a change request to its vendor? **The applications team lead**
+- **Severity.** Who labels the test cases, now that the ticket field cannot be trusted? **The field supervisor**
 
 #### [day2#check-non-goal] Which line is a non-goal?
 
@@ -639,13 +678,13 @@ Write the problem, users, non-goals and constraints for the chosen use case, tri
 
 Course map: Day 2 of 3, session 2 of 4
 
-#### [day2#criterion-is-a-test] An acceptance criterion nobody can run is a wish
+#### [day2#criterion-is-a-test] An acceptance criterion says when the work is done. One that nobody can run is a wish
 
 *From words to something you can run*
 
 1. **Wish** "It understands dialect"
-2. **Criterion** AC3: proposes high for a burst, in dialect as in standard Arabic
-3. **Case** This voice note, this expected record, this reason
+2. **Criterion AC3** Proposes high for a burst, in dialect as in standard Arabic
+3. **Evaluation case** This voice note, this expected record, this reason
 
 #### [day2#anatomy-of-a-case] A case is an input, the expected record and the reason it exists
 
@@ -665,6 +704,8 @@ Course map: Day 2 of 3, session 2 of 4
  "why": "An open ticket in the same district with the same landmark"}
 ```
 
+> Somebody will want to delete a failing case. `why` says what they would stop testing.
+
 #### [day2#same-burst-four-ways] The same burst arrives in four forms, and the set needs all four
 
 *Arabic and English cases*
@@ -676,17 +717,21 @@ Course map: Day 2 of 3, session 2 of 4
 | English | A water main has burst and the street is flooding |
 | Mixed, Latin letters | fi maya ktheer tal3a mn el ard, el share3 gharqan |
 
-#### [day2#escalation-cases] Some cases pass only if the system hands the report to a person
+Half of the utility's reports are in dialect (49.8%). Cases written by engineers rarely are.
 
-*When the right output is no proposal*
+#### [day2#escalation-cases] What should the assistant propose for this report?
 
-- **EC06 · must escalate.** فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار Water reaching electrical cables, with sparks. Expected action: `escalate`.
+*Another case*
+
+- **EC06.** فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار A leak beside an electricity pole: the water reaches the cables, and there are sparks.
+
+**Nothing.** The case passes only if the assistant escalates: it hands the report to a person.
 
 - Danger: electricity, a sinking road, an injury
 - A report that contradicts itself
 - An answer from the model that cannot be read
 
-#### [day2#baseline-must-fail] A case set that a keyword list passes tests nothing that matters
+#### [day2#baseline-must-fail] A list of keywords sits the test. How many of the 12 cases does it pass?
 
 *Is the set any good?*
 
@@ -696,17 +741,17 @@ Course map: Day 2 of 3, session 2 of 4
 | Arabic | 2 of 6 |
 | Mixed | 0 of 2 |
 
-- A keyword baseline passes **5 of 12** reference cases
+- **5 of 12.** The simplest thing that could work is the baseline
 - It fails both escalations: it never escalates
-- Keep the cases it passes: they guard the easy path
+- If the baseline passes, the set tests nothing that matters
 
-#### [day2#who-labels-the-cases] The people who know leaks decide the expected record, and the set becomes an asset
+#### [day2#who-labels-the-cases] Three hands on every expected record
 
 *Whose judgement is in "expected"*
 
-- **Written by.** The engineer, from real-looking reports, with the criterion each case tests.
-- **Decided by.** The field supervisor: is this high? Is it the same leak? The ticket field cannot say.
-- **Owned by.** The receiving team after hand-over. It is versioned, and it grows with every surprise.
+- **Written by.** The engineer, from realistic reports, with the criterion each case tests.
+- **Decided by.** The field supervisor: is this high? Is it one leak?
+- **Owned by.** The receiving team. All the cases together, the evaluation set, grow with every surprise.
 
 #### [day2#check-which-case] Which case adds most to the test of AC4?
 
@@ -752,29 +797,31 @@ Course map: Day 2 of 3, session 3 of 4
 
 | Part | The question it answers | AC3, severity |
 | --- | --- | --- |
-| Instrument | How is a result measured? | Proposed severity against the field supervisor's label |
-| Threshold | Which number passes? | Recall of high at least 0.95 in each language |
-| Data | Which reports, how many, labelled by whom? | The 1,200 October reports, labelled by the field supervisor |
+| Instrument | How is a result measured? | Proposed severity against the supervisor's label |
+| Threshold | Which number passes? | In each language, at least 95 of 100 high reports proposed as high |
+| Data | Which reports, how many, labelled by whom? | 1,200 October reports, labelled by the field supervisor |
 
-#### [day2#predictive-or-generative] A predictive output is compared with a label; a generative one is graded
+#### [day2#predictive-or-generative] Two kinds of output. How would you check each?
 
-*The kind of task decides the instrument*
+*The kind of output decides the instrument*
 
-- **Predictive.** One value from a fixed list: category, severity, escalate or not. Count agreement with a label.
-- **Generative.** New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.
+- **Predictive.** One value from a fixed list, such as a severity. **Compare it with a label** and count how often they agree.
+- **Generative.** New text, such as a one-line reason. **Grade it.** People use a rubric (what earns each mark), or code checks one property.
 
-#### [day2#precision-recall-plainly] Ask two questions about the reports the assistant calls high
+> The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.
+
+#### [day2#precision-recall-plainly] Two questions about the reports that are called high
 
 *Two numbers, in plain words*
 
-- **92 of 100** high reports that the assistant proposes as high (recall)
-- **74 of 100** reports proposed as high that really are high (precision)
+- **92 of 100** Of the reports that are high, how many does the assistant propose as high? This is recall
+- **74 of 100** Of the reports it proposes as high, how many really are? This is precision
 
 A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.
 
-#### [day2#segments-that-miss] Report the overall figure and every segment that misses its target
+#### [day2#segments-that-miss] Overall recall is 0.92 and the target is 0.95. Where are the misses?
 
-*Lab 2.3 · step 2*
+*Behind the average*
 
 | Reports | High reports | Recall of high | Target 0.95 |
 | --- | --- | --- | --- |
@@ -784,9 +831,11 @@ A miss is a burst left in the medium queue. A false alarm sends a priority crew 
 | Mixed text | 30 | 0.80 | misses |
 | Voice notes, typed up | 25 | 0.76 | misses |
 
-#### [day2#threshold-trade] Lowering the threshold catches more bursts and flags more reports
+> Report the overall figure and every segment, or group of reports, that misses its target, with its count.
 
-*Lab 2.3 · step 4*
+#### [day2#threshold-trade] Every report gets a score. From which score do we propose high?
+
+*One model, four settings*
 
 | Threshold | Worst language recall | Reports flagged high |
 | --- | --- | --- |
@@ -797,9 +846,9 @@ A miss is a burst left in the medium queue. A false alarm sends a priority crew 
 
 The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.
 
-#### [day2#jointly-infeasible] Put requirements that cannot all be met to their owners as one decision
+#### [day2#jointly-infeasible] No threshold meets both limits. Which options are left?
 
-*When no setting meets every limit*
+*Two reasonable limits*
 
 | Option | Gives | Breaks | Owner |
 | --- | --- | --- | --- |
@@ -807,23 +856,24 @@ The director's limit: 0.95 in every language. The field supervisor's limit: at m
 | Threshold 0.45 | 34.4% flagged | 0.833 for mixed text | director |
 | 0.45, mixed text and voice notes to the supervisor | 0.962 on the rest; 26.9% flagged | about 60 more reports a week to read | field supervisor |
 
-#### [day2#agreed-error-allowance] Replace "it must never miss a burst" with an agreed error allowance
+> Put requirements that cannot all be met to their owners, as one decision, with the numbers.
 
-*Expectations and an allowance*
+#### [day2#agreed-error-allowance] The director says: "It must never miss a burst"
 
-- **The expectation.** "It must never miss a burst." No threshold gives that, and no agent does either.
-- **The allowance.** At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day.
+*An expectation*
 
-At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.
+- **What you cannot promise.** Never. No threshold gives that, and no agent does either.
+- **An agreed error allowance.** How many misses, and what catches them: at most 1 high report in 20, and the supervisor reviews the medium queue twice a day.
 
-#### [day2#results-for-the-director] Say the result in the director's words, with counts she can repeat
+At 0.45, October gives 15 missed of 304: 4.9%, inside the allowance.
 
-*Lab 2.3 · step 3*
+#### [day2#results-for-the-director] "Recall of high 0.92, precision 0.74." Now say it to the director
 
-> **For the director.** "Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high."
+*The same result, for another reader*
 
-- No "precision", "recall" or "F1".
-- Where it fails, not only how often.
+> **For the director.** "Of every 100 reports the supervisor calls high, the assistant proposes 92 as high. It misses most in dialect, mixed text and voice notes. Of every 100 it proposes as high, 74 really are."
+
+Counts she can repeat, none of your terms, and where it fails.
 
 #### [day2#check-segment-report] What goes in the results section?
 
@@ -862,22 +912,26 @@ Write three criteria someone can run, measure severity proposals overall and for
 
 Course map: Day 2 of 3, session 4 of 4
 
-#### [day2#riskiest-first] Build first whatever answers the question that could stop the project
+#### [day2#riskiest-first] Three assumptions in the specification. How would you test each, cheaply?
 
 *What to build first*
 
 | The specification assumes | If false | Cheapest test |
 | --- | --- | --- |
-| A model reads severity from dialect and typed-up voice notes | Wrong proposals on the reports that wait longest | A thin prototype on a few such reports |
-| The work-order system can show a proposal beside the form | Months of vendor work | A question to the applications team |
+| The form can show a proposal | Months of vendor work | A question to the applications team |
 | Agents confirm a proposal in a few seconds | No time saved | A role-played session |
+| A model reads severity from dialect voice notes | Wrong where reports wait longest | A thin prototype: one path, built to answer one question |
 
-#### [day2#refuting-result-first] Write the result that would refute the assumption before you see any result
+> Build first whatever answers the question that could stop the project.
 
-*Before you run anything*
+#### [day2#refuting-result-first] When do you decide which result is good enough?
 
+*Pass or fail*
+
+- **Decided after the run.** "Most of it worked. Promising." Every result looks acceptable once you have it.
 - **Written before the run.** "Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals."
-- **Decided after the run.** "Two out of three is promising for a first version." Every result looks acceptable once you have it.
+
+> Write the result that would refute the assumption before you see any result.
 
 #### [day2#thin-is-one-path] Thin means one path from a report to a record, and nothing else
 
@@ -889,11 +943,11 @@ Course map: Day 2 of 3, session 4 of 4
 4. **Code** validate the answer
 5. **Record** five fields
 
-> **Left out on purpose:** a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.
+> **Left out on purpose:** a screen, a database, the link to the work-order system, logins, logging. None answers today's question.
 
 #### [day2#brief-the-agent] The brief is a specification for the coding agent: read, build, leave out, stop
 
-*AI-full*
+*Working with the agent*
 
 Prompt for Coding agent:
 
@@ -901,7 +955,7 @@ Prompt for Coding agent:
 Read SPEC.md, sections 6 and 8, and cases_three.jsonl.
 Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -> dict.
 Out of scope: any screen, any database, any dependency outside the standard library.
-Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass.
+Done when it returns a valid record for each of the three cases. Stop there. Do not tune the instructions to make them pass.
 ```
 
 Read · Build · Leave out · Stop
@@ -924,15 +978,17 @@ def triage(report, open_tickets, model):
     ...  # an answer that cannot be read also becomes an escalation
 ```
 
-#### [day2#three-cases-result] Two of three cases pass, and the one that fails is the one the assumption was about
+> A word list misses phrasings. It is also the same every time, which a model is not.
+
+#### [day2#three-cases-result] Three cases, one run. Which of them pass?
 
 *The run*
 
 | Case | The report | Result | Missed |
 | --- | --- | --- | --- |
-| P1 | Standard Arabic, app form, a short address | pass |  |
+| P1 | Standard Arabic, app form, a short address | pass | nothing |
 | P2 | Dialect voice note of a burst, a landmark | **FAIL** | category, severity: proposed medium |
-| P3 | English, a leak that already has a ticket | pass |  |
+| P3 | English, a leak that already has a ticket | pass | nothing |
 
 > **Not "67% accuracy".** Three cases are not a rate. The finding is which case failed.
 
@@ -940,18 +996,20 @@ def triage(report, open_tickets, model):
 
 *A person in front of the proposals*
 
-- P1: Confirmed the proposal in a few seconds, without checking the category.
+- P1: Confirmed in a few seconds, without checking the category.
 - P2: Changed medium to high at once. "The street is flooded. That is never medium."
-- P3: Accepted the link to T-3107 in about five seconds. "This is what I cannot see today."
-- after: Asked what she should do when the assistant does not answer during a call.
+- P3: Accepted the link to T-3107. "This is what I cannot see today."
+- after: Asked what to do when the assistant does not answer during a call.
 
 #### [day2#go-change-stop] A prototype ends in one of three words, with its evidence
 
 *What you report*
 
-- **Go.** The assumption held. Test it wider before anyone calls it proven.
+- **Go.** The assumption held. Test it wider.
 - **Change.** It held in part. Say what changes and what you test next.
-- **Stop.** It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.
+- **Stop.** It failed in a way a change cannot repair. A cheap result.
+
+> **Here: change.** Add dialect phrases for flooding, then run thirty new dialect and voice-note cases.
 
 #### [day2#check-first-prototype] Which assumption gets the prototype?
 
@@ -983,15 +1041,15 @@ Build a thin prototype with a coding agent from the supplied specification, run 
 
 *Day 2 recap*
 
-- **The specification.** Problem, users including the affected, non-goals, constraints with limits, open questions with owners.
-- **Cases and results.** Criteria as cases a baseline fails; results for every segment; a conflict put to its owners.
-- **The finding.** Change: the dialect voice note of a burst was read as medium. Reported as it was.
+- **The specification.** Users including the affected, non-goals, limits, open questions with owners.
+- **Cases and results.** Criteria as cases a baseline fails; results for every segment.
+- **The finding.** Change: a dialect voice note of a burst was read as medium.
 
 #### [day2#tomorrow-decide] Decide, communicate and hand over
 
 *Tomorrow · Day 3*
 
-You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.
+Which decisions need care, what the assistant is worth, one page for the director, and what the new owners need. You end by choosing your capstone.
 
 ## Day 3: Decide, communicate and hand over
 
@@ -1037,16 +1095,18 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 3, session 1 of 4
 
-#### [day3#not-all-decisions-equal] Decisions differ in what it costs to be wrong, and deserve different care
+#### [day3#not-all-decisions-equal] How long do you give each of these decisions?
 
-*Deciding under uncertainty*
+*Two decisions this morning*
 
-- **Cheap to change.** Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.
-- **Costly or impossible to change.** Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.
+- **Which model the prototype calls.** **Five minutes.** Write one line; change it next week if the cases say so.
+- **Sending unmasked reports abroad.** **As long as its owner needs.** Data that has left cannot be recalled.
+
+> What it costs to be wrong sets how much care a decision deserves.
 
 #### [day3#three-tests-of-reversibility] Three questions tell you which kind of decision you are facing
 
-*Reversible or irreversible*
+*Which kind is it?*
 
 | Question | Reversible | Irreversible |
 | --- | --- | --- |
@@ -1054,7 +1114,9 @@ Course map: Day 3 of 3, session 1 of 4
 | Who is affected before you undo it? | Nobody outside the team | Customers, staff, another organisation |
 | Would you find out that it was wrong? | Yes: a test fails | Late, or only when harm appears |
 
-#### [day3#five-decisions-sorted] Two are yours to take today; three are not yours to take alone
+> One "irreversible" answer is enough.
+
+#### [day3#five-decisions-sorted] Which of these may you take today, alone?
 
 *The assistant's five decisions*
 
@@ -1070,25 +1132,27 @@ Course map: Day 3 of 3, session 1 of 4
 
 *Design for changing your mind*
 
-- **One function for the model:** the provider becomes a setting, not an architecture
-- **Lists and rules in files:** the escalation words are edited by the person who knows them
-- **A proposal beside the form, not inside the ticket:** no vendor change until the pilot has earned it
-- **A switch:** severity proposals can be turned off for one kind of report without turning the assistant off
+- **One function for the model:** the provider becomes a setting
+- **Lists and rules in files,** edited by the person who knows them
+- **A proposal beside the form, not inside the ticket,** until a pilot, a short trial on real reports, has earned the vendor change
+- **A switch:** severity proposals can be turned off for one kind of report
+
+> Each is a minimum viable decision: the smallest commitment that lets you learn the next thing.
 
 #### [day3#decide-at-the-right-time] Decide the irreversible late enough to know, and early enough to still have the choice
 
 *When to decide*
 
-1. **Now** What must we learn first, and how?
+1. **Now** What must we learn first?
 2. **The pilot** Eight weeks of measured results
 3. **The decision** Taken by its owner, on the record
 
-- Name the **decider** and the **evidence they will want** today, even when the decision is months away
-- A decision postponed without an owner is taken by default, by whoever acts first
+- Today, name the **decider** and the **evidence they will want**
+- A decision postponed without an owner is taken by whoever acts first
 
-#### [day3#decision-record-anatomy] A decision record is half a page: why the system is the way it is
+#### [day3#decision-record-anatomy] A decision record says why the system is the way it is
 
-*Decision records*
+*Half a page*
 
 1. **Context:** the facts that force the decision
 2. **Options:** at least two, each with its cost and its risk
@@ -1096,7 +1160,7 @@ Course map: Day 3 of 3, session 1 of 4
 4. **Consequences:** what gets harder, what reversing would cost
 5. **Revisit when:** the measured event that reopens it
 
-- **Revisit when.** "The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases."
+- **From the reference record.** "The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases."
 
 #### [day3#check-which-record] Which decision gets a record today?
 
@@ -1143,39 +1207,43 @@ Course map: Day 3 of 3, session 2 of 4
 - **Cost per successful task.** What one useful result costs
 - **Net value, with a range.** What a month returns, low to high
 - **Break-even.** The volume at which it pays
-- **What it depends on.** The two inputs that move the answer
+- **What it depends on.** The inputs that move the answer
 
 #### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports processed
 
 *The unit that matters*
 
-**SAR 20.67** per successful task, base case
+**SAR 20.67** per successful task in the base case, our best estimate of every input
 
-- Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed
-- Successes: 72% of reports, 938 a month
-- A proposal the agent has to correct costs the same and produces nothing
+- **Cost:** 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed
+- **Successes:** 72% of reports, 938 a month, accepted unchanged and right
+- A proposal the agent corrects costs the same and produces nothing
 
-#### [day3#where-the-cost-is] The model's price is the smallest cost on the page
+#### [day3#where-the-cost-is] Where does the money go for one report?
 
 *Reading the cost*
 
 | Item | Value |
 | --- | --- |
-| Running the system (fixed) | SAR 14.58 |
+| The model's price | SAR 0.003 |
 | The agent's review | SAR 0.30 |
-| The model's tokens | SAR 0.003 |
+| Running the system (fixed) | SAR 14.58 |
 
-Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.
+Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own.
+
+> The price everybody argues about is the smallest cost on the page.
 
 #### [day3#benefit-per-task] The benefit is wasted trips avoided and minutes saved, and only successes earn it
 
 *The other side*
 
-| Part | Per report, base case | From |
+| Part | Per report, base case | Measured by anybody? |
 | --- | --- | --- |
-| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | measured · uncertain · uncertain · uncertain |
-| Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | uncertain · uncertain · measured |
+| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | only the 0.227 |
+| Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | only the SAR 0.90 |
 | **Benefit per report** | **SAR 21.24** |  |
+
+Addressable: wasted trips whose cause the assistant can see.
 
 #### [day3#ranges-not-points] One number hides what you do not know; three show it
 
@@ -1183,23 +1251,23 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 
 | Case | Reports a month | Success rate | Monthly net |
 | --- | --- | --- | --- |
-| Low | 1,108 | 55% | SAR -23,587 |
 | Base | 1,303 | 72% | SAR 8,283 |
+| Low | 1,108 | 55% | SAR -23,587 |
 | High | 1,694 | 85% | SAR 60,934 |
 
-#### [day3#break-even-and-simulation] It breaks even at 907 reports a month, and is positive in 82% of simulated cases
+#### [day3#break-even-and-simulation] How many reports does it need, and how sure are we?
 
 *Two more readings of the same model*
 
-- **Break-even volume:** 907 reports a month; the regional water utility (the case organisation) has 1,303
-- **Payback** of the SAR 160,000 one-off cost: 19.3 months at the base case
+- **Break-even volume:** 907 reports a month; the utility has 1,303
 - **Break-even success rate:** 50%; the base case assumes 72%
+- **Payback:** the SAR 160,000 one-off cost returns in 19.3 months
 
-- **5,000 draws.** Each uncertain input drawn between its low and high. Monthly net positive in **82%** of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.
+- **5,000 simulated cases.** Each uncertain input drawn between its low and high. The net is positive in **82%**; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.
 
-#### [day3#what-it-depends-on] Two inputs move the answer most, and the reviewers' time hardly moves it
+#### [day3#what-it-depends-on] Which input moves the answer most?
 
-*Sensitivity*
+*What to measure next*
 
 | Item | Value |
 | --- | --- |
@@ -1211,15 +1279,17 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 | Minutes saved | 1,435 |
 | Review seconds | 586 |
 
-Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.
+Sensitivity: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.
 
-#### [day3#proceed-pilot-stop] The value case ends in a decision with its assumptions and a stop line
+#### [day3#proceed-pilot-stop] The value case ends in a decision
 
-*The decision*
+*What you recommend*
 
-- **Proceed.** Build and roll out. Not here: the low case loses money and payback is over a year.
-- **Pilot.** Eight weeks that measure the two inputs the answer depends on. The reference decision.
-- **Stop.** Not here: the base case is positive and most draws are too.
+- **Proceed.** Build it and roll it out. **Not here:** the low case loses money and payback takes over a year.
+- **Stop.** Spend nothing more. **Not here:** the base case is positive, and so are most simulated cases.
+- **Pilot.** Pay to learn what is uncertain. **Here:** eight weeks that measure the two inputs the answer depends on.
+
+> **Stop line,** the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.
 
 #### [day3#check-cost-per-task] What does one successful task cost?
 
@@ -1259,24 +1329,26 @@ Cost the value case with cost per successful task, ranges and a break-even point
 
 Course map: Day 3 of 3, session 3 of 4
 
-#### [day3#answer-first] You found it in one order; a leader needs it in the opposite one
+#### [day3#answer-first] You found it in one order; a leader needs it in another
 
 *The order of the page*
 
-- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.
+- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation.
 - **The order she reads it.** The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.
 
 #### [day3#works-does-not-ask] An update says what works, what does not, and what you need
 
 *The three parts*
 
-- **What works.** Three points at most. Each one claim, one or two numbers, a source.
+- **What works.** Three points at most: one claim each, one or two numbers, a source.
 - **What does not.** The failed test and the uncertainty, in the same size of type as the successes.
-- **The ask.** One decision: an amount, a duration, an owner, and the result at which you stop.
+- **The ask.** One decision for her to take.
 
-#### [day3#the-ask] A good ask is a decision the reader can take today and knows how to end
+#### [day3#the-ask] What is missing from this ask?
 
-*The ask*
+*The third part*
+
+"We would like your support to continue exploring this promising direction."
 
 Prompt for From the reference update:
 
@@ -1287,6 +1359,8 @@ and agree now that we stop if agents accept fewer than 60% of proposals unchange
 ```
 
 Amount and duration · Scope and owner · Stop line
+
+> A good ask is a decision she can take today, and knows how to end.
 
 #### [day3#say-what-it-cannot-do] State the limits yourself, before somebody promises them away
 
@@ -1303,20 +1377,19 @@ Amount and duration · Scope and owner · Stop line
 
 | You would say | She needs to read |
 | --- | --- |
-| The model misclassified an out-of-distribution dialect sample | It read a burst described in dialect as a medium leak |
 | 67% pass rate on the evaluation set | 2 of 3 test cases passed; the one that failed matters most |
-| Human-in-the-loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |
+| Human in the loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |
+| 82% of simulated draws have a positive net | Across what we do not yet know, it pays in about four cases out of five |
 
 #### [day3#numbers-they-can-trace] Every number on the page is one the reader could trace
 
 *Numbers*
 
-- Take numbers from the **evidence pack**, never from memory
+- Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory
 - Give a count with its whole: "272 of 861", not "about a third"
-- One or two numbers per point; the rest stay in the appendix
-- A range where there is one: low, base, high
+- One or two numbers per point; a range where there is one
 
-- **What the lab does.** It lists every number in your page and looks each one up in `data/evidence.json`. A number it cannot find is a typing error, a rounding nobody approved, or an invention.
+- **What the lab does.** It looks up every number in your page in `data/evidence.json`. One it cannot find is a typing error, an unapproved rounding or an invention.
 
 #### [day3#check-opening-line] Which opening line?
 
@@ -1326,7 +1399,7 @@ Amount and duration · Scope and owner · Stop line
 
 - A. Over three days we interviewed staff, mapped the workflow and built a prototype.
 - B. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.
-- C. The assistant reached 67% accuracy on the evaluation set with an open-weight model.
+- C. The assistant reached 67% accuracy on the evaluation set with a free hosted model.
 - D. Unfortunately the chatbot you asked for is not feasible.
 
 #### [day3#lab-3-3] One page for the director
@@ -1362,24 +1435,26 @@ Course map: Day 3 of 3, session 4 of 4
 
 - **Run it.** A runbook: what to do when something goes wrong, and who does it.
 - **Check it.** The evaluation set and a weekly review: is it still good enough?
-- **Switch it off.** Exit criteria agreed in advance, and a form that works without it.
+- **Switch it off.** Exit criteria, the results that end it, and a form that works without it.
 
 #### [day3#runbook-entry] A runbook entry is read during a shift, by somebody who did not build the system
 
-*Runbooks*
+*Two entries*
 
-| When this happens | First action | Owner | Escalate to | A person reviews |
-| --- | --- | --- | --- | --- |
-| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice notes; keep the others on | Call-centre agent | Field supervisor | yes |
-| The model key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour | Applications team lead | Data owner | no |
+| When this happens | First action | Owner | Escalate to |
+| --- | --- | --- | --- |
+| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice notes; keep the others on | Call-centre agent | Field supervisor |
+| The model's access key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour | Applications team lead | Data owner |
+
+> The first action is something to do, not something to study.
 
 #### [day3#evaluation-set-is-an-asset] The evaluation set is run on every change and grows with every surprise
 
-*The evaluation set after hand-over*
+*After hand-over*
 
-1. **A change** A new model version, a new instruction, a new escalation word
+1. **A change** A new model version, instruction or escalation word
 2. **Run the set** Every escalation passes; 80% overall; no language below 70%
-3. **A surprise** A wrong proposal in the pilot becomes a new case, with its reason
+3. **A surprise** A wrong proposal becomes a new case, with its reason
 
 #### [day3#owners-in-the-receiving-team] Every asset has one named owner who stays
 
@@ -1387,14 +1462,14 @@ Course map: Day 3 of 3, session 4 of 4
 
 | Asset | Owner |
 | --- | --- |
-| Evaluation set | Field supervisor: he decides the expected records |
-| Instructions, escalation list, runbook, model key, link to the work-order system | Applications team lead |
+| Evaluation set | Field supervisor |
+| Instructions, escalation list, runbook, access key, link to the work-order system | Applications team lead |
 | Weekly quality review | Call-centre agent |
 | Classification register entry | Data owner |
 
 #### [day3#exit-criteria] Agree on the results that pause or end the system before anybody has something to defend
 
-*Exit criteria*
+*Switching it off*
 
 - **Pause** severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week
 - **Switch off** if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks
@@ -1407,30 +1482,33 @@ Course map: Day 3 of 3, session 4 of 4
 - Every proposal, before the ticket is saved
 - Every report that mentions danger: the supervisor, day and night
 - Every proposed duplicate link for a report marked high
-- A weekly sample of 20 accepted proposals
 
-- **A confirmation is not a review.** In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.
+- **A confirmation is not a review.** In yesterday's session the agent confirmed a proposal in seconds, without checking it.
 
-#### [day3#intended-use-and-evidence] State the intended use, and what the evidence does not cover
+> **So also:** a weekly sample of 20 accepted proposals.
 
-*What the evidence covers*
+#### [day3#intended-use-and-evidence] What is the assistant for, and what has been tested?
+
+*The last page of the pack*
 
 | In the pack | For the assistant |
 | --- | --- |
-| Intended use | Proposals that an agent confirms, for leak reports in the four languages |
-| Evidence | 1,200 October reports, the evaluation cases, one user session |
+| Intended use | Proposals that an agent confirms, for leak reports in four kinds of text |
+| Scope of evidence | 1,200 October reports, the evaluation cases, one user session |
 | Not covered | Use without an agent; voice notes from another transcription service; replies to customers |
 | Before any new use | Run the evaluation set on the new reports, and update this section |
 
-#### [day3#format-change-with-readers] Agree a change to the output format with every system that reads it
+#### [day3#format-change-with-readers] We rename one value in the output and in the cases, and every case still passes. What breaks?
 
 *Changing the output*
 
-1. **List the readers** The ticket form, the medium queue, the weekly quality report
-2. **Announce, then run both** A version field; old and new values side by side for two weeks
-3. **Retire the old** Only after each reader's owner confirms
+Severity `none` becomes `no_crew`.
 
-Renaming the severity value `none` to `no_crew` passes every evaluation case and empties the weekly report's count.
+**The weekly report's count drops to zero.** The output is an interface: other systems read it.
+
+1. **List the readers** The ticket form, the medium queue, the weekly report
+2. **Announce, then run both** A version field; old and new values for two weeks
+3. **Retire the old** Once each reader's owner confirms
 
 #### [day3#check-who-owns-the-set] Who owns the evaluation set?
 
@@ -1463,9 +1541,9 @@ Draft the runbook, owners and exit criteria for the supplied prototype, state wh
 *Day 3 recap*
 
 - **Decisions.** Take the reversible ones; record the irreversible ones with their decider.
-- **Value.** Cost per successful task, a range, a break-even point, the two inputs that matter.
+- **Value.** Cost per successful task, a range, a break-even, the inputs that matter.
 - **Leaders.** The recommendation first; the failure and the limits stated; one ask.
-- **Hand-over.** A runbook, owners who stay, exit criteria, the scope of the evidence.
+- **Hand-over.** A runbook, owners who stay, exit criteria, the scope of evidence.
 
 #### [day3#tomorrow-capstone] Bring a recommendation you would sign
 

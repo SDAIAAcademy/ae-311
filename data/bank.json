@@ -6,7 +6,7 @@
     "code": "AE-311",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "lang": "en",
-    "version": "2027.2.1"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -42,7 +42,7 @@
     {
       "id": "check-which-question-q1",
       "type": "single",
-      "prompt": "The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best?",
+      "prompt": "Are crews sent to leaks that are not the utility's to repair? Which question to the field supervisor is best?",
       "options": [
         "Walk me through the last trip where the crew found nothing to repair.",
         "Would it help if tickets said which side of the meter the leak is on?",
@@ -52,7 +52,7 @@
       "correct": [
         0
       ],
-      "explanation": "It asks about one real event in the past, without naming a solution or suggesting an answer. Follow it with \"how many times last week?\".",
+      "explanation": "It asks about one real event in the past, without naming a solution or suggesting an answer.",
       "misconceptions": [
         "",
         "Asks for a wish: he will agree politely, and agreement about the future is not evidence",
@@ -72,7 +72,7 @@
     {
       "id": "check-where-harm-q1",
       "type": "single",
-      "prompt": "Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?",
+      "prompt": "The assistant proposes a severity for every report. Where would a wrong proposal do the most harm and be noticed last?",
       "options": [
         "App-form reports in standard Arabic with a short address",
         "Phone reports, while the agent is still talking to the caller",
@@ -374,7 +374,7 @@
       "options": [
         "Over three days we interviewed staff, mapped the workflow and built a prototype.",
         "Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.",
-        "The assistant reached 67% accuracy on the evaluation set with an open-weight model.",
+        "The assistant reached 67% accuracy on the evaluation set with a free hosted model.",
         "Unfortunately the chatbot you asked for is not feasible."
       ],
       "correct": [

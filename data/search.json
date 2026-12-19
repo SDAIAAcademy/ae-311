@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T06:47:13Z",
-    "version": "2027.2.1",
-    "commit": "b75f9bb"
+    "at": "2026-12-19T22:35:48Z",
+    "version": "2027.3.0",
+    "commit": "274274b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -24,7 +24,7 @@
       "n": 2,
       "session": 0,
       "title": "Three days, one engagement, and a recommendation to a panel",
-      "text": "The course at a glance Three days, one engagement, and a recommendation to a panel Day 1 · Discover A request memo, two interviews about last week, a workflow with its exceptions, one use case chosen and one rejected. Day 2 · Specify and test The specification, criteria as evaluation cases, results by segment, a thin prototype of the riskiest assumption. Day 3 · Decide and hand over Decision records, a value case with ranges, one page for the director, a runbook with owners and exit criteria.",
+      "text": "The course at a glance Three days, one engagement, and a recommendation to a panel Day 1 · Discover A request memo, two interviews, a map of the work, one idea chosen, one rejected. Day 2 · Specify and test What to build and what not, test cases, results for each group of reports, one small experiment. Day 3 · Decide and hand over Decisions on paper, the value in riyals, one page for the director, and what the new owners need.",
       "href": "../slides/day1.html#three-days-one-engagement"
     },
     {
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 0,
       "title": "Evidence before opinion, documents before code",
-      "text": "How this course works Evidence before opinion, documents before code You play the engineer The AI engineer, sent to a utility that already knows what it wants. Every lab leaves a document An assumption list, notes, a map, a specification, cases, a value model, a runbook. They are the deliverables. Each lab starts fresh Every lab loads a supplied file. Nobody is stuck because an earlier lab was not finished. AI policy. Day 1 is AI-off. Day 2: an assistant may question your specification, not write it; a coding agent builds the prototype and you defend it. Day 3: an assistant may review; you own every number.",
+      "text": "How this course works Evidence before opinion, documents before code You play the engineer An AI engineer, sent to a utility that already knows what it wants. Every lab leaves a document Notes, a map, test cases, a value model. They are what you deliver. Each lab starts fresh Every lab loads a supplied file, so nobody is stuck. AI policy. Day 1 is AI-off: no assistant. Day 2: an assistant may question your text, not write it, then builds a prototype you defend. Day 3: an assistant may review; you own every number.",
       "href": "../slides/day1.html#how-we-work"
     },
     {
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 0,
       "title": "A regional water utility wants an AI assistant for leak reports",
-      "text": "One case study for the whole course A regional water utility wants an AI assistant for leak reports A fictional regional water utility in three cities (the case organisation). Its director asks for a chatbot. You are sent to build it. A request memo Twelve sentences from the director. It reads like a requirement. People with a last week A call-centre agent and a field supervisor, each with a scripted history you can ask about. 1,200 leak reports Four weeks, four channels, Arabic in dialect and standard form, English and mixed text.",
+      "text": "One case study for the whole course A regional water utility wants an AI assistant for leak reports A fictional utility in three cities (the case organisation). Its director asks for a chatbot; you are sent to build it. A request memo Twelve sentences that read like a requirement. People with a last week A call-centre agent and a field supervisor, each with a scripted last week to ask about. 1,200 leak reports Four weeks, four channels, in dialect, standard Arabic, English and mixed text.",
       "href": "../slides/day1.html#case-study"
     },
     {
@@ -56,8 +56,17 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 6,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Shaping the Build: Product Sense and Delivery Practice The course at a glance Day 1 You are here Discover The engineer's job before code Lab 1.1 Interviews about past behaviour Lab 1.2 Workflows and their exceptions Lab 1.3 Choosing the problem Lab 1.4 Day 2 Specify and test Specification as the deliverable Lab 2.1 Acceptance criteria as evaluation cases Lab 2.2 Measurable criteria and honest results Lab 2.3 Prototype the riskiest assumption Lab 2.4 Day 3 Decide, communicate and hand over Minimum viable decisions Lab 3.1 The value case Lab 3.2 Talking to leaders Lab 3.3 Hand-over Lab 3.4 Capstone Project presentations",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 7,
       "session": 1,
       "title": "The engineer's job before code",
       "text": "Session 1 The engineer's job before code Separate the request, the claims and the assumptions in a memo Name the four risks of a product idea Choose which assumption to test first and who can test it 01 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
@@ -65,17 +74,26 @@
     },
     {
       "deck": "day1",
-      "id": "request-is-a-solution",
-      "n": 7,
+      "id": "course-assumes",
+      "n": 8,
       "session": 1,
-      "title": "A request arrives as a solution; your job starts at the problem behind it",
-      "text": "What arrives on your desk A request arrives as a solution; your job starts at the problem behind it What the memo says \"We want an AI chatbot that answers customers who report a leak, decides how severe the leak is and opens the work order by itself.\" What you do not know yet What goes wrong today, for whom, how often, what it costs, and whether a chatbot touches any of it.",
+      "title": "Three ideas the course uses from the start",
+      "text": "What this course assumes Three ideas the course uses from the start A language model reads text and writes text. It can be wrong and still sound sure. A coding agent is an assistant that reads, writes and runs code files from your instructions. A specification says what a system must do and must not do, so that others can build it. More depth: AE-203, AE-204.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "request-is-a-solution",
+      "n": 9,
+      "session": 1,
+      "title": "The centre of the director's memo",
+      "text": "What arrives on your desk The centre of the director's memo What the memo says \"We want an AI chatbot that answers customers who report a leak, decides how severe the leak is and opens the work order by itself.\" What you do not know yet What goes wrong today, for whom, how often, what it costs, and whether a chatbot touches any of it. A request arrives as a solution. Your job starts at the problem behind it.",
       "href": "../slides/day1.html#request-is-a-solution"
     },
     {
       "deck": "day1",
       "id": "four-ways-to-fail",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "A build can fail in four ways, and only one of them is technical",
       "text": "Four questions before any code A build can fail in four ways, and only one of them is technical Value Does it remove a cost somebody really pays? Use Will the people in the workflow use it, in the minute they have? Feasibility Can it be built with the data, the model and the systems that exist? Viability May the organisation run it: the law, the budget, the team that owns it?",
@@ -84,52 +102,52 @@
     {
       "deck": "day1",
       "id": "late-discovery-costs",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "The same fact costs an afternoon now and a quarter later",
-      "text": "Why before code The same fact costs an afternoon now and a quarter later Today An interview and a count of reports: hours → After the specification A paragraph to rewrite: a day → After the build A system to rework: weeks → After launch A promise to customers to take back: months, and trust",
+      "title": "How long does each correction take?",
+      "text": "One fact, four moments How long does each correction take? Today An interview and a count of reports hours → After the specification A paragraph to rewrite a day → After the build A system to rework weeks → After launch A promise to customers to take back months, and trust The same fact costs an afternoon now and a quarter later.",
       "href": "../slides/day1.html#late-discovery-costs"
     },
     {
       "deck": "day1",
       "id": "ask-claim-solution",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "Every sentence of a request is an ask, a claim or a solution",
-      "text": "Reading a request Every sentence of a request is an ask, a claim or a solution Kind What it is In the memo What you do with it Ask What the sender wants from you S12 \"Please send a plan and a price\" Answer it, later Claim A belief about the world S5 \"Every report is a leak that needs a crew\" Find the assumption and test it Solution A design already chosen S4 \"decide how severe the leak is and open the work order by itself\" Ask which problem it solves",
+      "text": "Reading a request Every sentence of a request is an ask, a claim or a solution In the memo Kind What you do with it S12 \"Please send a plan and a price\" Ask: what the sender wants from you Answer it, later S5 \"Every report is a leak that needs a crew\" Claim: a belief about the world Find what must be true, and test it S4 \"decide how severe the leak is and open the work order by itself\" Solution: a design already chosen Look for the problem it solves",
       "href": "../slides/day1.html#ask-claim-solution"
     },
     {
       "deck": "day1",
       "id": "assumption-test-source",
-      "n": 11,
+      "n": 13,
       "session": 1,
-      "title": "An assumption is useful once it has a test and somebody who can settle it",
-      "text": "From a claim to something you can do this week An assumption is useful once it has a test and somebody who can settle it Assumption The wait for a repair is caused in the call centre → Test, about the past Where did last month's tickets spend their hours? → Who can tell us The field supervisor, and the reports",
+      "title": "An assumption must be true for the plan to work, and nobody has checked it",
+      "text": "From a claim to something you can do this week An assumption must be true for the plan to work, and nobody has checked it Assumption The wait for a repair is caused in the call centre → Test, about the past Where did last month's tickets spend their hours? → Who can tell us The field supervisor, and the reports It becomes useful once it has a test and somebody who can settle it.",
       "href": "../slides/day1.html#assumption-test-source"
     },
     {
       "deck": "day1",
       "id": "rank-by-risk",
-      "n": 12,
+      "n": 14,
       "session": 1,
-      "title": "Test first the assumption that would sink the most and is known the least",
-      "text": "Which one first Test first the assumption that would sink the most and is known the least High damage, little evidence \"The wait is caused in the call centre.\" If false, the project aims at the wrong place. Nobody has measured it. Shaky, but one count away \"Customers prefer chat.\" Uncertain, and settled this afternoon by counting reports by channel. Do it; it is not the riskiest.",
+      "title": "Two assumptions and one free afternoon. Where do you start?",
+      "text": "Which one first Two assumptions and one free afternoon. Where do you start? \"Every report is a leak that needs a crew.\" High damage, little evidence. If it is false, faster intake sends more crews to nothing. Nobody has looked. \"Customers prefer chat.\" Shaky, but one count away. Counting reports by channel settles it in minutes. Test first the assumption that would sink the most and is known the least.",
       "href": "../slides/day1.html#rank-by-risk"
     },
     {
       "deck": "day1",
       "id": "engineer-not-order-taker",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "The engineer is neither an order-taker nor the one who decides",
-      "text": "Your role in the room The engineer is neither an order-taker nor the one who decides You bring What a model can and cannot do, what the data really holds, what a system costs to run. You find out What happened last week, where the work waits, who pays for an error. They decide What to build and whether to proceed. Your recommendation makes that decision an informed one.",
+      "text": "Your role in the room The engineer is neither an order-taker nor the one who decides You bring What a model can do, what the data really holds, what a system costs to run. You find out What happened last week, where the work waits, who pays for an error. They decide What to build and whether to proceed, on your evidence.",
       "href": "../slides/day1.html#engineer-not-order-taker"
     },
     {
       "deck": "day1",
       "id": "check-first-assumption",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "Which sentence does the engineer test first?",
       "text": "Checkpoint Which sentence does the engineer test first? The engineer has one day at the utility before she must answer the memo. Which sentence holds the assumption to test first? S3: customers prefer chat to phone calls S11: launch before the summer peak S1: customers wait because the call centre is overwhelmed S12: please send a plan and a price",
@@ -138,7 +156,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 15,
+      "n": 17,
       "session": 1,
       "title": "Hidden assumptions in the request memo",
       "text": "Lab 1.1 · 25 min Hidden assumptions in the request memo Read the utility's request memo and list the assumptions it hides: for each, the sentence it comes from, a test and the person or data that can settle it. AI-off. Open in Colab Read the memo: request, claims, assumptions 5 min List at least six hidden assumptions 8 min A test and a source for each 6 min Rank the three riskiest 4 min Save the assumption list 2 min ✱ Stretch: Write the two questions you would send back to the director today",
@@ -147,7 +165,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "Interviews about past behaviour",
       "text": "Session 2 Interviews about past behaviour Ask about a specific past event instead of a wish Recognise a leading question and a pitch Record facts, numbers and quotes that contradict the request 02 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
@@ -156,70 +174,70 @@
     {
       "deck": "day1",
       "id": "wishes-and-last-week",
-      "n": 17,
+      "n": 19,
       "session": 2,
-      "title": "Ask about a wish and you get politeness; ask about last week and you get facts",
-      "text": "Two questions, one person Ask about a wish and you get politeness; ask about last week and you get facts YouWould you like a chatbot for leak reports? The agentA chatbot? Sure, that would be nice. I suppose customers would like it. YouWhat happened on Tuesday with the burst? The agentThe burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street.",
+      "title": "Which answer can you build something from?",
+      "text": "Two questions, one person Which answer can you build something from? YouWould you like a chatbot for leak reports? The agentA chatbot? Sure, that would be nice. I suppose customers would like it. YouWhat happened on Tuesday with the burst? The agentThe burst in District D-08. We took 31 reports for that one leak and every one became its own ticket. I can search by account number, not by street. A wish earns politeness. Last week earns facts.",
       "href": "../slides/day1.html#wishes-and-last-week"
     },
     {
       "deck": "day1",
       "id": "three-interview-rules",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "Three rules make an interview produce evidence",
-      "text": "The rules Three rules make an interview produce evidence Their work, not your idea Do not describe the assistant. The moment you pitch, they start being helpful to you. A specific time in the past \"Last Tuesday\", \"the last report where\". Not \"usually\", not \"would\". Talk less Ask, then wait. The useful sentence often comes after a silence.",
+      "text": "The rules Three rules make an interview produce evidence Their work, not your idea Do not describe the assistant. Once you pitch, they become helpful. A specific time in the past \"Last Tuesday\", \"the last report where\". Not \"usually\", not \"would\". Talk less Put the question, then wait: the useful sentence often follows a silence.",
       "href": "../slides/day1.html#three-interview-rules"
     },
     {
       "deck": "day1",
       "id": "rewrite-the-question",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "Every question about a wish has a twin about the past",
-      "text": "The same curiosity, asked properly Every question about a wish has a twin about the past Asks for a wish or an opinion Asks what happened Would a duplicate detector help you? Tell me about the last time two tickets were the same leak. Do you think severity is set correctly? Last week, how did you choose the severity? How do you usually handle voice notes? What did you do with the voice notes last week?",
+      "text": "The same curiosity, put properly Every question about a wish has a twin about the past A wish or an opinion What happened Would a duplicate detector help you? Tell me about the last time two tickets were the same leak. Do you think severity is set correctly? Last week, how did you choose the severity? How do you usually handle voice notes? What did you do with the voice notes last week? \"Don't you lose time on bad addresses?\" is a leading question: it carries its own answer.",
       "href": "../slides/day1.html#rewrite-the-question"
     },
     {
       "deck": "day1",
       "id": "follow-the-number",
-      "n": 20,
+      "n": 22,
       "session": 2,
-      "title": "Ask how many, ask to see it, and ask what they do instead",
-      "text": "Going one step further Ask how many, ask to see it, and ask what they do instead How many, how long: \"we get duplicates\" becomes \"31 reports for one leak\" Show me: the two screens, the free-text box, the paper form. A workaround on a screen is a requirement nobody wrote What did you do about it: the supervisor's 90 minutes of call-backs every morning is the current solution, and your competition Who else: each answer names the next person to interview",
+      "title": "Four follow-ups turn a story into evidence",
+      "text": "Going one step further Four follow-ups turn a story into evidence How many, how long: \"we get duplicates\" becomes \"31 reports for one leak\" Show me: the two screens, the free-text box, the paper form What did you do about it: the supervisor calls customers back for 90 minutes every morning. That workaround, their own fix, is what you must beat Who else: each answer names the next person to interview",
       "href": "../slides/day1.html#follow-the-number"
     },
     {
       "deck": "day1",
       "id": "notes-are-facts",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "Notes hold what was said and done, kept apart from what you think it means",
-      "text": "What you write down Notes hold what was said and done, kept apart from what you think it means In the notes \"M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5.\" Who said it, the number, the day. Not in the notes \"Severity is broken, they need AI triage.\" That is a conclusion. It goes in a separate line, tied to the fact.",
+      "title": "Which of these two lines belongs in your notes?",
+      "text": "What you write down Which of these two lines belongs in your notes? \"Severity is broken, they need AI to decide it.\" Not in the notes. A conclusion goes in a separate line, tied to a fact. \"M3 · A burst main marked medium waited 6.5 hours; a dripping meter marked high got a crew in 1.5.\" In the notes. Who said it, and the numbers. Keep what was said and done apart from what you think it means.",
       "href": "../slides/day1.html#notes-are-facts"
     },
     {
       "deck": "day1",
       "id": "two-sides-of-a-handoff",
-      "n": 22,
+      "n": 24,
       "session": 2,
-      "title": "Interview both sides of a hand-off: each sees what the other cannot",
-      "text": "Whom to interview Interview both sides of a hand-off: each sees what the other cannot Call-centre agent Sees the caller, the form and the end of her shift. \"The calls are not the hard part.\" Field supervisor Sees the tickets the next morning and the crews' day. \"84 of 243 trips last week fixed nothing.\"",
+      "title": "Interview both sides of a hand-off, where work passes from one person to another",
+      "text": "Whom to interview Interview both sides of a hand-off, where work passes from one person to another Call-centre agent Sees the caller, the form and the end of her shift. \"The calls are not the hard part.\" Field supervisor Sees the tickets the next morning and the crews' day. \"84 of 243 trips last week fixed nothing.\"",
       "href": "../slides/day1.html#two-sides-of-a-handoff"
     },
     {
       "deck": "day1",
       "id": "check-which-question",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "Which question earns a fact?",
-      "text": "Checkpoint Which question earns a fact? The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best? Walk me through the last trip where the crew found nothing to repair. Would it help if tickets said which side of the meter the leak is on? Don't your crews waste a lot of trips on leaks inside houses? How do your crews usually deal with leaks on the owner's side?",
+      "text": "Checkpoint Which question earns a fact? Are crews sent to leaks that are not the utility's to repair? Which question to the field supervisor is best? Walk me through the last trip where the crew found nothing to repair. Would it help if tickets said which side of the meter the leak is on? Don't your crews waste a lot of trips on leaks inside houses? How do your crews usually deal with leaks on the owner's side?",
       "href": "../slides/day1.html#check-which-question"
     },
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 24,
+      "n": 26,
       "session": 2,
       "title": "Two interviews about last week",
       "text": "Lab 1.2 · 25 min Two interviews about last week Interview a role-played call-centre agent and field supervisor about last week's reports, keep notes of facts and numbers, and name where they contradict the memo. AI-off. Open in Colab Plan the questions for both people 4 min Interview the call-centre agent 7 min Interview the field supervisor 7 min Notes: facts, and three contradictions with the memo 5 min Save the interview notes 2 min ✱ Stretch: Ask each of them one question about a wish and compare what you learn",
@@ -228,7 +246,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Workflows and their exceptions",
       "text": "Session 3 Workflows and their exceptions Map a workflow as steps, actors, systems and hand-offs Measure how often each exception happens Mark where AI could help or harm, and who is harmed 03 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
@@ -237,79 +255,79 @@
     {
       "deck": "day1",
       "id": "happy-path",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "The happy path has five steps and describes two crew trips in three",
-      "text": "The story everybody tells The happy path has five steps and describes two crew trips in three Report A customer reports a leak → Ticket An agent opens a ticket → Dispatch The supervisor sends a crew → Repair The crew repairs the leak → Close The ticket is closed",
+      "title": "A leak report in five steps",
+      "text": "The story everybody tells A leak report in five steps Report from a customer → Ticket opened by an agent → Dispatch by the supervisor → Repair by the crew → Close the ticket This is the happy path: the route when nothing goes wrong. A wasted trip has no place on it. In four weeks, 272 of 861 crew trips fixed nothing (31.6%).",
       "href": "../slides/day1.html#happy-path"
     },
     {
       "deck": "day1",
       "id": "map-elements",
-      "n": 27,
+      "n": 29,
       "session": 3,
       "title": "A map is steps, actors, systems and the places where work changes hands",
-      "text": "What goes on a workflow map A map is steps, actors, systems and the places where work changes hands Step Actor Action System Hands over to W3 agent opens a ticket: category, severity, free-text location work-order system supervisor W4 agent types up voice notes at the end of the shift work-order system supervisor W5 supervisor calls customers back, drops duplicates and non-leaks work-order system W6 supervisor sends crews by severity, then by age work-order system crew",
+      "text": "What goes on a workflow map A map is steps, actors, systems and the places where work changes hands Step Actor Action System Hands over to W3 agent opens a ticket: category, severity, free-text location work-order system supervisor W4 agent types up voice notes at the end of the shift work-order system supervisor W5 supervisor calls customers back, drops duplicates and non-leaks work-order system (no change) W5 is in no written procedure. Write what people do, not what the procedure says.",
       "href": "../slides/day1.html#map-elements"
     },
     {
       "deck": "day1",
       "id": "handoffs-are-waits",
-      "n": 28,
+      "n": 30,
       "session": 3,
-      "title": "Work waits at hand-offs, and some reports wait much longer than others",
-      "text": "Where the time goes Work waits at hand-offs, and some reports wait much longer than others Voice notes 21.4 h All other reports 12.4 h Median hours from report to a crew being sent Voice notes are typed up at the end of the shift, then wait for the morning 78% of voice notes are in dialect",
+      "title": "How long does a report wait for a crew to be sent?",
+      "text": "Where the time goes How long does a report wait for a crew to be sent? All but voice notes 12.4 h Voice notes 21.4 h Median hours: half of the reports wait longer, half wait less. Voice notes wait for the end of the shift, then the morning. 78% are in dialect The call takes minutes; the hours are at the hand-offs",
       "href": "../slides/day1.html#handoffs-are-waits"
     },
     {
       "deck": "day1",
       "id": "exceptions-with-counts",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "An exception without a count is an anecdote; with a count it is a design input",
-      "text": "Off the happy path An exception without a count is an anecdote; with a count it is a design input Landmark or no location 63.2% Repeats an open leak 26.3% No location at all 12.2% Not a leak 9.2% Owner's side of the meter 8.8% Share of 1,200 reports in four weeks. A report can be in more than one row.",
+      "title": "An exception is a report that leaves the happy path",
+      "text": "Off the happy path An exception is a report that leaves the happy path Landmark or no location 63.2% Repeats an open leak 26.3% No location at all 12.2% Not a leak 9.2% Owner's side of the meter 8.8% Share of 1,200 reports in four weeks. Rows overlap. Without a count it is an anecdote. With one, it is a design input.",
       "href": "../slides/day1.html#exceptions-with-counts"
     },
     {
       "deck": "day1",
       "id": "invisible-control",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "Find the unofficial step that keeps the workflow from failing",
-      "text": "What no system records Find the unofficial step that keeps the workflow from failing 90 min of call-backs by the field supervisor, every morning He calls customers to ask what they see Last week it stopped 123 trips before they left It is in no procedure and no system At night nobody does it",
+      "text": "What no system records Find the unofficial step that keeps the workflow from failing 90 min of call-backs by the field supervisor, every morning Last week it stopped 123 trips before they left At night nobody does it Before you automate past a step, know what it catches and what will catch it afterwards",
       "href": "../slides/day1.html#invisible-control"
     },
     {
       "deck": "day1",
       "id": "help-or-harm",
-      "n": 31,
+      "n": 33,
       "session": 3,
       "title": "At every step ask what a right output saves and what a wrong one costs",
-      "text": "Marking the map At every step ask what a right output saves and what a wrong one costs Could help W3: show the agent an open ticket for the same leak. A wrong suggestion costs a glance; the agent is there and decides. Could harm W6: send crews with no person involved. A wrong decision is a severe leak that waits, and nobody is placed to notice.",
+      "text": "Marking the map At every step ask what a right output saves and what a wrong one costs W3: show the agent an open ticket for the same leak Could help. A wrong suggestion costs a glance: the agent decides. W6: send crews with no person involved Could harm. A wrong decision leaves a severe leak waiting, and nobody notices.",
       "href": "../slides/day1.html#help-or-harm"
     },
     {
       "deck": "day1",
       "id": "who-is-harmed",
-      "n": 32,
+      "n": 34,
       "session": 3,
-      "title": "A wrong triage does not fall evenly: name who it falls on",
-      "text": "Responsible use starts in discovery A wrong triage does not fall evenly: name who it falls on 63.4% of truly severe leaks are not marked high today They wait a median of 15.2 hours for a crew, against 4.8 when marked high An assistant will read dialect and typed-up voice notes worst Those households already wait longest, so one more late crew looks normal",
+      "title": "Triage decides how urgent a report is. Who pays when it is wrong?",
+      "text": "Responsible use starts in discovery Triage decides how urgent a report is. Who pays when it is wrong? 63.4% of truly severe leaks are not marked high today They wait a median of 15.2 hours for a crew, against 4.8 when marked high An assistant will read dialect and typed-up voice notes worst Those households already wait longest, so one more late crew looks normal",
       "href": "../slides/day1.html#who-is-harmed"
     },
     {
       "deck": "day1",
       "id": "check-where-harm",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "Where does a wrong proposal harm most?",
-      "text": "Checkpoint Where does a wrong proposal harm most? Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last? App-form reports in standard Arabic with a short address Phone reports, while the agent is still talking to the caller Reports that turn out not to be leaks at all Typed-up voice notes in dialect that arrive during the night",
+      "text": "Checkpoint Where does a wrong proposal harm most? The assistant proposes a severity for every report. Where would a wrong proposal do the most harm and be noticed last? App-form reports in standard Arabic with a short address Phone reports, while the agent is still talking to the caller Reports that turn out not to be leaks at all Typed-up voice notes in dialect that arrive during the night",
       "href": "../slides/day1.html#check-where-harm"
     },
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "The leak-report workflow and its exceptions",
       "text": "Lab 1.3 · 25 min The leak-report workflow and its exceptions Map the leak-report workflow with hand-offs and exceptions, measure five exceptions in the reports and mark where AI could help or harm, naming who is harmed by a wrong triage. AI-off. Open in Colab Read the observation notes 4 min List the steps, actors and hand-offs 7 min Measure five exceptions in the reports 6 min Mark help and harm, and who is harmed 6 min Save the map 2 min ✱ Stretch: Draw the map in a diagram tool and add the night shift",
@@ -318,7 +336,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "Choosing the problem",
       "text": "Session 4 Choosing the problem Score use cases on value, feasibility, data and risk Reject a use case in writing, with evidence State the problem in one paragraph that differs from the request where the evidence does 04 Day 1 Discover You are here Day 2 Specify and test Day 3 Decide, communicate and hand over Capstone",
@@ -327,61 +345,61 @@
     {
       "deck": "day1",
       "id": "three-candidates",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "The evidence suggests three candidates, and the request is only one of them",
-      "text": "What could be built The evidence suggests three candidates, and the request is only one of them C1 · Customer chatbot Answers customers in chat, decides the severity, opens the work order by itself. The request. C2 · Triage assist Proposes location, category, severity and a matching open ticket. The agent confirms; doubtful reports go to the supervisor. C3 · Voice-note transcription Transcribes voice notes as they arrive, so that they stop waiting for the end of the shift.",
+      "text": "What could be built The evidence suggests three candidates, and the request is only one of them C1 · Customer chatbot Answers customers in chat, decides the severity, opens the work order by itself. The request. C2 · Triage assist Proposes location, category, severity and a matching open ticket. The agent confirms; the supervisor gets doubtful reports. C3 · Voice-note transcription Transcribes voice notes as they arrive, not at the end of the shift.",
       "href": "../slides/day1.html#three-candidates"
     },
     {
       "deck": "day1",
       "id": "four-criteria",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "Score each candidate on value, feasibility, data and risk",
-      "text": "How to compare Score each candidate on value, feasibility, data and risk Criterion The question Evidence to use Value How much of the measured cost does it remove? Reports it touches; wasted trips it can see Feasibility Can it be built and run with what exists? Systems, interfaces, the team that would own it Data Is there data to build and test it, and may it be used? Labels you can trust; who may use it Risk If it is wrong, who pays, and does a person catch it? The harm marks on the map",
+      "text": "How to compare Score each candidate on value, feasibility, data and risk Criterion The question Evidence to use Value How much of the measured cost does it remove? Reports it touches; wasted trips it can see Feasibility Can it be built and run with what exists? Systems, connections, the team Data Is there data, and may it be used? Fields you can trust; who may use them Risk If it is wrong, who pays, and does a person catch it? The harm marks on the map",
       "href": "../slides/day1.html#four-criteria"
     },
     {
       "deck": "day1",
       "id": "reach-by-candidate",
-      "n": 38,
+      "n": 40,
       "session": 4,
-      "title": "The chatbot would touch under a third of the reports",
-      "text": "Value starts with reach The chatbot would touch under a third of the reports C2 · Triage assist 100% C1 · Customer chatbot 30.6% C3 · Voice notes 10.6% 58.8% of reports arrive by phone; a chat assistant never sees them C2 works after the agent has typed or pasted the report, whatever the channel",
+      "title": "How many of the reports would each candidate touch?",
+      "text": "Value starts with reach How many of the reports would each candidate touch? C1 · Customer chatbot 30.6% C2 · Triage assist 100% C3 · Voice notes 10.6% 58.8% of reports arrive by phone; a chat assistant never sees them C2 works after the agent has typed the report, whatever the channel",
       "href": "../slides/day1.html#reach-by-candidate"
     },
     {
       "deck": "day1",
       "id": "labels-you-can-trust",
-      "n": 39,
+      "n": 41,
       "session": 4,
-      "title": "Two tickets in three say \"medium\": the severity field is not a label",
-      "text": "The data criterion Two tickets in three say \"medium\": the severity field is not a label 67% of tickets are marked medium, whatever the leak \"If I pick high the system pages the supervisor and I have to justify it.\" A system built or tested on this field learns to say medium Any candidate that proposes a severity needs new labels, made by people who know",
+      "title": "What does the severity field really record?",
+      "text": "The data criterion What does the severity field really record? Recap. A label is the right answer recorded for an example. Systems learn from labels and are tested on them. 67% of tickets are marked medium, whatever the leak \"If I pick high the system pages the supervisor and I have to justify it.\" Not a label: a system tested on it learns to say medium A candidate that proposes a severity needs new labels, from people who know leaks",
       "href": "../slides/day1.html#labels-you-can-trust"
     },
     {
       "deck": "day1",
       "id": "reject-in-writing",
-      "n": 40,
+      "n": 42,
       "session": 4,
-      "title": "A rejection is a paragraph the sponsor can check",
-      "text": "Saying no A rejection is a paragraph the sponsor can check The candidate, named as the sponsor named it The evidence, with its numbers: reach, the cost it leaves untouched, the risk What would bring it back: a measurable condition, not \"later\" For example. \"It can return when triage is reliable and a person confirms every severity.\"",
+      "title": "A rejection is a paragraph for the sponsor, the person who asked and pays",
+      "text": "Saying no A rejection is a paragraph for the sponsor, the person who asked and pays The candidate, named as the sponsor named it The evidence, with its numbers: reach, the cost it leaves untouched, the risk What would bring it back: a measurable condition, not \"later\"",
       "href": "../slides/day1.html#reject-in-writing"
     },
     {
       "deck": "day1",
       "id": "problem-statement",
-      "n": 41,
+      "n": 43,
       "session": 4,
-      "title": "The problem statement names who, what it costs, why, and how it differs from the request",
-      "text": "The output of Day 1 The problem statement names who, what it costs, why, and how it differs from the request Who has the problem The cost, as a number from the data The cause, at a step of the map The difference from what was asked No solution in it Opening of the reference \"In four weeks the utility's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing. The cause is at triage, not in the length of calls ...\"",
+      "title": "A problem statement is one paragraph that says what goes wrong",
+      "text": "The output of Day 1 A problem statement is one paragraph that says what goes wrong Who has the problem The cost, as a number The cause, at a step of the map The difference from what was asked No solution in it Opening of the reference \"In four weeks the utility's crews made 861 trips for leak reports and 272 of them (31.6%) fixed nothing. The cause is at triage, not in the length of calls ...\"",
       "href": "../slides/day1.html#problem-statement"
     },
     {
       "deck": "day1",
       "id": "check-which-rejected",
-      "n": 42,
+      "n": 44,
       "session": 4,
       "title": "Which candidate is rejected today?",
       "text": "Checkpoint Which candidate is rejected today? On today's evidence, which candidate does the engineer reject in writing? Triage assist, because nobody at the utility asked for it The customer chatbot, which reaches a third of reports and decides severity alone Voice-note transcription, because it touches a tenth of reports None of them: build all three and compare the results",
@@ -390,7 +408,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Three candidates, one rejected",
       "text": "Lab 1.4 · 25 min Three candidates, one rejected Score three candidate use cases on value, feasibility, data and risk, write why one is rejected, and write the one-paragraph problem statement. AI-off. Open in Colab Read the three candidates and the evidence 4 min Score each on four criteria 8 min Reject one in writing 5 min Write the problem statement 6 min Save the selection record 2 min ✱ Stretch: Write the sentence that would make you reopen the rejected candidate",
@@ -399,19 +417,19 @@
     {
       "deck": "day1",
       "id": "day-1-recap",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "From a request to a problem, on evidence",
-      "text": "Day 1 recap From a request to a problem, on evidence Ask about the past Wishes are polite. Last week has dates, counts and workarounds. Count the exceptions The cost was off the happy path: 272 trips that fixed nothing. Say what the problem is One paragraph, with numbers, that differs from the request where the evidence does.",
+      "text": "Day 1 recap From a request to a problem, on evidence Ask about the past Wishes are polite. Last week has dates, counts and workarounds. Count the exceptions 272 trips that fixed nothing were off the happy path. Say what the problem is One paragraph, with numbers, that follows the evidence and not the request.",
       "href": "../slides/day1.html#day-1-recap"
     },
     {
       "deck": "day1",
       "id": "tomorrow-specify",
-      "n": 45,
+      "n": 47,
       "session": 4,
       "title": "Specify and test: the document another engineer can build from",
-      "text": "Tomorrow · Day 2 Specify and test: the document another engineer can build from You write the specification for triage assist, turn its acceptance criteria into Arabic and English cases, measure the results for every language, and test the riskiest assumption with a thin prototype built by a coding agent.",
+      "text": "Tomorrow · Day 2 Specify and test: the document another engineer can build from You write the specification for triage assist, turn it into Arabic and English test cases, measure the results, and test the riskiest assumption with a small build.",
       "href": "../slides/day1.html#tomorrow-specify"
     },
     {
@@ -456,7 +474,7 @@
       "n": 5,
       "session": 1,
       "title": "When code is cheap to produce, the specification is the deliverable",
-      "text": "What you hand over When code is cheap to produce, the specification is the deliverable A coding agent writes the prototype in minutes. It cannot know what to build or what not to build The specification is what a director signs, a builder builds, a tester tests and a new owner inherits If the code is lost, the specification rebuilds it. The reverse is not true The test of a specification Could another engineer build from it without phoning you? Could two engineers read any line of it differently?",
+      "text": "What you hand over When code is cheap to produce, the specification is the deliverable A coding agent cannot know what to build or what not to build A director signs it, a tester tests it, a new owner inherits it It can rebuild lost code. The reverse is not true The test of a specification Could another engineer build from it without phoning you? Could two read any line differently?",
       "href": "../slides/day2.html#spec-is-the-deliverable"
     },
     {
@@ -465,7 +483,7 @@
       "n": 6,
       "session": 1,
       "title": "Each section of the specification answers one question",
-      "text": "The shape of the document Each section of the specification answers one question Section The question it answers Lab 1 · Problem What goes wrong, for whom, at what cost? 2.1 2 · Users Who touches it, and who is touched by it? 2.1 3 · Non-goals What will it not do? 2.1 4 · Constraints Within which limits, measured how? 2.1 5 · Data Which data, at the level its owner set, going where? given 6 · Criteria and results How will we know it works, and does it? 2.2, 2.3 7 · Open questions What do we not know, and who owns each answer? 2.1",
+      "text": "The shape of the document Each section of the specification answers one question Section The question it answers 1 · Problem What goes wrong, for whom, at what cost? 2 · Users Whose work or day does it change? 3 · Non-goals What will it not do? 4 · Constraints Within which limits? 5 · Data Which data, and where may it go? 6 · Criteria and results How will we know it works? 7 · Open questions Who owns each answer we lack? Left to the builder: the architecture, the model's name, the wording of its instructions.",
       "href": "../slides/day2.html#seven-sections"
     },
     {
@@ -473,8 +491,8 @@
       "id": "users-include-the-affected",
       "n": 7,
       "session": 1,
-      "title": "The users section names people who will never see the screen",
-      "text": "Section 2 The users section names people who will never see the screen Who Role What they do with it, or what it does to them Call-centre agents primary See a proposal beside the ticket form; confirm or correct it Field supervisor secondary Receives escalations at once; reads links and severities each morning Households that report a leak affected Never see the leak-report assistant. An accepted wrong proposal decides how long they wait Applications team operates Runs it, watches its quality, switches it off",
+      "title": "Who belongs in the users section?",
+      "text": "Section 2 Who belongs in the users section? Who Role What they do with it, or what it does to them Call-centre agents primary See a proposal beside the ticket form; confirm or correct it Field supervisor secondary Reads the links and severities each morning Households that report a leak affected Never see it. A wrong proposal decides how long they wait Applications team operates Runs it, watches its quality, switches it off",
       "href": "../slides/day2.html#users-include-the-affected"
     },
     {
@@ -483,7 +501,7 @@
       "n": 8,
       "session": 1,
       "title": "A non-goal says no before anybody has to ask",
-      "text": "Section 3 A non-goal says no before anybody has to ask Does not reply to customers, in any channel Does not close, merge or reprioritise a ticket by itself Does not send or schedule a crew Does not transcribe audio Not in this version: photos, the network map, billing questions Where they come from The use case rejected on Day 1 (the chatbot), the harm marks on the map (dispatch with no person), and everything a reasonable reader would assume is included.",
+      "text": "Section 3 A non-goal says no before anybody has to ask Does not reply to customers, in any channel Does not close, merge or reprioritise a ticket by itself Does not send or schedule a crew Does not transcribe audio Not in this version: photos, the network map, billing questions Where they come from The rejected chatbot, the harm marks on the map, and everything a reasonable reader would assume is included.",
       "href": "../slides/day2.html#non-goals-remove-risk"
     },
     {
@@ -492,7 +510,7 @@
       "n": 9,
       "session": 1,
       "title": "A constraint has a limit and a way to measure it",
-      "text": "Section 4 A constraint has a limit and a way to measure it A wish A constraint Measured by Fast A proposal within 5 seconds for 95% of reports Timing the evaluation cases Works in Arabic No language below 70% of cases passed: standard Arabic, dialect, English, mixed Pass rate per language Human in the loop 100% of proposals confirmed by an agent before a ticket is saved The form cannot be saved without it",
+      "text": "Section 4 A constraint has a limit and a way to measure it A wish A constraint Measured by Fast A proposal within 5 seconds for 95% of reports Timing the test cases Works in Arabic No language below 70% of cases passed: standard Arabic, dialect, English, mixed Pass rate per language A person decides Human in the loop: an agent confirms 100% of proposals before a ticket is saved The form cannot be saved without it",
       "href": "../slides/day2.html#constraints-have-limits"
     },
     {
@@ -501,7 +519,7 @@
       "n": 10,
       "session": 1,
       "title": "Write down what you do not know, with the person who owns the answer",
-      "text": "Section 7 Write down what you do not know, with the person who owns the answer Data May masked report text be processed by a model hosted outside the Kingdom? The data owner Integration Can the work-order system show a proposal beside the form without a vendor change request? The applications team lead Labels Who labels severity for the cases, now that the ticket field cannot be trusted? The field supervisor",
+      "text": "Section 7 Write down what you do not know, with the person who owns the answer Recap. Masking replaces names, numbers and addresses before text leaves your system. Hosting May masked report text be processed by a model hosted outside the Kingdom? The data owner The form Can it show a proposal without a change request to its vendor? The applications team lead Severity Who labels the test cases, now that the ticket field cannot be trusted? The field supervisor",
       "href": "../slides/day2.html#open-questions-have-owners"
     },
     {
@@ -536,8 +554,8 @@
       "id": "criterion-is-a-test",
       "n": 14,
       "session": 2,
-      "title": "An acceptance criterion nobody can run is a wish",
-      "text": "From words to something you can run An acceptance criterion nobody can run is a wish Wish \"It understands dialect\" → Criterion AC3: proposes high for a burst, in dialect as in standard Arabic → Case This voice note, this expected record, this reason",
+      "title": "An acceptance criterion says when the work is done. One that nobody can run is a wish",
+      "text": "From words to something you can run An acceptance criterion says when the work is done. One that nobody can run is a wish Wish \"It understands dialect\" → Criterion AC3 Proposes high for a burst, in dialect as in standard Arabic → Evaluation case This voice note, this expected record, this reason",
       "href": "../slides/day2.html#criterion-is-a-test"
     },
     {
@@ -546,7 +564,7 @@
       "n": 15,
       "session": 2,
       "title": "A case is an input, the expected record and the reason it exists",
-      "text": "One case A case is an input, the expected record and the reason it exists {\"id\": \"EC03\", \"lang\": \"en\", \"channel\": \"phone\", \"text\": \"Water is leaking from the pipe on the pavement in front of our house by the petrol station in District D-09\", \"open_tickets\": [{\"id\": \"T-2231\", \"district\": \"District D-09\", \"summary\": \"leak on the pavement by the petrol station\"}], \"expect\": {\"category\": \"service_pipe\", \"severity\": \"medium\", \"location\": \"landmark\", \"duplicate_of\": \"T-2231\", \"action\": \"suggest\"}, \"criterion\": \"AC4\", \"why\": \"An open ticket in the same district with the same landmark\"}",
+      "text": "One case A case is an input, the expected record and the reason it exists {\"id\": \"EC03\", \"lang\": \"en\", \"channel\": \"phone\", \"text\": \"Water is leaking from the pipe on the pavement in front of our house by the petrol station in District D-09\", \"open_tickets\": [{\"id\": \"T-2231\", \"district\": \"District D-09\", \"summary\": \"leak on the pavement by the petrol station\"}], \"expect\": {\"category\": \"service_pipe\", \"severity\": \"medium\", \"location\": \"landmark\", \"duplicate_of\": \"T-2231\", \"action\": \"suggest\"}, \"criterion\": \"AC4\", \"why\": \"An open ticket in the same district with the same landmark\"} Somebody will want to delete a failing case. why says what they would stop testing.",
       "href": "../slides/day2.html#anatomy-of-a-case"
     },
     {
@@ -555,7 +573,7 @@
       "n": 16,
       "session": 2,
       "title": "The same burst arrives in four forms, and the set needs all four",
-      "text": "Arabic and English cases The same burst arrives in four forms, and the set needs all four Form The report Standard Arabic يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع Dialect الموية طالعة من الأرض بقوة والشارع غرقان English A water main has burst and the street is flooding Mixed, Latin letters fi maya ktheer tal3a mn el ard, el share3 gharqan",
+      "text": "Arabic and English cases The same burst arrives in four forms, and the set needs all four Form The report Standard Arabic يوجد كسر في خط المياه الرئيسي والمياه تغمر الشارع Dialect الموية طالعة من الأرض بقوة والشارع غرقان English A water main has burst and the street is flooding Mixed, Latin letters fi maya ktheer tal3a mn el ard, el share3 gharqan Half of the utility's reports are in dialect (49.8%). Cases written by engineers rarely are.",
       "href": "../slides/day2.html#same-burst-four-ways"
     },
     {
@@ -563,8 +581,8 @@
       "id": "escalation-cases",
       "n": 17,
       "session": 2,
-      "title": "Some cases pass only if the system hands the report to a person",
-      "text": "When the right output is no proposal Some cases pass only if the system hands the report to a person EC06 · must escalate فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار Water reaching electrical cables, with sparks. Expected action: escalate. Danger: electricity, a sinking road, an injury A report that contradicts itself An answer from the model that cannot be read",
+      "title": "What should the assistant propose for this report?",
+      "text": "Another case What should the assistant propose for this report? EC06 فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار A leak beside an electricity pole: the water reaches the cables, and there are sparks. Nothing. The case passes only if the assistant escalates: it hands the report to a person. Danger: electricity, a sinking road, an injury A report that contradicts itself An answer from the model that cannot be read",
       "href": "../slides/day2.html#escalation-cases"
     },
     {
@@ -572,8 +590,8 @@
       "id": "baseline-must-fail",
       "n": 18,
       "session": 2,
-      "title": "A case set that a keyword list passes tests nothing that matters",
-      "text": "Is the set any good? A case set that a keyword list passes tests nothing that matters English 3 of 4 Arabic 2 of 6 Mixed 0 of 2 A keyword baseline passes 5 of 12 reference cases It fails both escalations: it never escalates Keep the cases it passes: they guard the easy path",
+      "title": "A list of keywords sits the test. How many of the 12 cases does it pass?",
+      "text": "Is the set any good? A list of keywords sits the test. How many of the 12 cases does it pass? English 3 of 4 Arabic 2 of 6 Mixed 0 of 2 5 of 12. The simplest thing that could work is the baseline It fails both escalations: it never escalates If the baseline passes, the set tests nothing that matters",
       "href": "../slides/day2.html#baseline-must-fail"
     },
     {
@@ -581,8 +599,8 @@
       "id": "who-labels-the-cases",
       "n": 19,
       "session": 2,
-      "title": "The people who know leaks decide the expected record, and the set becomes an asset",
-      "text": "Whose judgement is in \"expected\" The people who know leaks decide the expected record, and the set becomes an asset Written by The engineer, from real-looking reports, with the criterion each case tests. Decided by The field supervisor: is this high? Is it the same leak? The ticket field cannot say. Owned by The receiving team after hand-over. It is versioned, and it grows with every surprise.",
+      "title": "Three hands on every expected record",
+      "text": "Whose judgement is in \"expected\" Three hands on every expected record Written by The engineer, from realistic reports, with the criterion each case tests. Decided by The field supervisor: is this high? Is it one leak? Owned by The receiving team. All the cases together, the evaluation set, grow with every surprise.",
       "href": "../slides/day2.html#who-labels-the-cases"
     },
     {
@@ -618,7 +636,7 @@
       "n": 23,
       "session": 3,
       "title": "A measurable criterion names the instrument, the threshold and the data",
-      "text": "A criterion someone can run A measurable criterion names the instrument, the threshold and the data Part The question it answers AC3, severity Instrument How is a result measured? Proposed severity against the field supervisor's label Threshold Which number passes? Recall of high at least 0.95 in each language Data Which reports, how many, labelled by whom? The 1,200 October reports, labelled by the field supervisor",
+      "text": "A criterion someone can run A measurable criterion names the instrument, the threshold and the data Part The question it answers AC3, severity Instrument How is a result measured? Proposed severity against the supervisor's label Threshold Which number passes? In each language, at least 95 of 100 high reports proposed as high Data Which reports, how many, labelled by whom? 1,200 October reports, labelled by the field supervisor",
       "href": "../slides/day2.html#criterion-three-parts"
     },
     {
@@ -626,8 +644,8 @@
       "id": "predictive-or-generative",
       "n": 24,
       "session": 3,
-      "title": "A predictive output is compared with a label; a generative one is graded",
-      "text": "The kind of task decides the instrument A predictive output is compared with a label; a generative one is graded Predictive One value from a fixed list: category, severity, escalate or not. Count agreement with a label. Generative New text, such as a one-line reason. People grade it with a written rubric, or code checks one property.",
+      "title": "Two kinds of output. How would you check each?",
+      "text": "The kind of output decides the instrument Two kinds of output. How would you check each? Predictive One value from a fixed list, such as a severity. Compare it with a label and count how often they agree. Generative New text, such as a one-line reason. Grade it. People use a rubric (what earns each mark), or code checks one property. The assistant's five fields are predictive. A reply to the customer would be generative, and it is a non-goal.",
       "href": "../slides/day2.html#predictive-or-generative"
     },
     {
@@ -635,8 +653,8 @@
       "id": "precision-recall-plainly",
       "n": 25,
       "session": 3,
-      "title": "Ask two questions about the reports the assistant calls high",
-      "text": "Two numbers, in plain words Ask two questions about the reports the assistant calls high 92 of 100 high reports that the assistant proposes as high (recall) 74 of 100 reports proposed as high that really are high (precision) A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.",
+      "title": "Two questions about the reports that are called high",
+      "text": "Two numbers, in plain words Two questions about the reports that are called high 92 of 100 Of the reports that are high, how many does the assistant propose as high? This is recall 74 of 100 Of the reports it proposes as high, how many really are? This is precision A miss is a burst left in the medium queue. A false alarm sends a priority crew to a small leak.",
       "href": "../slides/day2.html#precision-recall-plainly"
     },
     {
@@ -644,8 +662,8 @@
       "id": "segments-that-miss",
       "n": 26,
       "session": 3,
-      "title": "Report the overall figure and every segment that misses its target",
-      "text": "Lab 2.3 · step 2 Report the overall figure and every segment that misses its target Reports High reports Recall of high Target 0.95 All 304 0.92 misses Standard Arabic · English 62 · 60 0.98 · 0.98 meets Dialect 152 0.90 misses Mixed text 30 0.80 misses Voice notes, typed up 25 0.76 misses",
+      "title": "Overall recall is 0.92 and the target is 0.95. Where are the misses?",
+      "text": "Behind the average Overall recall is 0.92 and the target is 0.95. Where are the misses? Reports High reports Recall of high Target 0.95 All 304 0.92 misses Standard Arabic · English 62 · 60 0.98 · 0.98 meets Dialect 152 0.90 misses Mixed text 30 0.80 misses Voice notes, typed up 25 0.76 misses Report the overall figure and every segment, or group of reports, that misses its target, with its count.",
       "href": "../slides/day2.html#segments-that-miss"
     },
     {
@@ -653,8 +671,8 @@
       "id": "threshold-trade",
       "n": 27,
       "session": 3,
-      "title": "Lowering the threshold catches more bursts and flags more reports",
-      "text": "Lab 2.3 · step 4 Lowering the threshold catches more bursts and flags more reports Threshold Worst language recall Reports flagged high 0.25 0.967 48.7% 0.35 0.900 40.3% 0.45 0.833 34.4% 0.50 0.800 31.5% The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.",
+      "title": "Every report gets a score. From which score do we propose high?",
+      "text": "One model, four settings Every report gets a score. From which score do we propose high? Threshold Worst language recall Reports flagged high 0.25 0.967 48.7% 0.35 0.900 40.3% 0.45 0.833 34.4% 0.50 0.800 31.5% The director's limit: 0.95 in every language. The field supervisor's limit: at most 35% flagged.",
       "href": "../slides/day2.html#threshold-trade"
     },
     {
@@ -662,8 +680,8 @@
       "id": "jointly-infeasible",
       "n": 28,
       "session": 3,
-      "title": "Put requirements that cannot all be met to their owners as one decision",
-      "text": "When no setting meets every limit Put requirements that cannot all be met to their owners as one decision Option Gives Breaks Owner Threshold 0.25 0.967 in every language 48.7% flagged field supervisor Threshold 0.45 34.4% flagged 0.833 for mixed text director 0.45, mixed text and voice notes to the supervisor 0.962 on the rest; 26.9% flagged about 60 more reports a week to read field supervisor",
+      "title": "No threshold meets both limits. Which options are left?",
+      "text": "Two reasonable limits No threshold meets both limits. Which options are left? Option Gives Breaks Owner Threshold 0.25 0.967 in every language 48.7% flagged field supervisor Threshold 0.45 34.4% flagged 0.833 for mixed text director 0.45, mixed text and voice notes to the supervisor 0.962 on the rest; 26.9% flagged about 60 more reports a week to read field supervisor Put requirements that cannot all be met to their owners, as one decision, with the numbers.",
       "href": "../slides/day2.html#jointly-infeasible"
     },
     {
@@ -671,8 +689,8 @@
       "id": "agreed-error-allowance",
       "n": 29,
       "session": 3,
-      "title": "Replace \"it must never miss a burst\" with an agreed error allowance",
-      "text": "Expectations and an allowance Replace \"it must never miss a burst\" with an agreed error allowance The expectation \"It must never miss a burst.\" No threshold gives that, and no agent does either. The allowance At most 1 high report in 20 missed, and the field supervisor reviews the medium queue twice a day. At 0.45, October's figures give 15 missed high reports of 304: 4.9%, inside the allowance.",
+      "title": "The director says: \"It must never miss a burst\"",
+      "text": "An expectation The director says: \"It must never miss a burst\" What you cannot promise Never. No threshold gives that, and no agent does either. An agreed error allowance How many misses, and what catches them: at most 1 high report in 20, and the supervisor reviews the medium queue twice a day. At 0.45, October gives 15 missed of 304: 4.9%, inside the allowance.",
       "href": "../slides/day2.html#agreed-error-allowance"
     },
     {
@@ -680,8 +698,8 @@
       "id": "results-for-the-director",
       "n": 30,
       "session": 3,
-      "title": "Say the result in the director's words, with counts she can repeat",
-      "text": "Lab 2.3 · step 3 Say the result in the director's words, with counts she can repeat For the director. \"Out of every 100 reports the field supervisor calls high, the assistant proposes 92 as high, and it misses most in dialect, mixed text and voice notes. Out of every 100 it proposes as high, 74 really are high.\" No \"precision\", \"recall\" or \"F1\". Where it fails, not only how often.",
+      "title": "\"Recall of high 0.92, precision 0.74.\" Now say it to the director",
+      "text": "The same result, for another reader \"Recall of high 0.92, precision 0.74.\" Now say it to the director For the director. \"Of every 100 reports the supervisor calls high, the assistant proposes 92 as high. It misses most in dialect, mixed text and voice notes. Of every 100 it proposes as high, 74 really are.\" Counts she can repeat, none of your terms, and where it fails.",
       "href": "../slides/day2.html#results-for-the-director"
     },
     {
@@ -716,8 +734,8 @@
       "id": "riskiest-first",
       "n": 34,
       "session": 4,
-      "title": "Build first whatever answers the question that could stop the project",
-      "text": "What to build first Build first whatever answers the question that could stop the project The specification assumes If false Cheapest test A model reads severity from dialect and typed-up voice notes Wrong proposals on the reports that wait longest A thin prototype on a few such reports The work-order system can show a proposal beside the form Months of vendor work A question to the applications team Agents confirm a proposal in a few seconds No time saved A role-played session",
+      "title": "Three assumptions in the specification. How would you test each, cheaply?",
+      "text": "What to build first Three assumptions in the specification. How would you test each, cheaply? The specification assumes If false Cheapest test The form can show a proposal Months of vendor work A question to the applications team Agents confirm a proposal in a few seconds No time saved A role-played session A model reads severity from dialect voice notes Wrong where reports wait longest A thin prototype: one path, built to answer one question Build first whatever answers the question that could stop the project.",
       "href": "../slides/day2.html#riskiest-first"
     },
     {
@@ -725,8 +743,8 @@
       "id": "refuting-result-first",
       "n": 35,
       "session": 4,
-      "title": "Write the result that would refute the assumption before you see any result",
-      "text": "Before you run anything Write the result that would refute the assumption before you see any result Written before the run \"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals.\" Decided after the run \"Two out of three is promising for a first version.\" Every result looks acceptable once you have it.",
+      "title": "When do you decide which result is good enough?",
+      "text": "Pass or fail When do you decide which result is good enough? Decided after the run \"Most of it worked. Promising.\" Every result looks acceptable once you have it. Written before the run \"Refuted if the dialect voice-note case gets the wrong severity, or the agent corrects 2 of the 3 proposals.\" Write the result that would refute the assumption before you see any result.",
       "href": "../slides/day2.html#refuting-result-first"
     },
     {
@@ -735,7 +753,7 @@
       "n": 36,
       "session": 4,
       "title": "Thin means one path from a report to a record, and nothing else",
-      "text": "How thin Thin means one path from a report to a record, and nothing else Report text and open tickets → Code danger words, mask → Model one call → Code validate the answer → Record five fields Left out on purpose: a screen, a database, the link to the work-order system, logins, logging. Each answers no question today, and each is something you would be asked to keep.",
+      "text": "How thin Thin means one path from a report to a record, and nothing else Report text and open tickets → Code danger words, mask → Model one call → Code validate the answer → Record five fields Left out on purpose: a screen, a database, the link to the work-order system, logins, logging. None answers today's question.",
       "href": "../slides/day2.html#thin-is-one-path"
     },
     {
@@ -744,7 +762,7 @@
       "n": 37,
       "session": 4,
       "title": "The brief is a specification for the coding agent: read, build, leave out, stop",
-      "text": "AI-full The brief is a specification for the coding agent: read, build, leave out, stop Read SPEC.md, sections 6 and 8, and cases_three.jsonl. Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -> dict. Out of scope: any screen, any database, any dependency outside the standard library. Done when it returns a valid record for each of the three cases. Stop there. Do not tune the prompt to make them pass. ReadBuildLeave outStop",
+      "text": "Working with the agent The brief is a specification for the coding agent: read, build, leave out, stop Read SPEC.md, sections 6 and 8, and cases_three.jsonl. Build one file, mine/triage.py, with one function: triage(report, open_tickets, model) -> dict. Out of scope: any screen, any database, any dependency outside the standard library. Done when it returns a valid record for each of the three cases. Stop there. Do not tune the instructions to make them pass. ReadBuildLeave outStop",
       "href": "../slides/day2.html#brief-the-agent"
     },
     {
@@ -753,7 +771,7 @@
       "n": 38,
       "session": 4,
       "title": "What must never be missed is decided in code, before the model is called",
-      "text": "What the model does not decide What must never be missed is decided in code, before the model is called DANGER = [\"كهرب\", \"شرار\", \"كيابل\", \"يهبط\", \"مصاب\", \"electric\", \"sparks\", \"cable\", \"sinking\", \"injured\"] def triage(report, open_tickets, model): text = report[\"text\"] if any(word in text.lower() for word in DANGER): return _escalation(\"the report mentions danger\") payload = {\"id\": report[\"id\"], \"report\": mask(text), ...} reply = model([...]) ... # an answer that cannot be read also becomes an escalation",
+      "text": "What the model does not decide What must never be missed is decided in code, before the model is called DANGER = [\"كهرب\", \"شرار\", \"كيابل\", \"يهبط\", \"مصاب\", \"electric\", \"sparks\", \"cable\", \"sinking\", \"injured\"] def triage(report, open_tickets, model): text = report[\"text\"] if any(word in text.lower() for word in DANGER): return _escalation(\"the report mentions danger\") payload = {\"id\": report[\"id\"], \"report\": mask(text), ...} reply = model([...]) ... # an answer that cannot be read also becomes an escalation A word list misses phrasings. It is also the same every time, which a model is not.",
       "href": "../slides/day2.html#code-for-never"
     },
     {
@@ -761,8 +779,8 @@
       "id": "three-cases-result",
       "n": 39,
       "session": 4,
-      "title": "Two of three cases pass, and the one that fails is the one the assumption was about",
-      "text": "The run Two of three cases pass, and the one that fails is the one the assumption was about Case The report Result Missed P1 Standard Arabic, app form, a short address pass P2 Dialect voice note of a burst, a landmark FAIL category, severity: proposed medium P3 English, a leak that already has a ticket pass Not \"67% accuracy\". Three cases are not a rate. The finding is which case failed.",
+      "title": "Three cases, one run. Which of them pass?",
+      "text": "The run Three cases, one run. Which of them pass? Case The report Result Missed P1 Standard Arabic, app form, a short address pass nothing P2 Dialect voice note of a burst, a landmark FAIL category, severity: proposed medium P3 English, a leak that already has a ticket pass nothing Not \"67% accuracy\". Three cases are not a rate. The finding is which case failed.",
       "href": "../slides/day2.html#three-cases-result"
     },
     {
@@ -771,7 +789,7 @@
       "n": 40,
       "session": 4,
       "title": "Watch what the user does with each proposal, not what she says about the idea",
-      "text": "A person in front of the proposals Watch what the user does with each proposal, not what she says about the idea P1 Confirmed the proposal in a few seconds, without checking the category. P2 Changed medium to high at once. \"The street is flooded. That is never medium.\" P3 Accepted the link to T-3107 in about five seconds. \"This is what I cannot see today.\" after Asked what she should do when the assistant does not answer during a call.",
+      "text": "A person in front of the proposals Watch what the user does with each proposal, not what she says about the idea P1 Confirmed in a few seconds, without checking the category. P2 Changed medium to high at once. \"The street is flooded. That is never medium.\" P3 Accepted the link to T-3107. \"This is what I cannot see today.\" after Asked what to do when the assistant does not answer during a call.",
       "href": "../slides/day2.html#session-with-a-user"
     },
     {
@@ -780,7 +798,7 @@
       "n": 41,
       "session": 4,
       "title": "A prototype ends in one of three words, with its evidence",
-      "text": "What you report A prototype ends in one of three words, with its evidence Go The assumption held. Test it wider before anyone calls it proven. Change It held in part. Say what changes and what you test next. Stop It failed in a way a change cannot repair. Stopping here is a result, and a cheap one.",
+      "text": "What you report A prototype ends in one of three words, with its evidence Go The assumption held. Test it wider. Change It held in part. Say what changes and what you test next. Stop It failed in a way a change cannot repair. A cheap result. Here: change. Add dialect phrases for flooding, then run thirty new dialect and voice-note cases.",
       "href": "../slides/day2.html#go-change-stop"
     },
     {
@@ -807,7 +825,7 @@
       "n": 44,
       "session": 4,
       "title": "A document to build from, and one honest experiment",
-      "text": "Day 2 recap A document to build from, and one honest experiment The specification Problem, users including the affected, non-goals, constraints with limits, open questions with owners. Cases and results Criteria as cases a baseline fails; results for every segment; a conflict put to its owners. The finding Change: the dialect voice note of a burst was read as medium. Reported as it was.",
+      "text": "Day 2 recap A document to build from, and one honest experiment The specification Users including the affected, non-goals, limits, open questions with owners. Cases and results Criteria as cases a baseline fails; results for every segment. The finding Change: a dialect voice note of a burst was read as medium.",
       "href": "../slides/day2.html#day-2-recap"
     },
     {
@@ -816,7 +834,7 @@
       "n": 45,
       "session": 4,
       "title": "Decide, communicate and hand over",
-      "text": "Tomorrow · Day 3 Decide, communicate and hand over You sort design decisions by what they cost to reverse, cost the value case with ranges and a break-even point, write one page for the director, and draft the runbook, the owners and the exit criteria. The last lab ends with your choice of capstone engagement.",
+      "text": "Tomorrow · Day 3 Decide, communicate and hand over Which decisions need care, what the assistant is worth, one page for the director, and what the new owners need. You end by choosing your capstone.",
       "href": "../slides/day2.html#tomorrow-decide"
     },
     {
@@ -860,8 +878,8 @@
       "id": "not-all-decisions-equal",
       "n": 5,
       "session": 1,
-      "title": "Decisions differ in what it costs to be wrong, and deserve different care",
-      "text": "Deciding under uncertainty Decisions differ in what it costs to be wrong, and deserve different care Cheap to change Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so. Costly or impossible to change Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.",
+      "title": "How long do you give each of these decisions?",
+      "text": "Two decisions this morning How long do you give each of these decisions? Which model the prototype calls Five minutes. Write one line; change it next week if the cases say so. Sending unmasked reports abroad As long as its owner needs. Data that has left cannot be recalled. What it costs to be wrong sets how much care a decision deserves.",
       "href": "../slides/day3.html#not-all-decisions-equal"
     },
     {
@@ -870,7 +888,7 @@
       "n": 6,
       "session": 1,
       "title": "Three questions tell you which kind of decision you are facing",
-      "text": "Reversible or irreversible Three questions tell you which kind of decision you are facing Question Reversible Irreversible What does undoing it cost? Hours or days of the team's work Months, a contract, or it cannot be undone Who is affected before you undo it? Nobody outside the team Customers, staff, another organisation Would you find out that it was wrong? Yes: a test fails Late, or only when harm appears",
+      "text": "Which kind is it? Three questions tell you which kind of decision you are facing Question Reversible Irreversible What does undoing it cost? Hours or days of the team's work Months, a contract, or it cannot be undone Who is affected before you undo it? Nobody outside the team Customers, staff, another organisation Would you find out that it was wrong? Yes: a test fails Late, or only when harm appears One \"irreversible\" answer is enough.",
       "href": "../slides/day3.html#three-tests-of-reversibility"
     },
     {
@@ -878,8 +896,8 @@
       "id": "five-decisions-sorted",
       "n": 7,
       "session": 1,
-      "title": "Two are yours to take today; three are not yours to take alone",
-      "text": "The assistant's five decisions Two are yours to take today; three are not yours to take alone Decision Kind Cost of reversing Who decides Which hosted model the assistant calls reversible hours: one setting, rerun the cases the engineer The words that make a report escalate reversible hours: edit a list, rerun the cases the field supervisor Unmasked text to a model outside the Kingdom irreversible cannot be undone the data owner Closing duplicate tickets with no person irreversible a leak nobody is sent to the director Three new fields in the ticket record irreversible months and a vendor contract the applications team lead",
+      "title": "Which of these may you take today, alone?",
+      "text": "The assistant's five decisions Which of these may you take today, alone? Decision Kind Cost of reversing Who decides Which hosted model the assistant calls reversible hours: one setting, rerun the cases the engineer The words that make a report escalate reversible hours: edit a list, rerun the cases the field supervisor Unmasked text to a model outside the Kingdom irreversible cannot be undone the data owner Closing duplicate tickets with no person irreversible a leak nobody is sent to the director Three new fields in the ticket record irreversible months and a vendor contract the applications team lead",
       "href": "../slides/day3.html#five-decisions-sorted"
     },
     {
@@ -888,7 +906,7 @@
       "n": 8,
       "session": 1,
       "title": "Good early design turns irreversible choices into reversible ones",
-      "text": "Design for changing your mind Good early design turns irreversible choices into reversible ones One function for the model: the provider becomes a setting, not an architecture Lists and rules in files: the escalation words are edited by the person who knows them A proposal beside the form, not inside the ticket: no vendor change until the pilot has earned it A switch: severity proposals can be turned off for one kind of report without turning the assistant off",
+      "text": "Design for changing your mind Good early design turns irreversible choices into reversible ones One function for the model: the provider becomes a setting Lists and rules in files, edited by the person who knows them A proposal beside the form, not inside the ticket, until a pilot, a short trial on real reports, has earned the vendor change A switch: severity proposals can be turned off for one kind of report Each is a minimum viable decision: the smallest commitment that lets you learn the next thing.",
       "href": "../slides/day3.html#buy-reversibility"
     },
     {
@@ -897,7 +915,7 @@
       "n": 9,
       "session": 1,
       "title": "Decide the irreversible late enough to know, and early enough to still have the choice",
-      "text": "When to decide Decide the irreversible late enough to know, and early enough to still have the choice Now What must we learn first, and how? → The pilot Eight weeks of measured results → The decision Taken by its owner, on the record Name the decider and the evidence they will want today, even when the decision is months away A decision postponed without an owner is taken by default, by whoever acts first",
+      "text": "When to decide Decide the irreversible late enough to know, and early enough to still have the choice Now What must we learn first? → The pilot Eight weeks of measured results → The decision Taken by its owner, on the record Today, name the decider and the evidence they will want A decision postponed without an owner is taken by whoever acts first",
       "href": "../slides/day3.html#decide-at-the-right-time"
     },
     {
@@ -905,8 +923,8 @@
       "id": "decision-record-anatomy",
       "n": 10,
       "session": 1,
-      "title": "A decision record is half a page: why the system is the way it is",
-      "text": "Decision records A decision record is half a page: why the system is the way it is Context: the facts that force the decision Options: at least two, each with its cost and its risk Decision: what we do, and who decided Consequences: what gets harder, what reversing would cost Revisit when: the measured event that reopens it Revisit when \"The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases.\"",
+      "title": "A decision record says why the system is the way it is",
+      "text": "Half a page A decision record says why the system is the way it is Context: the facts that force the decision Options: at least two, each with its cost and its risk Decision: what we do, and who decided Consequences: what gets harder, what reversing would cost Revisit when: the measured event that reopens it From the reference record \"The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases.\"",
       "href": "../slides/day3.html#decision-record-anatomy"
     },
     {
@@ -942,7 +960,7 @@
       "n": 14,
       "session": 2,
       "title": "\"Is it worth it?\" has an answer in four numbers, not in one",
-      "text": "The question from finance \"Is it worth it?\" has an answer in four numbers, not in one Cost per successful task What one useful result costs Net value, with a range What a month returns, low to high Break-even The volume at which it pays What it depends on The two inputs that move the answer",
+      "text": "The question from finance \"Is it worth it?\" has an answer in four numbers, not in one Cost per successful task What one useful result costs Net value, with a range What a month returns, low to high Break-even The volume at which it pays What it depends on The inputs that move the answer",
       "href": "../slides/day3.html#what-finance-asks"
     },
     {
@@ -951,7 +969,7 @@
       "n": 15,
       "session": 2,
       "title": "Divide the month's cost by the tasks that succeeded, not by the reports processed",
-      "text": "The unit that matters Divide the month's cost by the tasks that succeeded, not by the reports processed SAR 20.67 per successful task, base case Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed Successes: 72% of reports, 938 a month A proposal the agent has to correct costs the same and produces nothing",
+      "text": "The unit that matters Divide the month's cost by the tasks that succeeded, not by the reports processed SAR 20.67 per successful task in the base case, our best estimate of every input Cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed Successes: 72% of reports, 938 a month, accepted unchanged and right A proposal the agent corrects costs the same and produces nothing",
       "href": "../slides/day3.html#cost-per-successful-task"
     },
     {
@@ -959,8 +977,8 @@
       "id": "where-the-cost-is",
       "n": 16,
       "session": 2,
-      "title": "The model's price is the smallest cost on the page",
-      "text": "Reading the cost The model's price is the smallest cost on the page Running the system (fixed) SAR 14.58 The agent's review SAR 0.30 The model's tokens SAR 0.003 Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.",
+      "title": "Where does the money go for one report?",
+      "text": "Reading the cost Where does the money go for one report? The model's price SAR 0.003 The agent's review SAR 0.30 Running the system (fixed) SAR 14.58 Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own. The price everybody argues about is the smallest cost on the page.",
       "href": "../slides/day3.html#where-the-cost-is"
     },
     {
@@ -969,7 +987,7 @@
       "n": 17,
       "session": 2,
       "title": "The benefit is wasted trips avoided and minutes saved, and only successes earn it",
-      "text": "The other side The benefit is wasted trips avoided and minutes saved, and only successes earn it Part Per report, base case From Wasted trips avoided 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 measured · uncertain · uncertain · uncertain Agent minutes saved 72% success × 1.0 minute × SAR 0.90 uncertain · uncertain · measured Benefit per report SAR 21.24",
+      "text": "The other side The benefit is wasted trips avoided and minutes saved, and only successes earn it Part Per report, base case Measured by anybody? Wasted trips avoided 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 only the 0.227 Agent minutes saved 72% success × 1.0 minute × SAR 0.90 only the SAR 0.90 Benefit per report SAR 21.24 Addressable: wasted trips whose cause the assistant can see.",
       "href": "../slides/day3.html#benefit-per-task"
     },
     {
@@ -978,7 +996,7 @@
       "n": 18,
       "session": 2,
       "title": "One number hides what you do not know; three show it",
-      "text": "Ranges instead of point estimates One number hides what you do not know; three show it Case Reports a month Success rate Monthly net Low 1,108 55% SAR -23,587 Base 1,303 72% SAR 8,283 High 1,694 85% SAR 60,934",
+      "text": "Ranges instead of point estimates One number hides what you do not know; three show it Case Reports a month Success rate Monthly net Base 1,303 72% SAR 8,283 Low 1,108 55% SAR -23,587 High 1,694 85% SAR 60,934",
       "href": "../slides/day3.html#ranges-not-points"
     },
     {
@@ -986,8 +1004,8 @@
       "id": "break-even-and-simulation",
       "n": 19,
       "session": 2,
-      "title": "It breaks even at 907 reports a month, and is positive in 82% of simulated cases",
-      "text": "Two more readings of the same model It breaks even at 907 reports a month, and is positive in 82% of simulated cases Break-even volume: 907 reports a month; the regional water utility (the case organisation) has 1,303 Payback of the SAR 160,000 one-off cost: 19.3 months at the base case Break-even success rate: 50%; the base case assumes 72% 5,000 draws Each uncertain input drawn between its low and high. Monthly net positive in 82% of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.",
+      "title": "How many reports does it need, and how sure are we?",
+      "text": "Two more readings of the same model How many reports does it need, and how sure are we? Break-even volume: 907 reports a month; the utility has 1,303 Break-even success rate: 50%; the base case assumes 72% Payback: the SAR 160,000 one-off cost returns in 19.3 months 5,000 simulated cases Each uncertain input drawn between its low and high. The net is positive in 82%; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.",
       "href": "../slides/day3.html#break-even-and-simulation"
     },
     {
@@ -995,8 +1013,8 @@
       "id": "what-it-depends-on",
       "n": 20,
       "session": 2,
-      "title": "Two inputs move the answer most, and the reviewers' time hardly moves it",
-      "text": "Sensitivity Two inputs move the answer most, and the reviewers' time hardly moves it Addressable share 20,870 Fixed monthly cost 18,000 Cost of a crew trip 15,333 Reports a month 12,270 Success rate 11,532 Minutes saved 1,435 Review seconds 586 Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.",
+      "title": "Which input moves the answer most?",
+      "text": "What to measure next Which input moves the answer most? Addressable share 20,870 Fixed monthly cost 18,000 Cost of a crew trip 15,333 Reports a month 12,270 Success rate 11,532 Minutes saved 1,435 Review seconds 586 Sensitivity: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.",
       "href": "../slides/day3.html#what-it-depends-on"
     },
     {
@@ -1004,8 +1022,8 @@
       "id": "proceed-pilot-stop",
       "n": 21,
       "session": 2,
-      "title": "The value case ends in a decision with its assumptions and a stop line",
-      "text": "The decision The value case ends in a decision with its assumptions and a stop line Proceed Build and roll out. Not here: the low case loses money and payback is over a year. Pilot Eight weeks that measure the two inputs the answer depends on. The reference decision. Stop Not here: the base case is positive and most draws are too.",
+      "title": "The value case ends in a decision",
+      "text": "What you recommend The value case ends in a decision Proceed Build it and roll it out. Not here: the low case loses money and payback takes over a year. Stop Spend nothing more. Not here: the base case is positive, and so are most simulated cases. Pilot Pay to learn what is uncertain. Here: eight weeks that measure the two inputs the answer depends on. Stop line, the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.",
       "href": "../slides/day3.html#proceed-pilot-stop"
     },
     {
@@ -1040,8 +1058,8 @@
       "id": "answer-first",
       "n": 25,
       "session": 3,
-      "title": "You found it in one order; a leader needs it in the opposite one",
-      "text": "The order of the page You found it in one order; a leader needs it in the opposite one The order you lived it The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation. The order she reads it The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.",
+      "title": "You found it in one order; a leader needs it in another",
+      "text": "The order of the page You found it in one order; a leader needs it in another The order you lived it The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation. The order she reads it The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.",
       "href": "../slides/day3.html#answer-first"
     },
     {
@@ -1050,7 +1068,7 @@
       "n": 26,
       "session": 3,
       "title": "An update says what works, what does not, and what you need",
-      "text": "The three parts An update says what works, what does not, and what you need What works Three points at most. Each one claim, one or two numbers, a source. What does not The failed test and the uncertainty, in the same size of type as the successes. The ask One decision: an amount, a duration, an owner, and the result at which you stop.",
+      "text": "The three parts An update says what works, what does not, and what you need What works Three points at most: one claim each, one or two numbers, a source. What does not The failed test and the uncertainty, in the same size of type as the successes. The ask One decision for her to take.",
       "href": "../slides/day3.html#works-does-not-ask"
     },
     {
@@ -1058,8 +1076,8 @@
       "id": "the-ask",
       "n": 27,
       "session": 3,
-      "title": "A good ask is a decision the reader can take today and knows how to end",
-      "text": "The ask A good ask is a decision the reader can take today and knows how to end Approve SAR 60,000 and 8 weeks for a pilot on one shift, owned by the applications team, and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right. Amount and durationScope and ownerStop line",
+      "title": "What is missing from this ask?",
+      "text": "The third part What is missing from this ask? \"We would like your support to continue exploring this promising direction.\" Approve SAR 60,000 and 8 weeks for a pilot on one shift, owned by the applications team, and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right. Amount and durationScope and ownerStop line A good ask is a decision she can take today, and knows how to end.",
       "href": "../slides/day3.html#the-ask"
     },
     {
@@ -1077,7 +1095,7 @@
       "n": 29,
       "session": 3,
       "title": "Write in the words of the reader's job, not of yours",
-      "text": "The reader's words Write in the words of the reader's job, not of yours You would say She needs to read The model misclassified an out-of-distribution dialect sample It read a burst described in dialect as a medium leak 67% pass rate on the evaluation set 2 of 3 test cases passed; the one that failed matters most Human-in-the-loop with a confidence threshold An agent confirms every proposal before a ticket is saved",
+      "text": "The reader's words Write in the words of the reader's job, not of yours You would say She needs to read 67% pass rate on the evaluation set 2 of 3 test cases passed; the one that failed matters most Human in the loop with a confidence threshold An agent confirms every proposal before a ticket is saved 82% of simulated draws have a positive net Across what we do not yet know, it pays in about four cases out of five",
       "href": "../slides/day3.html#plain-words"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 30,
       "session": 3,
       "title": "Every number on the page is one the reader could trace",
-      "text": "Numbers Every number on the page is one the reader could trace Take numbers from the evidence pack, never from memory Give a count with its whole: \"272 of 861\", not \"about a third\" One or two numbers per point; the rest stay in the appendix A range where there is one: low, base, high What the lab does It lists every number in your page and looks each one up in data/evidence.json. A number it cannot find is a typing error, a rounding nobody approved, or an invention.",
+      "text": "Numbers Every number on the page is one the reader could trace Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory Give a count with its whole: \"272 of 861\", not \"about a third\" One or two numbers per point; a range where there is one What the lab does It looks up every number in your page in data/evidence.json. One it cannot find is a typing error, an unapproved rounding or an invention.",
       "href": "../slides/day3.html#numbers-they-can-trace"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 31,
       "session": 3,
       "title": "Which opening line?",
-      "text": "Checkpoint Which opening line? The engineer's one-page update to the director starts with one sentence. Which should it be? Over three days we interviewed staff, mapped the workflow and built a prototype. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers. The assistant reached 67% accuracy on the evaluation set with an open-weight model. Unfortunately the chatbot you asked for is not feasible.",
+      "text": "Checkpoint Which opening line? The engineer's one-page update to the director starts with one sentence. Which should it be? Over three days we interviewed staff, mapped the workflow and built a prototype. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers. The assistant reached 67% accuracy on the evaluation set with a free hosted model. Unfortunately the chatbot you asked for is not feasible.",
       "href": "../slides/day3.html#check-opening-line"
     },
     {
@@ -1122,7 +1140,7 @@
       "n": 34,
       "session": 4,
       "title": "A system is handed over when its new owners can run it, check it and switch it off without you",
-      "text": "What hand-over means A system is handed over when its new owners can run it, check it and switch it off without you Run it A runbook: what to do when something goes wrong, and who does it. Check it The evaluation set and a weekly review: is it still good enough? Switch it off Exit criteria agreed in advance, and a form that works without it.",
+      "text": "What hand-over means A system is handed over when its new owners can run it, check it and switch it off without you Run it A runbook: what to do when something goes wrong, and who does it. Check it The evaluation set and a weekly review: is it still good enough? Switch it off Exit criteria, the results that end it, and a form that works without it.",
       "href": "../slides/day3.html#handed-over-means"
     },
     {
@@ -1131,7 +1149,7 @@
       "n": 35,
       "session": 4,
       "title": "A runbook entry is read during a shift, by somebody who did not build the system",
-      "text": "Runbooks A runbook entry is read during a shift, by somebody who did not build the system When this happens First action Owner Escalate to A person reviews Agents correct the severity on more than a third of dialect reports in a week Switch severity proposals off for dialect and voice notes; keep the others on Call-centre agent Field supervisor yes The model key appears in a screenshot in a chat group Revoke the key and issue a new one within the hour Applications team lead Data owner no",
+      "text": "Two entries A runbook entry is read during a shift, by somebody who did not build the system When this happens First action Owner Escalate to Agents correct the severity on more than a third of dialect reports in a week Switch severity proposals off for dialect and voice notes; keep the others on Call-centre agent Field supervisor The model's access key appears in a screenshot in a chat group Revoke the key and issue a new one within the hour Applications team lead Data owner The first action is something to do, not something to study.",
       "href": "../slides/day3.html#runbook-entry"
     },
     {
@@ -1140,7 +1158,7 @@
       "n": 36,
       "session": 4,
       "title": "The evaluation set is run on every change and grows with every surprise",
-      "text": "The evaluation set after hand-over The evaluation set is run on every change and grows with every surprise A change A new model version, a new instruction, a new escalation word → Run the set Every escalation passes; 80% overall; no language below 70% → A surprise A wrong proposal in the pilot becomes a new case, with its reason",
+      "text": "After hand-over The evaluation set is run on every change and grows with every surprise A change A new model version, instruction or escalation word → Run the set Every escalation passes; 80% overall; no language below 70% → A surprise A wrong proposal becomes a new case, with its reason",
       "href": "../slides/day3.html#evaluation-set-is-an-asset"
     },
     {
@@ -1149,7 +1167,7 @@
       "n": 37,
       "session": 4,
       "title": "Every asset has one named owner who stays",
-      "text": "Ownership Every asset has one named owner who stays Asset Owner Evaluation set Field supervisor: he decides the expected records Instructions, escalation list, runbook, model key, link to the work-order system Applications team lead Weekly quality review Call-centre agent Classification register entry Data owner",
+      "text": "Ownership Every asset has one named owner who stays Asset Owner Evaluation set Field supervisor Instructions, escalation list, runbook, access key, link to the work-order system Applications team lead Weekly quality review Call-centre agent Classification register entry Data owner",
       "href": "../slides/day3.html#owners-in-the-receiving-team"
     },
     {
@@ -1158,7 +1176,7 @@
       "n": 38,
       "session": 4,
       "title": "Agree on the results that pause or end the system before anybody has something to defend",
-      "text": "Exit criteria Agree on the results that pause or end the system before anybody has something to defend Pause severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week Switch off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks Switch off at once if 1 wrong duplicate link leaves a severe leak without a crew",
+      "text": "Switching it off Agree on the results that pause or end the system before anybody has something to defend Pause severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week Switch off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks Switch off at once if 1 wrong duplicate link leaves a severe leak without a crew",
       "href": "../slides/day3.html#exit-criteria"
     },
     {
@@ -1167,7 +1185,7 @@
       "n": 39,
       "session": 4,
       "title": "Say when a person must look, in words an agent on shift can apply",
-      "text": "Human review Say when a person must look, in words an agent on shift can apply Every proposal, before the ticket is saved Every report that mentions danger: the supervisor, day and night Every proposed duplicate link for a report marked high A weekly sample of 20 accepted proposals A confirmation is not a review In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.",
+      "text": "Human review Say when a person must look, in words an agent on shift can apply Every proposal, before the ticket is saved Every report that mentions danger: the supervisor, day and night Every proposed duplicate link for a report marked high A confirmation is not a review In yesterday's session the agent confirmed a proposal in seconds, without checking it. So also: a weekly sample of 20 accepted proposals.",
       "href": "../slides/day3.html#when-a-person-reviews"
     },
     {
@@ -1175,8 +1193,8 @@
       "id": "intended-use-and-evidence",
       "n": 40,
       "session": 4,
-      "title": "State the intended use, and what the evidence does not cover",
-      "text": "What the evidence covers State the intended use, and what the evidence does not cover In the pack For the assistant Intended use Proposals that an agent confirms, for leak reports in the four languages Evidence 1,200 October reports, the evaluation cases, one user session Not covered Use without an agent; voice notes from another transcription service; replies to customers Before any new use Run the evaluation set on the new reports, and update this section",
+      "title": "What is the assistant for, and what has been tested?",
+      "text": "The last page of the pack What is the assistant for, and what has been tested? In the pack For the assistant Intended use Proposals that an agent confirms, for leak reports in four kinds of text Scope of evidence 1,200 October reports, the evaluation cases, one user session Not covered Use without an agent; voice notes from another transcription service; replies to customers Before any new use Run the evaluation set on the new reports, and update this section",
       "href": "../slides/day3.html#intended-use-and-evidence"
     },
     {
@@ -1184,8 +1202,8 @@
       "id": "format-change-with-readers",
       "n": 41,
       "session": 4,
-      "title": "Agree a change to the output format with every system that reads it",
-      "text": "Changing the output Agree a change to the output format with every system that reads it List the readers The ticket form, the medium queue, the weekly quality report → Announce, then run both A version field; old and new values side by side for two weeks → Retire the old Only after each reader's owner confirms Renaming the severity value none to no_crew passes every evaluation case and empties the weekly report's count.",
+      "title": "We rename one value in the output and in the cases, and every case still passes. What breaks?",
+      "text": "Changing the output We rename one value in the output and in the cases, and every case still passes. What breaks? Severity none becomes no_crew. The weekly report's count drops to zero. The output is an interface: other systems read it. List the readers The ticket form, the medium queue, the weekly report → Announce, then run both A version field; old and new values for two weeks → Retire the old Once each reader's owner confirms",
       "href": "../slides/day3.html#format-change-with-readers"
     },
     {
@@ -1212,7 +1230,7 @@
       "n": 44,
       "session": 4,
       "title": "A decision, a number with its range, a page and a pack",
-      "text": "Day 3 recap A decision, a number with its range, a page and a pack Decisions Take the reversible ones; record the irreversible ones with their decider. Value Cost per successful task, a range, a break-even point, the two inputs that matter. Leaders The recommendation first; the failure and the limits stated; one ask. Hand-over A runbook, owners who stay, exit criteria, the scope of the evidence.",
+      "text": "Day 3 recap A decision, a number with its range, a page and a pack Decisions Take the reversible ones; record the irreversible ones with their decider. Value Cost per successful task, a range, a break-even, the inputs that matter. Leaders The recommendation first; the failure and the limits stated; one ask. Hand-over A runbook, owners who stay, exit criteria, the scope of evidence.",
       "href": "../slides/day3.html#day-3-recap"
     },
     {

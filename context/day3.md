@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,16 +55,18 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 3, session 1 of 4
 
-#### [day3#not-all-decisions-equal] Decisions differ in what it costs to be wrong, and deserve different care
+#### [day3#not-all-decisions-equal] How long do you give each of these decisions?
 
-*Deciding under uncertainty*
+*Two decisions this morning*
 
-- **Cheap to change.** Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.
-- **Costly or impossible to change.** Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.
+- **Which model the prototype calls.** **Five minutes.** Write one line; change it next week if the cases say so.
+- **Sending unmasked reports abroad.** **As long as its owner needs.** Data that has left cannot be recalled.
+
+> What it costs to be wrong sets how much care a decision deserves.
 
 #### [day3#three-tests-of-reversibility] Three questions tell you which kind of decision you are facing
 
-*Reversible or irreversible*
+*Which kind is it?*
 
 | Question | Reversible | Irreversible |
 | --- | --- | --- |
@@ -72,7 +74,9 @@ Course map: Day 3 of 3, session 1 of 4
 | Who is affected before you undo it? | Nobody outside the team | Customers, staff, another organisation |
 | Would you find out that it was wrong? | Yes: a test fails | Late, or only when harm appears |
 
-#### [day3#five-decisions-sorted] Two are yours to take today; three are not yours to take alone
+> One "irreversible" answer is enough.
+
+#### [day3#five-decisions-sorted] Which of these may you take today, alone?
 
 *The assistant's five decisions*
 
@@ -88,25 +92,27 @@ Course map: Day 3 of 3, session 1 of 4
 
 *Design for changing your mind*
 
-- **One function for the model:** the provider becomes a setting, not an architecture
-- **Lists and rules in files:** the escalation words are edited by the person who knows them
-- **A proposal beside the form, not inside the ticket:** no vendor change until the pilot has earned it
-- **A switch:** severity proposals can be turned off for one kind of report without turning the assistant off
+- **One function for the model:** the provider becomes a setting
+- **Lists and rules in files,** edited by the person who knows them
+- **A proposal beside the form, not inside the ticket,** until a pilot, a short trial on real reports, has earned the vendor change
+- **A switch:** severity proposals can be turned off for one kind of report
+
+> Each is a minimum viable decision: the smallest commitment that lets you learn the next thing.
 
 #### [day3#decide-at-the-right-time] Decide the irreversible late enough to know, and early enough to still have the choice
 
 *When to decide*
 
-1. **Now** What must we learn first, and how?
+1. **Now** What must we learn first?
 2. **The pilot** Eight weeks of measured results
 3. **The decision** Taken by its owner, on the record
 
-- Name the **decider** and the **evidence they will want** today, even when the decision is months away
-- A decision postponed without an owner is taken by default, by whoever acts first
+- Today, name the **decider** and the **evidence they will want**
+- A decision postponed without an owner is taken by whoever acts first
 
-#### [day3#decision-record-anatomy] A decision record is half a page: why the system is the way it is
+#### [day3#decision-record-anatomy] A decision record says why the system is the way it is
 
-*Decision records*
+*Half a page*
 
 1. **Context:** the facts that force the decision
 2. **Options:** at least two, each with its cost and its risk
@@ -114,7 +120,7 @@ Course map: Day 3 of 3, session 1 of 4
 4. **Consequences:** what gets harder, what reversing would cost
 5. **Revisit when:** the measured event that reopens it
 
-- **Revisit when.** "The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases."
+- **From the reference record.** "The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases."
 
 #### [day3#check-which-record] Which decision gets a record today?
 
@@ -161,39 +167,43 @@ Course map: Day 3 of 3, session 2 of 4
 - **Cost per successful task.** What one useful result costs
 - **Net value, with a range.** What a month returns, low to high
 - **Break-even.** The volume at which it pays
-- **What it depends on.** The two inputs that move the answer
+- **What it depends on.** The inputs that move the answer
 
 #### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports processed
 
 *The unit that matters*
 
-**SAR 20.67** per successful task, base case
+**SAR 20.67** per successful task in the base case, our best estimate of every input
 
-- Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed
-- Successes: 72% of reports, 938 a month
-- A proposal the agent has to correct costs the same and produces nothing
+- **Cost:** 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed
+- **Successes:** 72% of reports, 938 a month, accepted unchanged and right
+- A proposal the agent corrects costs the same and produces nothing
 
-#### [day3#where-the-cost-is] The model's price is the smallest cost on the page
+#### [day3#where-the-cost-is] Where does the money go for one report?
 
 *Reading the cost*
 
 | Item | Value |
 | --- | --- |
-| Running the system (fixed) | SAR 14.58 |
+| The model's price | SAR 0.003 |
 | The agent's review | SAR 0.30 |
-| The model's tokens | SAR 0.003 |
+| Running the system (fixed) | SAR 14.58 |
 
-Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.
+Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own.
+
+> The price everybody argues about is the smallest cost on the page.
 
 #### [day3#benefit-per-task] The benefit is wasted trips avoided and minutes saved, and only successes earn it
 
 *The other side*
 
-| Part | Per report, base case | From |
+| Part | Per report, base case | Measured by anybody? |
 | --- | --- | --- |
-| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | measured · uncertain · uncertain · uncertain |
-| Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | uncertain · uncertain · measured |
+| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | only the 0.227 |
+| Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | only the SAR 0.90 |
 | **Benefit per report** | **SAR 21.24** |  |
+
+Addressable: wasted trips whose cause the assistant can see.
 
 #### [day3#ranges-not-points] One number hides what you do not know; three show it
 
@@ -201,23 +211,23 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 
 | Case | Reports a month | Success rate | Monthly net |
 | --- | --- | --- | --- |
-| Low | 1,108 | 55% | SAR -23,587 |
 | Base | 1,303 | 72% | SAR 8,283 |
+| Low | 1,108 | 55% | SAR -23,587 |
 | High | 1,694 | 85% | SAR 60,934 |
 
-#### [day3#break-even-and-simulation] It breaks even at 907 reports a month, and is positive in 82% of simulated cases
+#### [day3#break-even-and-simulation] How many reports does it need, and how sure are we?
 
 *Two more readings of the same model*
 
-- **Break-even volume:** 907 reports a month; the regional water utility (the case organisation) has 1,303
-- **Payback** of the SAR 160,000 one-off cost: 19.3 months at the base case
+- **Break-even volume:** 907 reports a month; the utility has 1,303
 - **Break-even success rate:** 50%; the base case assumes 72%
+- **Payback:** the SAR 160,000 one-off cost returns in 19.3 months
 
-- **5,000 draws.** Each uncertain input drawn between its low and high. Monthly net positive in **82%** of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.
+- **5,000 simulated cases.** Each uncertain input drawn between its low and high. The net is positive in **82%**; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.
 
-#### [day3#what-it-depends-on] Two inputs move the answer most, and the reviewers' time hardly moves it
+#### [day3#what-it-depends-on] Which input moves the answer most?
 
-*Sensitivity*
+*What to measure next*
 
 | Item | Value |
 | --- | --- |
@@ -229,15 +239,17 @@ Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. 
 | Minutes saved | 1,435 |
 | Review seconds | 586 |
 
-Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.
+Sensitivity: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.
 
-#### [day3#proceed-pilot-stop] The value case ends in a decision with its assumptions and a stop line
+#### [day3#proceed-pilot-stop] The value case ends in a decision
 
-*The decision*
+*What you recommend*
 
-- **Proceed.** Build and roll out. Not here: the low case loses money and payback is over a year.
-- **Pilot.** Eight weeks that measure the two inputs the answer depends on. The reference decision.
-- **Stop.** Not here: the base case is positive and most draws are too.
+- **Proceed.** Build it and roll it out. **Not here:** the low case loses money and payback takes over a year.
+- **Stop.** Spend nothing more. **Not here:** the base case is positive, and so are most simulated cases.
+- **Pilot.** Pay to learn what is uncertain. **Here:** eight weeks that measure the two inputs the answer depends on.
+
+> **Stop line,** the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.
 
 #### [day3#check-cost-per-task] What does one successful task cost?
 
@@ -277,24 +289,26 @@ Cost the value case with cost per successful task, ranges and a break-even point
 
 Course map: Day 3 of 3, session 3 of 4
 
-#### [day3#answer-first] You found it in one order; a leader needs it in the opposite one
+#### [day3#answer-first] You found it in one order; a leader needs it in another
 
 *The order of the page*
 
-- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.
+- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation.
 - **The order she reads it.** The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.
 
 #### [day3#works-does-not-ask] An update says what works, what does not, and what you need
 
 *The three parts*
 
-- **What works.** Three points at most. Each one claim, one or two numbers, a source.
+- **What works.** Three points at most: one claim each, one or two numbers, a source.
 - **What does not.** The failed test and the uncertainty, in the same size of type as the successes.
-- **The ask.** One decision: an amount, a duration, an owner, and the result at which you stop.
+- **The ask.** One decision for her to take.
 
-#### [day3#the-ask] A good ask is a decision the reader can take today and knows how to end
+#### [day3#the-ask] What is missing from this ask?
 
-*The ask*
+*The third part*
+
+"We would like your support to continue exploring this promising direction."
 
 Prompt for From the reference update:
 
@@ -305,6 +319,8 @@ and agree now that we stop if agents accept fewer than 60% of proposals unchange
 ```
 
 Amount and duration · Scope and owner · Stop line
+
+> A good ask is a decision she can take today, and knows how to end.
 
 #### [day3#say-what-it-cannot-do] State the limits yourself, before somebody promises them away
 
@@ -321,20 +337,19 @@ Amount and duration · Scope and owner · Stop line
 
 | You would say | She needs to read |
 | --- | --- |
-| The model misclassified an out-of-distribution dialect sample | It read a burst described in dialect as a medium leak |
 | 67% pass rate on the evaluation set | 2 of 3 test cases passed; the one that failed matters most |
-| Human-in-the-loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |
+| Human in the loop with a confidence threshold | An agent confirms every proposal before a ticket is saved |
+| 82% of simulated draws have a positive net | Across what we do not yet know, it pays in about four cases out of five |
 
 #### [day3#numbers-they-can-trace] Every number on the page is one the reader could trace
 
 *Numbers*
 
-- Take numbers from the **evidence pack**, never from memory
+- Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory
 - Give a count with its whole: "272 of 861", not "about a third"
-- One or two numbers per point; the rest stay in the appendix
-- A range where there is one: low, base, high
+- One or two numbers per point; a range where there is one
 
-- **What the lab does.** It lists every number in your page and looks each one up in `data/evidence.json`. A number it cannot find is a typing error, a rounding nobody approved, or an invention.
+- **What the lab does.** It looks up every number in your page in `data/evidence.json`. One it cannot find is a typing error, an unapproved rounding or an invention.
 
 #### [day3#check-opening-line] Which opening line?
 
@@ -344,7 +359,7 @@ Amount and duration · Scope and owner · Stop line
 
 - A. Over three days we interviewed staff, mapped the workflow and built a prototype.
 - B. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.
-- C. The assistant reached 67% accuracy on the evaluation set with an open-weight model.
+- C. The assistant reached 67% accuracy on the evaluation set with a free hosted model.
 - D. Unfortunately the chatbot you asked for is not feasible.
 
 #### [day3#lab-3-3] One page for the director
@@ -380,24 +395,26 @@ Course map: Day 3 of 3, session 4 of 4
 
 - **Run it.** A runbook: what to do when something goes wrong, and who does it.
 - **Check it.** The evaluation set and a weekly review: is it still good enough?
-- **Switch it off.** Exit criteria agreed in advance, and a form that works without it.
+- **Switch it off.** Exit criteria, the results that end it, and a form that works without it.
 
 #### [day3#runbook-entry] A runbook entry is read during a shift, by somebody who did not build the system
 
-*Runbooks*
+*Two entries*
 
-| When this happens | First action | Owner | Escalate to | A person reviews |
-| --- | --- | --- | --- | --- |
-| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice notes; keep the others on | Call-centre agent | Field supervisor | yes |
-| The model key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour | Applications team lead | Data owner | no |
+| When this happens | First action | Owner | Escalate to |
+| --- | --- | --- | --- |
+| Agents correct the severity on more than a third of dialect reports in a week | Switch severity proposals off for dialect and voice notes; keep the others on | Call-centre agent | Field supervisor |
+| The model's access key appears in a screenshot in a chat group | Revoke the key and issue a new one within the hour | Applications team lead | Data owner |
+
+> The first action is something to do, not something to study.
 
 #### [day3#evaluation-set-is-an-asset] The evaluation set is run on every change and grows with every surprise
 
-*The evaluation set after hand-over*
+*After hand-over*
 
-1. **A change** A new model version, a new instruction, a new escalation word
+1. **A change** A new model version, instruction or escalation word
 2. **Run the set** Every escalation passes; 80% overall; no language below 70%
-3. **A surprise** A wrong proposal in the pilot becomes a new case, with its reason
+3. **A surprise** A wrong proposal becomes a new case, with its reason
 
 #### [day3#owners-in-the-receiving-team] Every asset has one named owner who stays
 
@@ -405,14 +422,14 @@ Course map: Day 3 of 3, session 4 of 4
 
 | Asset | Owner |
 | --- | --- |
-| Evaluation set | Field supervisor: he decides the expected records |
-| Instructions, escalation list, runbook, model key, link to the work-order system | Applications team lead |
+| Evaluation set | Field supervisor |
+| Instructions, escalation list, runbook, access key, link to the work-order system | Applications team lead |
 | Weekly quality review | Call-centre agent |
 | Classification register entry | Data owner |
 
 #### [day3#exit-criteria] Agree on the results that pause or end the system before anybody has something to defend
 
-*Exit criteria*
+*Switching it off*
 
 - **Pause** severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week
 - **Switch off** if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks
@@ -425,30 +442,33 @@ Course map: Day 3 of 3, session 4 of 4
 - Every proposal, before the ticket is saved
 - Every report that mentions danger: the supervisor, day and night
 - Every proposed duplicate link for a report marked high
-- A weekly sample of 20 accepted proposals
 
-- **A confirmation is not a review.** In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.
+- **A confirmation is not a review.** In yesterday's session the agent confirmed a proposal in seconds, without checking it.
 
-#### [day3#intended-use-and-evidence] State the intended use, and what the evidence does not cover
+> **So also:** a weekly sample of 20 accepted proposals.
 
-*What the evidence covers*
+#### [day3#intended-use-and-evidence] What is the assistant for, and what has been tested?
+
+*The last page of the pack*
 
 | In the pack | For the assistant |
 | --- | --- |
-| Intended use | Proposals that an agent confirms, for leak reports in the four languages |
-| Evidence | 1,200 October reports, the evaluation cases, one user session |
+| Intended use | Proposals that an agent confirms, for leak reports in four kinds of text |
+| Scope of evidence | 1,200 October reports, the evaluation cases, one user session |
 | Not covered | Use without an agent; voice notes from another transcription service; replies to customers |
 | Before any new use | Run the evaluation set on the new reports, and update this section |
 
-#### [day3#format-change-with-readers] Agree a change to the output format with every system that reads it
+#### [day3#format-change-with-readers] We rename one value in the output and in the cases, and every case still passes. What breaks?
 
 *Changing the output*
 
-1. **List the readers** The ticket form, the medium queue, the weekly quality report
-2. **Announce, then run both** A version field; old and new values side by side for two weeks
-3. **Retire the old** Only after each reader's owner confirms
+Severity `none` becomes `no_crew`.
 
-Renaming the severity value `none` to `no_crew` passes every evaluation case and empties the weekly report's count.
+**The weekly report's count drops to zero.** The output is an interface: other systems read it.
+
+1. **List the readers** The ticket form, the medium queue, the weekly report
+2. **Announce, then run both** A version field; old and new values for two weeks
+3. **Retire the old** Once each reader's owner confirms
 
 #### [day3#check-who-owns-the-set] Who owns the evaluation set?
 
@@ -481,9 +501,9 @@ Draft the runbook, owners and exit criteria for the supplied prototype, state wh
 *Day 3 recap*
 
 - **Decisions.** Take the reversible ones; record the irreversible ones with their decider.
-- **Value.** Cost per successful task, a range, a break-even point, the two inputs that matter.
+- **Value.** Cost per successful task, a range, a break-even, the inputs that matter.
 - **Leaders.** The recommendation first; the failure and the limits stated; one ask.
-- **Hand-over.** A runbook, owners who stay, exit criteria, the scope of the evidence.
+- **Hand-over.** A runbook, owners who stay, exit criteria, the scope of evidence.
 
 #### [day3#tomorrow-capstone] Bring a recommendation you would sign
 

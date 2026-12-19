@@ -59,14 +59,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 14
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 16
     },
     {
       "id": "check-which-question-q1",
       "type": "single",
-      "prompt": "The engineer wants to know whether crews are sent to leaks that are not the utility's to repair. Which question to the field supervisor is best?",
+      "prompt": "Are crews sent to leaks that are not the utility's to repair? Which question to the field supervisor is best?",
       "options": [
         "Walk me through the last trip where the crew found nothing to repair.",
         "Would it help if tickets said which side of the meter the leak is on?",
@@ -85,7 +85,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "It asks about one real event in the past, without naming a solution or suggesting an answer. Follow it with \"how many times last week?\".",
+      "explanation": "It asks about one real event in the past, without naming a solution or suggesting an answer.",
       "misconceptions": [
         "",
         "Asks for a wish: he will agree politely, and agreement about the future is not evidence",
@@ -95,14 +95,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 23
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 25
     },
     {
       "id": "check-where-harm-q1",
       "type": "single",
-      "prompt": "Suppose the assistant proposes a severity for every report. On which reports would a wrong proposal do the most harm and be noticed last?",
+      "prompt": "The assistant proposes a severity for every report. Where would a wrong proposal do the most harm and be noticed last?",
       "options": [
         "App-form reports in standard Arabic with a short address",
         "Phone reports, while the agent is still talking to the caller",
@@ -131,9 +131,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 33
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 35
     },
     {
       "id": "check-which-rejected-q1",
@@ -167,9 +167,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 42
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 44
     },
     {
       "id": "review-day-1-q1",
@@ -203,8 +203,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 3
     },
     {
@@ -239,8 +239,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 11
     },
     {
@@ -275,8 +275,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 20
     },
     {
@@ -311,8 +311,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 31
     },
     {
@@ -347,8 +347,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 42
     },
     {
@@ -383,8 +383,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 3
     },
     {
@@ -419,8 +419,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 11
     },
     {
@@ -455,8 +455,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 22
     },
     {
@@ -466,7 +466,7 @@
       "options": [
         "Over three days we interviewed staff, mapped the workflow and built a prototype.",
         "Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.",
-        "The assistant reached 67% accuracy on the evaluation set with an open-weight model.",
+        "The assistant reached 67% accuracy on the evaluation set with a free hosted model.",
         "Unfortunately the chatbot you asked for is not feasible."
       ],
       "key": {
@@ -491,8 +491,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 31
     },
     {
@@ -527,8 +527,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 42
     },
     {
@@ -563,9 +563,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 10
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 12
     },
     {
       "id": "q-interview-01",
@@ -599,9 +599,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 18
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 20
     },
     {
       "id": "q-workflow-01",
@@ -635,9 +635,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 29
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 31
     },
     {
       "id": "q-select-01",
@@ -671,9 +671,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 40
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 42
     },
     {
       "id": "q-spec-01",
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 8
     },
     {
@@ -743,8 +743,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 9
     },
     {
@@ -779,8 +779,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 18
     },
     {
@@ -815,8 +815,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 35
     },
     {
@@ -851,8 +851,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 41
     },
     {
@@ -887,8 +887,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 6
     },
     {
@@ -923,8 +923,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 10
     },
     {
@@ -948,8 +948,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "unit": "SAR",
       "slide": 15
     },
@@ -985,8 +985,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 19
     },
     {
@@ -1021,8 +1021,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 21
     },
     {
@@ -1057,8 +1057,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 20
     },
     {
@@ -1093,8 +1093,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 27
     },
     {
@@ -1129,8 +1129,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 29
     },
     {
@@ -1165,8 +1165,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 35
     },
     {
@@ -1201,8 +1201,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 38
     },
     {
@@ -1233,8 +1233,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 37
     },
     {
@@ -1269,9 +1269,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 11
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 13
     },
     {
       "id": "q-interview-02",
@@ -1305,9 +1305,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 21
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 23
     },
     {
       "id": "q-workflow-02",
@@ -1341,9 +1341,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 29
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 31
     },
     {
       "id": "q-select-02",
@@ -1377,9 +1377,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
-      "slide": 37
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
+      "slide": 39
     },
     {
       "id": "q-spec-03",
@@ -1413,8 +1413,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 9
     },
     {
@@ -1449,8 +1449,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 18
     },
     {
@@ -1485,8 +1485,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 24
     },
     {
@@ -1522,8 +1522,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 26
     },
     {
@@ -1558,8 +1558,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 25
     },
     {
@@ -1594,8 +1594,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 28
     },
     {
@@ -1630,8 +1630,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 35
     },
     {
@@ -1666,8 +1666,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 6
     },
     {
@@ -1702,8 +1702,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 19
     },
     {
@@ -1738,8 +1738,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 28
     },
     {
@@ -1775,8 +1775,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 40
     },
     {
@@ -1811,8 +1811,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317233000,
-      "updatedAt": 1797317233000,
+      "createdAt": 1797719748000,
+      "updatedAt": 1797719748000,
       "slide": 41
     }
   ]
