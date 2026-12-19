@@ -25,84 +25,87 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="not-all-decisions-equal" data-lo="LO3">
-  <div class="kicker">Deciding under uncertainty</div>
-  <h2>Decisions differ in what it costs to be wrong, and deserve different care</h2>
+  <div class="kicker">Two decisions this morning</div>
+  <h2>How long do you give each of these decisions?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Cheap to change</h4><p class="small mb0">Which model the prototype calls. Decide in five minutes, write one line, change it next week if the cases say so.</p></div>
-    <div class="card c-coral"><h4>Costly or impossible to change</h4><p class="small mb0">Sending unmasked reports to a service outside the Kingdom. Data that has left cannot be recalled.</p></div>
+    <div class="card c-navy"><h4>Which model the prototype calls</h4><p class="small mb0 frag"><b>Five minutes.</b> Write one line; change it next week if the cases say so.</p></div>
+    <div class="card c-navy"><h4>Sending unmasked reports abroad</h4><p class="small mb0 frag"><b>As long as its owner needs.</b> Data that has left cannot be recalled.</p></div>
   </div>
-  <aside class="notes"><p><b>What goes wrong, both ways.</b> A week of meetings about a setting; a shrug about a choice nobody can undo.</p><p>Ask for an example of each failure from the room's own projects. Engineers usually over-deliberate the technical choices they enjoy (which model, which library) and under-deliberate the ones that involve other people (data leaving, a vendor change, what is promised to the public).</p></aside>
+  <div class="callout tip mt frag">What it costs to be wrong sets how much care a decision deserves.</div>
+  <aside class="notes"><p>Ask the heading for each card: five minutes, a day or a month?</p><p><b>Press 1:</b> the model. <b>Press 2:</b> the data. Ask: "What made the difference?" <b>Press 3:</b> the rule.</p><p><b>What goes wrong, both ways.</b> A week of meetings about a setting; a shrug about a choice nobody can undo.</p><p>Engineers usually over-deliberate the technical choices they enjoy (which model, which library) and under-deliberate the ones that involve other people (data leaving, a vendor change, what is promised to the public).</p></aside>
 </section>
 
 <section class="slide" id="three-tests-of-reversibility" data-lo="LO3">
-  <div class="kicker">Reversible or irreversible</div>
+  <div class="kicker">Which kind is it?</div>
   <h2>Three questions tell you which kind of decision you are facing</h2>
   <table class="t small">
-    <tr><th>Question</th><th>Reversible</th><th>Irreversible</th></tr>
-    <tr><td>What does undoing it cost?</td><td>Hours or days of the team's work</td><td>Months, a contract, or it cannot be undone</td></tr>
-    <tr><td>Who is affected before you undo it?</td><td>Nobody outside the team</td><td>Customers, staff, another organisation</td></tr>
-    <tr><td>Would you find out that it was wrong?</td><td>Yes: a test fails</td><td>Late, or only when harm appears</td></tr>
+    <tr><th>Question</th><th><dfn data-term="reversible">Reversible</dfn></th><th><dfn data-term="irreversible">Irreversible</dfn></th></tr>
+    <tr><td>What does undoing it cost?</td><td class="frag" data-frag="a">Hours or days of the team's work</td><td class="frag" data-frag="a">Months, a contract, or it cannot be undone</td></tr>
+    <tr><td>Who is affected before you undo it?</td><td class="frag" data-frag="b">Nobody outside the team</td><td class="frag" data-frag="b">Customers, staff, another organisation</td></tr>
+    <tr><td>Would you find out that it was wrong?</td><td class="frag" data-frag="c">Yes: a test fails</td><td class="frag" data-frag="c">Late, or only when harm appears</td></tr>
   </table>
-  <aside class="notes"><p><b>One "irreversible" answer is enough.</b> Technical ease does not make a decision reversible: a schema change is one line of code and four months of vendor work.</p><p>The third question is the one people skip. Closing duplicate tickets automatically can be switched off in a minute, so it looks reversible; the ticket that was wrongly closed last Tuesday is a leak nobody is sent to, and nobody knows.</p></aside>
+  <div class="callout tip mt frag" data-frag="d">One "irreversible" answer is enough.</div>
+  <aside class="notes"><p><b>Press 1 to 3:</b> one question at a time, both columns.</p><p>Then ask: "Closing duplicate tickets automatically can be switched off in a minute. Which kind is it?" <b>Press 4:</b> the rule. The ticket that was wrongly closed last Tuesday is a leak nobody is sent to, and nobody knows: the third question decides.</p><p>Technical ease does not make a decision reversible: a schema change is one line of code and four months of vendor work.</p></aside>
 </section>
 
 <section class="slide" id="five-decisions-sorted" data-lo="LO3">
   <div class="kicker">The assistant's five decisions</div>
-  <h2>Two are yours to take today; three are not yours to take alone</h2>
+  <h2>Which of these may you take today, alone?</h2>
   <table class="t small">
     <tr><th>Decision</th><th>Kind</th><th>Cost of reversing</th><th>Who decides</th></tr>
-    <tr><td>Which hosted model the assistant calls</td><td>reversible</td><td>hours: one setting, rerun the cases</td><td>the engineer</td></tr>
-    <tr><td>The words that make a report escalate</td><td>reversible</td><td>hours: edit a list, rerun the cases</td><td>the field supervisor</td></tr>
-    <tr class="hl"><td>Unmasked text to a model outside the Kingdom</td><td>irreversible</td><td>cannot be undone</td><td>the data owner</td></tr>
-    <tr class="hl"><td>Closing duplicate tickets with no person</td><td>irreversible</td><td>a leak nobody is sent to</td><td>the director</td></tr>
-    <tr class="hl"><td>Three new fields in the ticket record</td><td>irreversible</td><td>months and a vendor contract</td><td>the applications team lead</td></tr>
+    <tr><td>Which hosted model the assistant calls</td><td class="frag" data-frag="a">reversible</td><td class="frag" data-frag="a">hours: one setting, rerun the cases</td><td class="frag" data-frag="a">the engineer</td></tr>
+    <tr><td>The words that make a report escalate</td><td class="frag" data-frag="b">reversible</td><td class="frag" data-frag="b">hours: edit a list, rerun the cases</td><td class="frag" data-frag="b">the field supervisor</td></tr>
+    <tr><td>Unmasked text to a model outside the Kingdom</td><td class="frag" data-frag="c">irreversible</td><td class="frag" data-frag="c">cannot be undone</td><td class="frag" data-frag="c">the data owner</td></tr>
+    <tr><td>Closing duplicate tickets with no person</td><td class="frag" data-frag="d">irreversible</td><td class="frag" data-frag="d">a leak nobody is sent to</td><td class="frag" data-frag="d">the director</td></tr>
+    <tr><td>Three new fields in the ticket record</td><td class="frag" data-frag="e">irreversible</td><td class="frag" data-frag="e">months and a vendor contract</td><td class="frag" data-frag="e">the applications team lead</td></tr>
   </table>
-  <aside class="notes"><p>The table of lab 3.1 with its reference answers; show it after the lab's task 2 if you prefer the room to sort first. Discuss the last row: it is the least dramatic and the most often missed. Once every screen and report reads the new fields, nobody will ever remove them.</p></aside>
+  <aside class="notes"><p>Ask the heading for a show of hands on each row, and who else decides.</p><p><b>Press 1:</b> the model: yours. <b>Press 2:</b> the escalation words: quick to change, and still the supervisor's. <b>Press 3:</b> unmasked text. <b>Press 4:</b> closing duplicates. <b>Press 5:</b> new fields.</p><p>The last row is the least dramatic and the most often missed. Once every screen and report reads the new fields, nobody will ever remove them. This is the table of lab 3.1 with its reference answers; show it after the lab's task 2 if you prefer the room to sort first.</p></aside>
 </section>
 
 <section class="slide" id="buy-reversibility" data-lo="LO3">
   <div class="kicker">Design for changing your mind</div>
   <h2>Good early design turns irreversible choices into reversible ones</h2>
   <ul class="bullets">
-    <li><b>One function for the model:</b> the provider becomes a setting, not an architecture</li>
-    <li><b>Lists and rules in files:</b> the escalation words are edited by the person who knows them</li>
-    <li><b>A proposal beside the form, not inside the ticket:</b> no vendor change until the pilot has earned it</li>
-    <li><b>A switch:</b> severity proposals can be turned off for one kind of report without turning the assistant off</li>
+    <li class="frag" data-frag="a"><b>One function for the model:</b> the provider becomes a setting</li>
+    <li class="frag" data-frag="a"><b>Lists and rules in files,</b> edited by the person who knows them</li>
+    <li class="frag" data-frag="b"><b>A proposal beside the form, not inside the ticket,</b> until a <dfn>pilot</dfn>, a short trial on real reports, has earned the vendor change</li>
+    <li class="frag" data-frag="c"><b>A switch:</b> severity proposals can be turned off for one kind of report</li>
   </ul>
-  <aside class="notes"><p><b>The minimum viable decision</b> is the smallest commitment that lets you learn the next thing.</p><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep the assistant out of the ticket record. The third line postpones the DD5 decision, which is exactly its purpose.</p></aside>
+  <div class="callout tip frag" data-frag="d">Each is a <dfn>minimum viable decision</dfn>: the smallest commitment that lets you learn the next thing.</div>
+  <aside class="notes"><p><b>Press 1:</b> two choices that stay a setting. Ask: "Adding three fields to the ticket takes months of vendor work. How do we learn whether they are worth it without adding them?" <b>Press 2:</b> a proposal beside the form. <b>Press 3:</b> a switch. <b>Press 4:</b> what the four have in common.</p><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep the assistant out of the ticket record. The third line postpones the decision about new fields, which is exactly its purpose.</p></aside>
 </section>
 
 <section class="slide" id="decide-at-the-right-time" data-lo="LO3">
   <div class="kicker">When to decide</div>
   <h2>Decide the irreversible late enough to know, and early enough to still have the choice</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Now</b>What must we learn first, and how?</div>
+    <div class="step c-teal"><b>Now</b>What must we learn first?</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>The pilot</b>Eight weeks of measured results</div>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>The decision</b>Taken by its owner, on the record</div>
   </div>
   <ul class="bullets small mt">
-    <li>Name the <b>decider</b> and the <b>evidence they will want</b> today, even when the decision is months away</li>
-    <li>A decision postponed without an owner is taken by default, by whoever acts first</li>
+    <li class="frag">Today, name the <b>decider</b> and the <b>evidence they will want</b></li>
+    <li class="frag">A decision postponed without an owner is taken by whoever acts first</li>
   </ul>
-  <aside class="notes"><p>The data-residency question is the example: the data owner must decide before the pilot touches real reports, and she will want the mask test and the list of what leaves. That is why Day 2 produced both. Postponing is a decision too; write down who holds it.</p></aside>
+  <aside class="notes"><p>Walk the three moments. Ask: "The decision is eight weeks away. What can you already write down about it today?"</p><p><b>Press 1:</b> two things. <b>Press 2:</b> what happens otherwise.</p><p>Where the model may run is the example: the data owner must decide before the pilot touches real reports, and she will want the mask test and the list of what leaves. Postponing is a decision too; write down who holds it.</p></aside>
 </section>
 
 <section class="slide" id="decision-record-anatomy" data-lo="LO3">
-  <div class="kicker">Decision records</div>
-  <h2>A decision record is half a page: why the system is the way it is</h2>
+  <div class="kicker">Half a page</div>
+  <h2>A <dfn>decision record</dfn> says why the system is the way it is</h2>
   <div class="cols cols-2">
     <ol class="bullets small">
-      <li><b>Context:</b> the facts that force the decision</li>
-      <li><b>Options:</b> at least two, each with its cost and its risk</li>
-      <li><b>Decision:</b> what we do, and who decided</li>
-      <li><b>Consequences:</b> what gets harder, what reversing would cost</li>
-      <li><b>Revisit when:</b> the measured event that reopens it</li>
+      <li class="frag" data-frag="a"><b>Context:</b> the facts that force the decision</li>
+      <li class="frag" data-frag="a"><b>Options:</b> at least two, each with its cost and its risk</li>
+      <li class="frag" data-frag="b"><b>Decision:</b> what we do, and who decided</li>
+      <li class="frag" data-frag="b"><b>Consequences:</b> what gets harder, what reversing would cost</li>
+      <li class="frag" data-frag="c"><b>Revisit when:</b> the measured event that reopens it</li>
     </ol>
-    <div class="card c-teal"><h4>Revisit when</h4><p class="small mb0">"The mask test finds any readable number, or names remain in more than 5% of sampled reports for 2 weeks running, or an internal model passes 80% of the evaluation cases."</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>From the reference record</h4><p class="small mb0">"The mask test finds any readable number, or an internal model passes 80% of the evaluation cases."</p></div>
   </div>
-  <aside class="notes"><p><b>Kept as Markdown files in the repository,</b> numbered, never deleted: a replaced record points to its successor.</p><p>The quote is from the reference record of lab 3.1. The format is Michael Nygard's, with one section added: the trigger to revisit, so that reopening a decision needs a measurement and not an argument. AE-402 uses records for architecture; here one record at product scale is enough. Sources: Michael Nygard, Documenting Architecture Decisions; adr.github.io.</p><p>How many records: write one for what a newcomer would otherwise undo by accident. 'An agent confirms every proposal' deserves a record: in a year somebody will propose removing the click. The name of a function, this week's model or an instruction's wording do not: the repository's history says it. Forty records nobody reads; three that matter are read.</p><p>A useful test: would a well-meaning newcomer reverse this without knowing why it was made? The supervisor's story of the road that sank is the reason behind one non-goal; without a record, that reason leaves with the engineer.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> what the decider had in front of them. <b>Press 2:</b> what was chosen and what it costs. <b>Press 3:</b> the part most records lack. Ask: "Masked text may go abroad, we decided. What should make us reopen that?" <b>Press 4:</b> two of the three triggers in the reference. The third: names remain in more than 5% of sampled reports for 2 weeks running.</p><p>Records are Markdown files in the repository, numbered, never deleted: a replaced record points to its successor. The format is Michael Nygard's, with one section added: the trigger to revisit, so that reopening a decision needs a measurement and not an argument. Depth on records for architecture is in AE-402. Sources: Michael Nygard, Documenting Architecture Decisions; adr.github.io.</p><p>How many records: write one for what a newcomer would otherwise undo by accident. "An agent confirms every proposal" deserves a record: in a year somebody will propose removing the click. The name of a function, this week's model or an instruction's wording do not: the repository's history says it. Forty records nobody reads; three that matter are read.</p></aside>
 </section>
 
 <section class="slide" id="check-which-record" data-lo="LO3">
@@ -132,50 +135,51 @@
   <div class="kicker">The question from finance</div>
   <h2>"Is it worth it?" has an answer in four numbers, not in one</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Cost per successful task</h4><p class="small mb0">What one useful result costs</p></div>
-    <div class="card c-cyan"><h4>Net value, with a range</h4><p class="small mb0">What a month returns, low to high</p></div>
-    <div class="card c-purple"><h4>Break-even</h4><p class="small mb0">The volume at which it pays</p></div>
-    <div class="card c-coral"><h4>What it depends on</h4><p class="small mb0">The two inputs that move the answer</p></div>
+    <div class="card c-teal frag"><h4><dfn>Cost per successful task</dfn></h4><p class="small mb0">What one useful result costs</p></div>
+    <div class="card c-cyan frag"><h4>Net value, with a range</h4><p class="small mb0">What a month returns, low to high</p></div>
+    <div class="card c-purple frag"><h4><dfn>Break-even</dfn></h4><p class="small mb0">The volume at which it pays</p></div>
+    <div class="card c-coral frag"><h4>What it depends on</h4><p class="small mb0">The inputs that move the answer</p></div>
   </div>
-  <aside class="notes"><p><b>A spreadsheet is enough.</b> One row per input, three columns: low, base, high. The lab does the same in a notebook.</p><p>The audience for these numbers is the finance lead on the capstone panel. He does not need a model of the model; he needs to know what he is being asked to risk and what would have to be true for it to pay. Cost optimisation (routing, caching, cheaper tiers) is the subject of AE-312; here cost is one input to a decision.</p></aside>
+  <aside class="notes"><p><b>Press 1 to 4:</b> one number each. The session takes them in this order.</p><p><b>A spreadsheet is enough.</b> One row per input, three columns: low, base, high. The lab does the same in a notebook.</p><p>The audience for these numbers is the finance lead on the capstone panel. He does not need a model of the model; he needs to know what he is being asked to risk and what would have to be true for it to pay. Depth on reducing cost (routing, caching, cheaper tiers) is in AE-312; here cost is one input to a decision.</p></aside>
 </section>
 
 <section class="slide" id="cost-per-successful-task" data-lo="LO4">
   <div class="kicker">The unit that matters</div>
   <h2>Divide the month's cost by the tasks that succeeded, not by the reports processed</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">SAR 20.67</div><div class="lbl">per successful task, base case</div></div>
+    <div class="stat center"><div class="big frag" data-frag="a">SAR 20.67</div><div class="lbl">per successful task in the <dfn>base case</dfn>, our best estimate of every input</div></div>
     <ul class="bullets small">
-      <li>Month's cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed</li>
-      <li>Successes: 72% of reports, 938 a month</li>
-      <li>A proposal the agent has to correct costs the same and produces nothing</li>
+      <li><b>Cost:</b> 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed</li>
+      <li><b>Successes:</b> 72% of reports, 938 a month, accepted unchanged and right</li>
+      <li class="frag" data-frag="b">A proposal the agent corrects costs the same and produces nothing</li>
     </ul>
   </div>
-  <aside class="notes"><p><b>What goes wrong.</b> "Cost per request" flatters a system that is often wrong. Per report, the assistant costs SAR 14.88; per useful result, SAR 20.67.</p><p>From lab 3.2: monthly cost 19,395; successes 938; 19,395 / 938 = 20.67; per report 19,395 / 1,303 = 14.88. A success is defined in the inputs file: the agent accepted the proposal unchanged and it was right. Insist on the definition: without it, "success rate" means whatever the presenter needs.</p></aside>
+  <aside class="notes"><p>Ask the room to work it out on paper: the month's cost, then divided by the successes.</p><p><b>Press 1:</b> 19,395 / 938 = SAR 20.67. Ask: "Per report it is only SAR 14.88. Why not show that?" <b>Press 2:</b> the reason.</p><p><b>What goes wrong.</b> "Cost per request" flatters a system that is often wrong.</p><p>From lab 3.2: monthly cost 19,395; successes 938; per report 19,395 / 1,303 = 14.88. Insist on the definition of a success: without it, "success rate" means whatever the presenter needs.</p></aside>
 </section>
 
 <section class="slide" id="where-the-cost-is" data-lo="LO4">
   <div class="kicker">Reading the cost</div>
-  <h2>The model's price is the smallest cost on the page</h2>
+  <h2>Where does the money go for one report?</h2>
   <div class="bars">
-    <div class="row"><span>Running the system (fixed)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">SAR 14.58</span></div>
-    <div class="row"><span>The agent's review</span><div class="bar c-amber" style="--w:3%"></div><span class="val">SAR 0.30</span></div>
-    <div class="row"><span>The model's tokens</span><div class="bar c-teal" style="--w:1%"></div><span class="val">SAR 0.003</span></div>
+    <div class="row"><span>The model's price</span><div class="bar c-teal frag" data-frag="a" style="--w:1%"></div><span class="val frag" data-frag="a">SAR 0.003</span></div>
+    <div class="row"><span>The agent's review</span><div class="bar c-amber frag" data-frag="a" style="--w:3%"></div><span class="val frag" data-frag="a">SAR 0.30</span></div>
+    <div class="row"><span>Running the system (fixed)</span><div class="bar c-coral frag" data-frag="b" style="--w:100%"></div><span class="val frag" data-frag="b">SAR 14.58</span></div>
   </div>
-  <p class="caption">Cost per report in the base case. Fixed: SAR 19,000 a month over 1,303 reports. Prices are the case's own price sheet.</p>
-  <aside class="notes"><p><b>Ask what the fixed cost holds:</b> hosting, somebody on call, the weekly review, keeping the evaluation set alive. That is the system; the model is a part.</p><p>The price sheet in data/value_inputs.json is invented for the case (SAR 2 and SAR 8 per million tokens in and out); for a real case use the provider's official prices of the month. The lesson survives any realistic price: at 1,050 tokens a report, tokens are a rounding error next to people and operations. Teams argue about the model's price list because it is the number they can look up.</p></aside>
+  <p class="caption">Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own.</p>
+  <div class="callout tip mt frag" data-frag="c">The price everybody argues about is the smallest cost on the page.</div>
+  <aside class="notes"><p>Ask: "Of the SAR 0.303 for each report, how much is the model and how much is the agent's time?"</p><p><b>Press 1:</b> one hundredth is the model. <b>Press 2:</b> the fixed cost. Ask: "What is inside it?" Hosting, somebody on call, the weekly review, keeping the evaluation set alive. <b>Press 3:</b> the claim.</p><p>The price sheet in data/value_inputs.json is invented for the case (SAR 2 and SAR 8 per million tokens in and out); for a real case use the provider's official prices of the month. At 1,050 tokens a report, tokens are a rounding error next to people and operations. Teams argue about the model's price list because it is the number they can look up.</p></aside>
 </section>
 
 <section class="slide" id="benefit-per-task" data-lo="LO4">
   <div class="kicker">The other side</div>
   <h2>The benefit is wasted trips avoided and minutes saved, and only successes earn it</h2>
   <table class="t small">
-    <tr><th>Part</th><th>Per report, base case</th><th>From</th></tr>
-    <tr><td>Wasted trips avoided</td><td>0.227 wasted trips per report × 72% success × 45% addressable × SAR 280</td><td>measured · uncertain · uncertain · uncertain</td></tr>
-    <tr><td>Agent minutes saved</td><td>72% success × 1.0 minute × SAR 0.90</td><td>uncertain · uncertain · measured</td></tr>
-    <tr class="hl"><td><b>Benefit per report</b></td><td><b>SAR 21.24</b></td><td></td></tr>
+    <tr><th>Part</th><th>Per report, base case</th><th>Measured by anybody?</th></tr>
+    <tr><td>Wasted trips avoided</td><td>0.227 wasted trips per report × 72% success × 45% addressable × SAR 280</td><td class="frag" data-frag="a">only the 0.227</td></tr>
+    <tr><td>Agent minutes saved</td><td>72% success × 1.0 minute × SAR 0.90</td><td class="frag" data-frag="a">only the SAR 0.90</td></tr>
+    <tr class="frag" data-frag="b"><td><b>Benefit per report</b></td><td><b>SAR 21.24</b></td><td></td></tr>
   </table>
-  <aside class="notes"><p><b>Label every input</b> as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.</p><p>0.227 is wasted trips per report, counted in the four weeks (272 over 1,200). "Addressable" is the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, no location. Nobody has measured it; 45% is an estimate between 25% and 60%. Say that plainly: half of this table is belief.</p></aside>
+  <aside class="notes"><p>"Addressable" is the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, no location. Read the two lines, then ask: "Which of these numbers has anybody measured?"</p><p><b>Press 1:</b> one in each row. <b>Press 2:</b> the total, against SAR 14.88 of cost.</p><p><b>Label every input</b> as measured or uncertain. The uncertain ones are where the range comes from, and what a pilot is for.</p><p>0.227 is counted in the four weeks (272 over 1,200). The addressable 45% is an estimate between 25% and 60%. Say it plainly: half of this table is belief.</p></aside>
 </section>
 
 <section class="slide" id="ranges-not-points" data-lo="LO4">
@@ -183,52 +187,53 @@
   <h2>One number hides what you do not know; three show it</h2>
   <table class="t">
     <tr><th>Case</th><th class="num">Reports a month</th><th class="num">Success rate</th><th class="num">Monthly net</th></tr>
-    <tr><td>Low</td><td class="num">1,108</td><td class="num">55%</td><td class="num">SAR -23,587</td></tr>
-    <tr class="hl"><td>Base</td><td class="num">1,303</td><td class="num">72%</td><td class="num">SAR 8,283</td></tr>
-    <tr><td>High</td><td class="num">1,694</td><td class="num">85%</td><td class="num">SAR 60,934</td></tr>
+    <tr><td>Base</td><td class="num">1,303</td><td class="num">72%</td><td class="num frag">SAR 8,283</td></tr>
+    <tr><td>Low</td><td class="num">1,108</td><td class="num">55%</td><td class="num frag">SAR -23,587</td></tr>
+    <tr><td>High</td><td class="num">1,694</td><td class="num">85%</td><td class="num frag">SAR 60,934</td></tr>
   </table>
-  <aside class="notes"><p><b>What goes wrong.</b> "It saves SAR 8,283 a month" becomes a promise. "Between a loss of 23,587 and a gain of 60,934, most likely near 8,000" is a forecast.</p><p>From lab 3.2. The low and high cases move every uncertain input at once, so they are the edges, not likely outcomes: the next slide says how likely. Note that the range crosses zero. A value case whose range does not cross zero rarely needed an analysis.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> the base case. Ask: "In the low case, does it still make money?" <b>Press 2:</b> it does not. <b>Press 3:</b> the high case.</p><p><b>What goes wrong.</b> "It saves SAR 8,283 a month" becomes a promise. "Between a loss of 23,587 and a gain of 60,934, most likely near 8,000" is a forecast.</p><p>From lab 3.2. The low and high cases move every uncertain input at once, so they are the edges, not likely outcomes: the next slide says how likely. A value case whose range does not cross zero rarely needed an analysis.</p></aside>
 </section>
 
 <section class="slide" id="break-even-and-simulation" data-lo="LO4">
   <div class="kicker">Two more readings of the same model</div>
-  <h2>It breaks even at 907 reports a month, and is positive in 82% of simulated cases</h2>
+  <h2>How many reports does it need, and how sure are we?</h2>
   <div class="cols cols-2 mid">
     <ul class="bullets small">
-      <li><b>Break-even volume:</b> 907 reports a month; the regional water utility (the case organisation) has 1,303</li>
-      <li><b>Payback</b> of the SAR 160,000 one-off cost: 19.3 months at the base case</li>
-      <li><b>Break-even success rate:</b> 50%; the base case assumes 72%</li>
+      <li class="frag" data-frag="a"><b>Break-even volume:</b> 907 reports a month; the utility has 1,303</li>
+      <li class="frag" data-frag="b"><b>Break-even success rate:</b> 50%; the base case assumes 72%</li>
+      <li class="frag" data-frag="b"><b>Payback:</b> the SAR 160,000 one-off cost returns in 19.3 months</li>
     </ul>
-    <div class="card c-cyan"><h4>5,000 draws</h4><p class="small mb0">Each uncertain input drawn between its low and high. Monthly net positive in <b>82%</b> of draws; from SAR -5,072 (5th percentile) to SAR 19,674 (95th), median 6,589.</p></div>
+    <div class="card c-cyan frag" data-frag="c"><h4>5,000 simulated months</h4><p class="small mb0">Each uncertain input drawn between its low and high. The net is positive in <b>82%</b>; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.</p></div>
   </div>
-  <aside class="notes"><p><b>Break-even turns an argument into a check:</b> nobody can verify "it will be worth it"; anybody can count whether reports exceed 907 a month.</p><p>All from the solution run of lab 3.2 (seed 311, triangular draws). The 82% is a statement about what we do not know, not a prediction that 82 months in 100 will be good: say so. Payback of 19.3 months is the number that argues against a full build now.</p></aside>
+  <aside class="notes"><p>Ask for a guess at the first question; the utility has 1,303 reports a month.</p><p><b>Press 1:</b> 907. <b>Press 2:</b> two more break-even readings. Ask: "The low case loses money. In how many of 5,000 random cases do we still gain?" <b>Press 3:</b> 82%.</p><p><b>Break-even turns an argument into a check:</b> nobody can verify "it will be worth it"; anybody can count whether reports exceed 907 a month.</p><p>All from the solution run of lab 3.2 (seed 311, triangular draws; the range runs from the 5th to the 95th percentile). The 82% is a statement about what we do not know, not a prediction that 82 months in 100 will be good: say so. Payback of 19.3 months is the number that argues against a full build now.</p></aside>
 </section>
 
 <section class="slide" id="what-it-depends-on" data-lo="LO4">
-  <div class="kicker">Sensitivity</div>
-  <h2>Two inputs move the answer most, and the reviewers' time hardly moves it</h2>
+  <div class="kicker">What to measure next</div>
+  <h2>Which input moves the answer most?</h2>
   <div class="bars">
-    <div class="row"><span>Addressable share</span><div class="bar c-coral" style="--w:100%"></div><span class="val">20,870</span></div>
-    <div class="row"><span>Fixed monthly cost</span><div class="bar c-coral" style="--w:86%"></div><span class="val">18,000</span></div>
-    <div class="row"><span>Cost of a crew trip</span><div class="bar c-amber" style="--w:73%"></div><span class="val">15,333</span></div>
-    <div class="row"><span>Reports a month</span><div class="bar c-amber" style="--w:59%"></div><span class="val">12,270</span></div>
-    <div class="row"><span>Success rate</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">11,532</span></div>
-    <div class="row"><span>Minutes saved</span><div class="bar c-teal" style="--w:7%"></div><span class="val">1,435</span></div>
-    <div class="row"><span>Review seconds</span><div class="bar c-teal" style="--w:3%"></div><span class="val">586</span></div>
+    <div class="row frag" data-frag="a"><span>Addressable share</span><div class="bar c-coral" style="--w:100%"></div><span class="val">20,870</span></div>
+    <div class="row frag" data-frag="a"><span>Fixed monthly cost</span><div class="bar c-coral" style="--w:86%"></div><span class="val">18,000</span></div>
+    <div class="row frag" data-frag="b"><span>Cost of a crew trip</span><div class="bar c-amber" style="--w:73%"></div><span class="val">15,333</span></div>
+    <div class="row frag" data-frag="b"><span>Reports a month</span><div class="bar c-amber" style="--w:59%"></div><span class="val">12,270</span></div>
+    <div class="row frag" data-frag="b"><span>Success rate</span><div class="bar c-cyan" style="--w:55%"></div><span class="val">11,532</span></div>
+    <div class="row frag" data-frag="c"><span>Minutes saved</span><div class="bar c-teal" style="--w:7%"></div><span class="val">1,435</span></div>
+    <div class="row frag" data-frag="c"><span>Review seconds</span><div class="bar c-teal" style="--w:3%"></div><span class="val">586</span></div>
   </div>
-  <p class="caption">Change in monthly net (SAR) when one input moves from its low to its high value and the others stay at base.</p>
-  <aside class="notes"><p>From lab 3.2. Be precise: the cost of a crew trip, the volume and the success rate also swing the result by SAR 11,000 to 15,000; only minutes saved and review seconds are negligible. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running the assistant, which is why the pilot targets them.This chart tells the pilot what to measure: how many wasted trips had a cause the assistant flagged (addressable share), and what running it really costs. It also tells the presenter what not to defend: nobody should spend the panel's time on review seconds.</p></aside>
+  <p class="caption"><dfn>Sensitivity</dfn>: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.</p>
+  <aside class="notes"><p>Read the caption. Seven inputs are uncertain: reports a month, success rate, addressable share, cost of a crew trip, minutes saved, review seconds and the fixed cost. Ask the heading; each table names two.</p><p><b>Press 1:</b> the top two. <b>Press 2:</b> the middle three. <b>Press 3:</b> the two nobody should spend time on.</p><p>From lab 3.2. Finance and the reports can narrow the crew-trip cost and the volume without a pilot; the addressable share and the real running cost can only be measured by running the assistant, which is why the pilot targets them: how many wasted trips had a cause the assistant flagged, and what running it really costs.</p></aside>
 </section>
 
 <section class="slide" id="proceed-pilot-stop" data-lo="LO4">
-  <div class="kicker">The decision</div>
-  <h2>The value case ends in a decision with its assumptions and a stop line</h2>
+  <div class="kicker">What you recommend</div>
+  <h2>The value case ends in a decision</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Proceed</h4><p class="small mb0">Build and roll out. Not here: the low case loses money and payback is over a year.</p></div>
-    <div class="card c-teal"><h4>Pilot</h4><p class="small mb0">Eight weeks that measure the two inputs the answer depends on. The reference decision.</p></div>
-    <div class="card c-coral"><h4>Stop</h4><p class="small mb0">Not here: the base case is positive and most draws are too.</p></div>
+    <div class="card c-navy"><h4>Proceed</h4><p class="small">Build it and roll it out.</p><p class="small mb0 frag" data-frag="a"><b>Not here:</b> the low case loses money and payback takes over a year.</p></div>
+    <div class="card c-navy"><h4>Stop</h4><p class="small">Spend nothing more.</p><p class="small mb0 frag" data-frag="b"><b>Not here:</b> the base case is positive, and so are most draws.</p></div>
+    <div class="card c-navy"><h4>Pilot</h4><p class="small">Pay to learn what is uncertain.</p><p class="small mb0 frag" data-frag="c"><b>Here:</b> eight weeks that measure the two inputs the answer depends on.</p></div>
   </div>
-  <aside class="notes"><p><b>Stop if:</b> after 8 weeks agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause the assistant flagged.</p><p>The outcome LO4 asks for is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns as an exit criterion in the last session.</p></aside>
+  <div class="callout warn mt frag" data-frag="d"><b><dfn>Stop line</dfn>,</b> the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.</div>
+  <aside class="notes"><p>Ask for a vote: proceed, stop or pilot, with one number as the reason.</p><p><b>Press 1:</b> why not proceed. <b>Press 2:</b> why not stop. <b>Press 3:</b> the reference decision. Ask: "Which result would make you end the pilot?" <b>Press 4:</b> the stop line.</p><p>The reference has a second one: fewer than 35% of wasted trips had a cause the assistant flagged.</p><p>What we assess is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns in the last session.</p></aside>
 </section>
 
 <section class="slide" id="check-cost-per-task" data-lo="LO4">
@@ -256,47 +261,49 @@
 
 <section class="slide" id="answer-first" data-lo="LO5">
   <div class="kicker">The order of the page</div>
-  <h2>You found it in one order; a leader needs it in the opposite one</h2>
+  <h2>You found it in one order; a leader needs it in another</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>The order you lived it</h4><p class="small mb0">The memo, the interviews, the map, the candidates, the specification, the prototype, the value case and, at the end, the recommendation.</p></div>
-    <div class="card c-teal"><h4>The order she reads it</h4><p class="small mb0">The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.</p></div>
+    <div class="card c-coral"><h4>The order you lived it</h4><p class="small mb0">The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation.</p></div>
+    <div class="card c-teal"><h4>The order she reads it</h4><p class="small mb0 frag">The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.</p></div>
   </div>
-  <aside class="notes"><p><b>She may read two lines.</b> Those two lines must be enough to decide, or to know what to ask.</p><p>This session is one page and one lab; the craft of briefings, charts and spoken delivery is DS-308's subject. The engineer's version of the skill is narrower: a status update that leads with the decision needed and does not hide the failure.</p></aside>
+  <aside class="notes"><p>Ask: "After the recommendation and the ask, what does she still need, and where does the story of the three days go?"</p><p><b>Press 1:</b> her order.</p><p><b>She may read two lines.</b> Those two lines must be enough to decide, or to know what to ask.</p><p>This session is one page and one lab; depth on briefings, charts and spoken delivery is in DS-308. The engineer's version of the skill is narrower: a status update that leads with the decision needed and does not hide the failure.</p></aside>
 </section>
 
 <section class="slide" id="works-does-not-ask" data-lo="LO5">
   <div class="kicker">The three parts</div>
   <h2>An update says what works, what does not, and what you need</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>What works</h4><p class="small mb0">Three points at most. Each one claim, one or two numbers, a source.</p></div>
-    <div class="card c-coral"><h4>What does not</h4><p class="small mb0">The failed test and the uncertainty, in the same size of type as the successes.</p></div>
-    <div class="card c-purple"><h4>The ask</h4><p class="small mb0">One decision: an amount, a duration, an owner, and the result at which you stop.</p></div>
+    <div class="card c-teal"><h4>What works</h4><p class="small mb0 frag">Three points at most: one claim each, one or two numbers, a source.</p></div>
+    <div class="card c-coral"><h4>What does not</h4><p class="small mb0 frag">The failed test and the uncertainty, in the same size of type as the successes.</p></div>
+    <div class="card c-purple"><h4>The ask</h4><p class="small mb0 frag">One decision for her to take.</p></div>
   </div>
-  <aside class="notes"><p><b>What goes wrong.</b> An update with no ask is a report. The reader thanks you and nothing happens.</p><p>The entry's lab line gives the three parts: what works, what does not, and the ask. The middle part is the one engineers shorten. It is also why the first part is believed: a page that states its own failure has earned its successes.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> what works. <b>Press 2:</b> what does not. Ask: "An update without the third part: what does the reader do with it?" She thanks you and nothing happens. <b>Press 3:</b> one decision.</p><p>The middle part is the one engineers shorten. It is also why the first part is believed: a page that states its own failure has earned its successes.</p></aside>
 </section>
 
 <section class="slide" id="the-ask" data-lo="LO5">
-  <div class="kicker">The ask</div>
-  <h2>A good ask is a decision the reader can take today and knows how to end</h2>
-  <div class="prompt" data-tool="From the reference update">
+  <div class="kicker">The third part</div>
+  <h2>What is missing from this ask?</h2>
+  <p>"We would like your support to continue exploring this promising direction."</p>
+  <div class="prompt frag" data-frag="a" data-tool="From the reference update">
     <span class="seg c-teal">Approve SAR 60,000 and 8 weeks</span>
-    <span class="seg c-cyan">for a pilot on one shift, owned by the applications team,</span>
-    <span class="seg c-coral">and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right.</span>
+    <span class="seg c-cyan frag" data-frag="b">for a pilot on one shift, owned by the applications team,</span>
+    <span class="seg c-coral frag" data-frag="c">and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right.</span>
   </div>
-  <div class="legend"><span class="c-teal">Amount and duration</span><span class="c-cyan">Scope and owner</span><span class="c-coral">Stop line</span></div>
-  <aside class="notes"><p><b>The stop line is what makes yes easy.</b> The most she can lose and the day she will know are both on the page.</p><p>The amounts are in the evidence pack as the proposal's numbers. Compare with a weak ask: "We would like your support to continue exploring this promising direction." Ask the room what the director would do with that sentence.</p></aside>
+  <div class="legend"><span class="c-teal frag" data-frag="a">Amount and duration</span><span class="c-cyan frag" data-frag="b">Scope and owner</span><span class="c-coral frag" data-frag="c">Stop line</span></div>
+  <div class="callout tip mt frag" data-frag="d">A good ask is a decision she can take today, and knows how to end.</div>
+  <aside class="notes"><p>Read the weak ask aloud, then ask the heading. Collect a list.</p><p><b>Press 1:</b> how much, how long. <b>Press 2:</b> where, and who owns it. <b>Press 3:</b> when it ends. <b>Press 4:</b> the rule.</p><p><b>The stop line is what makes yes easy.</b> The most she can lose and the day she will know are both on the page. The amounts are the proposal's numbers in the supplied data.</p></aside>
 </section>
 
 <section class="slide" id="say-what-it-cannot-do" data-lo="LO5">
   <div class="kicker">Saying what the system cannot do</div>
   <h2>State the limits yourself, before somebody promises them away</h2>
   <ul class="bullets">
-    <li>"It read a burst described in dialect in a voice note as medium."</li>
-    <li>"The assistant cannot decide alone. It does not reply to customers, close tickets or send crews."</li>
-    <li>"It cannot run on real reports yet: where the model may run is the data owner's decision."</li>
-    <li>"The value is uncertain: in the low case it loses SAR 23,587 a month."</li>
+    <li class="frag">"It read a burst described in dialect in a voice note as medium."</li>
+    <li class="frag">"The assistant cannot decide alone. It does not reply to customers, close tickets or send crews."</li>
+    <li class="frag">"It cannot run on real reports yet: where the model may run is the data owner's decision."</li>
+    <li class="frag">"The value is uncertain: in the low case it loses SAR 23,587 a month."</li>
   </ul>
-  <aside class="notes"><p><b>A limit stated is a design.</b> A limit discovered by a customer is an incident.</p><p>All four are sentences of the reference update. The second matters most here: the original request was a chatbot that decides alone, and a director who has not been told plainly may announce one. The Generative AI Guideline for Government asks entities to be clear with beneficiaries about generated content and to keep a channel with a person; saying what the system does not do is the internal half of that. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+  <aside class="notes"><p>Ask each table for one sentence that begins "The assistant cannot ...", in words the director could repeat.</p><p><b>Press 1:</b> the failed test. <b>Press 2:</b> what it never does. <b>Press 3:</b> what is undecided. <b>Press 4:</b> the money.</p><p><b>A limit stated is a design.</b> A limit discovered by a customer is an incident.</p><p>All four are sentences of the reference update. The second matters most here: the original request was a chatbot that decides alone, and a director who has not been told plainly may announce one. The Generative AI Guideline for Government asks entities to be clear with beneficiaries about generated content and to keep a channel with a person; saying what the system does not do is the internal half of that. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="plain-words" data-lo="LO5">
@@ -304,11 +311,11 @@
   <h2>Write in the words of the reader's job, not of yours</h2>
   <table class="t small">
     <tr><th>You would say</th><th>She needs to read</th></tr>
-    <tr><td>The model misclassified an out-of-distribution dialect sample</td><td>It read a burst described in dialect as a medium leak</td></tr>
-    <tr><td>67% pass rate on the evaluation set</td><td>2 of 3 test cases passed; the one that failed matters most</td></tr>
-    <tr><td>Human-in-the-loop with a confidence threshold</td><td>An agent confirms every proposal before a ticket is saved</td></tr>
+    <tr><td>67% pass rate on the evaluation set</td><td class="frag">2 of 3 test cases passed; the one that failed matters most</td></tr>
+    <tr><td>Human in the loop with a confidence threshold</td><td class="frag">An agent confirms every proposal before a ticket is saved</td></tr>
+    <tr><td>82% of simulated draws have a positive net</td><td class="frag">Across what we do not yet know, it pays in about four cases out of five</td></tr>
   </table>
-  <aside class="notes"><p>A fourth pair: "P(net &gt; 0) = 0.82 under triangular priors" becomes "across the range of what we do not yet know, it pays in about four cases out of five".</p><p><b>The test:</b> could she repeat your sentence to the chief executive?</p><p>The fourth row is the hardest: uncertainty in plain words without overclaiming. "Four cases out of five" is about the range of the inputs, not about months. If asked, say so. The lab's jargon list is short on purpose; it catches the worst words, not unclear writing.</p></aside>
+  <aside class="notes"><p>Before each press ask one person to say the left side to the director.</p><p><b>Press 1:</b> the pass rate. <b>Press 2:</b> who confirms. <b>Press 3:</b> the uncertainty.</p><p><b>The test:</b> could she repeat your sentence to the chief executive?</p><p>The last row is the hardest: uncertainty in plain words without overclaiming. "Four cases out of five" is about the range of the inputs, not about months. If asked, say so. The lab's jargon list is short on purpose; it catches the worst words, not unclear writing.</p></aside>
 </section>
 
 <section class="slide" id="numbers-they-can-trace" data-lo="LO5">
@@ -316,14 +323,13 @@
   <h2>Every number on the page is one the reader could trace</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Take numbers from the <b>evidence pack</b>, never from memory</li>
-      <li>Give a count with its whole: "272 of 861", not "about a third"</li>
-      <li>One or two numbers per point; the rest stay in the appendix</li>
-      <li>A range where there is one: low, base, high</li>
+      <li class="frag" data-frag="a">Take numbers from the <dfn>evidence pack</dfn>, the list of approved numbers with their sources, never from memory</li>
+      <li class="frag" data-frag="b">Give a count with its whole: "272 of 861", not "about a third"</li>
+      <li class="frag" data-frag="b">One or two numbers per point; a range where there is one</li>
     </ul>
-    <div class="card c-teal"><h4>What the lab does</h4><p class="small mb0">It lists every number in your page and looks each one up in <code>data/evidence.json</code>. A number it cannot find is a typing error, a rounding nobody approved, or an invention.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>What the lab does</h4><p class="small mb0">It looks up every number in your page in <code>data/evidence.json</code>. One it cannot find is a typing error, an unapproved rounding or an invention.</p></div>
   </div>
-  <aside class="notes"><p>The evidence pack holds nineteen approved numbers with their sources. A leader who finds one wrong number stops trusting the other eighteen, and the finance lead on the panel will check at least one. Numbers up to twelve are let through by the checker as small counts.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> where numbers come from. <b>Press 2:</b> how to write them. <b>Press 3:</b> how the lab checks.</p><p>The pack holds nineteen numbers. A leader who finds one wrong number stops trusting the other eighteen, and the finance lead on the panel will check at least one. The rest of your numbers belong in an appendix. Numbers up to twelve are let through by the checker as small counts.</p></aside>
 </section>
 
 <section class="slide" id="check-opening-line" data-lo="LO5">
@@ -334,7 +340,7 @@
     <div class="opts">
       <div class="opt" data-why="Tells the story in the order it was lived: the reader must wait for the point, and may not reach it">Over three days we interviewed staff, mapped the workflow and built a prototype.</div>
       <div class="opt" data-ok>Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers.</div>
-      <div class="opt" data-why="Leads with a metric in the engineer's words, and turns three cases into a rate">The assistant reached 67% accuracy on the evaluation set with an open-weight model.</div>
+      <div class="opt" data-why="Leads with a metric in the engineer's words, and turns three cases into a rate">The assistant reached 67% accuracy on the evaluation set with a free hosted model.</div>
       <div class="opt" data-why="Opens with a refusal and no recommendation, and the chatbot was rejected on evidence, not because it is impossible">Unfortunately the chatbot you asked for is not feasible.</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.</div>
@@ -353,35 +359,36 @@
   <div class="kicker">What hand-over means</div>
   <h2>A system is handed over when its new owners can run it, check it and switch it off without you</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Run it</h4><p class="small mb0">A runbook: what to do when something goes wrong, and who does it.</p></div>
-    <div class="card c-cyan"><h4>Check it</h4><p class="small mb0">The evaluation set and a weekly review: is it still good enough?</p></div>
-    <div class="card c-coral"><h4>Switch it off</h4><p class="small mb0">Exit criteria agreed in advance, and a form that works without it.</p></div>
+    <div class="card c-teal"><h4>Run it</h4><p class="small mb0 frag">A <dfn>runbook</dfn>: what to do when something goes wrong, and who does it.</p></div>
+    <div class="card c-cyan"><h4>Check it</h4><p class="small mb0 frag">The evaluation set and a weekly review: is it still good enough?</p></div>
+    <div class="card c-coral"><h4>Switch it off</h4><p class="small mb0 frag"><dfn data-term="exit criterion|exit criteria">Exit criteria</dfn>, the results that end it, and a form that works without it.</p></div>
   </div>
-  <aside class="notes"><p><b>What goes wrong.</b> A demonstration, a repository link and a phone number. Six months later nobody dares to touch it and nobody dares to stop it.</p><p>Sentence S10 of the memo: "Our IT department will run the assistant after you deliver it." This session is what that sentence requires. The receiving team is the applications team; the engineer leaves after the pilot.</p><p>Most of the pack was written on Day 1 and Day 2: who operates it (the users section, lab 2.1), the evaluation set (lab 2.2), the results it must keep meeting (lab 2.3), what it never does (non-goals, lab 2.1, and the harm marks, lab 1.3), why it is built this way (decision records, lab 3.1). Today adds the runbook, owners and exit criteria.</p><p>The point for the capstone: the hand-over criterion carries 20 of 100 points, and it cannot be written the night before. A team that was not in the users section on Day 2 does not become an owner on Day 4.</p></aside>
+  <aside class="notes"><p>Ask who has inherited a system, and what they wished they had been given.</p><p><b>Press 1 to 3:</b> what each ability needs.</p><p><b>What goes wrong.</b> A demonstration, a repository link and a phone number. Six months later nobody dares to touch it and nobody dares to stop it.</p><p>Sentence S10 of the memo: "Our IT department will run the assistant after you deliver it." This session is what that sentence requires. The receiving team is the applications team; the engineer leaves after the pilot.</p><p>Most of the pack was written on Day 1 and Day 2: who operates it (the users section, lab 2.1), the evaluation set (lab 2.2), the results it must keep meeting (lab 2.3), what it never does (non-goals, lab 2.1, and the harm marks, lab 1.3), why it is built this way (decision records, lab 3.1). Today adds the runbook, owners and exit criteria.</p><p>The point for the capstone: the hand-over criterion carries 20 of 100 points, and it cannot be written the night before. A team that was not in the users section on Day 2 does not become an owner on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="runbook-entry" data-lo="LO5">
-  <div class="kicker">Runbooks</div>
+  <div class="kicker">Two entries</div>
   <h2>A runbook entry is read during a shift, by somebody who did not build the system</h2>
   <table class="t small">
-    <tr><th>When this happens</th><th>First action</th><th>Owner</th><th>Escalate to</th><th>A person reviews</th></tr>
-    <tr><td>Agents correct the severity on more than a third of dialect reports in a week</td><td>Switch severity proposals off for dialect and voice notes; keep the others on</td><td>Call-centre agent</td><td>Field supervisor</td><td>yes</td></tr>
-    <tr><td>The model key appears in a screenshot in a chat group</td><td>Revoke the key and issue a new one within the hour</td><td>Applications team lead</td><td>Data owner</td><td>no</td></tr>
+    <tr><th>When this happens</th><th>First action</th><th>Owner</th><th>Escalate to</th></tr>
+    <tr><td>Agents correct the severity on more than a third of dialect reports in a week</td><td class="frag" data-frag="a">Switch severity proposals off for dialect and voice notes; keep the others on</td><td class="frag" data-frag="a">Call-centre agent</td><td class="frag" data-frag="a">Field supervisor</td></tr>
+    <tr><td>The model's access key appears in a screenshot in a chat group</td><td class="frag" data-frag="b">Revoke the key and issue a new one within the hour</td><td class="frag" data-frag="b">Applications team lead</td><td class="frag" data-frag="b">Data owner</td></tr>
   </table>
-  <aside class="notes"><p><b>The first action is something to do,</b> not something to study. "Investigate the cause" comes after the system is safe.</p><p>Two of the six entries in the lab's reference. The lab's check refuses a first action that says investigate, look into or analyse. The pattern is the one of on-call practice: stop the harm first, find the cause afterwards. Sources: Google SRE Workbook, On-Call; Google SRE Book, Emergency Response.</p></aside>
+  <div class="callout tip mt frag" data-frag="c">The first action is something to do, not something to study.</div>
+  <aside class="notes"><p>Two triggers are on screen. Ask: "You are on shift. What is the first thing you do?"</p><p><b>Press 1:</b> switch a part off. <b>Press 2:</b> revoke the key. Ask: "What do the two first actions have in common?" <b>Press 3:</b> the rule. "Investigate the cause" comes after the system is safe.</p><p>Two of the six entries in the lab's reference. Each entry also says whether a person must review: yes for the first, no for the second. The lab's check refuses a first action that says investigate, look into or analyse. The pattern is the one of on-call practice: stop the harm first, find the cause afterwards. Sources: Google SRE Workbook, On-Call; Google SRE Book, Emergency Response.</p></aside>
 </section>
 
 <section class="slide" id="evaluation-set-is-an-asset" data-lo="LO5">
-  <div class="kicker">The evaluation set after hand-over</div>
+  <div class="kicker">After hand-over</div>
   <h2>The evaluation set is run on every change and grows with every surprise</h2>
   <div class="flow">
-    <div class="step c-teal"><b>A change</b>A new model version, a new instruction, a new escalation word</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Run the set</b>Every escalation passes; 80% overall; no language below 70%</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>A surprise</b>A wrong proposal in the pilot becomes a new case, with its reason</div>
+    <div class="step c-teal"><b>A change</b>A new model version, instruction or escalation word</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Run the set</b>Every escalation passes; 80% overall; no language below 70%</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>A surprise</b>A wrong proposal becomes a new case, with its reason</div>
   </div>
-  <aside class="notes"><p><b>The provider will change the model.</b> When it does, the team that owns the set knows within an hour whether the assistant still works. The team without one finds out from customers.</p><p>The release rule is section 6 of the reference specification. Incident I4 in the lab is exactly this: the provider retires a model version. The runbook's answer is one line because the set exists. Regression gates in continuous integration and online monitoring are AE-303's subject.</p></aside>
+  <aside class="notes"><p>Ask: "The provider retires our model version tonight. Which results would you want to see before you accept the new one?"</p><p><b>Press 1:</b> the release rule, section 6 of the reference specification. <b>Press 2:</b> how the set grows.</p><p><b>The provider will change the model.</b> The team that owns the set knows within an hour whether the assistant still works. The team without one finds out from customers.</p><p>Incident I4 in the lab is exactly this. The runbook's answer is one line because the set exists. Depth on running a set automatically on every change and on monitoring in use is in AE-303.</p></aside>
 </section>
 
 <section class="slide" id="owners-in-the-receiving-team" data-lo="LO5">
@@ -389,23 +396,23 @@
   <h2>Every asset has one named owner who stays</h2>
   <table class="t small">
     <tr><th>Asset</th><th>Owner</th></tr>
-    <tr><td>Evaluation set</td><td>Field supervisor: he decides the expected records</td></tr>
-    <tr><td>Instructions, escalation list, runbook, model key, link to the work-order system</td><td>Applications team lead</td></tr>
-    <tr><td>Weekly quality review</td><td>Call-centre agent</td></tr>
-    <tr><td>Classification register entry</td><td>Data owner</td></tr>
+    <tr><td>Evaluation set</td><td class="frag">Field supervisor: he decides the expected records</td></tr>
+    <tr><td>Instructions, escalation list, runbook, access key, link to the work-order system</td><td class="frag">Applications team lead</td></tr>
+    <tr><td>Weekly quality review</td><td class="frag">Call-centre agent</td></tr>
+    <tr><td>Classification register entry</td><td class="frag">Data owner</td></tr>
   </table>
-  <aside class="notes"><p><b>Not owners:</b> "the vendor", "the project", "IT", and the engineer who built it. An owner is a person who has said yes, in person.</p><p>The lab's reference. Seven assets; the check refuses any owner outside the receiving organisation and any mention of the engineer. In the capstone, the panel may ask a named owner whether they agreed: a name written without a conversation is a liability.</p></aside>
+  <aside class="notes"><p>Before each press ask for a role, not a department. The classification register is the list that says how sensitive each kind of data is.</p><p><b>Press 1 to 4:</b> one owner each.</p><p><b>Not owners:</b> "the vendor", "the project", "IT", and the engineer who built it. An owner is a person who has said yes, in person.</p><p>The lab's reference. The check refuses any owner outside the receiving organisation and any mention of the engineer. In the capstone, the panel may ask a named owner whether they agreed: a name written without a conversation is a liability.</p></aside>
 </section>
 
 <section class="slide" id="exit-criteria" data-lo="LO5">
-  <div class="kicker">Exit criteria</div>
+  <div class="kicker">Switching it off</div>
   <h2>Agree on the results that pause or end the system before anybody has something to defend</h2>
   <ul class="bullets">
-    <li><b>Pause</b> severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week</li>
-    <li><b>Switch off</b> if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks</li>
-    <li><b>Switch off at once</b> if 1 wrong duplicate link leaves a severe leak without a crew</li>
-      </ul>
-  <aside class="notes"><p>A fourth: retire if the monthly net value is negative for 3 months running.</p><p><b>Each has a number, a period and an owner.</b> Switching off is then a result of the plan, not a defeat.</p><p>The lab's reference criteria. The first watches the reports the system reads worst, which is the harm named on Day 1. The second is the stop line of the value case and of the director's update: the same number in three documents, on purpose. Systems without exit criteria are rarely switched off; they are abandoned, still running.</p></aside>
+    <li class="frag"><b>Pause</b> severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week</li>
+    <li class="frag"><b>Switch off</b> if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks</li>
+    <li class="frag"><b>Switch off at once</b> if 1 wrong duplicate link leaves a severe leak without a crew</li>
+  </ul>
+  <aside class="notes"><p>Ask: "Which single event would make you switch it off the same day?"</p><p><b>Press 1:</b> a pause for one kind of report. <b>Press 2:</b> the stop line of the value case and of the director's update: the same number in three documents, on purpose. <b>Press 3:</b> the event.</p><p>A fourth: retire if the monthly net value is negative for 3 months running.</p><p><b>Each has a number, a period and an owner.</b> Switching off is then a result of the plan, not a defeat. The first watches the reports the system reads worst, which is the harm named on Day 1. Systems without exit criteria are rarely switched off; they are abandoned, still running.</p></aside>
 </section>
 
 <section class="slide" id="when-a-person-reviews" data-lo="LO5">
@@ -413,41 +420,42 @@
   <h2>Say when a person must look, in words an agent on shift can apply</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Every proposal, before the ticket is saved</li>
-      <li>Every report that mentions danger: the supervisor, day and night</li>
-      <li>Every proposed duplicate link for a report marked high</li>
-      <li>A weekly sample of 20 accepted proposals</li>
+      <li class="frag" data-frag="a">Every proposal, before the ticket is saved</li>
+      <li class="frag" data-frag="a">Every report that mentions danger: the supervisor, day and night</li>
+      <li class="frag" data-frag="a">Every proposed duplicate link for a report marked high</li>
     </ul>
-    <div class="card c-coral"><h4>A confirmation is not a review</h4><p class="small mb0">In the session of lab 2.4 the agent confirmed an easy-looking proposal in seconds, without checking it. The weekly sample exists because of that.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>A confirmation is not a review</h4><p class="small mb0">In yesterday's session the agent confirmed a proposal in seconds, without checking it.</p></div>
   </div>
-  <aside class="notes"><p>The entry's responsible-use line: the hand-over states when a person must review the system's output. "Human in the loop" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>So also:</b> a weekly sample of 20 accepted proposals.</div>
+  <aside class="notes"><p><b>Press 1:</b> three moments when a person looks. <b>Press 2:</b> the weakness of the first one. Ask: "How would you find out that agents confirm without reading?" <b>Press 3:</b> the sample.</p><p>The hand-over states when a person must review the system's output. "Human in the loop" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="intended-use-and-evidence" data-lo="LO5">
-  <div class="kicker">What the evidence covers</div>
-  <h2>State the intended use, and what the evidence does not cover</h2>
+  <div class="kicker">The last page of the pack</div>
+  <h2>What is the assistant for, and what has been tested?</h2>
   <table class="t small">
     <tr><th>In the pack</th><th>For the assistant</th></tr>
-    <tr><td>Intended use</td><td>Proposals that an agent confirms, for leak reports in the four languages</td></tr>
-    <tr><td>Evidence</td><td>1,200 October reports, the evaluation cases, one user session</td></tr>
-    <tr class="hl"><td>Not covered</td><td>Use without an agent; voice notes from another transcription service; replies to customers</td></tr>
-    <tr><td>Before any new use</td><td>Run the evaluation set on the new reports, and update this section</td></tr>
+    <tr><td><dfn>Intended use</dfn></td><td>Proposals that an agent confirms, for leak reports in four kinds of text</td></tr>
+    <tr><td><dfn>Scope of evidence</dfn></td><td>1,200 October reports, the evaluation cases, one user session</td></tr>
+    <tr><td>Not covered</td><td class="frag">Use without an agent; voice notes from another transcription service; replies to customers</td></tr>
+    <tr><td>Before any new use</td><td class="frag">Run the evaluation set on the new reports, and update this section</td></tr>
   </table>
-  <aside class="notes"><p>Model cards (Mitchell et al., 2019) made this practice common: intended use, out-of-scope uses and the data each figure was measured on. The hand-over pack carries it so the receiving team does not widen the use quietly. A request such as "let it also draft the reply to the customer" is a new use: generative, with no evidence yet, and a non-goal of the specification. The scope of evidence also travels with every figure in the director's update: "0.92 on October's reports", not "0.92".</p></aside>
+  <aside class="notes"><p>Read the first two rows. Ask: "Next month somebody wants to use it for something slightly different. Name a use this evidence does not cover."</p><p><b>Press 1:</b> three. <b>Press 2:</b> what to do before any of them.</p><p>Model cards (Mitchell et al., 2019) made this practice common: intended use, out-of-scope uses and the data each figure was measured on. The pack carries it so the receiving team does not widen the use quietly. "Let it also draft the reply to the customer" is a new use: generative, with no evidence yet, and a non-goal of the specification. The scope of evidence also travels with every figure in the director's update: "0.92 on October's reports", not "0.92".</p></aside>
 </section>
 
 <section class="slide" id="format-change-with-readers" data-lo="LO5">
   <div class="kicker">Changing the output</div>
-  <h2>Agree a change to the output format with every system that reads it</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>List the readers</b>The ticket form, the medium queue, the weekly quality report</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Announce, then run both</b>A version field; old and new values side by side for two weeks</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Retire the old</b>Only after each reader's owner confirms</div>
+  <h2>We rename one value in the output, and every case still passes. What breaks?</h2>
+  <p>Severity <code>none</code> becomes <code>no_crew</code>.</p>
+  <p class="frag" data-frag="a"><b>The weekly report's count drops to zero.</b> The output is an <dfn>interface</dfn>: other systems read it.</p>
+  <div class="flow mt">
+    <div class="step c-teal frag" data-frag="b"><b>List the readers</b>The ticket form, the medium queue, the weekly report</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-cyan frag" data-frag="c"><b>Announce, then run both</b>A version field; old and new values for two weeks</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-coral frag" data-frag="d"><b>Retire the old</b>Once each reader's owner confirms</div>
   </div>
-  <p class="small mt">Renaming the severity value <code>none</code> to <code>no_crew</code> passes every evaluation case and empties the weekly report's count.</p>
-  <aside class="notes"><p>The record's five fields are an interface: other systems read them, and their owners are in the users section as "operates". A renamed value, a new field in the middle or a changed meaning (high now including "sinking road") is a change for each reader. The runbook gets an entry for it: trigger "a change to the output format", first action "tell each reader's owner and agree a date", owner the applications team lead.</p></aside>
+  <aside class="notes"><p>Ask the heading.</p><p><b>Press 1:</b> what breaks, and why no case shows it. <b>Press 2:</b> find the readers. Ask: "They agree to the new value. Can you switch tonight?" <b>Press 3:</b> announce, then run both. <b>Press 4:</b> retire the old value.</p><p><b>Agree a change to the output format with every system that reads it.</b> The owners of those systems are in the users section as "operates". A renamed value, a new field in the middle or a changed meaning (high now including "sinking road") is a change for each reader. The runbook gets an entry for it: trigger "a change to the output format", first action "tell each reader's owner and agree a date", owner the applications team lead.</p></aside>
 </section>
 
 <section class="slide" id="check-who-owns-the-set" data-lo="LO5">
@@ -475,12 +483,12 @@
   <div class="kicker">Day 3 recap</div>
   <h2>A decision, a number with its range, a page and a pack</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Decisions</h4><p class="small mb0">Take the reversible ones; record the irreversible ones with their decider.</p></div>
-    <div class="card c-cyan"><h4>Value</h4><p class="small mb0">Cost per successful task, a range, a break-even point, the two inputs that matter.</p></div>
-    <div class="card c-purple"><h4>Leaders</h4><p class="small mb0">The recommendation first; the failure and the limits stated; one ask.</p></div>
-    <div class="card c-coral"><h4>Hand-over</h4><p class="small mb0">A runbook, owners who stay, exit criteria, the scope of the evidence.</p></div>
+    <div class="card c-teal frag"><h4>Decisions</h4><p class="small mb0">Take the reversible ones; record the irreversible ones with their decider.</p></div>
+    <div class="card c-cyan frag"><h4>Value</h4><p class="small mb0">Cost per successful task, a range, a break-even, the inputs that matter.</p></div>
+    <div class="card c-purple frag"><h4>Leaders</h4><p class="small mb0">The recommendation first; the failure and the limits stated; one ask.</p></div>
+    <div class="card c-coral frag"><h4>Hand-over</h4><p class="small mb0">A runbook, owners who stay, exit criteria, the scope of evidence.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the stop line of their capstone in one sentence. Those who cannot say it yet know what to work on tonight.</p></aside>
+  <aside class="notes"><p><b>Press 1 to 4:</b> one session each.</p><p>Then ask each participant for the stop line of their own capstone in one sentence. Those who cannot say it yet know what to work on tonight.</p></aside>
 </section>
 
 <section class="slide dark" id="tomorrow-capstone" data-label="Tomorrow">
