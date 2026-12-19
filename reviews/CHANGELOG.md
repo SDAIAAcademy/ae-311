@@ -1,5 +1,16 @@
 # Changelog
 
+## 2027.3.0 (2026-12-20)
+
+Pacing revision: the content, the labs, the practice bank and every measured number are unchanged.
+
+- Terms: 48 terms are each introduced once, in place, before any other slide uses them (`terms` in `course.json`). Day 1 opens with a course map and a short slide on what the course assumes (`course-map`, `course-assumes`).
+- Slides build in the order they are spoken. Questions come before their answers, and the notes say what each press shows.
+- Day 1: the example in `rank-by-risk` is now "every report is a leak that needs a crew", so that it no longer gives the checkpoint away.
+- Day 2: `riskiest-first` and `jointly-infeasible` no longer mark the answer row; `agreed-error-allowance` starts from the director's sentence.
+- Day 3: `the-ask` starts from a weak ask; `proceed-pilot-stop` shows the stop line; `format-change-with-readers` starts from the renamed value. `check-opening-line`: one wrong option says "a free hosted model".
+- Slide notes point to other courses only for more depth.
+
 ## 2027.2.1 (2026-12-15)
 
 Independent review of the track alignment.

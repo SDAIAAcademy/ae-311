@@ -71,7 +71,7 @@
     <li class="frag" data-frag="b"><b>A proposal beside the form, not inside the ticket,</b> until a <dfn>pilot</dfn>, a short trial on real reports, has earned the vendor change</li>
     <li class="frag" data-frag="c"><b>A switch:</b> severity proposals can be turned off for one kind of report</li>
   </ul>
-  <div class="callout tip frag" data-frag="d">Each is a <dfn>minimum viable decision</dfn>: the smallest commitment that lets you learn the next thing.</div>
+  <div class="callout tip mt frag" data-frag="d">Each is a <dfn>minimum viable decision</dfn>: the smallest commitment that lets you learn the next thing.</div>
   <aside class="notes"><p><b>Press 1:</b> two choices that stay a setting. Ask: "Adding three fields to the ticket takes months of vendor work. How do we learn whether they are worth it without adding them?" <b>Press 2:</b> a proposal beside the form. <b>Press 3:</b> a switch. <b>Press 4:</b> what the four have in common.</p><p>Each line is in the reference specification or the supplied prototype: triage() takes the model as an argument; DANGER is a list at the top of the file; non-goals keep the assistant out of the ticket record. The third line postpones the decision about new fields, which is exactly its purpose.</p></aside>
 </section>
 
@@ -85,10 +85,12 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>The decision</b>Taken by its owner, on the record</div>
   </div>
-  <ul class="bullets small mt">
+  <div class="mt">
+  <ul class="bullets small">
     <li class="frag">Today, name the <b>decider</b> and the <b>evidence they will want</b></li>
     <li class="frag">A decision postponed without an owner is taken by whoever acts first</li>
   </ul>
+  </div>
   <aside class="notes"><p>Walk the three moments. Ask: "The decision is eight weeks away. What can you already write down about it today?"</p><p><b>Press 1:</b> two things. <b>Press 2:</b> what happens otherwise.</p><p>Where the model may run is the example: the data owner must decide before the pilot touches real reports, and she will want the mask test and the list of what leaves. Postponing is a decision too; write down who holds it.</p></aside>
 </section>
 
@@ -203,7 +205,7 @@
       <li class="frag" data-frag="b"><b>Break-even success rate:</b> 50%; the base case assumes 72%</li>
       <li class="frag" data-frag="b"><b>Payback:</b> the SAR 160,000 one-off cost returns in 19.3 months</li>
     </ul>
-    <div class="card c-cyan frag" data-frag="c"><h4>5,000 simulated months</h4><p class="small mb0">Each uncertain input drawn between its low and high. The net is positive in <b>82%</b>; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.</p></div>
+    <div class="card c-cyan frag" data-frag="c"><h4>5,000 simulated cases</h4><p class="small mb0">Each uncertain input drawn between its low and high. The net is positive in <b>82%</b>; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.</p></div>
   </div>
   <aside class="notes"><p>Ask for a guess at the first question; the utility has 1,303 reports a month.</p><p><b>Press 1:</b> 907. <b>Press 2:</b> two more break-even readings. Ask: "The low case loses money. In how many of 5,000 random cases do we still gain?" <b>Press 3:</b> 82%.</p><p><b>Break-even turns an argument into a check:</b> nobody can verify "it will be worth it"; anybody can count whether reports exceed 907 a month.</p><p>All from the solution run of lab 3.2 (seed 311, triangular draws; the range runs from the 5th to the 95th percentile). The 82% is a statement about what we do not know, not a prediction that 82 months in 100 will be good: say so. Payback of 19.3 months is the number that argues against a full build now.</p></aside>
 </section>
@@ -233,7 +235,7 @@
     <div class="card c-navy"><h4>Pilot</h4><p class="small">Pay to learn what is uncertain.</p><p class="small mb0 frag" data-frag="c"><b>Here:</b> eight weeks that measure the two inputs the answer depends on.</p></div>
   </div>
   <div class="callout warn mt frag" data-frag="d"><b><dfn>Stop line</dfn>,</b> the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.</div>
-  <aside class="notes"><p>Ask for a vote: proceed, stop or pilot, with one number as the reason.</p><p><b>Press 1:</b> why not proceed. <b>Press 2:</b> why not stop. <b>Press 3:</b> the reference decision. Ask: "Which result would make you end the pilot?" <b>Press 4:</b> the stop line.</p><p>The reference has a second one: fewer than 35% of wasted trips had a cause the assistant flagged.</p><p>What we assess is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns in the last session.</p></aside>
+  <aside class="notes"><p>Ask: "The base case gains SAR 8,283 a month. Why not simply proceed?"</p><p><b>Press 1:</b> two numbers against it. Ask: "Then why not stop?" <b>Press 2:</b> two numbers against that. <b>Press 3:</b> the reference decision, and what it has to measure. Ask: "Which result would make you end the pilot?" <b>Press 4:</b> the stop line.</p><p>The reference has a second one: fewer than 35% of wasted trips had a cause the assistant flagged.</p><p>What we assess is the decision, not the model. A participant who delivers a perfect table and no decision has not finished. The stop line is agreed before the pilot, and it returns in the last session.</p></aside>
 </section>
 
 <section class="slide" id="check-cost-per-task" data-lo="LO4">
@@ -427,7 +429,7 @@
     <div class="card c-coral frag" data-frag="b"><h4>A confirmation is not a review</h4><p class="small mb0">In yesterday's session the agent confirmed a proposal in seconds, without checking it.</p></div>
   </div>
   <div class="callout tip mt frag" data-frag="c"><b>So also:</b> a weekly sample of 20 accepted proposals.</div>
-  <aside class="notes"><p><b>Press 1:</b> three moments when a person looks. <b>Press 2:</b> the weakness of the first one. Ask: "How would you find out that agents confirm without reading?" <b>Press 3:</b> the sample.</p><p>The hand-over states when a person must review the system's output. "Human in the loop" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
+  <aside class="notes"><p><b>Press 1:</b> three moments when a person looks. <b>Press 2:</b> the weakness of the first one. Ask: "What would you look at every week, to catch proposals that were confirmed without being read?" <b>Press 3:</b> a sample of the accepted ones.</p><p>The hand-over states when a person must review the system's output. "Human in the loop" on a slide is not that statement; these four lines are. The national guideline for generative AI in government asks for results to be reviewed by a person. Source: SDAIA, Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="intended-use-and-evidence" data-lo="LO5">
