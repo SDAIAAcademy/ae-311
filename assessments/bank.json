@@ -36,7 +36,7 @@
     {
       "id": "q-interview-01",
       "type": "single",
-      "prompt": "An engineer wants to learn how often building inspectors retype a report that the system lost. She has ten minutes with one inspector. Which question should she ask?",
+      "prompt": "An engineer wants to learn what a building inspector does when the system loses a report. She has ten minutes with one inspector. Which question should she ask?",
       "options": [
         "Would you use a tool that saves your report while you are typing it?",
         "Tell me about the last report you had to retype. What happened?",

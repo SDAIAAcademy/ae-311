@@ -1,5 +1,21 @@
 # Changelog
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after a check of every figure and claim against the labs. No data, calculation, answer key or outcome changed.
+
+- The addressable share is now defined as the share of wasted trips whose cause the assistant flags before a crew leaves (`benefit-per-task`, `value_inputs.json`, lab 3.2). The old wording, "whose cause the assistant can see", could be counted in the reports and gave 84%, not the 45% assumed.
+- Labs 3.2 and 3.3: the assumption is 45%, not "half". The assistant pays above about 31%, or below a running cost of about SAR 27,300 a month. The pilot measures both.
+- `prototype/SPEC.md`: a name typed in a report is not masked, so it reaches the model.
+- Lab 3.3 and `numbers-they-can-trace`: the check accepts the evidence pack and the reference figures behind it.
+- Lab 3.1: one of the two reversible decisions is the engineer's, the other is the field supervisor's.
+- Lab 1.3 and `invisible-control`: the call-backs are in no written procedure. They do have a system on the map.
+- Voice notes: "many", not "mostly", come from the southern districts (`who-is-harmed`, the supervisor's interview, lab 1.3).
+- `lab-3-4` and lab 3.4: agents act in two runbook entries, and own one.
+- Trainer notes: `open-questions-have-owners` (sentence S4), `decision-record-anatomy` (two sections added to the format), `lab-1-3` (four shares and one gap), `exit-criteria` (no owner is named), `lab-2-4` (three minutes for the role-play in all).
+- Practice bank: the stem of `q-interview-01` no longer asks for a frequency.
+- `check-opening-line`: a shorter explanation, so that the answered checkpoint fits its slide.
+
 ## 2027.3.0 (2026-12-20)
 
 Pacing revision: the content, the labs, the practice bank and every measured number are unchanged.

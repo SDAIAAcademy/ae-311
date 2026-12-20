@@ -148,7 +148,8 @@ U.check(any(U.has_any(w, "low case", "uncertain", "loses", "break even", "break-
 # %% [markdown]
 # ## 5 · Trace the numbers and save (4')
 #
-# The cell assembles the page, counts its words, looks for jargon and traces every number to the evidence pack.
+# The cell assembles the page, counts its words, looks for jargon and looks up every number in
+# the approved numbers: the evidence pack and the reference figures behind it.
 
 # %%
 nxt = "In 8 weeks you receive the share of proposals accepted, by language, and a recommendation to go on or to stop."
@@ -161,10 +162,10 @@ JARGON = ["token", "prompt", "llm", "embedding", "json", " api", "fine-tun", "in
 found = [j.strip() for j in JARGON if j in body.lower()]
 missing = U.untraced(body)
 print(page)
-print(f"{U.words(body)} words · jargon: {found or 'none'} · numbers not in the evidence pack: {missing or 'none'}")
+print(f"{U.words(body)} words · jargon: {found or 'none'} · numbers not among the approved ones: {missing or 'none'}")
 U.check(U.words(body) <= 350, "the update fits on one page: 350 words or fewer")
 U.check(not found, "no jargon the director would have to look up")
-U.check(not missing, "every number is in the evidence pack")
+U.check(not missing, "every number is an approved number")
 U.save("update.md", page)
 
 # %% [markdown]
@@ -177,7 +178,7 @@ def finance_questions() -> list[dict]:
     # BEGIN SOLUTION
     return [
         {"q": "What is the most we can lose?", "a": "The pilot's SAR 60,000. We stop at 8 weeks if fewer than 60% of proposals are accepted and right."},
-        {"q": "What has to be true for this to pay?", "a": "Half of the wasted trips must have a cause the assistant can see, and running it must cost about SAR 19,000 a month. The pilot measures the first."},
+        {"q": "What has to be true for this to pay?", "a": "Two things, each with the rest at our base case: the assistant flags more than about 31% of wasted trips in time (we assume 45%), and running it costs less than about SAR 27,300 a month (we assume 19,000). The pilot measures both."},
         {"q": "When does it pay back?", "a": "At the base case, 19.3 months after a full build. That is why we ask for a pilot and not for the build."},
     ]
     # END SOLUTION

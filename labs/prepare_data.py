@@ -425,7 +425,7 @@ def interviews(N):
                        f"{N['w4_wasted_customer_side']} trips last week.",
              "note": f"{N['w4_wasted_customer_side']} trips last week were to leaks on the owner's side of the meter"},
             {"id": "M9", "topic": "harm", "keywords": ["dialect", "voice", "older", "elderly", "longest", "who waits", "suffer"],
-             "answer": f"The reports that wait longest are voice notes, mostly older people in the southern districts who do not type. "
+             "answer": f"The reports that wait longest are voice notes, many of them from older people in the southern districts who do not type. "
                        f"Last week the median was {N['w4_voice_wait_median']} hours to a crew against {N['w4_other_wait_median']} for the rest.",
              "note": f"Voice notes waited a median of {N['w4_voice_wait_median']} hours against {N['w4_other_wait_median']} for other reports"},
         ],
@@ -575,7 +575,7 @@ def value_inputs(N):
         "one_off_sar": [260000, 160000, 120000],
         "definitions": {
             "success": "a report for which the agent accepted the proposal unchanged and it was right",
-            "addressable_share": "the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, or no location",
+            "addressable_share": "the share of wasted trips whose cause the assistant flags before a crew leaves: a duplicate, an owner's-side leak, not a leak, or no location",
             "low_base_high": "each list is ordered from the case that is worst for the value to the case that is best",
         },
     }

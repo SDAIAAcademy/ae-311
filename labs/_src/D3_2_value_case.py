@@ -223,7 +223,7 @@ def decision() -> dict:
         "decision": "pilot",
         "because": f"The base case nets SAR {V['base']['monthly_net']:,} a month and the simulation is positive in {V['simulation']['p_positive_pct']}% of draws, "
                    f"but the low case loses SAR {abs(V['low']['monthly_net']):,} a month and the one-off cost takes {V['base']['payback_months']} months to pay back.",
-        "assumptions": ["addressable_share: half of the wasted trips have a cause the assistant can see",
+        "assumptions": ["addressable_share: the assistant flags the cause of 45% of wasted trips before a crew leaves",
                         "fixed_monthly_sar: the system can be run for about SAR 19,000 a month",
                         "success_rate: agents accept 72% of proposals unchanged and they are right"],
         "stop_if": "After 8 weeks, agents accept fewer than 60% of proposals unchanged and right, or fewer than 35% of wasted trips had a cause the assistant flagged",

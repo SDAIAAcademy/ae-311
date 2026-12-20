@@ -155,7 +155,7 @@ def marks() -> list[dict]:
         {"step": "W3", "kind": "help", "why": "Turn a landmark into a structured location, or ask for one while the caller is still on the line", "who_harmed": ""},
         {"step": "W4", "kind": "help", "why": "Transcribe voice notes as they arrive, so that they stop waiting for the end of the shift", "who_harmed": ""},
         {"step": "W3", "kind": "harm", "why": "A proposed severity that is wrong for dialect or voice reports sends the crew late",
-         "who_harmed": "Households that report in dialect or by voice note, mostly older people in the southern districts"},
+         "who_harmed": "Households that report in dialect or by voice note, many of them older people in the southern districts"},
         {"step": "W5", "kind": "harm", "why": "A wrong duplicate link drops a real leak from the supervisor's list",
          "who_harmed": "The household whose leak is linked to another ticket, and the neighbours when the road is damaged"},
         {"step": "W6", "kind": "harm", "why": "An assistant that dispatches by itself removes the morning call-backs that stop wasted trips",
@@ -201,7 +201,7 @@ U.save("workflow_map.md", "\n".join(lines) + "\n")
 # 1. Which exception is the largest, and which step creates it?
 #    <details><summary>Answer</summary>Duplicates, about a quarter of the reports. Step W3 creates them: every report
 #    becomes a ticket, and the agent cannot search open tickets by street.</details>
-# 2. The supervisor's call-backs are not in any system. Why must they be on the map?
+# 2. The supervisor's call-backs are in no written procedure. Why must they be on the map?
 #    <details><summary>Answer</summary>They are the control that stops wasted trips today. A design that speeds up intake
 #    and skips them makes things worse.</details>
 # 3. Who is harmed by a wrong severity, and why would nobody notice?

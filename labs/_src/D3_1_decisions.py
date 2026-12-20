@@ -88,8 +88,9 @@ U.check(sorted_["DD3"]["type"] == "irreversible", "data that has left the utilit
 U.check(all(v["decider"] != "engineer" for v in sorted_.values() if v["type"] == "irreversible"), "no irreversible decision is the engineer's alone")
 
 # %% [markdown]
-# Two of the five are yours to take today and change tomorrow. Take them and move on: a reversible decision
-# does not deserve a meeting. The other three deserve a record and a named decider, and none of them is you.
+# Two of the five can be taken today and changed tomorrow: one by you, one by the field supervisor. Take them
+# and move on: a reversible decision does not deserve a meeting. The other three deserve a record and a named
+# decider, and none of them is you.
 #
 # ## 3 · Write the decision record (10')
 #
@@ -176,8 +177,8 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Which of the five would you decide this afternoon without a meeting?
-#    <details><summary>Answer</summary>DD1 and DD2. Changing either costs hours and a rerun of the evaluation cases.</details>
+# 1. Which of the five can be decided this afternoon without a meeting?
+#    <details><summary>Answer</summary>DD1 by you, and DD2 by the field supervisor. Changing either costs hours and a rerun of the evaluation cases.</details>
 # 2. Why is adding three fields to a ticket record (DD5) irreversible, when it is only a schema change?
 #    <details><summary>Answer</summary>It is a four-month change request to a vendor, and every screen and report depends on
 #    it afterwards. Reversibility is about cost, not about technical possibility.</details>

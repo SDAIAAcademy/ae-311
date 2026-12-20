@@ -226,7 +226,7 @@ def training_plan() -> list[str]:
     # BEGIN SOLUTION
     return ["10 minutes: what the assistant does and the three things it never does",
             "25 minutes: twelve reports from the evaluation set on the real form, four of them with a wrong proposal to catch",
-            "15 minutes: the two runbook entries an agent owns, played once each",
+            "15 minutes: the two runbook entries in which agents act, played once each",
             "10 minutes: how to report a wrong proposal so that it becomes a case"]
     # END SOLUTION
 

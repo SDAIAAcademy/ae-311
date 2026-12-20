@@ -44,9 +44,10 @@ agents and the field supervisor work from.
 ## 5 · Data
 
 The data owner's register lists fourteen items with their level. The model receives the masked report text,
-the district and, for each open ticket in that district, three summary fields. It never receives a name, a
+the district and, for each open ticket in that district, three summary fields. It never receives a
 voice recording, a photo, the crew roster or the network map. Mobile numbers, account numbers and short
 addresses are replaced by tokens in code before the call; the short address is extracted in code first.
+A name that a customer types in the report is not masked yet, so it reaches the model.
 
 ## 6 · Acceptance criteria
 
