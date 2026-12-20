@@ -7,7 +7,7 @@
  "DD2": {
   "type": "reversible",
   "cost": "hours: edit the list, rerun the cases",
-  "decider": "the engineer with the field supervisor"
+  "decider": "the field supervisor"
  },
  "DD3": {
   "type": "irreversible",
@@ -17,11 +17,11 @@
  "DD4": {
   "type": "irreversible",
   "cost": "a wrongly closed ticket is a leak nobody is sent to; found only when harm appears",
-  "decider": "the director with the field supervisor"
+  "decider": "the director"
  },
  "DD5": {
   "type": "irreversible",
   "cost": "months and a vendor contract to undo; every report and screen depends on it after",
-  "decider": "the applications team lead with the director"
+  "decider": "the applications team lead"
  }
 }

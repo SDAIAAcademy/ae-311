@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 4
 language: "en"

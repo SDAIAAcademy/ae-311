@@ -1,6 +1,6 @@
 # Shaping the Build: Product Sense and Delivery Practice
 
-> Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over. SDAIA Academy course AE-311, version 2027.3.1, in English.
+> Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over. SDAIA Academy course AE-311, version 2027.4.0, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
