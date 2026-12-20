@@ -50,9 +50,9 @@ The roles: the director of customer operations (the sponsor), a call-centre agen
 - **A capstone day**: the package and a ten-minute recommendation to a role-played leadership panel, followed by five minutes of questions.
 - **A follow-up task**, tracked for three weeks after the course: `labs/follow_up.md`.
 
-**AI policy.** AI-off for the interviews, the supervised check and the first problem statement (all of Day 1). AI-tutor while drafting the specification on Day 2: the assistant questions gaps and does not write. AI-full for the prototype, which the participant explains and defends.
+**AI policy.** AI-off for the interviews and the first problem statement (all of Day 1). AI-tutor while drafting the specification on Day 2: the assistant questions gaps and does not write. AI-full for the prototype, which the participant explains and defends.
 
-**Assessment.** A supervised check without AI assistance (critique a flawed specification and compute a small value case), 20%; the capstone package on the five-criterion rubric, 60%; the live recommendation and questions, 20%. Passing needs 70% overall and at least 60% on the capstone rubric. Interview notes and prototype commits are time-stamped during the course. The supervised check is not in this repository.
+**Assessment.** The capstone package on the five-criterion rubric, 75%; the live recommendation and questions, 25%. Passing needs 70% overall and at least 60% on the capstone rubric. Interview notes and prototype commits are time-stamped during the course.
 
 **Models.** Only two labs call a language model (the tutor of lab 2.1 and the prototype of lab 2.4): a free hosted open-weight model through one function, with a scripted stand-in when no key is set. Nothing runs a model on a laptop.
 

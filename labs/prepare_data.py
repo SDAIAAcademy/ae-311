@@ -530,13 +530,13 @@ DECISIONS = [
     {"id": "DD1", "title": "Which hosted model the assistant calls", "context": "The prototype calls the model through one function with one prompt format.",
      "reference": {"type": "reversible", "cost": "hours: change one setting and rerun the evaluation cases", "decider": "the engineer"}},
     {"id": "DD2", "title": "The words and rules that make a report escalate", "context": "A list of danger words and a rule for self-contradicting reports, kept in one file under version control.",
-     "reference": {"type": "reversible", "cost": "hours: edit the list, rerun the cases", "decider": "the engineer with the field supervisor"}},
+     "reference": {"type": "reversible", "cost": "hours: edit the list, rerun the cases", "decider": "the field supervisor"}},
     {"id": "DD3", "title": "Sending unmasked report text to a model hosted outside the Kingdom", "context": "It would spare the masking step and improve the location extraction.",
      "reference": {"type": "irreversible", "cost": "cannot be undone: data that left cannot be recalled", "decider": "the data owner"}},
     {"id": "DD4", "title": "Letting the assistant close duplicate tickets by itself", "context": "It would remove the agent's confirmation click for every duplicate.",
-     "reference": {"type": "irreversible", "cost": "a wrongly closed ticket is a leak nobody is sent to; found only when harm appears", "decider": "the director with the field supervisor"}},
+     "reference": {"type": "irreversible", "cost": "a wrongly closed ticket is a leak nobody is sent to; found only when harm appears", "decider": "the director"}},
     {"id": "DD5", "title": "Adding three fields to the ticket record of the work-order system", "context": "Structured location, proposed severity and linked ticket; a change request to the vendor that takes four months.",
-     "reference": {"type": "irreversible", "cost": "months and a vendor contract to undo; every report and screen depends on it after", "decider": "the applications team lead with the director"}},
+     "reference": {"type": "irreversible", "cost": "months and a vendor contract to undo; every report and screen depends on it after", "decider": "the applications team lead"}},
 ]
 
 INCIDENTS = [

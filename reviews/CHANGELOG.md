@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027.4.0 (2026-12-20)
+
+The course promises only what it has, and one stored answer is corrected. No outcome, calculation or practice question changes.
+
+- Removed: the supervised written check, which had no paper. Its 20% of the marks goes to the other two parts in proportion: the capstone package is now 75% (was 60%), the live recommendation and questions 25% (was 20%). The points inside the rubric are unchanged, and so is passing: 70% overall and at least 60% on the capstone rubric. Day 1 stays AI-off.
+- Fixed, lab 3.1: the stored answer (`data/reference/decisions.json`, written by `prepare_data.py`) named two deciders for three decisions, though the task asks for one. It now names one, as the solution does: the field supervisor (DD2), the director (DD4), the applications team lead (DD5). The lab prints the same as before.
+
 ## 2027.3.1 (2026-12-20)
 
 Corrections after a check of every figure and claim against the labs. No data, calculation, answer key or outcome changed.
