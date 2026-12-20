@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -345,7 +345,7 @@ Share of 1,200 reports in four weeks. Rows overlap.
 
 #### [day1#invisible-control] Find the unofficial step that keeps the workflow from failing
 
-*What no system records*
+*What no procedure records*
 
 **90 min** of call-backs by the field supervisor, every morning
 

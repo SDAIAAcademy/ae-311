@@ -6,7 +6,7 @@
     "code": "AE-311",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.3.1"
   },
   "questions": [
     {
@@ -380,7 +380,7 @@
       "correct": [
         1
       ],
-      "explanation": "It is the recommendation, it starts with what to do, and it names the difference from the request in the same breath.",
+      "explanation": "It starts with what to do, and names the difference from the request.",
       "misconceptions": [
         "Tells the story in the order it was lived: the reader must wait for the point, and may not reach it",
         "",
@@ -461,7 +461,7 @@
     {
       "id": "q-interview-01",
       "type": "single",
-      "prompt": "An engineer wants to learn how often building inspectors retype a report that the system lost. She has ten minutes with one inspector. Which question should she ask?",
+      "prompt": "An engineer wants to learn what a building inspector does when the system loses a report. She has ten minutes with one inspector. Which question should she ask?",
       "options": [
         "Would you use a tool that saves your report while you are typing it?",
         "Tell me about the last report you had to retype. What happened?",

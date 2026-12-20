@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T22:35:48Z",
-    "version": "2027.3.0",
-    "commit": "274274b"
+    "at": "2026-12-20T06:17:11Z",
+    "version": "2027.3.1",
+    "commit": "d5605f3"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-311",
     "code": "AE-311",
-    "version": "2027.3.0",
+    "version": "2027.3.1",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "tagline": "Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over",
     "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",

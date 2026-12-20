@@ -53,7 +53,7 @@
  ],
  "definitions": {
   "success": "a report for which the agent accepted the proposal unchanged and it was right",
-  "addressable_share": "the share of wasted trips whose cause the assistant can see: a duplicate, an owner's-side leak, not a leak, or no location",
+  "addressable_share": "the share of wasted trips whose cause the assistant flags before a crew leaves: a duplicate, an owner's-side leak, not a leak, or no location",
   "low_base_high": "each list is ordered from the case that is worst for the value to the case that is best"
  }
 }

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T22:35:48Z",
-    "version": "2027.3.0",
-    "commit": "274274b"
+    "at": "2026-12-20T06:17:11Z",
+    "version": "2027.3.1",
+    "commit": "d5605f3"
   },
   "lang": "en",
   "dir": "ltr",
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "Find the unofficial step that keeps the workflow from failing",
-      "text": "What no system records Find the unofficial step that keeps the workflow from failing 90 min of call-backs by the field supervisor, every morning Last week it stopped 123 trips before they left At night nobody does it Before you automate past a step, know what it catches and what will catch it afterwards",
+      "text": "What no procedure records Find the unofficial step that keeps the workflow from failing 90 min of call-backs by the field supervisor, every morning Last week it stopped 123 trips before they left At night nobody does it Before you automate past a step, know what it catches and what will catch it afterwards",
       "href": "../slides/day1.html#invisible-control"
     },
     {
@@ -987,7 +987,7 @@
       "n": 17,
       "session": 2,
       "title": "The benefit is wasted trips avoided and minutes saved, and only successes earn it",
-      "text": "The other side The benefit is wasted trips avoided and minutes saved, and only successes earn it Part Per report, base case Measured by anybody? Wasted trips avoided 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 only the 0.227 Agent minutes saved 72% success × 1.0 minute × SAR 0.90 only the SAR 0.90 Benefit per report SAR 21.24 Addressable: wasted trips whose cause the assistant can see.",
+      "text": "The other side The benefit is wasted trips avoided and minutes saved, and only successes earn it Part Per report, base case Measured by anybody? Wasted trips avoided 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 only the 0.227 Agent minutes saved 72% success × 1.0 minute × SAR 0.90 only the SAR 0.90 Benefit per report SAR 21.24 Addressable: wasted trips whose cause the assistant flags before a crew leaves.",
       "href": "../slides/day3.html#benefit-per-task"
     },
     {
@@ -1104,7 +1104,7 @@
       "n": 30,
       "session": 3,
       "title": "Every number on the page is one the reader could trace",
-      "text": "Numbers Every number on the page is one the reader could trace Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory Give a count with its whole: \"272 of 861\", not \"about a third\" One or two numbers per point; a range where there is one What the lab does It looks up every number in your page in data/evidence.json. One it cannot find is a typing error, an unapproved rounding or an invention.",
+      "text": "Numbers Every number on the page is one the reader could trace Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory Give a count with its whole: \"272 of 861\", not \"about a third\" One or two numbers per point; a range where there is one What the lab does It looks up every number in your page in the evidence pack and the reference figures behind it. One it cannot find is a typing error, an unapproved rounding or an invention.",
       "href": "../slides/day3.html#numbers-they-can-trace"
     },
     {

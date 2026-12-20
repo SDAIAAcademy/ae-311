@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -360,7 +360,7 @@ Share of 1,200 reports in four weeks. Rows overlap.
 
 #### [day1#invisible-control] Find the unofficial step that keeps the workflow from failing
 
-*What no system records*
+*What no procedure records*
 
 **90 min** of call-backs by the field supervisor, every morning
 
@@ -1243,7 +1243,7 @@ Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's ow
 | Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | only the SAR 0.90 |
 | **Benefit per report** | **SAR 21.24** |  |
 
-Addressable: wasted trips whose cause the assistant can see.
+Addressable: wasted trips whose cause the assistant flags before a crew leaves.
 
 #### [day3#ranges-not-points] One number hides what you do not know; three show it
 
@@ -1389,7 +1389,7 @@ Amount and duration · Scope and owner · Stop line
 - Give a count with its whole: "272 of 861", not "about a third"
 - One or two numbers per point; a range where there is one
 
-- **What the lab does.** It looks up every number in your page in `data/evidence.json`. One it cannot find is a typing error, an unapproved rounding or an invention.
+- **What the lab does.** It looks up every number in your page in the evidence pack and the reference figures behind it. One it cannot find is a typing error, an unapproved rounding or an invention.
 
 #### [day3#check-opening-line] Which opening line?
 
