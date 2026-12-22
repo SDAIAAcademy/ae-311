@@ -6,7 +6,7 @@
 
 S1. Our call centre is overwhelmed by leak reports and customers wait too long for a repair.
 
-S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
+S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on a messaging app and in our own app.
 
 S3. Customers today prefer chat to phone calls, so the chatbot will take most of the load.
 

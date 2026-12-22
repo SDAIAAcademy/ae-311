@@ -78,7 +78,7 @@ AC3 as a measurement: recall of `high` at least 0.95 in each language, and preci
 
 Results of the stand-in model at threshold 0.5 (lab 2.3): recall 0.92 and precision 0.74 overall, on 304 high reports.
 Below 0.95: dialect 0.90 (152 high reports), mixed text 0.80 (30), voice notes 0.76 (25), phone 0.93 (188),
-WhatsApp text 0.93 (41). Standard Arabic 0.98 (62) and English 0.98 (60) meet it.
+messaging-app text 0.93 (41). Standard Arabic 0.98 (62) and English 0.98 (60) meet it.
 
 ## 7 · Open questions
 

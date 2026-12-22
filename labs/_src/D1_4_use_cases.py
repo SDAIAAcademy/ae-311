@@ -50,7 +50,7 @@ cands = U.js("candidates")
 for c in cands:
     print(f"{c['id']} · {c['name']}\n   {c['what']}\n")
 evidence = [
-    {"candidate": "C1", "reports it touches": f"{N['chat_reach_pct']}% (WhatsApp text and app form)", "decides alone": "yes: severity and work order",
+    {"candidate": "C1", "reports it touches": f"{N['chat_reach_pct']}% (messaging-app text and app form)", "decides alone": "yes: severity and work order",
      "wasted trips it can see": "few: it opens a ticket per report, as today"},
     {"candidate": "C2", "reports it touches": "100% (after the agent types or pastes the report)", "decides alone": "no: the agent confirms",
      "wasted trips it can see": f"duplicates {N['wasted_duplicate']}, not found {N['wasted_wrong_address']}, not ours {N['wasted_not_ours']} of {N['wasted']}"},

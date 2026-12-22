@@ -61,7 +61,7 @@ print(len(rows), "reports; columns:", ", ".join(rows[0]))
 def workflow() -> list[dict]:
     # BEGIN SOLUTION
     return [
-        {"id": "W1", "actor": "customer", "action": "reports a leak by phone, WhatsApp text, voice note or app form", "system": "none", "to": "agent"},
+        {"id": "W1", "actor": "customer", "action": "reports a leak by phone, messaging app (text or voice) or app form", "system": "none", "to": "agent"},
         {"id": "W2", "actor": "agent", "action": "finds the customer's account", "system": "customer system", "to": "agent"},
         {"id": "W3", "actor": "agent", "action": "opens a ticket: category, severity, free-text location", "system": "work-order system", "to": "supervisor"},
         {"id": "W4", "actor": "agent", "action": "types up voice notes at the end of the shift", "system": "work-order system", "to": "supervisor"},
@@ -103,8 +103,8 @@ def exception_rates(rows: list[dict]) -> dict:
     # BEGIN SOLUTION
     n = len(rows)
     sent = [r for r in rows if r["dispatched"]]
-    voice = U.median(r["hours_to_dispatch"] for r in sent if r["channel"] == "whatsapp_voice")
-    other = U.median(r["hours_to_dispatch"] for r in sent if r["channel"] != "whatsapp_voice")
+    voice = U.median(r["hours_to_dispatch"] for r in sent if r["channel"] == "voice_note")
+    other = U.median(r["hours_to_dispatch"] for r in sent if r["channel"] != "voice_note")
     return {
         "duplicate_pct": U.pct(sum(bool(r["duplicate_of"]) for r in rows), n),
         "not_a_leak_pct": U.pct(sum(r["true_category"] == "not_a_leak" for r in rows), n),

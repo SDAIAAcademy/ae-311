@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027.5.0 (2026-12-22)
+
+One approved point: the case no longer names a real messaging brand. No checkpoint, answer key or result changed.
+
+- Slides (two notes), lab data, lab sources, solutions and the prototype's specification say "a messaging app".
+- The channel codes in `reports.csv`, `severity_scores.csv` and the evaluation cases are now `text_message` and `voice_note`. All data files were written again by their scripts, and every lab was run before and after: only names differ, every figure is the same.
+
 ## 2027.4.0 (2026-12-20)
 
 The course promises only what it has, and one stored answer is corrected. No outcome, calculation or practice question changes.

@@ -2,7 +2,7 @@
  {
   "id": "C1",
   "name": "Customer chatbot (the request)",
-  "what": "The assistant answers customers on WhatsApp and in the app, collects the report, decides the severity and opens the work order by itself.",
+  "what": "The assistant answers customers on a messaging app and in the utility's app, collects the report, decides the severity and opens the work order by itself.",
   "touches": "Reports that arrive as text in a chat channel",
   "decides_alone": true
  },
@@ -16,7 +16,7 @@
  {
   "id": "C3",
   "name": "Voice-note transcription",
-  "what": "The assistant transcribes WhatsApp voice notes as they arrive so that they stop waiting for the end of the shift.",
+  "what": "The assistant transcribes voice notes from the messaging app as they arrive so that they stop waiting for the end of the shift.",
   "touches": "Voice notes only",
   "decides_alone": false
  }

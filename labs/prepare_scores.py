@@ -24,7 +24,7 @@ DATA = LABS / "data"
 
 # how much harder the stand-in finds each kind of text (0 = easy)
 HARD_LANGUAGE = {"ar_msa": 0.0, "en": 0.0, "ar_dialect": 0.85, "mixed": 1.4}
-HARD_CHANNEL = {"phone": 0.0, "app_form": 0.0, "whatsapp_text": 0.2, "whatsapp_voice": 0.9}
+HARD_CHANNEL = {"phone": 0.0, "app_form": 0.0, "text_message": 0.2, "voice_note": 0.9}
 CENTRE = {"high": 2.4, "medium": -1.1, "low": -2.6, "none": -3.2}
 
 

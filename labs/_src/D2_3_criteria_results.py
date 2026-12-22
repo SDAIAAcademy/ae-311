@@ -159,7 +159,7 @@ print("overall:", overall)
 U.table(seg)
 missing = [s["segment"] for s in seg if s["misses target"]]
 print("\nsegments below the recall target of", TARGET, ":", missing)
-U.check(overall["recall"] < TARGET and set(missing) >= {"language=ar_dialect", "language=mixed", "channel=whatsapp_voice"},
+U.check(overall["recall"] < TARGET and set(missing) >= {"language=ar_dialect", "language=mixed", "channel=voice_note"},
         "the overall recall misses the target, and so do dialect, mixed text and voice notes")
 
 # %% [markdown]
@@ -227,8 +227,8 @@ U.check(not feasible, "no threshold meets both owners' limits")
 # with no proposal, as AC5 already does for what the assistant cannot read safely. Measure the rest at 0.45.
 
 # %%
-hard = [r for r in rows if r["language"] == "mixed" or r["channel"] == "whatsapp_voice"]
-rest = [r for r in rows if not (r["language"] == "mixed" or r["channel"] == "whatsapp_voice")]
+hard = [r for r in rows if r["language"] == "mixed" or r["channel"] == "voice_note"]
+rest = [r for r in rows if not (r["language"] == "mixed" or r["channel"] == "voice_note")]
 scoped = {"threshold": 0.45, "to supervisor": len(hard), "per week": round(len(hard) / 4),
           "worst language": min(measure([r for r in rest if r["language"] == lang], 0.45)["recall"] for lang in ("ar_msa", "en", "ar_dialect")),
           "flagged": round(sum(1 for r in rest if r["score"] >= 0.45) / len(rows), 3)}
