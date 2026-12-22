@@ -4,9 +4,9 @@ D02,Mobile number,0551234567,"customer system, ticket"
 D03,Account number,ACC-204418,"customer system, ticket"
 D04,Short address of the property,DSTH4127,ticket
 D05,Report text as typed,free text in Arabic or English,ticket
-D06,Voice note (audio),a 20-second recording,WhatsApp business account
+D06,Voice note (audio),a 20-second recording,business account in a messaging app
 D07,Voice note transcript,the agent's typed transcript,ticket
-D08,Photo of the leak,a picture of a street,WhatsApp business account
+D08,Photo of the leak,a picture of a street,business account in a messaging app
 D09,District name,District D-08,ticket
 D10,Open-ticket summaries,"category, district, hours open",work-order system
 D11,Pipe network map with valve positions,the network model,asset system

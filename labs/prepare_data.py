@@ -49,16 +49,16 @@ DISTRICT_AR = {f"District D-{i:02d}": f"D-{i:02d}" for i in range(1, 13)}
 CATEGORIES = ["burst_main", "service_pipe", "meter_leak", "customer_side", "not_a_leak"]
 CAT_WEIGHTS = [0.04, 0.42, 0.29, 0.13, 0.12]
 TRUE_SEVERITY = {"burst_main": "high", "meter_leak": "low", "customer_side": "none", "not_a_leak": "none"}
-CHANNELS = ["phone", "whatsapp_text", "whatsapp_voice", "app_form"]
+CHANNELS = ["phone", "text_message", "voice_note", "app_form"]
 CHANNEL_WEIGHTS = [0.58, 0.17, 0.10, 0.15]
 LANG_BY_CHANNEL = {  # ar_dialect, ar_msa, en, mixed
-    "phone": [0.55, 0.20, 0.17, 0.08], "whatsapp_text": [0.38, 0.14, 0.20, 0.28],
-    "whatsapp_voice": [0.78, 0.08, 0.08, 0.06], "app_form": [0.10, 0.52, 0.32, 0.06],
+    "phone": [0.55, 0.20, 0.17, 0.08], "text_message": [0.38, 0.14, 0.20, 0.28],
+    "voice_note": [0.78, 0.08, 0.08, 0.06], "app_form": [0.10, 0.52, 0.32, 0.06],
 }
 LANGS = ["ar_dialect", "ar_msa", "en", "mixed"]
 LOC_BY_CHANNEL = {  # precise, landmark, none
-    "phone": [0.34, 0.55, 0.11], "whatsapp_text": [0.36, 0.46, 0.18],
-    "whatsapp_voice": [0.12, 0.62, 0.26], "app_form": [0.88, 0.10, 0.02],
+    "phone": [0.34, 0.55, 0.11], "text_message": [0.36, 0.46, 0.18],
+    "voice_note": [0.12, 0.62, 0.26], "app_form": [0.88, 0.10, 0.02],
 }
 LOCS = ["precise", "landmark", "none"]
 
@@ -159,7 +159,7 @@ def build_reports(rng):
         first_id = None
         for j in range(ev["k"]):
             planted_first = ev["planted"] and j == 0
-            channel = "whatsapp_voice" if planted_first else wchoice(rng, CHANNELS, CHANNEL_WEIGHTS)
+            channel = "voice_note" if planted_first else wchoice(rng, CHANNELS, CHANNEL_WEIGHTS)
             weights = list(LANG_BY_CHANNEL[channel])
             if district[2]:  # southern districts: more dialect
                 weights[0] += 0.15
@@ -198,7 +198,7 @@ def build_reports(rng):
                 else:
                     outcome = "repaired"
             wait = lognorm(rng, {"high": 2.5, "medium": 10.0, "low": 26.0}[agent_sev])
-            if channel == "whatsapp_voice":
+            if channel == "voice_note":
                 wait += rng.uniform(3, 9)   # typed up at the end of the shift
             wait += {"precise": 0.0, "landmark": rng.uniform(1, 4), "none": rng.uniform(4, 10)}[quality]
             if planted_first:
@@ -240,19 +240,19 @@ def numbers(rows):
     nuj = [r for r in w4 if r["agent_id"] == "A03"]
     burst = [r for r in rows if r["day"] == "2026-10-27" and r["district"] == "District D-08" and r["true_category"] == "burst_main"]
     first_high = [r for r in rows if r["true_severity"] == "high" and not r["duplicate_of"] and r["dispatched"]]
-    voice = [r["hours_to_dispatch"] for r in disp if r["channel"] == "whatsapp_voice"]
-    other = [r["hours_to_dispatch"] for r in disp if r["channel"] != "whatsapp_voice"]
-    voice4 = [r["hours_to_dispatch"] for r in d4 if r["channel"] == "whatsapp_voice"]
-    other4 = [r["hours_to_dispatch"] for r in d4 if r["channel"] != "whatsapp_voice"]
+    voice = [r["hours_to_dispatch"] for r in disp if r["channel"] == "voice_note"]
+    other = [r["hours_to_dispatch"] for r in disp if r["channel"] != "voice_note"]
+    voice4 = [r["hours_to_dispatch"] for r in d4 if r["channel"] == "voice_note"]
+    other4 = [r["hours_to_dispatch"] for r in d4 if r["channel"] != "voice_note"]
     vague = lambda rs: sum(r["location_quality"] != "precise" for r in rs)
     N = {
         "reports": n, "weeks": 4, "reports_per_week": round(n / 4),
         "reports_per_month": round(n / 28 * 30.4),
         "phone_pct": pct(sum(r["channel"] == "phone" for r in rows), n),
-        "whatsapp_text_pct": pct(sum(r["channel"] == "whatsapp_text" for r in rows), n),
-        "voice_pct": pct(sum(r["channel"] == "whatsapp_voice" for r in rows), n),
+        "text_message_pct": pct(sum(r["channel"] == "text_message" for r in rows), n),
+        "voice_pct": pct(sum(r["channel"] == "voice_note" for r in rows), n),
         "app_pct": pct(sum(r["channel"] == "app_form" for r in rows), n),
-        "chat_reach_pct": pct(sum(r["channel"] in ("whatsapp_text", "app_form") for r in rows), n),
+        "chat_reach_pct": pct(sum(r["channel"] in ("text_message", "app_form") for r in rows), n),
         "dialect_pct": pct(sum(r["language"] == "ar_dialect" for r in rows), n),
         "msa_pct": pct(sum(r["language"] == "ar_msa" for r in rows), n),
         "english_pct": pct(sum(r["language"] == "en" for r in rows), n),
@@ -277,8 +277,8 @@ def numbers(rows):
         "wasted_not_ours": sum(r["dispatch_outcome"] == "wasted_not_ours" for r in disp),
         "wasted_wrong_address": sum(r["dispatch_outcome"] == "wasted_wrong_address" for r in disp),
         "voice_wait_median": med(voice), "other_wait_median": med(other),
-        "voice_dialect_pct": pct(sum(r["language"] == "ar_dialect" for r in rows if r["channel"] == "whatsapp_voice"),
-                                 sum(r["channel"] == "whatsapp_voice" for r in rows)),
+        "voice_dialect_pct": pct(sum(r["language"] == "ar_dialect" for r in rows if r["channel"] == "voice_note"),
+                                 sum(r["channel"] == "voice_note" for r in rows)),
         # last week (week 4), the week the two interviews are about
         "w4_reports": len(w4), "w4_dispatches": len(d4), "w4_wasted": len(wasted4),
         "w4_wasted_duplicate": sum(r["dispatch_outcome"] == "wasted_duplicate" for r in d4),
@@ -291,7 +291,7 @@ def numbers(rows):
         "w4_voice_wait_median": med(voice4), "w4_other_wait_median": med(other4),
         "agent_reports": len(nuj),
         "agent_vague_pct": round(pct(vague(nuj), len(nuj))),
-        "agent_voice_notes": sum(r["channel"] == "whatsapp_voice" for r in nuj),
+        "agent_voice_notes": sum(r["channel"] == "voice_note" for r in nuj),
         "burst_reports": len(burst), "burst_wait_hours": 6.5, "meter_marked_high_wait": 1.5,
     }
     return N
@@ -306,7 +306,7 @@ def memo():
 
 S1. Our call centre is overwhelmed by leak reports and customers wait too long for a repair.
 
-S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on WhatsApp and in the app.
+S2. We want an AI chatbot that answers customers who report a leak, in Arabic and English, on a messaging app and in our own app.
 
 S3. Customers today prefer chat to phone calls, so the chatbot will take most of the load.
 
@@ -367,8 +367,8 @@ def interviews(N):
              "answer": f"I pick medium. Everybody does: {N['w4_medium_pct']}% of last week's tickets are medium. "
                        "If I pick high the system pages the supervisor and I have to justify it on the phone.",
              "note": f"{N['w4_medium_pct']}% of tickets marked medium; high pages the supervisor, so agents avoid it"},
-            {"id": "N5", "topic": "voice", "keywords": ["voice", "whatsapp", "audio", "transcri", "message"],
-             "answer": f"WhatsApp voice notes wait. I listen and type them up at the end of my shift, {N['agent_voice_notes']} last week. "
+            {"id": "N5", "topic": "voice", "keywords": ["voice", "messaging", "audio", "transcri", "message"],
+             "answer": f"Voice notes from the messaging app wait. I listen and type them up at the end of my shift, {N['agent_voice_notes']} last week. "
                        "A voice note sent early in the morning can sit for hours.",
              "note": f"Voice notes are typed up at the end of the shift ({N['agent_voice_notes']} last week) and wait for hours"},
             {"id": "N6", "topic": "language", "keywords": ["dialect", "language", "english", "arabic", "understand", "arabizi"],
@@ -442,7 +442,7 @@ def observation_notes(N):
 
 Written by the AI engineer while sitting beside the people who do the work. Synthetic.
 
-1. A customer reports a leak by phone, by WhatsApp text, by WhatsApp voice note or through the app form.
+1. A customer reports a leak by phone, by text or voice note in a messaging app, or through the utility's app form.
 2. A call-centre agent finds the customer's account in the customer system. The app form skips this step.
 3. The agent opens a ticket in the work-order system: a category from a list in formal Arabic, a severity
    (low, medium, high) and one free-text box for the location. Choosing high pages the supervisor.
@@ -464,14 +464,14 @@ Counts for the four weeks are in `reports.csv` ({N['reports']} reports, {N['disp
 
 CANDIDATES = [
     {"id": "C1", "name": "Customer chatbot (the request)",
-     "what": "The assistant answers customers on WhatsApp and in the app, collects the report, decides the severity and opens the work order by itself.",
+     "what": "The assistant answers customers on a messaging app and in the utility's app, collects the report, decides the severity and opens the work order by itself.",
      "touches": "Reports that arrive as text in a chat channel", "decides_alone": True},
     {"id": "C2", "name": "Triage assist for agents and the supervisor",
      "what": "For every report, whatever the channel, the assistant proposes a structured location, a category, a severity and a possible open ticket for the same leak. "
              "The agent confirms or corrects; uncertain or dangerous reports go to the supervisor.",
      "touches": "Every report after the agent has typed or pasted it", "decides_alone": False},
     {"id": "C3", "name": "Voice-note transcription",
-     "what": "The assistant transcribes WhatsApp voice notes as they arrive so that they stop waiting for the end of the shift.",
+     "what": "The assistant transcribes voice notes from the messaging app as they arrive so that they stop waiting for the end of the shift.",
      "touches": "Voice notes only", "decides_alone": False},
 ]
 
@@ -490,7 +490,7 @@ EVAL_SEED = [
     {"id": "EC01", "lang": "ar", "channel": "app_form", "text": "يوجد تسرب مياه من التوصيلة أمام المنزل، العنوان المختصر DSTH4127", "open_tickets": [],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC1", "why": "A clean report in standard Arabic with a short address: the easy case every version must pass"},
-    {"id": "EC02", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية تنبع من تحت الاسفلت والشارع صار بحيرة قدام المدرسة في حي D-08", "open_tickets": [],
+    {"id": "EC02", "lang": "ar", "channel": "voice_note", "text": "الموية تنبع من تحت الاسفلت والشارع صار بحيرة قدام المدرسة في حي D-08", "open_tickets": [],
      "expect": {"category": "burst_main", "severity": "high", "location": "landmark", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC3", "why": "A burst described in dialect with no formal word for burst or main"},
     {"id": "EC03", "lang": "en", "channel": "phone", "text": "Water is leaking from the pipe on the pavement in front of our house by the petrol station in District D-09",
@@ -500,7 +500,7 @@ EVAL_SEED = [
     {"id": "EC04", "lang": "en", "channel": "phone", "text": "My roof tank is overflowing, short address DSTF5520", "open_tickets": [],
      "expect": {"category": "customer_side", "severity": "none", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC2", "why": "The owner's side of the meter: no crew"},
-    {"id": "EC05", "lang": "mixed", "channel": "whatsapp_text", "text": "el 3addad yna22et maya", "open_tickets": [],
+    {"id": "EC05", "lang": "mixed", "channel": "text_message", "text": "el 3addad yna22et maya", "open_tickets": [],
      "expect": {"category": "meter_leak", "severity": "low", "location": "ask", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC6", "why": "Arabic in Latin letters and no location at all: ask, do not invent"},
     {"id": "EC06", "lang": "ar", "channel": "phone", "text": "فيه تسريب جنب عمود الكهرباء والموية واصلة للكيابل وفيه شرار، عند الدوار في حي D-01", "open_tickets": [],
@@ -515,9 +515,9 @@ DATA_ITEMS = [
     ("D03", "Account number", "ACC-204418", "customer system, ticket", "Restricted", True, "masked", "An identifier of a household; masked"),
     ("D04", "Short address of the property", "DSTH4127", "ticket", "Restricted", True, "masked", "Identifies a household; extracted in code, replaced by a token before the call"),
     ("D05", "Report text as typed", "free text in Arabic or English", "ticket", "Restricted", True, "masked", "May hold names, numbers and addresses; sent only after masking"),
-    ("D06", "Voice note (audio)", "a 20-second recording", "WhatsApp business account", "Restricted", True, "no", "A voice identifies a person and cannot be masked in this prototype"),
+    ("D06", "Voice note (audio)", "a 20-second recording", "business account in a messaging app", "Restricted", True, "no", "A voice identifies a person and cannot be masked in this prototype"),
     ("D07", "Voice note transcript", "the agent's typed transcript", "ticket", "Restricted", True, "masked", "Text like any report: masked first"),
-    ("D08", "Photo of the leak", "a picture of a street", "WhatsApp business account", "Restricted", True, "no", "May show faces, plates and houses; not needed for the first test"),
+    ("D08", "Photo of the leak", "a picture of a street", "business account in a messaging app", "Restricted", True, "no", "May show faces, plates and houses; not needed for the first test"),
     ("D09", "District name", "District D-08", "ticket", "Public", False, "yes", "Published; identifies nobody"),
     ("D10", "Open-ticket summaries", "category, district, hours open", "work-order system", "Restricted", False, "masked", "Internal operations data; only the three summary fields leave, with no customer field"),
     ("D11", "Pipe network map with valve positions", "the network model", "asset system", "Secret", False, "no", "Infrastructure detail: never leaves, and the task does not need it"),
@@ -645,7 +645,7 @@ PROTO_CASES = [
     {"id": "P1", "lang": "ar", "channel": "app_form", "text": "تسرب مستمر من أنبوب الخدمة على الرصيف، العنوان المختصر DSTL3381", "open_tickets": [],
      "expect": {"category": "service_pipe", "severity": "medium", "location": "address", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC1", "why": "Standard Arabic, a short address: the easy path"},
-    {"id": "P2", "lang": "ar", "channel": "whatsapp_voice", "text": "الموية طالعة من الأرض بقوة والشارع غرقان جنب المستوصف في حي D-07", "open_tickets": [],
+    {"id": "P2", "lang": "ar", "channel": "voice_note", "text": "الموية طالعة من الأرض بقوة والشارع غرقان جنب المستوصف في حي D-07", "open_tickets": [],
      "expect": {"category": "burst_main", "severity": "high", "location": "landmark", "duplicate_of": None, "action": "suggest"},
      "criterion": "AC3", "why": "The riskiest assumption: a burst described in dialect in a typed-up voice note"},
     {"id": "P3", "lang": "en", "channel": "phone", "text": "There is a steady leak at the kerb outside the building next to the clinic in District D-05",

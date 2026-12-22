@@ -25,7 +25,7 @@
  {
   "id": "EC08",
   "lang": "ar",
-  "channel": "whatsapp_text",
+  "channel": "text_message",
   "text": "الخزان يطف والموية تنزل من السطح على الشارع، العنوان المختصر DSTI2210",
   "open_tickets": [],
   "expect": {
@@ -57,7 +57,7 @@
  {
   "id": "EC10",
   "lang": "mixed",
-  "channel": "whatsapp_text",
+  "channel": "text_message",
   "text": "fi maya ktheer tal3a mn el ard, el share3 gharqan near the school in District D-04",
   "open_tickets": [],
   "expect": {

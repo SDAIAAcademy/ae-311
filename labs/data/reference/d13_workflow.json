@@ -2,7 +2,7 @@
  {
   "id": "W1",
   "actor": "customer",
-  "action": "reports a leak by phone, WhatsApp text, voice note or app form",
+  "action": "reports a leak by phone, messaging app (text or voice) or app form",
   "system": "none",
   "to": "agent"
  },

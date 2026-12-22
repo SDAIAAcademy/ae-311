@@ -2,7 +2,7 @@
 
 Written by the AI engineer while sitting beside the people who do the work. Synthetic.
 
-1. A customer reports a leak by phone, by WhatsApp text, by WhatsApp voice note or through the app form.
+1. A customer reports a leak by phone, by text or voice note in a messaging app, or through the utility's app form.
 2. A call-centre agent finds the customer's account in the customer system. The app form skips this step.
 3. The agent opens a ticket in the work-order system: a category from a list in formal Arabic, a severity
    (low, medium, high) and one free-text box for the location. Choosing high pages the supervisor.
