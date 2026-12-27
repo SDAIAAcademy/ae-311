@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,7 +12,7 @@ source: "https://sdaiaacademy.github.io/ae-311/"
 
 Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over
 
-Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
+Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, backtest the assistant on finished reports, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
 
 - **Audience:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 - **Prerequisites:** AE-203 Building Applications on Language Models; AE-204 Software Engineering and Integration for AI Services; AE-207 Responsible and Secure AI Engineering Practice; Has built and demonstrated a working language model application; Writes a short technical document for a non-technical reader
@@ -1089,8 +1089,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Session 1*
 
-- Tell a reversible decision from an irreversible one
-- Name who decides each kind
+- Tell a reversible decision from an irreversible one, and name who decides each
+- Backtest a proposed system on past work, using only what was known then, and choose go, narrow or stop
 - Write a decision record with options and a trigger to revisit
 
 Course map: Day 3 of 3, session 1 of 4
@@ -1099,63 +1099,108 @@ Course map: Day 3 of 3, session 1 of 4
 
 *Two decisions this morning*
 
-- **Which model the prototype calls.** **Five minutes.** Write one line; change it next week if the cases say so.
-- **Sending unmasked reports abroad.** **As long as its owner needs.** Data that has left cannot be recalled.
+- **Which model the prototype calls.** **Five minutes.** Change it next week if the cases say so.
+- **Sending unmasked reports abroad.** **As long as its owner needs.** What has left cannot be recalled.
 
-> What it costs to be wrong sets how much care a decision deserves.
+> The cost of being wrong sets the care.
 
-#### [day3#three-tests-of-reversibility] Three questions tell you which kind of decision you are facing
+#### [day3#three-tests-of-reversibility] Three questions tell the kind of decision
 
 *Which kind is it?*
 
 | Question | Reversible | Irreversible |
 | --- | --- | --- |
-| What does undoing it cost? | Hours or days of the team's work | Months, a contract, or it cannot be undone |
-| Who is affected before you undo it? | Nobody outside the team | Customers, staff, another organisation |
-| Would you find out that it was wrong? | Yes: a test fails | Late, or only when harm appears |
+| What does undoing it cost? | Hours or days | Months, a contract, or impossible |
+| Who is affected meanwhile? | Nobody outside the team | Customers, staff, others |
+| Would you find out? | Yes: a test fails | Late, or after harm |
 
 > One "irreversible" answer is enough.
 
 #### [day3#five-decisions-sorted] Which of these may you take today, alone?
 
-*The assistant's five decisions*
+*Five decisions*
 
-| Decision | Kind | Cost of reversing | Who decides |
-| --- | --- | --- | --- |
-| Which hosted model the assistant calls | reversible | hours: one setting, rerun the cases | the engineer |
-| The words that make a report escalate | reversible | hours: edit a list, rerun the cases | the field supervisor |
-| Unmasked text to a model outside the Kingdom | irreversible | cannot be undone | the data owner |
-| Closing duplicate tickets with no person | irreversible | a leak nobody is sent to | the director |
-| Three new fields in the ticket record | irreversible | months and a vendor contract | the applications team lead |
+| Decision | Kind | Who decides |
+| --- | --- | --- |
+| Which hosted model the assistant calls | reversible | the engineer |
+| The words that make a report escalate | reversible | the field supervisor |
+| Unmasked text to a model outside the Kingdom | irreversible | the data owner |
+| Closing duplicate tickets with no person | irreversible | the director |
+| Three new fields in the ticket record | irreversible | the applications team lead |
 
-#### [day3#buy-reversibility] Good early design turns irreversible choices into reversible ones
+#### [day3#buy-reversibility] Good design turns irreversible choices into reversible ones
 
 *Design for changing your mind*
 
 - **One function for the model:** the provider becomes a setting
-- **Lists and rules in files,** edited by the person who knows them
-- **A proposal beside the form, not inside the ticket,** until a pilot, a short trial on real reports, has earned the vendor change
-- **A switch:** severity proposals can be turned off for one kind of report
+- **Lists and rules in files**
+- **A proposal beside the form,** until a pilot, a short trial on real reports, has earned the vendor change
+- **A switch** that turns severity proposals off
 
-> Each is a minimum viable decision: the smallest commitment that lets you learn the next thing.
+> A minimum viable decision: the smallest commitment that teaches you the next thing.
 
-#### [day3#decide-at-the-right-time] Decide the irreversible late enough to know, and early enough to still have the choice
+#### [day3#replay-before-pilot] What can we learn before the assistant meets a live call?
+
+*Before the pilot*
+
+- Run it on finished work and compare it with what people did: a backtest
+- October's 1,200 reports are finished but set our threshold. A real backtest uses months that set nothing
+- Use a masked copy, with the data owner's yes, then delete it
+
+#### [day3#known-at-the-time] Same reports, same rule, two runs. Why is the second much better?
+
+*What the replay reads*
+
+- **148** right links to a ticket for the same leak, first run
+- **272** right links, second run
+
+The second run could also read tickets opened **after** the report arrived.
+
+> Give the system only what was known at that moment.
+
+#### [day3#people-are-not-the-key] The assistant agrees with the agents on 853 of 1,200 reports. Good or bad?
+
+*What to compare with*
+
+- We cannot tell. The agents marked only 114 of 304 high reports as high
+- Read the 347 disagreements against the supervisor's label
+- It backs the assistant in 225, the agents in 122
+
+Simulated scores, drawn from the supervisor's label: this shows how to run a backtest, not how good an assistant is.
+
+#### [day3#quality-time-cost] Go, narrow or stop?
+
+*Three comparisons*
+
+| October's reports | Agents | Assistant, replayed |
+| --- | --- | --- |
+| **Quality:** high marked high · false highs | 114 of 304 · 52 | 289 of 304 · 124 |
+| **Time:** severe leaks not marked high | 52, median wait 15.2 h | high for 51 |
+| The same, without mixed text and voice notes | 43 | high for 42 |
+| **Cost:** wasted, cause flagged · useful, flagged | not recorded | 153 of 272 · 57 of 589 |
+
+Simulated scores. The waits are what happened, not time saved.
+
+> **The rule, set before the run:** 95% of high reports found, and the label backs the assistant more often than the agent. Which groups of reports pass?
+
+#### [day3#decide-at-the-right-time] Decide late enough to know, and early enough to still have the choice
 
 *When to decide*
 
 1. **Now** What must we learn first?
-2. **The pilot** Eight weeks of measured results
-3. **The decision** Taken by its owner, on the record
+2. **Backtest** October's reports
+3. **Pilot** Eight weeks, live
+4. **Decision** Taken by its owner
 
 - Today, name the **decider** and the **evidence they will want**
-- A decision postponed without an owner is taken by whoever acts first
+- Without an owner, whoever acts first decides
 
 #### [day3#decision-record-anatomy] A decision record says why the system is the way it is
 
 *Half a page*
 
 1. **Context:** the facts that force the decision
-2. **Options:** at least two, each with its cost and its risk
+2. **Options:** two or more, with cost and risk
 3. **Decision:** what we do, and who decided
 4. **Consequences:** what gets harder, what reversing would cost
 5. **Revisit when:** the measured event that reopens it
@@ -1166,26 +1211,26 @@ Course map: Day 3 of 3, session 1 of 4
 
 *Checkpoint*
 
-**Question:** Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?
+**Question:** Which of these four open decisions deserves a written record with a named decider?
 
 - A. Whether masked report text may go to a model hosted outside the Kingdom
 - B. Which free hosted model the prototype calls this week
 - C. How the instruction that asks for a severity is worded
 - D. What the function in the prototype file is called
 
-#### [day3#lab-3-1] Five decisions, one record
+#### [day3#lab-3-1] Five decisions, a backtest, one record
 
 Lab 3.1 · 25 min
 
-Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.
+Sort five design decisions and name who decides each, replay the assistant on October's finished reports, choose go, narrow or stop, and write the decision record for what the pilot covers.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
 
-- [ ] Read the five decisions (3 min)
-- [ ] Sort them and name who decides (7 min)
-- [ ] Write the decision record (10 min)
-- [ ] Check the record (3 min)
-- [ ] Save the record (2 min)
+- [ ] Sort the five decisions and name who decides (6 min)
+- [ ] Choose what the replay may read (6 min)
+- [ ] Compare, read three disagreements, choose go, narrow or stop (6 min)
+- [ ] Write the record: what the pilot covers (6 min)
+- [ ] Save the record (1 min)
 - [ ] ✱ Stretch: Write the record of the decision you would refuse to take alone
 
 ### Session 2: The value case
@@ -1200,7 +1245,7 @@ Sort five design decisions into reversible and irreversible, name who decides ea
 
 Course map: Day 3 of 3, session 2 of 4
 
-#### [day3#what-finance-asks] "Is it worth it?" has an answer in four numbers, not in one
+#### [day3#what-finance-asks] "Is it worth it?" takes four numbers, not one
 
 *The question from finance*
 
@@ -1209,7 +1254,7 @@ Course map: Day 3 of 3, session 2 of 4
 - **Break-even.** The volume at which it pays
 - **What it depends on.** The inputs that move the answer
 
-#### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports processed
+#### [day3#cost-per-successful-task] Divide the month's cost by the tasks that succeeded, not by the reports
 
 *The unit that matters*
 
@@ -1229,21 +1274,21 @@ Course map: Day 3 of 3, session 2 of 4
 | The agent's review | SAR 0.30 |
 | Running the system (fixed) | SAR 14.58 |
 
-Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own.
+Base case. Fixed: SAR 19,000 a month over 1,303 reports.
 
-> The price everybody argues about is the smallest cost on the page.
+> The price everybody argues about is the smallest cost.
 
-#### [day3#benefit-per-task] The benefit is wasted trips avoided and minutes saved, and only successes earn it
+#### [day3#benefit-per-task] Only successes earn the benefit
 
 *The other side*
 
 | Part | Per report, base case | Measured by anybody? |
 | --- | --- | --- |
-| Wasted trips avoided | 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 | only the 0.227 |
+| Wasted trips avoided | 0.227 wasted trips × 72% success × 45% addressable × SAR 280 | only the 0.227 |
 | Agent minutes saved | 72% success × 1.0 minute × SAR 0.90 | only the SAR 0.90 |
 | **Benefit per report** | **SAR 21.24** |  |
 
-Addressable: wasted trips whose cause the assistant flags before a crew leaves.
+Addressable: the cause is flagged before a crew leaves.
 
 #### [day3#ranges-not-points] One number hides what you do not know; three show it
 
@@ -1257,13 +1302,13 @@ Addressable: wasted trips whose cause the assistant flags before a crew leaves.
 
 #### [day3#break-even-and-simulation] How many reports does it need, and how sure are we?
 
-*Two more readings of the same model*
+*Two more readings*
 
 - **Break-even volume:** 907 reports a month; the utility has 1,303
 - **Break-even success rate:** 50%; the base case assumes 72%
-- **Payback:** the SAR 160,000 one-off cost returns in 19.3 months
+- **Payback** of the SAR 160,000 one-off cost: 19.3 months
 
-- **5,000 simulated cases.** Each uncertain input drawn between its low and high. The net is positive in **82%**; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.
+- **5,000 simulated cases.** The net is positive in **82%**; nine in ten fall between SAR -5,072 and 19,674.
 
 #### [day3#what-it-depends-on] Which input moves the answer most?
 
@@ -1279,15 +1324,15 @@ Addressable: wasted trips whose cause the assistant flags before a crew leaves.
 | Minutes saved | 1,435 |
 | Review seconds | 586 |
 
-Sensitivity: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.
+Sensitivity: the change in monthly net (SAR) when one input moves from low to high.
 
 #### [day3#proceed-pilot-stop] The value case ends in a decision
 
 *What you recommend*
 
-- **Proceed.** Build it and roll it out. **Not here:** the low case loses money and payback takes over a year.
-- **Stop.** Spend nothing more. **Not here:** the base case is positive, and so are most simulated cases.
-- **Pilot.** Pay to learn what is uncertain. **Here:** eight weeks that measure the two inputs the answer depends on.
+- **Proceed.** Build it and roll it out. **Not here:** the low case loses money.
+- **Stop.** Spend nothing more. **Not here:** most simulated cases are positive.
+- **Pilot.** Pay to learn what is uncertain. **Here:** eight weeks that measure the two main inputs.
 
 > **Stop line,** the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.
 
@@ -1333,15 +1378,15 @@ Course map: Day 3 of 3, session 3 of 4
 
 *The order of the page*
 
-- **The order you lived it.** The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation.
+- **The order you lived it.** Memo, interviews, specification, prototype, value case, recommendation.
 - **The order she reads it.** The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.
 
 #### [day3#works-does-not-ask] An update says what works, what does not, and what you need
 
 *The three parts*
 
-- **What works.** Three points at most: one claim each, one or two numbers, a source.
-- **What does not.** The failed test and the uncertainty, in the same size of type as the successes.
+- **What works.** Three points at most, each with a number and a source.
+- **What does not.** The failed test and the uncertainty, in the same type size.
 - **The ask.** One decision for her to take.
 
 #### [day3#the-ask] What is missing from this ask?
@@ -1371,7 +1416,7 @@ Amount and duration · Scope and owner · Stop line
 - "It cannot run on real reports yet: where the model may run is the data owner's decision."
 - "The value is uncertain: in the low case it loses SAR 23,587 a month."
 
-#### [day3#plain-words] Write in the words of the reader's job, not of yours
+#### [day3#plain-words] Write in the words of the reader's job
 
 *The reader's words*
 
@@ -1385,11 +1430,10 @@ Amount and duration · Scope and owner · Stop line
 
 *Numbers*
 
-- Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory
+- Use the evidence pack, the approved numbers with their sources, never memory
 - Give a count with its whole: "272 of 861", not "about a third"
-- One or two numbers per point; a range where there is one
 
-- **What the lab does.** It looks up every number in your page in the evidence pack and the reference figures behind it. One it cannot find is a typing error, an unapproved rounding or an invention.
+- **What the lab does.** It looks up every number on your page. One it cannot find is a typing error or an invention.
 
 #### [day3#check-opening-line] Which opening line?
 
@@ -1540,7 +1584,7 @@ Draft the runbook, owners and exit criteria for the supplied prototype, state wh
 
 *Day 3 recap*
 
-- **Decisions.** Take the reversible ones; record the irreversible ones with their decider.
+- **Decisions.** Take the reversible ones; record the others with their decider. Backtest before a pilot.
 - **Value.** Cost per successful task, a range, a break-even, the inputs that matter.
 - **Leaders.** The recommendation first; the failure and the limits stated; one ask.
 - **Hand-over.** A runbook, owners who stay, exit criteria, the scope of evidence.
@@ -1549,7 +1593,7 @@ Draft the runbook, owners and exit criteria for the supplied prototype, state wh
 
 *Tomorrow · Capstone*
 
-Ten minutes to recommend, five to answer: the ask, the problem, what you tested, the value case, limits and owners. Rehearse once aloud with a timer, and answer the three questions you least want to be asked.
+Ten minutes to recommend, five to answer: the ask, the problem, what you tested, the value case, limits and owners. Rehearse once aloud with a timer.
 
 The repository's structure is in `labs/capstone/README.md`.
 

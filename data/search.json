@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.3",
   "build": {
-    "at": "2026-12-22T13:30:06Z",
-    "version": "2027.5.0",
-    "commit": "d82f426"
+    "at": "2026-12-27T17:07:51Z",
+    "version": "2027.6.0",
+    "commit": "0288d6c"
   },
   "lang": "en",
   "dir": "ltr",
@@ -870,7 +870,7 @@
       "n": 4,
       "session": 1,
       "title": "Minimum viable decisions",
-      "text": "Session 1 Minimum viable decisions Tell a reversible decision from an irreversible one Name who decides each kind Write a decision record with options and a trigger to revisit 01 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
+      "text": "Session 1 Minimum viable decisions Tell a reversible decision from an irreversible one, and name who decides each Backtest a proposed system on past work, using only what was known then, and choose go, narrow or stop Write a decision record with options and a trigger to revisit 01 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -879,7 +879,7 @@
       "n": 5,
       "session": 1,
       "title": "How long do you give each of these decisions?",
-      "text": "Two decisions this morning How long do you give each of these decisions? Which model the prototype calls Five minutes. Write one line; change it next week if the cases say so. Sending unmasked reports abroad As long as its owner needs. Data that has left cannot be recalled. What it costs to be wrong sets how much care a decision deserves.",
+      "text": "Two decisions this morning How long do you give each of these decisions? Which model the prototype calls Five minutes. Change it next week if the cases say so. Sending unmasked reports abroad As long as its owner needs. What has left cannot be recalled. The cost of being wrong sets the care.",
       "href": "../slides/day3.html#not-all-decisions-equal"
     },
     {
@@ -887,8 +887,8 @@
       "id": "three-tests-of-reversibility",
       "n": 6,
       "session": 1,
-      "title": "Three questions tell you which kind of decision you are facing",
-      "text": "Which kind is it? Three questions tell you which kind of decision you are facing Question Reversible Irreversible What does undoing it cost? Hours or days of the team's work Months, a contract, or it cannot be undone Who is affected before you undo it? Nobody outside the team Customers, staff, another organisation Would you find out that it was wrong? Yes: a test fails Late, or only when harm appears One \"irreversible\" answer is enough.",
+      "title": "Three questions tell the kind of decision",
+      "text": "Which kind is it? Three questions tell the kind of decision Question Reversible Irreversible What does undoing it cost? Hours or days Months, a contract, or impossible Who is affected meanwhile? Nobody outside the team Customers, staff, others Would you find out? Yes: a test fails Late, or after harm One \"irreversible\" answer is enough.",
       "href": "../slides/day3.html#three-tests-of-reversibility"
     },
     {
@@ -897,7 +897,7 @@
       "n": 7,
       "session": 1,
       "title": "Which of these may you take today, alone?",
-      "text": "The assistant's five decisions Which of these may you take today, alone? Decision Kind Cost of reversing Who decides Which hosted model the assistant calls reversible hours: one setting, rerun the cases the engineer The words that make a report escalate reversible hours: edit a list, rerun the cases the field supervisor Unmasked text to a model outside the Kingdom irreversible cannot be undone the data owner Closing duplicate tickets with no person irreversible a leak nobody is sent to the director Three new fields in the ticket record irreversible months and a vendor contract the applications team lead",
+      "text": "Five decisions Which of these may you take today, alone? Decision Kind Who decides Which hosted model the assistant calls reversible the engineer The words that make a report escalate reversible the field supervisor Unmasked text to a model outside the Kingdom irreversible the data owner Closing duplicate tickets with no person irreversible the director Three new fields in the ticket record irreversible the applications team lead",
       "href": "../slides/day3.html#five-decisions-sorted"
     },
     {
@@ -905,50 +905,86 @@
       "id": "buy-reversibility",
       "n": 8,
       "session": 1,
-      "title": "Good early design turns irreversible choices into reversible ones",
-      "text": "Design for changing your mind Good early design turns irreversible choices into reversible ones One function for the model: the provider becomes a setting Lists and rules in files, edited by the person who knows them A proposal beside the form, not inside the ticket, until a pilot, a short trial on real reports, has earned the vendor change A switch: severity proposals can be turned off for one kind of report Each is a minimum viable decision: the smallest commitment that lets you learn the next thing.",
+      "title": "Good design turns irreversible choices into reversible ones",
+      "text": "Design for changing your mind Good design turns irreversible choices into reversible ones One function for the model: the provider becomes a setting Lists and rules in files A proposal beside the form, until a pilot, a short trial on real reports, has earned the vendor change A switch that turns severity proposals off A minimum viable decision: the smallest commitment that teaches you the next thing.",
       "href": "../slides/day3.html#buy-reversibility"
     },
     {
       "deck": "day3",
-      "id": "decide-at-the-right-time",
+      "id": "replay-before-pilot",
       "n": 9,
       "session": 1,
-      "title": "Decide the irreversible late enough to know, and early enough to still have the choice",
-      "text": "When to decide Decide the irreversible late enough to know, and early enough to still have the choice Now What must we learn first? → The pilot Eight weeks of measured results → The decision Taken by its owner, on the record Today, name the decider and the evidence they will want A decision postponed without an owner is taken by whoever acts first",
+      "title": "What can we learn before the assistant meets a live call?",
+      "text": "Before the pilot What can we learn before the assistant meets a live call? Run it on finished work and compare it with what people did: a backtest October's 1,200 reports are finished but set our threshold. A real backtest uses months that set nothing Use a masked copy, with the data owner's yes, then delete it",
+      "href": "../slides/day3.html#replay-before-pilot"
+    },
+    {
+      "deck": "day3",
+      "id": "known-at-the-time",
+      "n": 10,
+      "session": 1,
+      "title": "Same reports, same rule, two runs. Why is the second much better?",
+      "text": "What the replay reads Same reports, same rule, two runs. Why is the second much better? 148 right links to a ticket for the same leak, first run 272 right links, second run The second run could also read tickets opened after the report arrived. Give the system only what was known at that moment.",
+      "href": "../slides/day3.html#known-at-the-time"
+    },
+    {
+      "deck": "day3",
+      "id": "people-are-not-the-key",
+      "n": 11,
+      "session": 1,
+      "title": "The assistant agrees with the agents on 853 of 1,200 reports. Good or bad?",
+      "text": "What to compare with The assistant agrees with the agents on 853 of 1,200 reports. Good or bad? We cannot tell. The agents marked only 114 of 304 high reports as high Read the 347 disagreements against the supervisor's label It backs the assistant in 225, the agents in 122 Simulated scores, drawn from the supervisor's label: this shows how to run a backtest, not how good an assistant is.",
+      "href": "../slides/day3.html#people-are-not-the-key"
+    },
+    {
+      "deck": "day3",
+      "id": "quality-time-cost",
+      "n": 12,
+      "session": 1,
+      "title": "Go, narrow or stop?",
+      "text": "Three comparisons Go, narrow or stop? October's reports Agents Assistant, replayed Quality: high marked high · false highs 114 of 304 · 52 289 of 304 · 124 Time: severe leaks not marked high 52, median wait 15.2 h high for 51 The same, without mixed text and voice notes 43 high for 42 Cost: wasted, cause flagged · useful, flagged not recorded 153 of 272 · 57 of 589 Simulated scores. The waits are what happened, not time saved. The rule, set before the run: 95% of high reports found, and the label backs the assistant more often than the agent. Which groups of reports pass?",
+      "href": "../slides/day3.html#quality-time-cost"
+    },
+    {
+      "deck": "day3",
+      "id": "decide-at-the-right-time",
+      "n": 13,
+      "session": 1,
+      "title": "Decide late enough to know, and early enough to still have the choice",
+      "text": "When to decide Decide late enough to know, and early enough to still have the choice Now What must we learn first? → Backtest October's reports → Pilot Eight weeks, live → Decision Taken by its owner Today, name the decider and the evidence they will want Without an owner, whoever acts first decides",
       "href": "../slides/day3.html#decide-at-the-right-time"
     },
     {
       "deck": "day3",
       "id": "decision-record-anatomy",
-      "n": 10,
+      "n": 14,
       "session": 1,
       "title": "A decision record says why the system is the way it is",
-      "text": "Half a page A decision record says why the system is the way it is Context: the facts that force the decision Options: at least two, each with its cost and its risk Decision: what we do, and who decided Consequences: what gets harder, what reversing would cost Revisit when: the measured event that reopens it From the reference record \"The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases.\"",
+      "text": "Half a page A decision record says why the system is the way it is Context: the facts that force the decision Options: two or more, with cost and risk Decision: what we do, and who decided Consequences: what gets harder, what reversing would cost Revisit when: the measured event that reopens it From the reference record \"The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases.\"",
       "href": "../slides/day3.html#decision-record-anatomy"
     },
     {
       "deck": "day3",
       "id": "check-which-record",
-      "n": 11,
+      "n": 15,
       "session": 1,
       "title": "Which decision gets a record today?",
-      "text": "Checkpoint Which decision gets a record today? Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider? Whether masked report text may go to a model hosted outside the Kingdom Which free hosted model the prototype calls this week How the instruction that asks for a severity is worded What the function in the prototype file is called",
+      "text": "Checkpoint Which decision gets a record today? Which of these four open decisions deserves a written record with a named decider? Whether masked report text may go to a model hosted outside the Kingdom Which free hosted model the prototype calls this week How the instruction that asks for a severity is worded What the function in the prototype file is called",
       "href": "../slides/day3.html#check-which-record"
     },
     {
       "deck": "day3",
       "id": "lab-3-1",
-      "n": 12,
+      "n": 16,
       "session": 1,
-      "title": "Five decisions, one record",
-      "text": "Lab 3.1 · 25 min Five decisions, one record Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one. Open in Colab Read the five decisions 3 min Sort them and name who decides 7 min Write the decision record 10 min Check the record 3 min Save the record 2 min ✱ Stretch: Write the record of the decision you would refuse to take alone",
+      "title": "Five decisions, a backtest, one record",
+      "text": "Lab 3.1 · 25 min Five decisions, a backtest, one record Sort five design decisions and name who decides each, replay the assistant on October's finished reports, choose go, narrow or stop, and write the decision record for what the pilot covers. Open in Colab Sort the five decisions and name who decides 6 min Choose what the replay may read 6 min Compare, read three disagreements, choose go, narrow or stop 6 min Write the record: what the pilot covers 6 min Save the record 1 min ✱ Stretch: Write the record of the decision you would refuse to take alone",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
       "deck": "day3",
       "id": "s2",
-      "n": 13,
+      "n": 17,
       "session": 2,
       "title": "The value case",
       "text": "Session 2 The value case Compute the cost per successful task Give ranges and a break-even point instead of one number Decide whether to proceed, with the assumptions stated 02 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
@@ -957,43 +993,43 @@
     {
       "deck": "day3",
       "id": "what-finance-asks",
-      "n": 14,
+      "n": 18,
       "session": 2,
-      "title": "\"Is it worth it?\" has an answer in four numbers, not in one",
-      "text": "The question from finance \"Is it worth it?\" has an answer in four numbers, not in one Cost per successful task What one useful result costs Net value, with a range What a month returns, low to high Break-even The volume at which it pays What it depends on The inputs that move the answer",
+      "title": "\"Is it worth it?\" takes four numbers, not one",
+      "text": "The question from finance \"Is it worth it?\" takes four numbers, not one Cost per successful task What one useful result costs Net value, with a range What a month returns, low to high Break-even The volume at which it pays What it depends on The inputs that move the answer",
       "href": "../slides/day3.html#what-finance-asks"
     },
     {
       "deck": "day3",
       "id": "cost-per-successful-task",
-      "n": 15,
+      "n": 19,
       "session": 2,
-      "title": "Divide the month's cost by the tasks that succeeded, not by the reports processed",
-      "text": "The unit that matters Divide the month's cost by the tasks that succeeded, not by the reports processed SAR 20.67 per successful task in the base case, our best estimate of every input Cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed Successes: 72% of reports, 938 a month, accepted unchanged and right A proposal the agent corrects costs the same and produces nothing",
+      "title": "Divide the month's cost by the tasks that succeeded, not by the reports",
+      "text": "The unit that matters Divide the month's cost by the tasks that succeeded, not by the reports SAR 20.67 per successful task in the base case, our best estimate of every input Cost: 1,303 reports at SAR 0.303 each, plus SAR 19,000 fixed Successes: 72% of reports, 938 a month, accepted unchanged and right A proposal the agent corrects costs the same and produces nothing",
       "href": "../slides/day3.html#cost-per-successful-task"
     },
     {
       "deck": "day3",
       "id": "where-the-cost-is",
-      "n": 16,
+      "n": 20,
       "session": 2,
       "title": "Where does the money go for one report?",
-      "text": "Reading the cost Where does the money go for one report? The model's price SAR 0.003 The agent's review SAR 0.30 Running the system (fixed) SAR 14.58 Base case: SAR 19,000 fixed a month over 1,303 reports. Prices are the case's own. The price everybody argues about is the smallest cost on the page.",
+      "text": "Reading the cost Where does the money go for one report? The model's price SAR 0.003 The agent's review SAR 0.30 Running the system (fixed) SAR 14.58 Base case. Fixed: SAR 19,000 a month over 1,303 reports. The price everybody argues about is the smallest cost.",
       "href": "../slides/day3.html#where-the-cost-is"
     },
     {
       "deck": "day3",
       "id": "benefit-per-task",
-      "n": 17,
+      "n": 21,
       "session": 2,
-      "title": "The benefit is wasted trips avoided and minutes saved, and only successes earn it",
-      "text": "The other side The benefit is wasted trips avoided and minutes saved, and only successes earn it Part Per report, base case Measured by anybody? Wasted trips avoided 0.227 wasted trips per report × 72% success × 45% addressable × SAR 280 only the 0.227 Agent minutes saved 72% success × 1.0 minute × SAR 0.90 only the SAR 0.90 Benefit per report SAR 21.24 Addressable: wasted trips whose cause the assistant flags before a crew leaves.",
+      "title": "Only successes earn the benefit",
+      "text": "The other side Only successes earn the benefit Part Per report, base case Measured by anybody? Wasted trips avoided 0.227 wasted trips × 72% success × 45% addressable × SAR 280 only the 0.227 Agent minutes saved 72% success × 1.0 minute × SAR 0.90 only the SAR 0.90 Benefit per report SAR 21.24 Addressable: the cause is flagged before a crew leaves.",
       "href": "../slides/day3.html#benefit-per-task"
     },
     {
       "deck": "day3",
       "id": "ranges-not-points",
-      "n": 18,
+      "n": 22,
       "session": 2,
       "title": "One number hides what you do not know; three show it",
       "text": "Ranges instead of point estimates One number hides what you do not know; three show it Case Reports a month Success rate Monthly net Base 1,303 72% SAR 8,283 Low 1,108 55% SAR -23,587 High 1,694 85% SAR 60,934",
@@ -1002,34 +1038,34 @@
     {
       "deck": "day3",
       "id": "break-even-and-simulation",
-      "n": 19,
+      "n": 23,
       "session": 2,
       "title": "How many reports does it need, and how sure are we?",
-      "text": "Two more readings of the same model How many reports does it need, and how sure are we? Break-even volume: 907 reports a month; the utility has 1,303 Break-even success rate: 50%; the base case assumes 72% Payback: the SAR 160,000 one-off cost returns in 19.3 months 5,000 simulated cases Each uncertain input drawn between its low and high. The net is positive in 82%; nine in ten fall between SAR -5,072 and 19,674, the median at 6,589.",
+      "text": "Two more readings How many reports does it need, and how sure are we? Break-even volume: 907 reports a month; the utility has 1,303 Break-even success rate: 50%; the base case assumes 72% Payback of the SAR 160,000 one-off cost: 19.3 months 5,000 simulated cases The net is positive in 82%; nine in ten fall between SAR -5,072 and 19,674.",
       "href": "../slides/day3.html#break-even-and-simulation"
     },
     {
       "deck": "day3",
       "id": "what-it-depends-on",
-      "n": 20,
+      "n": 24,
       "session": 2,
       "title": "Which input moves the answer most?",
-      "text": "What to measure next Which input moves the answer most? Addressable share 20,870 Fixed monthly cost 18,000 Cost of a crew trip 15,333 Reports a month 12,270 Success rate 11,532 Minutes saved 1,435 Review seconds 586 Sensitivity: the change in monthly net (SAR) when one input moves from low to high and the others stay at base.",
+      "text": "What to measure next Which input moves the answer most? Addressable share 20,870 Fixed monthly cost 18,000 Cost of a crew trip 15,333 Reports a month 12,270 Success rate 11,532 Minutes saved 1,435 Review seconds 586 Sensitivity: the change in monthly net (SAR) when one input moves from low to high.",
       "href": "../slides/day3.html#what-it-depends-on"
     },
     {
       "deck": "day3",
       "id": "proceed-pilot-stop",
-      "n": 21,
+      "n": 25,
       "session": 2,
       "title": "The value case ends in a decision",
-      "text": "What you recommend The value case ends in a decision Proceed Build it and roll it out. Not here: the low case loses money and payback takes over a year. Stop Spend nothing more. Not here: the base case is positive, and so are most simulated cases. Pilot Pay to learn what is uncertain. Here: eight weeks that measure the two inputs the answer depends on. Stop line, the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.",
+      "text": "What you recommend The value case ends in a decision Proceed Build it and roll it out. Not here: the low case loses money. Stop Spend nothing more. Not here: most simulated cases are positive. Pilot Pay to learn what is uncertain. Here: eight weeks that measure the two main inputs. Stop line, the result that ends it: after 8 weeks, under 60% of proposals accepted unchanged and right.",
       "href": "../slides/day3.html#proceed-pilot-stop"
     },
     {
       "deck": "day3",
       "id": "check-cost-per-task",
-      "n": 22,
+      "n": 26,
       "session": 2,
       "title": "What does one successful task cost?",
       "text": "Checkpoint What does one successful task cost? An assistant handles 1,000 requests a month. 70% succeed. Each request costs SAR 0.30 in model and review time, and running the system costs SAR 13,700 a month. What is the cost per successful task? SAR 0.30 SAR 14.00 SAR 19.57 SAR 20.00",
@@ -1038,7 +1074,7 @@
     {
       "deck": "day3",
       "id": "lab-3-2",
-      "n": 23,
+      "n": 27,
       "session": 2,
       "title": "The value case with ranges",
       "text": "Lab 3.2 · 25 min The value case with ranges Cost the value case with cost per successful task, ranges and a break-even point, find the inputs the result depends on, and decide whether to proceed. Open in Colab Read the inputs: measured and uncertain 3 min Cost per successful task 6 min Monthly net and break-even 6 min Low, base, high and the simulation 5 min Decide, state assumptions, save 5 min ✱ Stretch: Find the success rate at which the base case breaks even",
@@ -1047,7 +1083,7 @@
     {
       "deck": "day3",
       "id": "s3",
-      "n": 24,
+      "n": 28,
       "session": 3,
       "title": "Talking to leaders",
       "text": "Session 3 Talking to leaders Lead with the recommendation and the ask Say plainly what the system cannot do Use only numbers a reader can trace 03 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
@@ -1056,25 +1092,25 @@
     {
       "deck": "day3",
       "id": "answer-first",
-      "n": 25,
+      "n": 29,
       "session": 3,
       "title": "You found it in one order; a leader needs it in another",
-      "text": "The order of the page You found it in one order; a leader needs it in another The order you lived it The memo, the interviews, the map, the candidates, the specification, the prototype, the value case, the recommendation. The order she reads it The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.",
+      "text": "The order of the page You found it in one order; a leader needs it in another The order you lived it Memo, interviews, specification, prototype, value case, recommendation. The order she reads it The recommendation. The ask. What works. What does not. What happens next. The method only if she asks.",
       "href": "../slides/day3.html#answer-first"
     },
     {
       "deck": "day3",
       "id": "works-does-not-ask",
-      "n": 26,
+      "n": 30,
       "session": 3,
       "title": "An update says what works, what does not, and what you need",
-      "text": "The three parts An update says what works, what does not, and what you need What works Three points at most: one claim each, one or two numbers, a source. What does not The failed test and the uncertainty, in the same size of type as the successes. The ask One decision for her to take.",
+      "text": "The three parts An update says what works, what does not, and what you need What works Three points at most, each with a number and a source. What does not The failed test and the uncertainty, in the same type size. The ask One decision for her to take.",
       "href": "../slides/day3.html#works-does-not-ask"
     },
     {
       "deck": "day3",
       "id": "the-ask",
-      "n": 27,
+      "n": 31,
       "session": 3,
       "title": "What is missing from this ask?",
       "text": "The third part What is missing from this ask? \"We would like your support to continue exploring this promising direction.\" Approve SAR 60,000 and 8 weeks for a pilot on one shift, owned by the applications team, and agree now that we stop if agents accept fewer than 60% of proposals unchanged and right. Amount and durationScope and ownerStop line A good ask is a decision she can take today, and knows how to end.",
@@ -1083,7 +1119,7 @@
     {
       "deck": "day3",
       "id": "say-what-it-cannot-do",
-      "n": 28,
+      "n": 32,
       "session": 3,
       "title": "State the limits yourself, before somebody promises them away",
       "text": "Saying what the system cannot do State the limits yourself, before somebody promises them away \"It read a burst described in dialect in a voice note as medium.\" \"The assistant cannot decide alone. It does not reply to customers, close tickets or send crews.\" \"It cannot run on real reports yet: where the model may run is the data owner's decision.\" \"The value is uncertain: in the low case it loses SAR 23,587 a month.\"",
@@ -1092,25 +1128,25 @@
     {
       "deck": "day3",
       "id": "plain-words",
-      "n": 29,
+      "n": 33,
       "session": 3,
-      "title": "Write in the words of the reader's job, not of yours",
-      "text": "The reader's words Write in the words of the reader's job, not of yours You would say She needs to read 67% pass rate on the evaluation set 2 of 3 test cases passed; the one that failed matters most Human in the loop with a confidence threshold An agent confirms every proposal before a ticket is saved 82% of simulated draws have a positive net Across what we do not yet know, it pays in about four cases out of five",
+      "title": "Write in the words of the reader's job",
+      "text": "The reader's words Write in the words of the reader's job You would say She needs to read 67% pass rate on the evaluation set 2 of 3 test cases passed; the one that failed matters most Human in the loop with a confidence threshold An agent confirms every proposal before a ticket is saved 82% of simulated draws have a positive net Across what we do not yet know, it pays in about four cases out of five",
       "href": "../slides/day3.html#plain-words"
     },
     {
       "deck": "day3",
       "id": "numbers-they-can-trace",
-      "n": 30,
+      "n": 34,
       "session": 3,
       "title": "Every number on the page is one the reader could trace",
-      "text": "Numbers Every number on the page is one the reader could trace Take numbers from the evidence pack, the list of approved numbers with their sources, never from memory Give a count with its whole: \"272 of 861\", not \"about a third\" One or two numbers per point; a range where there is one What the lab does It looks up every number in your page in the evidence pack and the reference figures behind it. One it cannot find is a typing error, an unapproved rounding or an invention.",
+      "text": "Numbers Every number on the page is one the reader could trace Use the evidence pack, the approved numbers with their sources, never memory Give a count with its whole: \"272 of 861\", not \"about a third\" What the lab does It looks up every number on your page. One it cannot find is a typing error or an invention.",
       "href": "../slides/day3.html#numbers-they-can-trace"
     },
     {
       "deck": "day3",
       "id": "check-opening-line",
-      "n": 31,
+      "n": 35,
       "session": 3,
       "title": "Which opening line?",
       "text": "Checkpoint Which opening line? The engineer's one-page update to the director starts with one sentence. Which should it be? Over three days we interviewed staff, mapped the workflow and built a prototype. Run an eight-week pilot of the leak-report assistant as a triage aid for your agents, not as a chatbot for customers. The assistant reached 67% accuracy on the evaluation set with a free hosted model. Unfortunately the chatbot you asked for is not feasible.",
@@ -1119,7 +1155,7 @@
     {
       "deck": "day3",
       "id": "lab-3-3",
-      "n": 32,
+      "n": 36,
       "session": 3,
       "title": "One page for the director",
       "text": "Lab 3.3 · 25 min One page for the director Write a one-page update for the utility's director stating what works, what does not and the ask, with every number traced to the evidence pack. Open in Colab Read the evidence pack 3 min Headline and ask 6 min What works, with numbers 6 min What does not, and what it cannot do 6 min Trace the numbers and save 4 min ✱ Stretch: Write the three questions the finance lead will ask, with your answers",
@@ -1128,7 +1164,7 @@
     {
       "deck": "day3",
       "id": "s4",
-      "n": 33,
+      "n": 37,
       "session": 4,
       "title": "Hand-over",
       "text": "Session 4 Hand-over Write runbook entries with a trigger, a first action and an owner inside the receiving team State the intended use and what the evidence does not cover, and agree output format changes with the systems that read it Write exit criteria and state when a person must review 04 Day 1 Discover Day 2 Specify and test Day 3 Decide, communicate and hand over You are here Capstone",
@@ -1137,7 +1173,7 @@
     {
       "deck": "day3",
       "id": "handed-over-means",
-      "n": 34,
+      "n": 38,
       "session": 4,
       "title": "A system is handed over when its new owners can run it, check it and switch it off without you",
       "text": "What hand-over means A system is handed over when its new owners can run it, check it and switch it off without you Run it A runbook: what to do when something goes wrong, and who does it. Check it The evaluation set and a weekly review: is it still good enough? Switch it off Exit criteria, the results that end it, and a form that works without it.",
@@ -1146,7 +1182,7 @@
     {
       "deck": "day3",
       "id": "runbook-entry",
-      "n": 35,
+      "n": 39,
       "session": 4,
       "title": "A runbook entry is read during a shift, by somebody who did not build the system",
       "text": "Two entries A runbook entry is read during a shift, by somebody who did not build the system When this happens First action Owner Escalate to Agents correct the severity on more than a third of dialect reports in a week Switch severity proposals off for dialect and voice notes; keep the others on Call-centre agent Field supervisor The model's access key appears in a screenshot in a chat group Revoke the key and issue a new one within the hour Applications team lead Data owner The first action is something to do, not something to study.",
@@ -1155,7 +1191,7 @@
     {
       "deck": "day3",
       "id": "evaluation-set-is-an-asset",
-      "n": 36,
+      "n": 40,
       "session": 4,
       "title": "The evaluation set is run on every change and grows with every surprise",
       "text": "After hand-over The evaluation set is run on every change and grows with every surprise A change A new model version, instruction or escalation word → Run the set Every escalation passes; 80% overall; no language below 70% → A surprise A wrong proposal becomes a new case, with its reason",
@@ -1164,7 +1200,7 @@
     {
       "deck": "day3",
       "id": "owners-in-the-receiving-team",
-      "n": 37,
+      "n": 41,
       "session": 4,
       "title": "Every asset has one named owner who stays",
       "text": "Ownership Every asset has one named owner who stays Asset Owner Evaluation set Field supervisor Instructions, escalation list, runbook, access key, link to the work-order system Applications team lead Weekly quality review Call-centre agent Classification register entry Data owner",
@@ -1173,7 +1209,7 @@
     {
       "deck": "day3",
       "id": "exit-criteria",
-      "n": 38,
+      "n": 42,
       "session": 4,
       "title": "Agree on the results that pause or end the system before anybody has something to defend",
       "text": "Switching it off Agree on the results that pause or end the system before anybody has something to defend Pause severity proposals if agents correct more than 33% of them on dialect or voice-note reports in any 1 week Switch off if fewer than 60% of proposals are accepted unchanged and right over 4 consecutive weeks Switch off at once if 1 wrong duplicate link leaves a severe leak without a crew",
@@ -1182,7 +1218,7 @@
     {
       "deck": "day3",
       "id": "when-a-person-reviews",
-      "n": 39,
+      "n": 43,
       "session": 4,
       "title": "Say when a person must look, in words an agent on shift can apply",
       "text": "Human review Say when a person must look, in words an agent on shift can apply Every proposal, before the ticket is saved Every report that mentions danger: the supervisor, day and night Every proposed duplicate link for a report marked high A confirmation is not a review In yesterday's session the agent confirmed a proposal in seconds, without checking it. So also: a weekly sample of 20 accepted proposals.",
@@ -1191,7 +1227,7 @@
     {
       "deck": "day3",
       "id": "intended-use-and-evidence",
-      "n": 40,
+      "n": 44,
       "session": 4,
       "title": "What is the assistant for, and what has been tested?",
       "text": "The last page of the pack What is the assistant for, and what has been tested? In the pack For the assistant Intended use Proposals that an agent confirms, for leak reports in four kinds of text Scope of evidence 1,200 October reports, the evaluation cases, one user session Not covered Use without an agent; voice notes from another transcription service; replies to customers Before any new use Run the evaluation set on the new reports, and update this section",
@@ -1200,7 +1236,7 @@
     {
       "deck": "day3",
       "id": "format-change-with-readers",
-      "n": 41,
+      "n": 45,
       "session": 4,
       "title": "We rename one value in the output and in the cases, and every case still passes. What breaks?",
       "text": "Changing the output We rename one value in the output and in the cases, and every case still passes. What breaks? Severity none becomes no_crew. The weekly report's count drops to zero. The output is an interface: other systems read it. List the readers The ticket form, the medium queue, the weekly report → Announce, then run both A version field; old and new values for two weeks → Retire the old Once each reader's owner confirms",
@@ -1209,7 +1245,7 @@
     {
       "deck": "day3",
       "id": "check-who-owns-the-set",
-      "n": 42,
+      "n": 46,
       "session": 4,
       "title": "Who owns the evaluation set?",
       "text": "Checkpoint Who owns the evaluation set? The pilot is over and the engineer leaves next week. Who should own the assistant's evaluation set? The engineer, who wrote the cases and knows them best The model provider, who knows when the model changes The field supervisor, who decides what the expected record of a case is Nobody: the cases served the prototype and are finished",
@@ -1218,7 +1254,7 @@
     {
       "deck": "day3",
       "id": "lab-3-4",
-      "n": 43,
+      "n": 47,
       "session": 4,
       "title": "Runbook, owners, exit criteria",
       "text": "Lab 3.4 · 25 min Runbook, owners, exit criteria Draft the runbook, owners and exit criteria for the supplied prototype, state when a person must review its output, then choose the capstone engagement. Open in Colab Read the incidents and the team 3 min Runbook entries 8 min Owners 4 min Exit criteria and human review 6 min Choose the capstone engagement and save 4 min ✱ Stretch: Plan a one-hour training session for the agents",
@@ -1227,19 +1263,19 @@
     {
       "deck": "day3",
       "id": "day-3-recap",
-      "n": 44,
+      "n": 48,
       "session": 4,
       "title": "A decision, a number with its range, a page and a pack",
-      "text": "Day 3 recap A decision, a number with its range, a page and a pack Decisions Take the reversible ones; record the irreversible ones with their decider. Value Cost per successful task, a range, a break-even, the inputs that matter. Leaders The recommendation first; the failure and the limits stated; one ask. Hand-over A runbook, owners who stay, exit criteria, the scope of evidence.",
+      "text": "Day 3 recap A decision, a number with its range, a page and a pack Decisions Take the reversible ones; record the others with their decider. Backtest before a pilot. Value Cost per successful task, a range, a break-even, the inputs that matter. Leaders The recommendation first; the failure and the limits stated; one ask. Hand-over A runbook, owners who stay, exit criteria, the scope of evidence.",
       "href": "../slides/day3.html#day-3-recap"
     },
     {
       "deck": "day3",
       "id": "tomorrow-capstone",
-      "n": 45,
+      "n": 49,
       "session": 4,
       "title": "Bring a recommendation you would sign",
-      "text": "Tomorrow · Capstone Bring a recommendation you would sign Ten minutes to recommend, five to answer: the ask, the problem, what you tested, the value case, limits and owners. Rehearse once aloud with a timer, and answer the three questions you least want to be asked. The repository's structure is in labs/capstone/README.md.",
+      "text": "Tomorrow · Capstone Bring a recommendation you would sign Ten minutes to recommend, five to answer: the ask, the problem, what you tested, the value case, limits and owners. Rehearse once aloud with a timer. The repository's structure is in labs/capstone/README.md.",
       "href": "../slides/day3.html#tomorrow-capstone"
     },
     {

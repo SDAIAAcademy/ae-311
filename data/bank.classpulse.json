@@ -59,8 +59,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 16
     },
     {
@@ -95,8 +95,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 25
     },
     {
@@ -131,8 +131,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 35
     },
     {
@@ -167,8 +167,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 44
     },
     {
@@ -203,8 +203,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 3
     },
     {
@@ -239,8 +239,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 11
     },
     {
@@ -275,8 +275,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 20
     },
     {
@@ -311,8 +311,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 31
     },
     {
@@ -347,8 +347,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 42
     },
     {
@@ -373,7 +373,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The refuting result must be able to happen. On cases you tuned against, it cannot, so run the change on reports the prototype has never met.",
+      "explanation": "On cases you tuned against, the refuting result cannot happen. Run the change on reports the prototype has never met.",
       "misconceptions": [
         "Takes a tuned result for a test: cases you adjusted against can no longer refute anything",
         "Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports",
@@ -383,14 +383,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 3
     },
     {
       "id": "check-which-record-q1",
       "type": "single",
-      "prompt": "Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?",
+      "prompt": "Which of these four open decisions deserves a written record with a named decider?",
       "options": [
         "Whether masked report text may go to a model hosted outside the Kingdom",
         "Which free hosted model the prototype calls this week",
@@ -419,9 +419,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 11
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 15
     },
     {
       "id": "check-cost-per-task-q1",
@@ -455,9 +455,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 22
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 26
     },
     {
       "id": "check-opening-line-q1",
@@ -491,9 +491,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 31
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 35
     },
     {
       "id": "check-who-owns-the-set-q1",
@@ -527,9 +527,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 42
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 46
     },
     {
       "id": "q-request-01",
@@ -563,8 +563,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 12
     },
     {
@@ -599,8 +599,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 20
     },
     {
@@ -635,8 +635,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 31
     },
     {
@@ -671,8 +671,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 42
     },
     {
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 8
     },
     {
@@ -743,8 +743,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 9
     },
     {
@@ -779,8 +779,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 18
     },
     {
@@ -815,8 +815,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 35
     },
     {
@@ -851,8 +851,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 41
     },
     {
@@ -887,8 +887,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 6
     },
     {
@@ -923,9 +923,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 10
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 14
     },
     {
       "id": "q-value-01",
@@ -948,10 +948,10 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "unit": "SAR",
-      "slide": 15
+      "slide": 19
     },
     {
       "id": "q-value-02",
@@ -985,9 +985,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 19
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 23
     },
     {
       "id": "q-value-03",
@@ -1021,9 +1021,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 21
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 25
     },
     {
       "id": "q-value-04",
@@ -1057,9 +1057,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 20
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 24
     },
     {
       "id": "q-update-01",
@@ -1093,9 +1093,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 27
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 31
     },
     {
       "id": "q-update-02",
@@ -1129,9 +1129,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 29
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 33
     },
     {
       "id": "q-handover-01",
@@ -1165,9 +1165,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 35
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 39
     },
     {
       "id": "q-handover-02",
@@ -1201,9 +1201,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 38
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 42
     },
     {
       "id": "q-handover-03",
@@ -1233,9 +1233,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 37
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 41
     },
     {
       "id": "q-request-02",
@@ -1269,8 +1269,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 13
     },
     {
@@ -1305,8 +1305,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 23
     },
     {
@@ -1341,8 +1341,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 31
     },
     {
@@ -1377,8 +1377,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 39
     },
     {
@@ -1413,8 +1413,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 9
     },
     {
@@ -1449,8 +1449,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 18
     },
     {
@@ -1485,8 +1485,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 24
     },
     {
@@ -1522,8 +1522,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 26
     },
     {
@@ -1558,8 +1558,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 25
     },
     {
@@ -1594,8 +1594,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 28
     },
     {
@@ -1630,8 +1630,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 35
     },
     {
@@ -1666,9 +1666,117 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
       "slide": 6
+    },
+    {
+      "id": "q-replay-01",
+      "type": "single",
+      "prompt": "A hospital wants an assistant that proposes a priority when a referral letter arrives. The team replays 900 closed referrals from last spring. Which field must the assistant not read?",
+      "options": [
+        "The referral letter, as the clinic received it",
+        "The department that the letter was addressed to",
+        "The number of days the patient waited for a visit",
+        "The patient's age on the day the letter arrived"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The waiting time was written after the priority was given, and it follows from it: urgent patients wait less. Reading it gives the assistant part of the answer. The other three were known when the letter arrived.",
+      "misconceptions": [
+        "The letter is the input the assistant will have on the day.",
+        "The address is on the letter, so it was known at that moment.",
+        "",
+        "Age on the day of arrival was known then; whether it may be used is a separate question."
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 10
+    },
+    {
+      "id": "q-replay-02",
+      "type": "single",
+      "prompt": "In a backtest on 600 closed insurance claims, an assistant agrees with the clerks' past decisions on 64%. What should the team do next?",
+      "options": [
+        "Stop: an assistant that differs from the clerks on a third of claims is not ready",
+        "Tune the assistant until it agrees with the clerks on at least 90% of the claims",
+        "Report 64% as the assistant's accuracy, with the number of claims beside it",
+        "Read the claims where they differ, against a judgement made independently of both"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 60,
+      "displayMode": "full",
+      "explanation": "The clerks' decisions are not the right answers: some were wrong. Agreement alone cannot say who erred. The disagreements, settled by an independent judgement, can.",
+      "misconceptions": [
+        "Takes past decisions as the right answers, so every difference counts as an error of the assistant.",
+        "Teaches the assistant to repeat the clerks' errors.",
+        "Calls agreement accuracy: the two are equal only if the clerks were always right.",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 11
+    },
+    {
+      "id": "q-replay-03",
+      "type": "single",
+      "prompt": "Before a backtest, a bank's team sets a rule: a group of requests enters the pilot if the assistant finds at least 90% of the urgent ones. Result: web forms 96%, emails 93%, scanned letters 71%; all requests together 91%. What follows?",
+      "options": [
+        "Go: all requests together are above 90%, so every group may enter",
+        "Narrow: web forms and emails enter; scanned letters stay with the staff",
+        "Stop: one group is below 90%, so the assistant as a whole has failed",
+        "Go, with the rule for scanned letters lowered to 70% for the pilot"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 75,
+      "displayMode": "full",
+      "explanation": "The rule is set for each group. Two groups pass and one does not, so the pilot covers the two. The total of 91% hides the scanned letters.",
+      "misconceptions": [
+        "Reads the total, which hides the group that fails.",
+        "",
+        "Throws away two groups that pass because of one that does not.",
+        "Changes the rule after seeing the result, so the rule can no longer fail anything."
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 12
     },
     {
       "id": "q-value-05",
@@ -1702,9 +1810,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 19
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 23
     },
     {
       "id": "q-update-03",
@@ -1738,9 +1846,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 28
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 32
     },
     {
       "id": "q-handover-04",
@@ -1775,9 +1883,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 40
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 44
     },
     {
       "id": "q-handover-05",
@@ -1811,9 +1919,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797946206000,
-      "updatedAt": 1797946206000,
-      "slide": 41
+      "createdAt": 1798391271000,
+      "updatedAt": 1798391271000,
+      "slide": 45
     }
   ]
 }

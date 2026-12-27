@@ -67,7 +67,7 @@ The user session of lab 2.4 is role-played in pairs: one partner plays the call-
 
 ## Data
 
-Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. `prepare_scores.py` writes the stand-in model's severity scores for lab 2.3 (`data/severity_scores.csv`, seed 3112). No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
+Everything under `data/` is synthetic and committed. `prepare_data.py` generates it again (seed 311): `uv run python prepare_data.py`. `prepare_scores.py` writes the stand-in model's severity scores for lab 2.3 (`data/severity_scores.csv`, seed 3112). The scores are simulated, drawn from the field supervisor's label. `prepare_replay.py`, run last, writes what the assistant would have proposed for each October report (`data/replay.csv`, for lab 3.1), with no model call. No name, number, address or account refers to a real person or place; the price sheet in `data/value_inputs.json` is the case's own, not a vendor's.
 
 `data/reference/` holds the reference answers. The computed ones are written by the generator; the written ones (a problem statement, a runbook) are captured from the solutions by running a solution with `AE311_KEEP=1`.
 

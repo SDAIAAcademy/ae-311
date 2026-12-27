@@ -1,0 +1,10 @@
+{
+ "option": {
+  "option": "Propose a severity for standard Arabic, dialect and English; send mixed text and voice notes to the supervisor without one",
+  "cost": "about 60 more reports a week for the supervisor to read",
+  "risk": "agents forget which reports carry no proposal"
+ },
+ "decision": "Start the pilot with the second option. Location, category and link proposals stay on for every report.",
+ "consequences": "The supervisor's morning gets longer. The form must show plainly when there is no severity proposal. Changing the scope later takes hours, but a wrong proposal that a crew has already acted on cannot be undone.",
+ "revisit_when": "On a month that set nothing, the assistant marks at least 95% of high mixed-text and voice reports as high, or agents correct more than 33% of severity proposals in 1 week"
+}

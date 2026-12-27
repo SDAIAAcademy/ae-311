@@ -1,7 +1,7 @@
 ---
 course: "Shaping the Build: Product Sense and Delivery Practice"
 code: "AE-311"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-311/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 3 teaching days + capstone day · 21 hours · Level 300
 
 Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over
 
-Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
+Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, backtest the assistant on finished reports, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
@@ -82,10 +82,10 @@ Slides: https://sdaiaacademy.github.io/ae-311/slides/day2.md
 Slides: https://sdaiaacademy.github.io/ae-311/slides/day3.md
 
 - **Session 1: Minimum viable decisions**
-  - Tell a reversible decision from an irreversible one
-  - Name who decides each kind
+  - Tell a reversible decision from an irreversible one, and name who decides each
+  - Backtest a proposed system on past work, using only what was known then, and choose go, narrow or stop
   - Write a decision record with options and a trigger to revisit
-  - [Lab 3.1: Five decisions, one record](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
+  - [Lab 3.1: Five decisions, a backtest, one record](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb)
 - **Session 2: The value case**
   - Compute the cost per successful task
   - Give ranges and a break-even point instead of one number
@@ -160,6 +160,8 @@ A specification, prototype repository, value model and hand-over package for the
 - [Architectural Decision Records (adr.github.io)](https://adr.github.io/)
 - [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)
 - [Google SRE Book: Emergency Response](https://sre.google/sre-book/emergency-response/)
+- [NIST AI Risk Management Framework: Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+- [scikit-learn: Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
 
 ### Tools
 
@@ -184,4 +186,4 @@ A specification, prototype repository, value model and hand-over package for the
 
 SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice
 
-Course version 2027.5.0 · engine 1.1.3 · built 2026-12-22 · commit d82f426
+Course version 2027.6.0 · engine 1.1.3 · built 2026-12-27 · commit 0288d6c

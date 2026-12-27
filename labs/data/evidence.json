@@ -56,6 +56,18 @@
    "source": "lab 2.4"
   },
   {
+   "name": "disagreements where the label backs the assistant",
+   "value": 225,
+   "unit": "of 347",
+   "source": "lab 3.1, simulated scores"
+  },
+  {
+   "name": "wasted trips whose cause the replayed assistant flags",
+   "value": 153,
+   "unit": "of 272",
+   "source": "lab 3.1, replay of October"
+  },
+  {
    "name": "cost per successful task, base case",
    "value": 20.67,
    "unit": "SAR",

@@ -6,7 +6,7 @@
     "code": "AE-311",
     "title": "Shaping the Build: Product Sense and Delivery Practice",
     "lang": "en",
-    "version": "2027.5.0"
+    "version": "2027.6.0"
   },
   "questions": [
     {
@@ -291,7 +291,7 @@
       "correct": [
         2
       ],
-      "explanation": "The refuting result must be able to happen. On cases you tuned against, it cannot, so run the change on reports the prototype has never met.",
+      "explanation": "On cases you tuned against, the refuting result cannot happen. Run the change on reports the prototype has never met.",
       "misconceptions": [
         "Takes a tuned result for a test: cases you adjusted against can no longer refute anything",
         "Turns three cases into a rate, and cases she tuned on into evidence about all dialect reports",
@@ -310,7 +310,7 @@
     {
       "id": "check-which-record-q1",
       "type": "single",
-      "prompt": "Four decisions are open on the assistant this morning. Which one deserves a written decision record with a named decider?",
+      "prompt": "Which of these four open decisions deserves a written record with a named decider?",
       "options": [
         "Whether masked report text may go to a model hosted outside the Kingdom",
         "Which free hosted model the prototype calls this week",
@@ -1404,6 +1404,99 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-replay-01",
+      "type": "single",
+      "prompt": "A hospital wants an assistant that proposes a priority when a referral letter arrives. The team replays 900 closed referrals from last spring. Which field must the assistant not read?",
+      "options": [
+        "The referral letter, as the clinic received it",
+        "The department that the letter was addressed to",
+        "The number of days the patient waited for a visit",
+        "The patient's age on the day the letter arrived"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The waiting time was written after the priority was given, and it follows from it: urgent patients wait less. Reading it gives the assistant part of the answer. The other three were known when the letter arrived.",
+      "misconceptions": [
+        "The letter is the input the assistant will have on the day.",
+        "The address is on the letter, so it was known at that moment.",
+        "",
+        "Age on the day of arrival was known then; whether it may be used is a separate question."
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "known-at-the-time",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-replay-02",
+      "type": "single",
+      "prompt": "In a backtest on 600 closed insurance claims, an assistant agrees with the clerks' past decisions on 64%. What should the team do next?",
+      "options": [
+        "Stop: an assistant that differs from the clerks on a third of claims is not ready",
+        "Tune the assistant until it agrees with the clerks on at least 90% of the claims",
+        "Report 64% as the assistant's accuracy, with the number of claims beside it",
+        "Read the claims where they differ, against a judgement made independently of both"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The clerks' decisions are not the right answers: some were wrong. Agreement alone cannot say who erred. The disagreements, settled by an independent judgement, can.",
+      "misconceptions": [
+        "Takes past decisions as the right answers, so every difference counts as an error of the assistant.",
+        "Teaches the assistant to repeat the clerks' errors.",
+        "Calls agreement accuracy: the two are equal only if the clerks were always right.",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "people-are-not-the-key",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-replay-03",
+      "type": "single",
+      "prompt": "Before a backtest, a bank's team sets a rule: a group of requests enters the pilot if the assistant finds at least 90% of the urgent ones. Result: web forms 96%, emails 93%, scanned letters 71%; all requests together 91%. What follows?",
+      "options": [
+        "Go: all requests together are above 90%, so every group may enter",
+        "Narrow: web forms and emails enter; scanned letters stay with the staff",
+        "Stop: one group is below 90%, so the assistant as a whole has failed",
+        "Go, with the rule for scanned letters lowered to 70% for the pilot"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The rule is set for each group. Two groups pass and one does not, so the pilot covers the two. The total of 91% hides the scanned letters.",
+      "misconceptions": [
+        "Reads the total, which hides the group that fails.",
+        "",
+        "Throws away two groups that pass because of one that does not.",
+        "Changes the rule after seeing the result, so the rule can no longer fail anything."
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "quality-time-cost",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
     },
     {
       "id": "q-value-05",
