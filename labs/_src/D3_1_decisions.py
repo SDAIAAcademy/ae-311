@@ -101,8 +101,10 @@ U.check(all(v["decider"] != "engineer" for v in sorted_.values() if v["type"] ==
 # run the assistant on finished work and compare it with what people did. It is fair only if the assistant reads
 # what was known **when the report arrived**. The other columns are for the comparison afterwards.
 #
-# ✏️ **Exercise** · Return the items the assistant may read. Leave out everything that was written later, and the
-# decision you want to compare it with.
+# The slides settled one item: tickets opened after the report are out.
+#
+# ✏️ **Exercise** · Decide on these ten. Return the items the assistant may read. Leave out everything that was written
+# later, and the decision you want to compare it with.
 
 # %%
 ITEMS = {
@@ -111,7 +113,6 @@ ITEMS = {
     "district": "where the report comes from",
     "day and hour": "when the report arrived",
     "tickets open then": "tickets opened before this report and not yet closed",
-    "tickets opened later": "tickets opened in the 24 hours after this report",
     "agent_severity": "the severity the agent chose",
     "true_severity": "the field supervisor's label, given afterwards",
     "duplicate_of": "the earlier report of the same leak, settled afterwards",
@@ -135,7 +136,7 @@ except NotImplementedError:
     known = U.reference("d31_known")
 U.keep("d31_known", known)
 U.check(set(known) <= set(ITEMS), "every item is on the list")
-U.check(not {"tickets opened later", "true_severity", "duplicate_of", "dispatch_outcome", "hours_to_dispatch"} & set(known),
+U.check(not {"true_severity", "duplicate_of", "dispatch_outcome", "hours_to_dispatch"} & set(known),
         "nothing on your list was written after the report arrived")
 U.check("agent_severity" not in known, "the agent's choice is not an input: it is what you compare with")
 U.check({"text", "district", "tickets open then"} <= set(known), "the text, the district and the tickets open at that moment are there")
@@ -147,8 +148,8 @@ for name, k in (("tickets open then only", "link"), ("with tickets opened later"
     print(f"  {name:26} {n(lambda r: r[k + '_right'], rows)} right links, {n(lambda r: r[k] and not r[k + '_right'], rows)} wrong")
 
 # %% [markdown]
-# **Look at** the two runs. The second one looks far better, and nobody could have had it: at the moment of the
-# call those tickets did not exist. When a replay looks too good, first ask what it was allowed to read.
+# **Look at** the two runs from the slides, now with their wrong links. The second one looks far better, and nobody could
+# have had it: at the moment of the call those tickets did not exist. When a replay looks too good, first ask what it was allowed to read.
 #
 # ## 3 · Compare, read three disagreements, choose (6')
 #
