@@ -61,7 +61,17 @@ for d in decisions:
 # harmed before you find out. The test is the cost of being wrong, not how hard the decision feels.
 #
 # ✏️ **Exercise** · For each decision return `type` (`reversible` or `irreversible`) and `decider`: one of
-# `engineer`, `field supervisor`, `data owner`, `director`, `applications team lead`.
+# `engineer`, `field supervisor`, `data owner`, `director`, `applications team lead`. Copy this and fill it in:
+#
+# ```python
+# return {
+#     "DD1": {"type": "", "decider": ""},
+#     "DD2": {"type": "", "decider": ""},
+#     "DD3": {"type": "", "decider": ""},
+#     "DD4": {"type": "", "decider": ""},
+#     "DD5": {"type": "", "decider": ""},
+# }
+# ```
 
 # %%
 def sort_decisions() -> dict:
@@ -277,6 +287,16 @@ U.check(ch["decision"] == ("go" if all(passes.values()) else "narrow" if any(pas
 #
 # ✏️ **Exercise** · Return the rest: `option` (a second option, with its `cost` and `risk`), `decision`,
 # `consequences` (what gets harder, and what reversing would cost) and `revisit_when` (a measured event, not "later").
+# One sentence each is enough. Copy this and fill it in:
+#
+# ```python
+# return {
+#     "option": {"option": "", "cost": "", "risk": ""},
+#     "decision": "",
+#     "consequences": "",
+#     "revisit_when": "",
+# }
+# ```
 
 # %%
 hard = next(t for t in table if t["group"] == U.GROUPS[3])

@@ -80,33 +80,33 @@
   <h2>What can we learn before the assistant meets a live call?</h2>
   <ul class="bullets">
     <li class="frag">Run it on finished work and compare it with what people did: a <dfn>backtest</dfn></li>
-    <li class="frag">October's 1,200 reports are finished, but they set our threshold. A real backtest uses months that set nothing</li>
-    <li class="frag">Use a masked copy, with the data owner's yes, and delete it afterwards</li>
+    <li class="frag">October's 1,200 reports are finished but set our threshold. A real backtest uses months that set nothing</li>
+    <li class="frag">Use a masked copy, with the data owner's yes, then delete it</li>
   </ul>
   <aside class="notes"><p>Three cases ran yesterday; a pilot costs SAR 60,000 and eight weeks. Ask the heading: "What could we do in between, with nobody on the line?"</p><p><b>Press 1:</b> the idea and its name. <b>Press 2:</b> we know how each report ended: what the crew found, and the label the supervisor gave. But lab 2.3 chose 0.45, and proposed a narrower scope, on these same reports, so our result is too kind. October also says nothing about the summer peak, and one burst fills its last week. Ask: "They are finished. May we simply use them?" <b>Press 3:</b> finished reports are still personal data.</p><p>Testing is another purpose than the one the reports were collected for: the data owner says whether the law allows it, on the minimum of data. The mask misses names, so write down who may read the reports. Sources: Personal Data Protection Law, Articles 10, 11 and 18; NIST AI Risk Management Framework, MEASURE 2.3 (measure in conditions like those of use) and MANAGE 1.1 (decide whether to go on).</p><p>The word is also used for forecasts tested on past dates (depth in DS-304). Here the comparison is past human work. Running a new system beside the live one, unseen, is a later step (AE-204).</p></aside>
 </section>
 
 <section class="slide" id="known-at-the-time" data-lo="LO3">
   <div class="kicker">What the replay reads</div>
-  <h2>Same reports, same rule, two runs. Why is the second so much better?</h2>
+  <h2>Same reports, same rule, two runs. Why is the second much better?</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">148</div><div class="lbl">right links to a ticket for the same leak, first run</div></div>
     <div class="stat center"><div class="big">272</div><div class="lbl">right links, second run</div></div>
   </div>
   <p class="mt frag" data-frag="a">The second run could also read tickets opened <b>after</b> the report arrived.</p>
   <div class="callout tip mt frag" data-frag="b">Give the system only what was known at that moment.</div>
-  <aside class="notes"><p>Say what a link is: the assistant finds the open ticket for the same leak. Ask the heading, and wait for two or three guesses.</p><p><b>Press 1:</b> it read the future. Ask: "In the pilot, how many of the 272 would we get?" About the first number. <b>Press 2:</b> the rule; what came later is for the comparison.</p><p><b>What goes wrong.</b> Finished records hold their own answer: the label, the crew's result, a field somebody filled in the next day. A replay that looks too good has usually read one of them. In the lab participants decide this for ten other items; do not list them here.</p><p>From lab 3.1, task 2: 148 right and 37 wrong links with the tickets open at that hour; 272 and 67 with the tickets of the next 24 hours as well. Both runs are a rule in code, not a model. Depth on test answers that slip into a test is in AE-303. Source: scikit-learn documentation, Common pitfalls (information not available at prediction time).</p></aside>
+  <aside class="notes"><p>Say what a link is: the assistant finds the open ticket for the same leak. Ask the heading, and wait for two or three guesses.</p><p><b>Press 1:</b> it read the future. Ask: "In the pilot, how many of the 272 would we get?" About the first number. <b>Press 2:</b> the rule; what came later is for the comparison.</p><p><b>What goes wrong.</b> Finished records hold their own answer in fields filled in later. A replay that looks too good has usually read one of them. In the lab participants decide this for ten other items, so do not name any here.</p><p>From lab 3.1, task 2: 148 right and 37 wrong links with the tickets open at that hour; 272 and 67 with the tickets of the next 24 hours as well. Both runs are a rule in code, not a model. Depth on test answers that slip into a test is in AE-303. Source: scikit-learn documentation, Common pitfalls (information not available at prediction time).</p></aside>
 </section>
 
 <section class="slide" id="people-are-not-the-key" data-lo="LO3">
   <div class="kicker">What to compare with</div>
   <h2>The assistant agrees with the agents on 853 of 1,200 reports. Good or bad?</h2>
   <ul class="bullets">
-    <li class="frag">We cannot tell. The agents marked only 114 of the 304 high reports as high</li>
-    <li class="frag">So read the 347 disagreements against the supervisor's label</li>
+    <li class="frag">We cannot tell. The agents marked only 114 of 304 high reports as high</li>
+    <li class="frag">Read the 347 disagreements against the supervisor's label</li>
     <li class="frag">It backs the assistant in 225, the agents in 122</li>
   </ul>
-  <p class="caption">Simulated scores, drawn from that same label: this shows how to run a backtest, not how good an assistant is.</p>
+  <p class="caption">Simulated scores, drawn from the supervisor's label: this shows how to run a backtest, not how good an assistant is.</p>
   <aside class="notes"><p>Read the caption first, then ask for a show of hands on the heading.</p><p><b>Press 1:</b> past decisions can be wrong, so copying them is no aim. Day 1 showed why: "high" pages the supervisor. <b>Press 2:</b> where to look instead. Ask: "In how many of the 347 does the label side with the assistant?" <b>Press 3:</b> 225.</p><p><b>Say it plainly:</b> prepare_scores.py draws each score from the supervisor's label, so siding with that label is built in. With a real system the 225 would be a finding; here it is an exercise in reading one.</p><p>From lab 3.1, task 3. The total hides one group of reports in which the agents are right more often; the lab finds it, so do not announce it.</p></aside>
 </section>
 
@@ -118,11 +118,11 @@
     <tr><td><b>Quality:</b> high marked high · false highs</td><td>114 of 304 · 52</td><td class="frag" data-frag="a">289 of 304 · 124</td></tr>
     <tr><td><b>Time:</b> severe leaks not marked high</td><td>52, median wait 15.2 h</td><td class="frag" data-frag="b">high for 51</td></tr>
     <tr><td>The same, without mixed text and voice notes</td><td>43</td><td class="frag" data-frag="b">high for 42</td></tr>
-    <tr><td><b>Cost:</b> trips flagged, wasted · useful</td><td>not recorded</td><td class="frag" data-frag="c">153 of 272 · 57 of 589</td></tr>
+    <tr><td><b>Cost:</b> wasted, cause flagged · useful, flagged</td><td>not recorded</td><td class="frag" data-frag="c">153 of 272 · 57 of 589</td></tr>
   </table>
   <p class="caption">Simulated scores. The waits are what happened, not time saved.</p>
   <div class="callout tip mt frag" data-frag="d"><b>The rule, set before the run:</b> 95% of high reports found, and the label backs the assistant more often than the agent. Which groups of reports pass?</div>
-  <aside class="notes"><p>Read the agents' column. Before each press ask what the room expects on the right.</p><p><b>Press 1:</b> more bursts caught, and more than twice the false highs. <b>Press 2:</b> severe leaks marked high waited 4.8 hours; nobody can say these 52 would have. <b>Press 3:</b> the flag that saves a trip also falls on useful trips. 35 of those 57 only ask the caller for a location; 22 link the wrong ticket. Ask: "What would you have to know before you choose?" <b>Press 4:</b> the rule, and the question the lab answers.</p><p><b>Do not answer the heading.</b> Go: every group of reports passes the rule. Narrow: the pilot covers the groups that pass. Stop: none does. The lab prints the groups. Its answer is narrow: mixed text and voice notes go to the supervisor without a severity proposal, as in the third option of lab 2.3.</p><p><b>What a backtest cannot show:</b> whether agents accept a proposal, and whether a crew would have left earlier. So 153 of 272 (56%) is a ceiling for the addressable share of the next session, and the pilot is still needed.</p></aside>
+  <aside class="notes"><p>Read the agents' column. Before each press ask what the room expects on the right.</p><p><b>Press 1:</b> more bursts caught, and more than twice the false highs. <b>Press 2:</b> severe leaks marked high waited 4.8 hours; nobody can say these 52 would have. <b>Press 3:</b> the flag that saves a trip also falls on useful trips. 35 of those 57 only ask the caller for a location; 22 link the wrong ticket. Another 23 wasted trips get a flag for the wrong cause; they are not in the 153. Ask: "What would you have to know before you choose?" <b>Press 4:</b> the rule, and the question the lab answers.</p><p><b>Do not answer the heading.</b> Go: every group of reports passes the rule. Narrow: the pilot covers the groups that pass. Stop: none does. The lab prints the groups. Its answer is narrow: mixed text and voice notes go to the supervisor without a severity proposal, as in the third option of lab 2.3.</p><p><b>What a backtest cannot show:</b> whether agents accept a proposal, and whether a crew would have left earlier. So 153 of 272 (56%) is a ceiling for the addressable share of the next session, and the pilot is still needed.</p></aside>
 </section>
 
 <section class="slide" id="decide-at-the-right-time" data-lo="LO3">
@@ -154,7 +154,7 @@
       <li class="frag" data-frag="a"><b>Context:</b> the facts that force the decision</li>
       <li class="frag" data-frag="a"><b>Options:</b> two or more, with cost and risk</li>
       <li class="frag" data-frag="b"><b>Decision:</b> what we do, and who decided</li>
-      <li class="frag" data-frag="b"><b>Consequences:</b> what gets harder</li>
+      <li class="frag" data-frag="b"><b>Consequences:</b> what gets harder, what reversing would cost</li>
       <li class="frag" data-frag="c"><b>Revisit when:</b> the measured event that reopens it</li>
     </ol>
     <div class="card c-teal frag" data-frag="d"><h4>From the reference record</h4><p class="small mb0">"The mask test finds any readable number, ... or an internal model passes 80% of the evaluation cases."</p></div>

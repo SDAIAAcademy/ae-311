@@ -9,7 +9,9 @@ Day 3, Session 1 now teaches the backtest: replaying the assistant on finished w
 - The severity scores are simulated and drawn from the supervisor's label. The lab and the slides say that they show how to run a backtest, not how good an assistant is.
 - New: `labs/prepare_replay.py`, `data/replay.csv`, four reference files `d31_*.json`. The evidence pack gains two lines (225 of 347 disagreements, 153 of 272 wasted trips). Every other data file is the same, byte for byte.
 - Notes of `benefit-per-task` and `what-it-depends-on`: the backtest gives a ceiling for the addressable share. The value case still assumes 45%.
+- The number check of lab 3.3 also accepts the whole of a count in the evidence pack, such as the 347 in "225 of 347".
 - Practice bank: `q-replay-01` to `q-replay-03`.
+- After review: lab 3.1 gives the shape of the answers of tasks 1 and 4 to copy, and the cost row of `quality-time-cost` says that the 153 are wasted trips whose cause was flagged.
 
 ## 2027.5.0 (2026-12-22)
 

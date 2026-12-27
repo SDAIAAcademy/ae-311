@@ -171,6 +171,7 @@ def _ledger() -> list[float]:
     for name in ("numbers", "value"):
         walk(reference(name))
     walk(js("evidence"))
+    vals += [x for e in js("evidence")["ledger"] for x in numbers_in(e["unit"])]   # the whole of a count, as in "225 of 347"
     walk(js("value_inputs"))
     return vals
 
