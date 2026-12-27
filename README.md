@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-311 · Level 300
 
 Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over
 
-Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
+Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, backtest the assistant on finished reports, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -71,7 +71,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.2 | Day 2 · Session 2 | Ten cases in Arabic and English | [`D2_2_evaluation_cases.ipynb`](labs/D2_2_evaluation_cases.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_2_evaluation_cases.ipynb) |
 | 2.3 | Day 2 · Session 3 | Results the owners can act on | [`D2_3_criteria_results.ipynb`](labs/D2_3_criteria_results.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_3_criteria_results.ipynb) |
 | 2.4 | Day 2 · Session 4 | A thin prototype on three cases | [`D2_4_thin_prototype.ipynb`](labs/D2_4_thin_prototype.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D2_4_thin_prototype.ipynb) |
-| 3.1 | Day 3 · Session 1 | Five decisions, one record | [`D3_1_decisions.ipynb`](labs/D3_1_decisions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) |
+| 3.1 | Day 3 · Session 1 | Five decisions, a backtest, one record | [`D3_1_decisions.ipynb`](labs/D3_1_decisions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_1_decisions.ipynb) |
 | 3.2 | Day 3 · Session 2 | The value case with ranges | [`D3_2_value_case.ipynb`](labs/D3_2_value_case.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_2_value_case.ipynb) |
 | 3.3 | Day 3 · Session 3 | One page for the director | [`D3_3_leader_update.ipynb`](labs/D3_3_leader_update.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_3_leader_update.ipynb) |
 | 3.4 | Day 3 · Session 4 | Runbook, owners, exit criteria | [`D3_4_handover.ipynb`](labs/D3_4_handover.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-311/blob/main/labs/D3_4_handover.ipynb) |
@@ -130,6 +130,8 @@ Each line is a capability; the examples are interchangeable.
 - [Architectural Decision Records (adr.github.io)](https://adr.github.io/)
 - [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)
 - [Google SRE Book: Emergency Response](https://sre.google/sre-book/emergency-response/)
+- [NIST AI Risk Management Framework: Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+- [scikit-learn: Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
 
 ### Tools
 

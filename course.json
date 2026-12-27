@@ -3,14 +3,14 @@
  "engine": "1",
  "id": "ae-311",
  "code": "AE-311",
- "version": "2027.5.0",
+ "version": "2027.6.0",
  "lang": "en",
  "title": {
   "en": "Shaping the Build: Product Sense and Delivery Practice",
   "ar": "تحديد ما يُبنى: حسّ المنتج وممارسات التسليم"
  },
  "tagline": "Decide what to build before building it: discover, specify, test the riskiest assumption, cost it and hand it over",
- "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",
+ "description": "Participants practise the engineer's part in deciding what to build. In a role-played engagement with a fictional regional water utility that asks for an AI assistant for leak reports, they interview call-centre and field staff about what happened last week, map the workflow and its exceptions, choose and reject use cases, write the specification as the main deliverable with acceptance criteria as evaluation cases and results reported for every segment, test the riskiest assumption with a thin prototype built with a coding agent, backtest the assistant on finished reports, cost the value case, brief the utility's leadership and hand over a system the utility's own team can run.",
  "track": "ai-engineering",
  "level": 300,
  "badge": {
@@ -435,8 +435,8 @@
     {
      "title": "Minimum viable decisions",
      "outcomes": [
-      "Tell a reversible decision from an irreversible one",
-      "Name who decides each kind",
+      "Tell a reversible decision from an irreversible one, and name who decides each",
+      "Backtest a proposed system on past work, using only what was known then, and choose go, narrow or stop",
       "Write a decision record with options and a trigger to revisit"
      ],
      "lo": [
@@ -444,30 +444,30 @@
      ],
      "lab": {
       "id": "3.1",
-      "title": "Five decisions, one record",
-      "summary": "Sort five design decisions into reversible and irreversible, name who decides each, and write a decision record for one.",
+      "title": "Five decisions, a backtest, one record",
+      "summary": "Sort five design decisions and name who decides each, replay the assistant on October's finished reports, choose go, narrow or stop, and write the decision record for what the pilot covers.",
       "minutes": 25,
       "href": "D3_1_decisions.ipynb",
       "steps": [
        {
-        "text": "Read the five decisions",
-        "minutes": 3
+        "text": "Sort the five decisions and name who decides",
+        "minutes": 6
        },
        {
-        "text": "Sort them and name who decides",
-        "minutes": 7
+        "text": "Choose what the replay may read",
+        "minutes": 6
        },
        {
-        "text": "Write the decision record",
-        "minutes": 10
+        "text": "Compare, read three disagreements, choose go, narrow or stop",
+        "minutes": 6
        },
        {
-        "text": "Check the record",
-        "minutes": 3
+        "text": "Write the record: what the pilot covers",
+        "minutes": 6
        },
        {
         "text": "Save the record",
-        "minutes": 2
+        "minutes": 1
        }
       ],
       "stretch": "Write the record of the decision you would refuse to take alone"
@@ -725,6 +725,14 @@
     {
      "title": "Google SRE Book: Emergency Response",
      "url": "https://sre.google/sre-book/emergency-response/"
+    },
+    {
+     "title": "NIST AI Risk Management Framework: Core",
+     "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+    },
+    {
+     "title": "scikit-learn: Common pitfalls and recommended practices",
+     "url": "https://scikit-learn.org/stable/common_pitfalls.html"
     }
    ]
   },
@@ -828,6 +836,7 @@
   "irreversible",
   "pilot",
   "minimum viable decision",
+  "backtest|backtests|backtesting|backtested",
   "decision record|decision records",
   "cost per successful task",
   "break-even",

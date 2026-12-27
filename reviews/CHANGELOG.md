@@ -1,5 +1,16 @@
 # Changelog
 
+## 2027.6.0 (2026-12-27)
+
+Day 3, Session 1 now teaches the backtest: replaying the assistant on finished work before a pilot. Days, hours, outcomes and rubric are unchanged, and so is every existing answer key.
+
+- Slides: four new ones, `replay-before-pilot`, `known-at-the-time`, `people-are-not-the-key` and `quality-time-cost`, between `buy-reversibility` and `decide-at-the-right-time`. Other Day 3 slides are shorter; what they lost is in the notes. No slide is removed.
+- Lab 3.1 is now "Five decisions, a backtest, one record": sort the five decisions, choose what the replay may read, compare the assistant with the agents and the supervisor's label, choose go, narrow or stop by a rule set before the run, and record what the pilot covers. The record on unmasked text is the stretch task; its reference is unchanged.
+- The severity scores are simulated and drawn from the supervisor's label. The lab and the slides say that they show how to run a backtest, not how good an assistant is.
+- New: `labs/prepare_replay.py`, `data/replay.csv`, four reference files `d31_*.json`. The evidence pack gains two lines (225 of 347 disagreements, 153 of 272 wasted trips). Every other data file is the same, byte for byte.
+- Notes of `benefit-per-task` and `what-it-depends-on`: the backtest gives a ceiling for the addressable share. The value case still assumes 45%.
+- Practice bank: `q-replay-01` to `q-replay-03`.
+
 ## 2027.5.0 (2026-12-22)
 
 One change: the case no longer names a real messaging brand. No checkpoint, answer key or result changed.
