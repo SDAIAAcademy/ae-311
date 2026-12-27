@@ -184,4 +184,4 @@ A specification, prototype repository, value model and hand-over package for the
 
 SDAIA Academy · AI Engineering Track · Shaping the Build: Product Sense and Delivery Practice
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit d82f426
+Course version 2027.5.0 · engine 1.1.3 · built 2026-12-22 · commit d82f426
