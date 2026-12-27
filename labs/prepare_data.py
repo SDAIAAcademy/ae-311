@@ -722,6 +722,8 @@ def main():
             {"name": "share of reports by phone", "value": N["phone_pct"], "unit": "%", "source": "reports.csv"},
             {"name": "prototype cases passed", "value": 2, "unit": "of 3", "source": "lab 2.4, scripted run"},
             {"name": "prototype cases run", "value": 3, "unit": "", "source": "lab 2.4"},
+            {"name": "disagreements where the label backs the assistant", "value": 225, "unit": "of 347", "source": "lab 3.1, simulated scores"},
+            {"name": "wasted trips whose cause the replayed assistant flags", "value": 153, "unit": "of 272", "source": "lab 3.1, replay of October"},
             {"name": "cost per successful task, base case", "value": b["cost_per_successful_task"], "unit": "SAR", "source": "value model"},
             {"name": "monthly net value, base case", "value": b["monthly_net"], "unit": "SAR", "source": "value model"},
             {"name": "monthly net value, low case", "value": value["low"]["monthly_net"], "unit": "SAR", "source": "value model"},

@@ -428,6 +428,31 @@ def tutor(sections: dict) -> list[str]:
     return (qs or ["Which line of this draft could two engineers read differently? Rewrite that one."])[:5]
 
 
+# ------------------------------------------------------------------ the backtest (lab 3.1)
+GROUPS = ["standard Arabic", "English", "dialect", "mixed text or voice note"]   # every voice note is in the last one
+
+
+def replay() -> list[dict]:
+    """The October reports, each with what the agent did, what the assistant proposes in the replay and what was settled later."""
+    proposals = {p["report_id"]: p for p in table_file("replay")}
+    rows = reports()
+    leak = {r["report_id"]: r["event_id"] for r in rows}
+    for r in rows:
+        p = proposals[r["report_id"]]
+        r["agent_high"], r["assistant_high"] = r["agent_severity"] == "high", p["proposed_high"] == "1"
+        r["label_high"] = r["true_severity"] == "high"          # the field supervisor's label
+        hard = r["language"] == "mixed" or r["channel"] == "voice_note"
+        r["group"] = GROUPS[3] if hard else GROUPS[["ar_msa", "en", "ar_dialect"].index(r["language"])]
+        for k in ("link", "link_with_later"):
+            r[k] = p[k] or None
+            r[k + "_right"] = bool(p[k]) and leak[p[k]] == r["event_id"]
+        r["not_ours"], r["ask_location"] = p["kind"] in ("customer_side", "not_a_leak"), p["ask_location"] == "1"
+        r["flagged"] = bool(r["link"]) or r["not_ours"] or r["ask_location"]
+        r["cause_flagged"] = {"wasted_duplicate": r["link_right"], "wasted_not_ours": r["not_ours"],
+                              "wasted_wrong_address": r["ask_location"]}.get(r["dispatch_outcome"], False)
+    return rows
+
+
 # ------------------------------------------------------------------ the prototype (lab 2.4)
 def load_prototype():
     """Your prototype (prototype/mine/triage.py) when it exists, the supplied one (prototype/triage.py) otherwise."""
